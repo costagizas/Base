@@ -134,7 +134,9 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .lvsym{margin-left:8px;display:inline-flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden;white-space:nowrap}.lvsym b{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px;font-size:13px}.lvsym span{color:var(--mut);font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .star{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;line-height:1;padding:0 2px}.star:hover,.star.on{color:var(--wa)}
 .favs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid var(--ln);flex:none}
-.favs button{background:var(--p2);border:1px solid var(--ln2);border-radius:5px;color:var(--ink);padding:3px 7px;cursor:pointer;font:inherit;font-size:12px;display:flex;gap:5px;align-items:baseline}.favs button:hover{border-color:var(--ac)}.favs button.on{border-color:var(--ac);background:var(--p3)}
+.favs button{background:var(--p2);border:1px solid var(--ln2);border-radius:5px;color:var(--ink);padding:3px 7px;cursor:pointer;font:inherit;font-size:12px;display:flex;gap:5px;align-items:baseline}.favs button:hover{border-color:var(--ac)}.favs .x{color:var(--dim);margin-left:2px;padding:0 2px;border-radius:3px}.favs .x:hover{color:var(--dn);background:var(--p1)}
+.fsrch{padding:5px 8px;border-bottom:1px solid var(--ln);flex:none}.fsrch input{width:100%;padding:4px 8px;font-size:12px;min-height:0}
+#lvRes:not(:empty){margin-top:4px;display:flex;flex-direction:column;gap:1px}#lvRes button{display:flex;gap:7px;align-items:baseline;background:var(--p2);border:0;border-radius:4px;color:var(--ink);padding:4px 7px;cursor:pointer;font:inherit;font-size:12px;text-align:left}#lvRes button:hover{background:var(--p3)}#lvRes .s{color:var(--mut);font-size:15px;line-height:1}#lvRes .s.on{color:var(--wa)}#lvRes .m{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.favs button.on{border-color:var(--ac);background:var(--p3)}
 .ind{padding:5px 0;border-bottom:1px solid var(--ln)}
 .ind .r{display:flex;gap:8px;align-items:baseline}.ind .r b{font-weight:500;flex:1}.ind .r span:last-child{font-size:12px;padding:1px 6px;border-radius:4px;white-space:nowrap}
 .pill{padding:1px 6px;border-radius:4px;font-size:12px;white-space:nowrap}
@@ -281,7 +283,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  </div>
  <div class="rcol">
   <div class="pn" style="flex:1.15"><div class="ph">AI buddy<span class="m" id="bdSym" style="font-weight:500"></span><span class="sp"></span><a class="lnk" href="#buddy" id="bdAsk">Ask why ›</a></div><div class="pb" id="bdCard"></div></div>
-  <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="lvsym" id="lvSym"></span><span class="sp"></span><button class="star" id="lvStar" type="button" title="Add to favorites">☆</button></div><div class="favs" id="lvFav"></div><div class="pb" id="lvBody"></div></div>
+  <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="lvsym" id="lvSym"></span><span class="sp"></span><button class="star" id="lvStar" type="button" title="Add to favorites">☆</button></div><div class="favs" id="lvFav"></div><div class="fsrch"><input id="lvQ" placeholder="Search to star or unstar, e.g. gold, TSLA" autocomplete="off" aria-label="Search assets to favorite"><div id="lvRes"></div></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
   <div class="pn"><div class="ph">Indicators</div><div class="pb" id="indBody"></div></div>
@@ -1033,10 +1035,16 @@ function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now
 if(!Array.isArray(P.fav))P.fav=['ES','NQ','YM','BTC','NVDA'];P.fav=P.fav.filter(s=>A[s]);
 function buildFav(){const a=A[P.sel],on=P.fav.includes(a.s),st=$('#lvStar');st.textContent=on?'★':'☆';st.classList.toggle('on',on);st.title=on?'Remove '+a.s+' from favorites':'Add '+a.s+' to favorites';
  $('#lvSym').innerHTML=`<b>${a.s}</b><span>${esc(a.n)}</span>`;
- $('#lvFav').innerHTML=P.fav.length?P.fav.map(s=>`<button type="button" data-s="${s}" class="${s===a.s?'on':''}" title="Show ${s} levels"><b>${s}</b><span></span></button>`).join(''):'<span class="m" style="font-size:12px">Tap ☆ to pin an asset here for quick switching.</span>';renderFav()}
+ $('#lvFav').innerHTML=P.fav.length?P.fav.map(s=>`<button type="button" data-s="${s}" class="${s===a.s?'on':''}" title="Show ${s} levels"><b>${s}</b><span></span><span class="x" data-x="${s}" title="Remove ${s}">✕</span></button>`).join(''):'<span class="m" style="font-size:12px">Tap ☆ to pin an asset here for quick switching.</span>';renderFav()}
 function renderFav(){$$('#lvFav button').forEach(b=>{const a=A[b.dataset.s],ch=(a.last/a.PC-1)*100,c=b.children[1];c.textContent=pct(ch);c.className=cls(ch)})}
-$('#lvStar').onclick=()=>{const s=P.sel,i=P.fav.indexOf(s);if(i>=0)P.fav.splice(i,1);else P.fav.push(s);saveP();buildFav()};
-$('#lvFav').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};
+$('#lvStar').onclick=()=>togFav(P.sel);
+$('#lvFav').onclick=e=>{const x=e.target.closest('.x');if(x){togFav(x.dataset.x);return}const b=e.target.closest('button');if(b)select(b.dataset.s)};
+function togFav(s){const i=P.fav.indexOf(s);if(i>=0)P.fav.splice(i,1);else P.fav.push(s);saveP();buildFav();renderLvRes()}
+function renderLvRes(){const q=$('#lvQ').value.trim().toUpperCase();if(!q){$('#lvRes').innerHTML='';return}
+ const m=AL.filter(a=>a.s.startsWith(q)||a.n.toUpperCase().includes(q)).slice(0,6);
+ $('#lvRes').innerHTML=m.length?m.map(a=>{const on=P.fav.includes(a.s);return`<button type="button" data-s="${a.s}" title="${on?'Remove from':'Add to'} favorites"><span class="s ${on?'on':''}">${on?'★':'☆'}</span><b>${a.s}</b><span class="m">${esc(a.n)}</span></button>`}).join(''):'<span class="m" style="font-size:12px">No match.</span>'}
+$('#lvQ').oninput=renderLvRes;$('#lvQ').onkeydown=e=>{if(e.key==='Enter'){const b=$('#lvRes button');if(b)togFav(b.dataset.s)}if(e.key==='Escape'){e.target.value='';renderLvRes()}};
+$('#lvRes').onmousedown=e=>{const b=e.target.closest('button');if(b){e.preventDefault();togFav(b.dataset.s)}};
 
 /* ---------- major indexes ---------- */
 const IX=[['ES','S&P 500','ac'],['NQ','Nasdaq','pu'],['YM','Dow','wa']];
