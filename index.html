@@ -131,6 +131,10 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .lv{display:grid;grid-template-columns:40px minmax(0,1fr) auto 60px;gap:2px 8px;align-items:center;padding:3px 4px;border-radius:4px}
 .lv .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.lv.near{background:rgba(229,182,74,.1)}.lv .n{font-weight:600}.lv .ds{text-align:right;font-size:12px}
 .lv.px{background:var(--p3);font-weight:600}
+.lvsym{margin-left:8px;display:inline-flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden;white-space:nowrap}.lvsym b{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px;font-size:13px}.lvsym span{color:var(--mut);font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.star{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;line-height:1;padding:0 2px}.star:hover,.star.on{color:var(--wa)}
+.favs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid var(--ln);flex:none}
+.favs button{background:var(--p2);border:1px solid var(--ln2);border-radius:5px;color:var(--ink);padding:3px 7px;cursor:pointer;font:inherit;font-size:12px;display:flex;gap:5px;align-items:baseline}.favs button:hover{border-color:var(--ac)}.favs button.on{border-color:var(--ac);background:var(--p3)}
 .ind{padding:5px 0;border-bottom:1px solid var(--ln)}
 .ind .r{display:flex;gap:8px;align-items:baseline}.ind .r b{font-weight:500;flex:1}.ind .r span:last-child{font-size:12px;padding:1px 6px;border-radius:4px;white-space:nowrap}
 .pill{padding:1px 6px;border-radius:4px;font-size:12px;white-space:nowrap}
@@ -276,8 +280,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="explain bx">Each candle is one slice of time: green closed higher than it opened, red closed lower. <i style="background:var(--wa)"></i>VWAP is the average price everyone paid today; buyers are in control above it. <i style="background:var(--ac)"></i>EMA 9 and <i style="background:var(--pu)"></i>EMA 21 show the short trend: 9 above 21 means up. Dashed lines are key levels where price often reacts.</div>
  </div>
  <div class="rcol">
-  <div class="pn" style="flex:1.4"><div class="ph">AI buddy<span class="m" id="bdSym" style="font-weight:500"></span><span class="sp"></span><a class="lnk" href="#buddy" id="bdAsk">Ask why ›</a></div><div class="pb" id="bdCard"></div></div>
-  <div class="pn" style="flex:1"><div class="ph">Key levels<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">distance from price</span></div><div class="pb" id="lvBody"></div></div>
+  <div class="pn" style="flex:1.15"><div class="ph">AI buddy<span class="m" id="bdSym" style="font-weight:500"></span><span class="sp"></span><a class="lnk" href="#buddy" id="bdAsk">Ask why ›</a></div><div class="pb" id="bdCard"></div></div>
+  <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="lvsym" id="lvSym"></span><span class="sp"></span><button class="star" id="lvStar" type="button" title="Add to favorites">☆</button></div><div class="favs" id="lvFav"></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
   <div class="pn"><div class="ph">Indicators</div><div class="pb" id="indBody"></div></div>
@@ -745,7 +749,7 @@ $('#alPop').onsubmit=e=>{e.preventDefault();addAlert(P.sel,$('#alPx').value);$('
 let ALERTS=LS.get('alerts',[]);
 function addAlert(s,v){const px=parseFloat(String(v).replace(/,/g,''));if(!A[s]||!isFinite(px)){toast('Enter a valid price.');return}const a=A[s];ALERTS.push({id:Date.now(),s,px,dir:px>=a.last?'above':'below',done:0});LS.set('alerts',ALERTS);toast(`<b>Alert set</b> ${s} ${px>=a.last?'rises to':'falls to'} ${fN(px,a.d)}`);if(PG==='prefs')renderAlerts()}
 function checkAlerts(){let ch=0;ALERTS.forEach(al=>{if(al.done)return;const a=A[al.s];if(!a)return;if((al.dir==='above'&&a.last>=al.px)||(al.dir==='below'&&a.last<=al.px)){al.done=Date.now();ch=1;toast(`<b>Alert hit: ${al.s}</b> ${al.dir==='above'?'rose to':'fell to'} ${fN(al.px,a.d)}. Click to open.`,()=>select(al.s,'#workstation'))}});if(ch){LS.set('alerts',ALERTS);if(PG==='prefs')renderAlerts()}}
-function buildQuote(){const a=A[P.sel];$('#qSym').textContent=a.s;$('#qNm').textContent=a.n;$('#bdSym').textContent=a.s+' · '+HZ[P.hz].n;$('#intTitle').textContent=a.c==='cr'?'Crypto positioning':'Market internals';$('#tsBody').innerHTML='';TSlast=0;$('#bdAsk').href='#buddy'}
+function buildQuote(){if(P.fav)buildFav();const a=A[P.sel];$('#qSym').textContent=a.s;$('#qNm').textContent=a.n;$('#bdSym').textContent=a.s+' · '+HZ[P.hz].n;$('#intTitle').textContent=a.c==='cr'?'Crypto positioning':'Market internals';$('#tsBody').innerHTML='';TSlast=0;$('#bdAsk').href='#buddy'}
 let qLast=null,qf=0;
 function renderQuote(){const a=A[P.sel],d=dayStats(a),el=$('#qPx');if(qLast!==a.last){el.textContent=fN(a.last,a.d);if(qLast!=null){qf^=1;el.className='big '+(a.last>qLast?(qf?'f1':'f2'):(qf?'g1':'g2'))}qLast=a.last}
  $('#qCh').innerHTML=`<span class="${cls(d.ch)}">${(a.last-a.PC>=0?'+':'')+fN(a.last-a.PC,a.d)} (${pct(d.ch)})</span>`;$('#qH').textContent=fN(d.h,a.d);$('#qL').textContent=fN(d.l,a.d);$('#qV').textContent=a.b?kfmt(d.v):'–';const rv=lastCalc?lastCalc.last.rvol:1;$('#qR').textContent=a.b?rv.toFixed(2)+'x':'–'}
@@ -761,8 +765,8 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
  <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
 $('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
-function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,items=Object.entries(a.L).map(([k,v])=>({k,v}));if(lastCalc&&lastCalc.last.vwap!=null)items.push({k:'VWAP',v:lastCalc.last.vwap});items.push({k:'PX',v:p});items.sort((q,w)=>w.v-q.v);
- $('#lvBody').innerHTML=items.map(o=>o.k==='PX'?`<div class="lv px"><span>Price</span><span></span><span>${fN(p,a.d)}</span><span></span></div>`:`<div class="lv ${Math.abs(o.v-p)<atr*1.5?'near':''}"><span class="n">${o.k}</span><span class="m">${o.k==='VWAP'?'Volume-weighted avg':LVN[o.k]}</span><span>${fN(o.v,a.d)}</span><span class="ds ${cls(o.v-p)}">${pct((o.v/p-1)*100)}</span></div>`).join('')+`<div class="bx" style="color:var(--mut);margin-top:6px">Highlighted levels are close to the price. Expect a reaction there: a bounce or a break.</div>`}
+function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t;let items=Object.entries(a.L).map(([k,v])=>({k,v}));if(lastCalc&&lastCalc.last.vwap!=null)items.push({k:'VWAP',v:lastCalc.last.vwap});const up=items.filter(o=>o.v>=p).sort((q,w)=>q.v-w.v).slice(0,4).reverse(),dn=items.filter(o=>o.v<p).sort((q,w)=>w.v-q.v).slice(0,4);items=up.concat([{k:'PX',v:p}],dn);
+ $('#lvBody').innerHTML=items.map(o=>o.k==='PX'?`<div class="lv px"><span>Price</span><span></span><span>${fN(p,a.d)}</span><span></span></div>`:`<div class="lv ${Math.abs(o.v-p)<atr*1.5?'near':''}"><span class="n">${o.k}</span><span class="m">${o.k==='VWAP'?'Volume-weighted avg':LVN[o.k]}</span><span>${fN(o.v,a.d)}</span><span class="ds ${cls(o.v-p)}">${pct((o.v/p-1)*100)}</span></div>`).join('')+`<div class="bx" style="color:var(--mut);margin-top:6px">The 4 nearest levels above and below the price. Highlighted ones are close: expect a bounce or a break there.</div>`}
 function renderInd(){const a=A[P.sel],x=lastCalc.last,D=v=>fN(v,a.d);
  const rows=[
  ['RSI 14',x.rsi.toFixed(1),x.rsi>70?['Overbought','d']:x.rsi<30?['Oversold','u']:x.rsi>55?['Bullish','u']:x.rsi<45?['Bearish','d']:['Neutral','m'],'Speed of recent moves, 0 to 100. Above 70 is stretched up, below 30 stretched down.'],
@@ -1022,8 +1026,17 @@ function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='workstation'){const m=[1,3,12][P.tf];const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(agg(a.K,m));drawSub($('#cSub'),a,m,P.sub);
   if(!P.bigc){drawIdx();renderIxQ()}renderWl();renderQuote();renderTS();
-  if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderInd();renderInt();if(P.mode!=='beg')renderDOM()}}
+  if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderFav();renderInd();renderInt();if(P.mode!=='beg')renderDOM()}}
  if(PG==='crypto')renderCr()}
+
+/* ---------- key level favorites ---------- */
+if(!Array.isArray(P.fav))P.fav=['ES','NQ','YM','BTC','NVDA'];P.fav=P.fav.filter(s=>A[s]);
+function buildFav(){const a=A[P.sel],on=P.fav.includes(a.s),st=$('#lvStar');st.textContent=on?'★':'☆';st.classList.toggle('on',on);st.title=on?'Remove '+a.s+' from favorites':'Add '+a.s+' to favorites';
+ $('#lvSym').innerHTML=`<b>${a.s}</b><span>${esc(a.n)}</span>`;
+ $('#lvFav').innerHTML=P.fav.length?P.fav.map(s=>`<button type="button" data-s="${s}" class="${s===a.s?'on':''}" title="Show ${s} levels"><b>${s}</b><span></span></button>`).join(''):'<span class="m" style="font-size:12px">Tap ☆ to pin an asset here for quick switching.</span>';renderFav()}
+function renderFav(){$$('#lvFav button').forEach(b=>{const a=A[b.dataset.s],ch=(a.last/a.PC-1)*100,c=b.children[1];c.textContent=pct(ch);c.className=cls(ch)})}
+$('#lvStar').onclick=()=>{const s=P.sel,i=P.fav.indexOf(s);if(i>=0)P.fav.splice(i,1);else P.fav.push(s);saveP();buildFav()};
+$('#lvFav').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};
 
 /* ---------- major indexes ---------- */
 const IX=[['ES','S&P 500','ac'],['NQ','Nasdaq','pu'],['YM','Dow','wa']];
