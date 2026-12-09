@@ -414,8 +414,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('base_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=Object.assign({ups:10,candle:5,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
-const saveP=()=>LS.set('prefs',P);if(P.simv!==2){P.ups=10;P.simv=2;saveP()}
+const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
+const saveP=()=>LS.set('prefs',P);if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
 const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const fN=(x,d)=>{if(x==null||isNaN(x))return'–';const s=Math.abs(x).toFixed(d),[i,f]=s.split('.');return(x<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(f?'.'+f:'')};
@@ -466,7 +466,7 @@ function addTick(a,ts,sz,side,vm){
 /* Realistic pacing: each asset trades at random moments (not every refresh), so prices
    sit still, then tick. Volatility comes in calm stretches and short bursts; trends build
    and fade over minutes; round numbers act like magnets. dt is in seconds. */
-const VR={eq:0,cm:0,cr:0,rt:0,fx:0},FZ={},RATE={fut:4,stk:3,cr:4,mac:1.2};
+const VR={eq:0,cm:0,cr:0,rt:0,fx:0},FZ={},RATE={fut:2.2,stk:1.6,cr:2.5,mac:.35};
 const poi=m=>{if(m>20)return Math.max(0,Math.round(m+Math.sqrt(m)*randn()));let n=0,q=Math.exp(-m),t=rn();while(t>q){n++;t*=rn()}return n};
 const RND=a=>{const x=a.p0*.0012,e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return(f<2?1:f<5?2:5)*e};
 function stepAll(ts,dt,vm,live){
@@ -474,13 +474,13 @@ function stepAll(ts,dt,vm,live){
  for(const g in GD){GD[g]=GD[g]*dG+randn()*.003*sq;VR[g]=VR[g]*dV+randn()*.09*sq;if(rn()<dt/600)VR[g]+=.6+rn()*.6;VR[g]=clamp(VR[g],-.7,1.3);FZ[g]=randn();F[g]=FZ[g]}
  for(const a of AL){
   a.drift=a.drift*dA+randn()*.0035*sq;
-  const vx=Math.exp(VR[a.g]),sig=a.v*.6*vx,R=a.rnd||(a.rnd=RND(a)),near=Math.round(a.px/R)*R,dd=(a.px-near)/R;
+  const vx=Math.exp(VR[a.g]),sig=a.v*.42*vx,R=a.rnd||(a.rnd=RND(a)),near=Math.round(a.px/R)*R,dd=(a.px-near)/R;
   let r=sig*(sq*(a.rho*FZ[a.g]+Math.sqrt(1-a.rho*a.rho)*randn())+dt*(GD[a.g]*Math.abs(a.rho)*Math.sign(a.rho||1)+a.drift))-Math.log(a.px/a.p0)*dt/1800;
   if(Math.abs(dd)<.3)r-=dd*R/a.px*.08*dt;
   a.px*=Math.exp(r);
   const z=Math.abs(r)/(sig*sq||1),n=poi(RATE[a.c]*Math.pow(vx,1.3)*(1+z*.35)*dt);
   let sz=0,side=r>0?rn()<.7:rn()<.3;
-  if(n){a.last=Math.max(a.t,Math.round(a.px/a.t)*a.t);
+  if(n){if(Math.abs(a.px-a.last)>a.t*.8)a.last=Math.max(a.t,Math.round(a.px/a.t)*a.t);
    if(a.b){sz=a.b*n*(.4+(-Math.log(rn())))*(1+z*.5);if(rn()<.03*n)sz*=3+rn()*4;sz=a.c==='cr'?+sz.toFixed(a.s==='BTC'?3:2):Math.max(1,Math.round(sz))}}
   addTick(a,ts,sz,side,vm);
   if(live&&n){
