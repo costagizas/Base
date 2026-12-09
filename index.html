@@ -385,7 +385,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  <div class="set">
  <h1>Settings</h1>
  <div class="pn"><div class="ph">Data and display</div><div class="pb">
-  <div class="srow"><div>Data speed<small>How many price updates per second</small></div><div><input type="range" id="sUps" min="2" max="30" step="1" style="vertical-align:middle"> <b id="sUpsV"></b></div></div>
+  <div class="srow"><div>Screen refresh<small>How often the screen checks for new trades. Prices still move at a real market pace.</small></div><div><input type="range" id="sUps" min="2" max="30" step="1" style="vertical-align:middle"> <b id="sUpsV"></b></div></div>
   <div class="srow"><div>Candle length<small>Rebuilds the sample history</small></div><div class="seg" id="sCandle"><button data-v="5">5 sec</button><button data-v="15">15 sec</button><button data-v="60">1 min</button></div></div>
   <div class="srow"><div>Up and down colours<small>Blue and orange is easier for colour-blind eyes</small></div><div class="seg" id="sCol"><button data-v="0">Green / red</button><button data-v="1">Blue / orange</button></div></div>
   <div class="srow"><div>Density</div><div class="seg" id="sDen"><button data-v="0">Compact</button><button data-v="1">Comfortable</button></div></div>
@@ -414,8 +414,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('base_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=Object.assign({ups:20,candle:5,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
-const saveP=()=>LS.set('prefs',P);
+const P=Object.assign({ups:10,candle:5,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
+const saveP=()=>LS.set('prefs',P);if(P.simv!==2){P.ups=10;P.simv=2;saveP()}
 const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const fN=(x,d)=>{if(x==null||isNaN(x))return'–';const s=Math.abs(x).toFixed(d),[i,f]=s.split('.');return(x<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(f?'.'+f:'')};
@@ -453,7 +453,7 @@ const PTV={ES:50,NQ:20,YM:5,RTY:50,CL:1000,GC:100,SI:5000,HG:25000};
 $('#symlist').innerHTML=AL.map(a=>`<option value="${a.s}">${esc(a.n)}</option>`).join('');
 
 /* ---------- simulation ---------- */
-const GD={eq:0,cm:0,cr:0,rt:0,fx:0};let F={};const VOLX=.85;
+const GD={eq:0,cm:0,cr:0,rt:0,fx:0};let F={};
 let CP=P.candle*1000,SESS=0;
 const INT={tick:0,th:[],add:0,vold:0,trin:1};
 let LIQ=[];
@@ -463,19 +463,29 @@ function addTick(a,ts,sz,side,vm){
  k.c=a.last;if(a.last>k.h)k.h=a.last;if(a.last<k.l)k.l=a.last;
  if(sz){const s=side?1:-1;k.v+=sz*vm;k.dp+=s*sz*vm;k.ds+=(s*(.55+.5*Math.sin(ts/80000+a.p0))+randn()*.35)*sz*vm}
 }
-function stepAll(ts,k,vm,live){
- const sk=Math.sqrt(k),dk=Math.pow(.998,k),vs=VOLX*Math.sqrt(10/P.ups);
- for(const g in GD){GD[g]=GD[g]*dk+randn()*.004*sk;F[g]=randn()*sk+GD[g]*k}
+/* Realistic pacing: each asset trades at random moments (not every refresh), so prices
+   sit still, then tick. Volatility comes in calm stretches and short bursts; trends build
+   and fade over minutes; round numbers act like magnets. dt is in seconds. */
+const VR={eq:0,cm:0,cr:0,rt:0,fx:0},FZ={},RATE={fut:4,stk:3,cr:4,mac:1.2};
+const poi=m=>{if(m>20)return Math.max(0,Math.round(m+Math.sqrt(m)*randn()));let n=0,q=Math.exp(-m),t=rn();while(t>q){n++;t*=rn()}return n};
+const RND=a=>{const x=a.p0*.0012,e=Math.pow(10,Math.floor(Math.log10(x))),f=x/e;return(f<2?1:f<5?2:5)*e};
+function stepAll(ts,dt,vm,live){
+ const sq=Math.sqrt(dt),dG=Math.exp(-dt/240),dA=Math.exp(-dt/180),dV=Math.exp(-dt/45);
+ for(const g in GD){GD[g]=GD[g]*dG+randn()*.003*sq;VR[g]=VR[g]*dV+randn()*.09*sq;if(rn()<dt/600)VR[g]+=.6+rn()*.6;VR[g]=clamp(VR[g],-.7,1.3);FZ[g]=randn();F[g]=FZ[g]}
  for(const a of AL){
-  a.drift=a.drift*dk+randn()*.004*sk;
-  const v=a.v*vs*sk,r=a.v*vs*(a.rho*F[a.g]+Math.sqrt(1-a.rho*a.rho)*(randn()*sk+a.drift*k))-.0012*Math.log(a.px/a.p0)*k*Math.sqrt(10/P.ups);
-  a.px*=1+r;a.last=Math.max(a.t,Math.round(a.px/a.t)*a.t);
-  let sz=0,side=r>0?rn()<.75:rn()<.25;
-  if(a.b){const z=Math.abs(r/v);sz=a.b*(-Math.log(rn()))*(1+z);sz=a.c==='cr'?+sz.toFixed(a.s==='BTC'?3:2):Math.max(1,Math.round(sz))}
+  a.drift=a.drift*dA+randn()*.0035*sq;
+  const vx=Math.exp(VR[a.g]),sig=a.v*.6*vx,R=a.rnd||(a.rnd=RND(a)),near=Math.round(a.px/R)*R,dd=(a.px-near)/R;
+  let r=sig*(sq*(a.rho*FZ[a.g]+Math.sqrt(1-a.rho*a.rho)*randn())+dt*(GD[a.g]*Math.abs(a.rho)*Math.sign(a.rho||1)+a.drift))-Math.log(a.px/a.p0)*dt/1800;
+  if(Math.abs(dd)<.3)r-=dd*R/a.px*.08*dt;
+  a.px*=Math.exp(r);
+  const z=Math.abs(r)/(sig*sq||1),n=poi(RATE[a.c]*Math.pow(vx,1.3)*(1+z*.35)*dt);
+  let sz=0,side=r>0?rn()<.7:rn()<.3;
+  if(n){a.last=Math.max(a.t,Math.round(a.px/a.t)*a.t);
+   if(a.b){sz=a.b*n*(.4+(-Math.log(rn())))*(1+z*.5);if(rn()<.03*n)sz*=3+rn()*4;sz=a.c==='cr'?+sz.toFixed(a.s==='BTC'?3:2):Math.max(1,Math.round(sz))}}
   addTick(a,ts,sz,side,vm);
-  if(live){
+  if(live&&n){
    if(sz){a.prints.push({ts,p:a.last,sz,side,big:sz>a.b*3.2});if(a.prints.length>60)a.prints.shift()}
-   if(a.c==='cr')crStep(a,r,v,ts);
+   if(a.c==='cr')crStep(a,r,sig*sq,ts);
   }
  }
  if(live){
@@ -499,7 +509,7 @@ function seed(){
  CP=P.candle*1000;const now=Date.now(),N=260,TP=16,dt=CP/TP,real=P.ups*P.candle,kk=real/TP,vm=real/TP,start=now-N*CP;
  for(const g in GD)GD[g]=0;
  AL.forEach(a=>{a.px=a.last=a.p0;a.K=[];a.prints=[];a.drift=0});
- for(let i=0;i<N*TP;i++)stepAll(start+i*dt,kk,vm,false);
+ for(let i=0;i<N*TP;i++)stepAll(start+i*dt,dt/1000,1,false);
  SESS=start+70*CP;
  AL.forEach(levelsInit);
  Object.keys(CRY).forEach(s=>{const c=CRY[s],a=A[s];c.fund=.01+rn()*.01;c.lsr=1.05;c.basis=9;c.oi0=c.oi;c.liq=[];for(let i=0;i<16;i++){c.liq.push(mkCl(a,'L',start+rn()*N*CP*.9));c.liq.push(mkCl(a,'S',start+rn()*N*CP*.9))}});
@@ -617,9 +627,9 @@ function mkEv(at){const e=pick(EVN),[lo,hi]=e[5]||[0,0],f=e[5]?+(lo+rn()*(hi-lo)
 function initCal(){const now=Date.now();CAL=[2.5,8,15,24,38,55,80].map(m=>mkEv(now+m*60000));CAL.unshift(Object.assign(mkEv(now-40*60000),{}));CAL[0].act=CAL[0].f}
 function calTick(){
  const now=Date.now();CAL.forEach(e=>{if(e.act==null&&now>=e.at){
-  if(e.f==null){e.act='done';const hw=rn()<.5;GD.rt+=hw?.18:-.18;GD.eq+=hw?-.12:.12;news({txt:`Fed speaker sounds ${hw?'hawkish: rate cuts not urgent':'dovish: open to more cuts'}`,sent:hw?-1:1});toast(`<b>Fed speaker</b> sounds ${hw?'hawkish':'dovish'}. Markets react.`);return}
+  if(e.f==null){e.act='done';const hw=rn()<.5;GD.rt+=hw?.18:-.18;GD.eq+=hw?-.12:.12;VR.eq+=.6;VR.rt+=.6;news({txt:`Fed speaker sounds ${hw?'hawkish: rate cuts not urgent':'dovish: open to more cuts'}`,sent:hw?-1:1});toast(`<b>Fed speaker</b> sounds ${hw?'hawkish':'dovish'}. Markets react.`);return}
   const sur=(rn()-.5)*2,u=e.u==='%'?1:e.u==='K'?0:1;e.act=+(e.f+sur*Math.abs(e.f||1)*.15).toFixed(u);const hot=e.act>e.f,k=(hot?1:-1)*e.dir;
-  GD[e.g]+=k*(e.imp==='H'?.3:.15);if(e.g!=='eq')GD.eq-=k*.08;
+  GD[e.g]+=k*(e.imp==='H'?.3:.15);VR[e.g]+=e.imp==='H'?1:.5;VR.eq+=e.imp==='H'?.5:.2;if(e.g!=='eq')GD.eq-=k*.08;
   const t=`${e.name}: ${e.act}${e.u} vs ${e.f}${e.u} expected`;news({txt:t,sent:e.g==='eq'?k:-k});toast(`<b>Data out</b> ${esc(t)}`)}});
  const last=CAL[CAL.length-1];if(CAL.filter(e=>e.act==null).length<6)CAL.push(mkEv(last.at+(8+rn()*20)*60000));
  while(CAL.length>10&&CAL[0].act!=null&&CAL[1].act!=null)CAL.shift();
@@ -698,7 +708,7 @@ $('#tapeIn').onclick=e=>{const s=e.target.closest('[data-s]');if(s)select(s.data
 function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(now),g=t=>ny.find(p=>p.type===t).value,hh=+g('hour')%24,mm=+g('minute'),wd=g('weekday'),wk=!['Sat','Sun'].includes(wd),mins=hh*60+mm;
  const ses=!wk?'Weekend: crypto only (simulated anyway)':mins>=570&&mins<960?'US cash session open':mins>=240&&mins<570?'Pre-market':'Globex / overnight';
  $('#clock').innerHTML=`<b>${g('hour')}:${g('minute')}:${g('second')}</b> New York<small>${ses}</small>`;
- $('#sideFoot').innerHTML=`Prices update ${P.ups}× a second.<br>All data is simulated.`}
+ $('#sideFoot').innerHTML=`Simulated market, real-time pace.<br>All data is fake.`}
 
 /* ---------- watchlist ---------- */
 let WLF='all';const WLR={};
@@ -747,7 +757,7 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
  <div class="bias"><span class="tag ${b}">${BN[b]}</span><span><b>${r.conv}</b> conviction<br><span class="m">${r.agree} of ${r.tot} signals agree</span></span></div>
  <div class="qs"><span>Bearish</span><span>Quant score <b style="color:var(--ink)">${r.q}</b>/100</span><span>Bullish</span></div><div class="meter"><i style="left:${r.q}%"></i></div>
  <ul class="why">${top.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
- ${b!=='W'?`<div class="plan"><div><small>Entry</small>${D(r.entry)}</div><div><small>Stop</small><span class="d">${D(r.stop)}</span></div><div><small>Target</small><span class="u">${D(r.t2)}</span></div><div><small>Reward:risk</small>${r.rr.toFixed(1)}</div></div>`:`<p class="m" style="margin:8px 0">No clean edge for the ${HZ[P.hz].d}. Waiting is a position too.</p>`}
+ ${b!=='W'?`<div class="plan"><div><small>Entry</small>${D(r.entry)}</div><div><small>Stop</small><span class="d">${D(r.stop)}</span></div><div><small>Target</small><span class="u">${D(r.t2)}</span></div><div><small>Reward:risk</small>${r.rr!=null?r.rr.toFixed(1):'–'}</div></div>`:`<p class="m" style="margin:8px 0">No clean edge for the ${HZ[P.hz].d}. Waiting is a position too.</p>`}
  <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
 $('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
@@ -901,7 +911,7 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
  const hzs=[0,1,2].map(h=>{const o=h===hz?r:analyze(a,h);return`<div><small class="m">${HZ[h].n}</small><br><b class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</b><br><small class="m">${o.q}/100</small></div>`}).join('');
  return`<h4>${s}: ${BN[r.bias]} · quant score ${r.q}/100 · ${r.conv} conviction</h4><p style="margin:0 0 4px">${verdict} ${r.agree} of ${r.tot} signals point the same way.</p><div class="hzt">${hzs}</div>
  <details open><summary>How I got here: ${r.f.length} checks</summary><ol>${sorted.map(z=>`<li><b>${z.k}:</b> ${esc(beg?z.easy:z.txt)}${beg?` <span class="m">(${esc(z.txt)})</span>`:''} <b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts||'±0'}</b></li>`).join('')}</ol><p class="m" style="margin:4px 0">Points add up to a score from −100 to +100 (shown as 0 to 100). Above +28 I lean long, below −28 short, in between I wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
- ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr.toFixed(1)} to 1.</p>`:''}
+ ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr!=null?r.rr.toFixed(1):'–'} to 1.</p>`:''}
  <p style="margin:6px 0"><b>What would change my mind:</b> ${esc(r.flip)}</p>${fine}`}
 const QPS=()=>[`Should I buy ${P.sel}?`,`Where are ${P.sel}'s key levels?`,'What is the market mood?','Compare NVDA vs TSLA','Explain VWAP','What is funding?',`Position size for ${P.sel} with $25,000`,`Swing view on BTC`];
 function buildQP(){$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm your trading buddy.</h4><p style="margin:0">I watch every chart on your watchlist and score it for three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Ask about any symbol, indicator or the market as a whole.</p>`)}
@@ -1003,11 +1013,11 @@ $('#sResetY').onclick=()=>{try{['prefs','alerts','feed'].forEach(k=>localStorage
 
 /* ---------- main loop ---------- */
 let dirty=1,loopT=null,slow=0,slow2=0,lastNews=0,nextNews=0,nextChat=0;
-function tick(){stepAll(Date.now(),1,1,true);checkAlerts();dirty=1}
+let lastT=Date.now();function tick(){const now=Date.now(),dt=clamp((now-lastT)/1000,.01,1);lastT=now;stepAll(now,dt,1,true);checkAlerts();dirty=1}
 function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
 function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
  if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);
-  if(now>nextNews){genNews();nextNews=now+6000+rn()*8000}if(now>nextChat){chatTick();nextChat=now+2500+rn()*4000}
+  if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}
   if(PG==='buddy'){renderSB();renderLog()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='workstation'){const m=[1,3,12][P.tf];const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(agg(a.K,m));drawSub($('#cSub'),a,m,P.sub);
