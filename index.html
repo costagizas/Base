@@ -147,6 +147,13 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .dom .a{text-align:left}.dom .b i,.dom .a i{position:absolute;top:0;bottom:0;opacity:.28;border-radius:2px}
 .dom .b i{right:0;background:var(--up)}.dom .a i{left:0;background:var(--dn)}
 .dom .p{text-align:center}.dom.mid{border-block:1px solid var(--ln2);padding:3px 0;font-weight:700}
+.obh{display:flex;align-items:center;gap:6px;white-space:nowrap;padding:2px 2px 6px;font-size:12px;color:var(--mut)}.obh b{color:var(--ink);font-weight:600}
+.obbar{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;min-width:40px}.obbar i{background:var(--up)}.obbar em{flex:1;background:var(--dn)}
+.ob{display:grid;grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);font-size:12px;line-height:18px}
+.ob>span{position:relative;padding:0 6px;white-space:nowrap}.ob .hd{color:var(--dim);font-size:11px;border-bottom:1px solid var(--ln);margin-bottom:2px}
+.ob .bs{text-align:right}.ob .bp{color:var(--up);text-align:right;border-right:1px solid var(--ln2)}.ob .ap{color:var(--dn)}.ob .as{text-align:left}
+.ob .bs i,.ob .as i{position:absolute;top:1px;bottom:1px;opacity:.25;border-radius:2px}.ob .bs i{right:0;background:var(--up)}.ob .as i{left:0;background:var(--dn)}
+.ob .top{font-weight:700;background:var(--p2)}.ob span.big{font-weight:700;color:var(--wa)}
 .nw{padding:6px 2px;border-bottom:1px solid var(--ln);cursor:pointer}.nw:hover{background:var(--p2)}
 .nw .t{color:var(--dim);font-size:12px;display:flex;gap:6px}.nw.new{animation:nw 1.5s}
 @keyframes nw{from{background:rgba(76,141,255,.2)}}
@@ -803,9 +810,11 @@ function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p cla
  const fr=document.createDocumentFragment();nw.forEach(p=>{const d=document.createElement('div');d.className='ts'+(p.big?' big':'');d.innerHTML=`<span class="m">${hms(p.ts)}</span><span class="${p.side?'u':'d'}">${fN(p.p,a.d)}</span><span>${a.c==='cr'?p.sz:fN(p.sz,0)}</span>`;fr.prepend(d)});b.prepend(fr);while(b.children.length>70)b.lastChild.remove()}
 function renderDOM(){const a=A[P.sel];if(!a.b){$('#domBody').innerHTML='<p class="m">No order book for this instrument.</p>';return}const p=a.last,t=a.t*(a.c==='stk'?1:a.c==='cr'?Math.max(1,Math.round(a.last*.00005/a.t)):1),now=Date.now()/900;
  const sz=(px,side)=>{const h=Math.abs(Math.sin(px*12.9898/a.t)*43758.5453)%1,rnd=Math.abs(px/(t*20)-Math.round(px/(t*20)))<.01?3.5:1;return a.b*(1.5+h*5)*rnd*(1+.35*Math.sin(now+h*9+(side?1:2)))};
- const asks=[],bids=[];for(let i=10;i>=1;i--)asks.push([p+i*t,sz(p+i*t,0)]);for(let i=0;i<10;i++)bids.push([p-i*t,sz(p-i*t,1)]);
- const mx=Math.max(...asks.map(q=>q[1]),...bids.map(q=>q[1])),ta=asks.reduce((s,q)=>s+q[1],0),tb=bids.reduce((s,q)=>s+q[1],0),f=v=>a.c==='cr'?v.toFixed(2):fN(v,0);
- $('#domBody').innerHTML=asks.map(([px,s])=>`<div class="dom"><span></span><span class="p">${fN(px,a.d)}</span><span class="a"><i style="width:${s/mx*100}%"></i>${f(s)}</span></div>`).join('')+`<div class="dom mid"><span class="m" style="text-align:right">bids ${(tb/(ta+tb)*100).toFixed(0)}%</span><span class="p">${fN(p,a.d)}</span><span class="m">asks ${(ta/(ta+tb)*100).toFixed(0)}%</span></div>`+bids.map(([px,s])=>`<div class="dom"><span class="b"><i style="width:${s/mx*100}%"></i>${f(s)}</span><span class="p">${fN(px,a.d)}</span><span></span></div>`).join('')}
+ const N=14,asks=[],bids=[];for(let i=1;i<=N;i++)asks.push([p+i*t,sz(p+i*t,0)]);for(let i=0;i<N;i++)bids.push([p-i*t,sz(p-i*t,1)]);
+ const mx=Math.max(...asks.map(q=>q[1]),...bids.map(q=>q[1])),ta=asks.reduce((s,q)=>s+q[1],0),tb=bids.reduce((s,q)=>s+q[1],0),f=v=>a.c==='cr'?v.toFixed(2):fN(v,0),bp=Math.round(tb/(ta+tb)*100),big=v=>v>mx*.75?' big':'';
+ let h=`<div class="obh"><span>Spread <b>${fN(t,a.d)}</b></span><b class="u" title="Share of resting size on the bid side">${bp}%</b><span class="obbar"><i style="width:${bp}%"></i><em></em></span><b class="d" title="Share of resting size on the ask side">${100-bp}%</b></div><div class="ob"><span class="hd bs">Size</span><span class="hd bp">Bid</span><span class="hd ap">Ask</span><span class="hd as">Size</span>`;
+ for(let i=0;i<N;i++){const[b1,b2]=bids[i],[a1,a2]=asks[i],tp=i?'':' top';h+=`<span class="bs${tp}${big(b2)}"><i style="width:${b2/mx*100}%"></i>${f(b2)}</span><span class="bp${tp}">${fN(b1,a.d)}</span><span class="ap${tp}">${fN(a1,a.d)}</span><span class="as${tp}${big(a2)}"><i style="width:${a2/mx*100}%"></i>${f(a2)}</span>`}
+ $('#domBody').innerHTML=h+'</div>'}
 $('#newsBody').onclick=e=>{const n=e.target.closest('.nw');if(n&&n.dataset.s)select(n.dataset.s,'#workstation')};
 
 /* ---------- macro ---------- */
