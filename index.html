@@ -125,6 +125,13 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .why li b{text-align:right}.why .e{display:none;color:var(--mut);font-size:12px;grid-column:1/3}body.beg .why .e{display:block}
 .plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0;text-align:center}
 .plan div{background:var(--p2);border-radius:5px;padding:5px 2px}.plan small{display:block;color:var(--mut);font-size:12px}
+.bdv{display:inline-flex;margin-left:8px}.bdv button{padding:1px 7px;font-size:11px;min-height:20px}
+.chz{display:flex;gap:2px;margin-bottom:8px;border-bottom:1px solid var(--ln)}.chz button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);padding:3px 2px 5px;cursor:pointer;font:inherit;font-size:12px}.chz button.on{color:var(--ink);border-bottom-color:var(--ac);font-weight:600}.chz i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.call{display:flex;align-items:center;gap:10px;margin-bottom:8px}.call .tag{font-size:17px;font-weight:800;padding:5px 12px;border-radius:6px;letter-spacing:.3px}
+.call .cf{flex:1;min-width:0;font-size:12px;color:var(--mut)}.call .cf b{color:var(--ink);font-size:13px}.cfb{height:5px;border-radius:3px;background:var(--p3);margin-top:4px;overflow:hidden}.cfb i{display:block;height:100%;border-radius:3px}
+.cplan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:8px}.cplan div{background:var(--p2);border-radius:6px;padding:6px 4px;text-align:center}.cplan small{display:block;color:var(--mut);font-size:11px}.cplan b{font-size:14px}
+.cwhy{list-style:none;margin:0 0 6px;padding:0}.cwhy li{display:flex;gap:7px;padding:4px 0;border-bottom:1px solid var(--ln);line-height:1.35}.cwhy li:last-child{border:0}.cwhy .ar{flex:none;font-size:11px;margin-top:2px}
+details.full summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:12.5px;padding:4px 0;list-style:none}details.full summary::-webkit-details-marker{display:none}details.full summary::before{content:'▸ ';}details.full[open] summary::before{content:'▾ '}
 .flip{color:var(--mut);line-height:1.45}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:3px 10px;align-items:center}
 .kv span:nth-child(3n+2),.kv span:nth-child(3n){text-align:right}
@@ -298,7 +305,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="explain bx">Each candle is one slice of time: green closed higher than it opened, red closed lower. <i style="background:var(--wa)"></i>VWAP is the average price everyone paid today; buyers are in control above it. <i style="background:var(--ac)"></i>EMA 9 and <i style="background:var(--pu)"></i>EMA 21 show the short trend: 9 above 21 means up. Dashed lines are key levels where price often reacts.</div>
  </div>
  <div class="rcol">
-  <div class="pn" style="flex:1.15"><div class="ph">AI buddy<span class="m" id="bdSym" style="font-weight:500"></span><span class="sp"></span><a class="lnk" href="#buddy" id="bdAsk">Ask why ›</a></div><div class="pb" id="bdCard"></div></div>
+  <div class="pn" style="flex:1.15"><div class="ph" style="white-space:nowrap">AI buddy<span class="m" id="bdSym" style="font-weight:500;overflow:hidden;text-overflow:ellipsis"></span><span class="seg bdv" id="bdView"><button data-v="clean">Clean</button><button data-v="det">Detailed</button></span><span class="sp"></span><a class="lnk" href="#buddy" id="bdAsk" style="white-space:nowrap">Ask ›</a></div><div class="pb" id="bdCard"></div></div>
   <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="lvsym" id="lvSym"></span><span class="sp"></span><button class="star" id="lvStar" type="button" title="Add to favorites">☆</button></div><div class="favs" id="lvFav"></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
@@ -784,7 +791,24 @@ let qLast=null,qf=0;
 function renderQuote(){const a=A[P.sel],d=dayStats(a),el=$('#qPx');if(qLast!==a.last){el.textContent=fN(a.last,a.d);if(qLast!=null){qf^=1;el.className='big '+(a.last>qLast?(qf?'f1':'f2'):(qf?'g1':'g2'))}qLast=a.last}
  $('#qCh').innerHTML=`<span class="${cls(d.ch)}">${(a.last-a.PC>=0?'+':'')+fN(a.last-a.PC,a.d)} (${pct(d.ch)})</span>`;$('#qH').textContent=fN(d.h,a.d);$('#qL').textContent=fN(d.l,a.d);$('#qV').textContent=a.b?kfmt(d.v):'–';const rv=lastCalc?lastCalc.last.rvol:1;$('#qR').textContent=a.b?rv.toFixed(2)+'x':'–'}
 let lastCalc=null;
+let bdOpen=false;
 function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.hz),b=o?o.bias:r.bias,D=v=>v==null?'–':fN(v,a.d);
+ $$('#bdView button').forEach(x=>x.classList.toggle('on',x.dataset.v===(P.bdv||'clean')));
+ if((P.bdv||'clean')==='clean'){const det=$('#bdCard details');if(det)bdOpen=det.open;
+  const hz=[0,1,2].map(h=>{const s=SIG[a.s+h],bb=s?s.bias:analyze(a,h).bias;return`<button data-h="${h}" class="${h===P.hz?'on':''}"><i style="background:${bb==='L'?C.up:bb==='S'?C.dn:C.dim}"></i>${HZ[h].n}</button>`}).join('');
+  const at=r.atr||a.t*8,sd=b==='S'?1:-1,pE=r.entry??a.last,rT=x=>Math.round(x/a.t)*a.t,pS=rT(r.stop??pE+sd*Math.max(at*1.6,a.t*4)),pT=rT(r.t2??pE-sd*at*3.8);
+  const word={L:'LONG',S:'SHORT',W:'WAIT'}[b],cp=r.tot?Math.round(r.agree/r.tot*100):0,cc=r.conv==='High'?C.up:r.conv==='Medium'?C.wa:C.dim;
+  const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===(b==='L'?1:b==='S'?-1:Math.sign(z.pts))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,3);
+  const all=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts));
+  $('#bdCard').innerHTML=`<div class="chz">${hz}</div>
+  <div class="call"><span class="tag ${b}">${word}</span><div class="cf"><b>${r.conv} confidence</b> · ${r.agree} of ${r.tot} signals agree<div class="cfb"><i style="width:${cp}%;background:${cc}"></i></div></div></div>
+  ${b!=='W'?`<div class="cplan"><div><small>Entry</small><b>${D(pE)}</b></div><div><small>Stop</small><b class="d">${D(pS)}</b></div><div><small>Target</small><b class="u">${D(pT)}</b></div></div>`:`<div class="cplan" style="grid-template-columns:1fr 1fr"><div><small>Long above</small><b class="u">${r.ab?D(r.ab.v):'–'}</b></div><div><small>Short below</small><b class="d">${r.be?D(r.be.v):'–'}</b></div></div>`}
+  <ul class="cwhy">${top.map(z=>`<li><span class="ar ${cls(z.pts)}">${z.pts>0?'▲':'▼'}</span><span>${esc(z.txt)}</span></li>`).join('')||'<li><span class="m">Signals are split. No clear edge.</span></li>'}</ul>
+  <details class="full"${bdOpen?' open':''}><summary>Why? Full reasoning</summary>
+   <div class="qs"><span>Bearish</span><span>Quant score <b style="color:var(--ink)">${r.q}</b>/100</span><span>Bullish</span></div><div class="meter"><i style="left:${r.q}%"></i></div>
+   <ul class="why">${all.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
+   ${b!=='W'?`<p class="m" style="margin:6px 0">Reward to risk: <b style="color:var(--ink)">${r.rr!=null?r.rr.toFixed(1):'–'}</b> · first target ${D(r.t1)}</p>`:''}
+   <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p></details>`;return}
  const hz=[0,1,2].map(h=>{const s=SIG[a.s+h];const bb=s?s.bias:analyze(a,h).bias;const q=s?s.r.q:'';return`<button data-h="${h}" class="${h===P.hz?'on':''}"><small>${HZ[h].n}</small><b class="${bb==='L'?'u':bb==='S'?'d':'m'}">${BN[bb]}</b><small>score ${q}</small></button>`}).join('');
  const top=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,5);
  $('#bdCard').innerHTML=`<div class="hz">${hz}</div>
@@ -793,6 +817,7 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
  <ul class="why">${top.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
  ${b!=='W'?`<div class="plan"><div><small>Entry</small>${D(r.entry)}</div><div><small>Stop</small><span class="d">${D(r.stop)}</span></div><div><small>Target</small><span class="u">${D(r.t2)}</span></div><div><small>Reward:risk</small>${r.rr!=null?r.rr.toFixed(1):'–'}</div></div>`:`<p class="m" style="margin:8px 0">No clean edge for the ${HZ[P.hz].d}. Waiting is a position too.</p>`}
  <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
+$('#bdView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.bdv=b.dataset.v;saveP();renderBuddyCard()};
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
 $('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t;let items=Object.entries(a.L).map(([k,v])=>({k,v}));if(lastCalc&&lastCalc.last.vwap!=null)items.push({k:'VWAP',v:lastCalc.last.vwap});const up=items.filter(o=>o.v>=p).sort((q,w)=>q.v-w.v).slice(0,4).reverse(),dn=items.filter(o=>o.v<p).sort((q,w)=>w.v-q.v).slice(0,4);items=up.concat([{k:'PX',v:p}],dn);
