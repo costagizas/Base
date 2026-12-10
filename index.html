@@ -138,6 +138,9 @@ details.full summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:12
 .lv{display:grid;grid-template-columns:38px minmax(0,1fr) auto 62px;gap:2px 7px;align-items:center;padding:1px 4px;border-radius:3px;font-size:12px;line-height:18px}
 .lv .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.lv.near{background:rgba(229,182,74,.1)}.lv .n{font-weight:600}.lv .ds{text-align:right;font-size:12px}
 .lv.px{background:var(--p3);font-weight:600}
+.indE{display:flex;align-items:center;gap:8px;padding:5px 6px;margin-bottom:3px;background:var(--p2);border:1px solid var(--ln);border-radius:5px;cursor:grab;user-select:none}.indE.drag{opacity:.45;border-color:var(--ac)}.indE .hd{color:var(--dim);letter-spacing:-2px}.indE span:nth-child(2){flex:1}
+.indE .x{background:none;border:0;color:var(--dim);cursor:pointer;font-size:13px;padding:0 4px}.indE .x:hover{color:var(--dn)}
+.indAdd{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.indAdd select{flex:1;min-width:120px}
 .itg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);height:100%;min-height:100%}
 .itv{grid-column:1/-1;background:var(--p2);padding:5px 9px;display:flex;gap:8px;align-items:baseline;font-size:12px;white-space:nowrap;overflow:hidden}.itv b{font-size:13px}
 .it{background:var(--p1);padding:6px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:help}
@@ -309,7 +312,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="pn" style="flex:1"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">most watched first</span></div><div class="lvsel"><span class="lvsym" id="lvSym"></span><b id="lvPx" style="float:right;font-size:13px"></b></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
-  <div class="pn"><div class="ph">Indicators</div><div class="pb" id="indBody"></div></div>
+  <div class="pn"><div class="ph">Indicators<span class="sp"></span><button class="btn" id="indEditBtn" type="button" style="min-height:24px;padding:2px 9px;font-size:12px">Edit</button></div><div class="pb" id="indBody"></div></div>
   <div class="pn"><div class="ph" id="intTitle">Market internals</div><div class="pb" id="intBody"></div></div>
   <div class="pn"><div class="ph">Time and sales<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">big prints highlighted</span></div><div class="pb" id="tsBody" style="padding:4px 6px"></div></div>
   <div class="pn pro"><div class="ph">Order book</div><div class="tb obtf" id="obTf"></div><div class="pb" id="domBody" style="padding:4px 6px"></div></div>
@@ -488,7 +491,7 @@ const INT={tick:0,th:[],add:0,vold:0,trin:1};
 let LIQ=[];
 function addTick(a,ts,sz,side,vm){
  const K=a.K;let k=K[K.length-1];
- if(!k||ts-k.t>=CP){const t0=k?k.t+CP*Math.floor((ts-k.t)/CP):ts-ts%CP;k={t:t0,o:a.last,h:a.last,l:a.last,c:a.last,v:0,dp:0,ds:0};K.push(k);if(K.length>1000)K.shift()}
+ if(!k||ts-k.t>=CP){const t0=k?k.t+CP*Math.floor((ts-k.t)/CP):ts-ts%CP;k={t:t0,o:a.last,h:a.last,l:a.last,c:a.last,v:0,dp:0,ds:0};K.push(k);if(K.length>2000)K.shift()}
  k.c=a.last;if(a.last>k.h)k.h=a.last;if(a.last<k.l)k.l=a.last;
  if(sz){const s=side?1:-1;k.v+=sz*vm;k.dp+=s*sz*vm;k.ds+=(s*(.55+.5*Math.sin(ts/80000+a.p0))+randn()*.35)*sz*vm}
 }
@@ -535,7 +538,7 @@ function crStep(a,r,v,ts){
 }
 function mkCl(a,side,born,far){const d=(far?.006+rn()*.02:.0012+rn()*.02)*(side==='L'?-1:1);return{side,p:a.last*(1+d),usd:(rn()*rn()*45+2)*1e6*CRY[a.s].ls,born}}
 function seed(){
- CP=P.candle*1000;const now=Date.now(),N=Math.min(900,Math.round(36e6/CP)),TP=16,dt=CP/TP,real=P.ups*P.candle,kk=real/TP,vm=real/TP,start=now-N*CP;
+ CP=P.candle*1000;const now=Date.now(),N=Math.min(1500,Math.round(9e7/CP)),TP=16,dt=CP/TP,real=P.ups*P.candle,kk=real/TP,vm=real/TP,start=now-N*CP;
  for(const g in GD)GD[g]=0;
  AL.forEach(a=>{a.px=a.last=a.p0;a.K=[];a.prints=[];a.drift=0});
  for(let i=0;i<N*TP;i++)stepAll(start+i*dt,dt/1000,1,false);
@@ -590,7 +593,7 @@ function calc(K){
  let cp=0,cs=0;const cvd=K.map(k=>cp+=k.dp),cvds=K.map(k=>cs+=k.ds);
  const vs=K.map(k=>k.v),v20=sma(vs,20);
  const L=i=>i<0?null:i;const z=n-1;
- return{c,e9,e21,m50,e20,bbU,bbL,kcU,kcL,atr,rsi,mac,sig,hist,tsi,tsis,adx,pdi,ndi,vwap,cvd,cvds,v20,
+ return{K,c,e9,e21,m50,e20,bbU,bbL,kcU,kcL,atr,rsi,mac,sig,hist,tsi,tsis,adx,pdi,ndi,vwap,cvd,cvds,v20,
   last:{c:c[z],e9:e9[z],e21:e21[z],m50:m50[z],atr:atr[z],rsi:rsi[z],rsiP:rsi[z-3],mac:mac[z],hist:hist[z],histP:hist[z-2],tsi:tsi[z],tsis:tsis[z],adx:adx[z],pdi:pdi[z],ndi:ndi[z],vwap:vwap[z],
    sq:bbU[z]!=null&&bbU[z]<kcU[z]&&bbL[z]>kcL[z],bbw:bbU[z]!=null?(bbU[z]-bbL[z])/c[z]:0,
    rvol:(()=>{let a=0,b=0;for(let i=Math.max(0,z-4);i<=z;i++)a+=vs[i];for(let i=Math.max(0,z-60);i<=z;i++)b+=vs[i];return b?(a/5)/(b/Math.min(61,z+1)):1})(),
@@ -825,19 +828,45 @@ function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr
  const nm=k=>k==='VWAP'?'Volume-weighted avg':k==='PDC'?'Prior day close':LVN[k];
  $('#lvPx').textContent=fN(p,a.d);
  $('#lvBody').innerHTML=LVORD.filter(k=>L[k]!=null).map(k=>{const v=L[k];return`<div class="lv ${Math.abs(v-p)<atr*1.5?'near':''}"><span class="n">${k}</span><span class="m">${nm(k)}</span><span>${fN(v,a.d)}</span><span class="ds ${cls(v-p)}">${v>=p?'▲':'▼'} ${pct((v/p-1)*100).replace(/^[+-]/,'')}</span></div>`}).join('')+`<div class="bx" style="color:var(--mut);margin-top:5px;font-size:11.5px">Most-watched levels first. ▲ above price, ▼ below. Highlighted = close to price.</div>`}
-function renderInd(){const a=A[P.sel],x=lastCalc.last,D=v=>fN(v,a.d);
- const rows=[
- ['RSI 14',x.rsi.toFixed(1),x.rsi>70?['Overbought','d']:x.rsi<30?['Oversold','u']:x.rsi>55?['Bullish','u']:x.rsi<45?['Bearish','d']:['Neutral','m'],'Speed of recent moves, 0 to 100. Above 70 is stretched up, below 30 stretched down.'],
- ['MACD',x.hist.toFixed(a.d>2?5:3),x.hist>0?[x.hist>x.histP?'Rising':'Fading up','u']:[x.hist<x.histP?'Falling':'Fading down','d'],'Compares a fast and slow average. Above zero means upward momentum.'],
- ['ADX 14',x.adx.toFixed(1)+` <span class="m">+DI ${x.pdi.toFixed(0)} −DI ${x.ndi.toFixed(0)}</span>`,x.adx>25?['Trending',x.pdi>x.ndi?'u':'d']:x.adx<17?['Choppy','m']:['Building','m'],'How strong the trend is, not its direction. Above 25 is a real trend.'],
- ['TSI',x.tsi.toFixed(1)+` <span class="m">sig ${x.tsis.toFixed(1)}</span>`,x.tsi>x.tsis?['Bull cross','u']:['Bear cross','d'],'A smoothed momentum line. Crossing above its signal is bullish.'],
- ['ATR 14',D(x.atr)+` <span class="m">${(x.atr/x.c*100).toFixed(3)}%</span>`,['Avg range','m'],'The typical size of one candle. Use it to size stops.'],
- ['EMA 9 / 21',D(x.e9)+' / '+D(x.e21),x.e9>x.e21?['Up','u']:['Down','d'],'Two moving averages. Fast above slow means the short trend is up.'],
- ['MA 50',x.m50!=null?D(x.m50):'–',x.c>x.m50?['Above','u']:['Below','d'],'The longer trend line. Price above it favours buyers.'],
- ['VWAP',x.vwap!=null?D(x.vwap):'–',x.c>x.vwap?['Above','u']:['Below','d'],'The average price paid today, weighted by volume.'],
- ['BB / Keltner',(x.bbw*100).toFixed(2)+'% wide',x.sq?['Squeeze on','w']:['Expanded','m'],'When Bollinger Bands shrink inside Keltner Channels, a big move is loading.']];
- if(a.b)rows.push(['Rel volume',x.rvol.toFixed(2)+'x',x.rvol>1.5?['Heavy','u']:x.rvol<.7?['Quiet','m']:['Normal','m'],'Volume now compared to usual. Above 1.5x means real interest.'],['Order flow',(x.cvdCh>0?'+':'')+kfmt(Math.abs(x.cvdCh))*1===0?'0':(x.cvdCh>0?'+':'−')+kfmt(Math.abs(x.cvdCh)),x.cvdCh>0?['Buyers lead','u']:['Sellers lead','d'],'Aggressive buys minus aggressive sells over the last 12 bars.']);
- $('#indBody').innerHTML=rows.map(([n,v,[s,c],e])=>`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`).join('')}
+/* ---------- indicators: registry, default order (most used first), user list ---------- */
+const smaL=(arr,n)=>{if(arr.length<n)return null;let t=0;for(let i=arr.length-n;i<arr.length;i++)t+=arr[i];return t/n};
+const emaL=(arr,n)=>{const e=ema(arr,n);return e[e.length-1]};
+const IND={
+ vwap:['VWAP',(x,a,D)=>[x.vwap!=null?D(x.vwap):'–',x.c>x.vwap?['Above','u']:['Below','d']],'The average price paid today, weighted by volume.'],
+ ema921:['EMA 9 / 21',(x,a,D)=>[D(x.e9)+' / '+D(x.e21),x.e9>x.e21?['Up','u']:['Down','d']],'Two moving averages. Fast above slow means the short trend is up.'],
+ rsi:['RSI 14',x=>[x.rsi.toFixed(1),x.rsi>70?['Overbought','d']:x.rsi<30?['Oversold','u']:x.rsi>55?['Bullish','u']:x.rsi<45?['Bearish','d']:['Neutral','m']],'Speed of recent moves, 0 to 100. Above 70 is stretched up, below 30 stretched down.'],
+ rvol:['Rel volume',x=>[x.rvol.toFixed(2)+'x',x.rvol>1.5?['Heavy','u']:x.rvol<.7?['Quiet','m']:['Normal','m']],'Volume now compared to usual. Above 1.5x means real interest.',a=>a.b],
+ macd:['MACD',(x,a)=>[x.hist.toFixed(a.d>2?5:3),x.hist>0?[x.hist>x.histP?'Rising':'Fading up','u']:[x.hist<x.histP?'Falling':'Fading down','d']],'Compares a fast and slow average. Above zero means upward momentum.'],
+ ma50:['MA 50',(x,a,D)=>[x.m50!=null?D(x.m50):'–',x.c>x.m50?['Above','u']:['Below','d']],'The medium trend line. Price above it favours buyers.'],
+ ma200:['MA 200',(x,a,D,I)=>{const v=smaL(I.c,200);return[v!=null?D(v):'–',v==null?['Not enough data','m']:x.c>v?['Above','u']:['Below','d']]},'The big-picture trend line most traders watch.'],
+ atr:['ATR 14',(x,a,D)=>[D(x.atr)+` <span class="m">${(x.atr/x.c*100).toFixed(3)}%</span>`,['Avg range','m']],'The typical size of one candle. Use it to size stops.'],
+ flow:['Order flow',x=>[(x.cvdCh>=0?'+':'−')+kfmt(Math.abs(x.cvdCh)),x.cvdCh>0?['Buyers lead','u']:['Sellers lead','d']],'Aggressive buys minus aggressive sells over the last 12 bars.',a=>a.b],
+ squeeze:['BB / Keltner',x=>[(x.bbw*100).toFixed(2)+'% wide',x.sq?['Squeeze on','w']:['Expanded','m']],'When Bollinger Bands shrink inside Keltner Channels, a big move is loading.'],
+ adx:['ADX 14',x=>[x.adx.toFixed(1)+` <span class="m">+DI ${x.pdi.toFixed(0)} −DI ${x.ndi.toFixed(0)}</span>`,x.adx>25?['Trending',x.pdi>x.ndi?'u':'d']:x.adx<17?['Choppy','m']:['Building','m']],'How strong the trend is, not its direction. Above 25 is a real trend.'],
+ tsi:['TSI',x=>[x.tsi.toFixed(1)+` <span class="m">sig ${x.tsis.toFixed(1)}</span>`,x.tsi>x.tsis?['Bull cross','u']:['Bear cross','d']],'A smoothed momentum line. Crossing above its signal is bullish.'],
+ ema200:['EMA 200',(x,a,D,I)=>{const v=I.c.length>=200?emaL(I.c,200):null;return[v!=null?D(v):'–',v==null?['Not enough data','m']:x.c>v?['Above','u']:['Below','d']]},'A faster-reacting version of the 200 average.'],
+ avwap:['Anchored VWAP',(x,a,D,I)=>{const K=I.K.filter(k=>k.t>=SESS);if(!K.length)return['–',['No session','m']];let li=0;K.forEach((k,i)=>{if(k.l<K[li].l)li=i});let pv=0,vv=0;for(let i=li;i<K.length;i++){const w=K[i].v||1;pv+=(K[i].h+K[i].l+K[i].c)/3*w;vv+=w}const v=pv/vv;return[D(v),x.c>v?['Above','u']:['Below','d']]},'VWAP started from today’s low. Holding above it means dip buyers are still in profit.'],
+ stoch:['Stochastic 14',(x,a,D,I)=>{const K=I.K.slice(-14),hi=Math.max(...K.map(k=>k.h)),lo=Math.min(...K.map(k=>k.l)),v=hi>lo?(x.c-lo)/(hi-lo)*100:50;return[v.toFixed(1),v>80?['Overbought','d']:v<20?['Oversold','u']:['Neutral','m']]},'Where price sits in its recent range. Above 80 is near the top, below 20 near the bottom.'],
+ obv:['OBV',(x,a,D,I)=>{let o=0,o12=0;const K=I.K;for(let i=1;i<K.length;i++){o+=K[i].c>K[i-1].c?K[i].v:K[i].c<K[i-1].c?-K[i].v:0;if(i===K.length-13)o12=o}const d=o-o12;return[(d>=0?'+':'−')+kfmt(Math.abs(d)),d>0?['Rising','u']:['Falling','d']]},'On-balance volume, change over the last 12 bars. Rising means volume is backing the up moves.',a=>a.b],
+ cci:['CCI 20',(x,a,D,I)=>{const K=I.K.slice(-20),tp=K.map(k=>(k.h+k.l+k.c)/3),m=tp.reduce((s,v)=>s+v,0)/tp.length,md=tp.reduce((s,v)=>s+Math.abs(v-m),0)/tp.length,v=md?(tp[tp.length-1]-m)/(.015*md):0;return[v.toFixed(0),v>100?['Strong up','u']:v<-100?['Strong down','d']:['Normal','m']]},'Commodity Channel Index. Above +100 or below −100 means an unusually strong push.'],
+ willr:['Williams %R',(x,a,D,I)=>{const K=I.K.slice(-14),hi=Math.max(...K.map(k=>k.h)),lo=Math.min(...K.map(k=>k.l)),v=hi>lo?(hi-x.c)/(hi-lo)*-100:-50;return[v.toFixed(1),v>-20?['Overbought','d']:v<-80?['Oversold','u']:['Neutral','m']]},'Like Stochastic, upside down: near 0 is the top of the range, near −100 the bottom.'],
+ pctb:['Bollinger %B',(x,a,D,I)=>{const z=I.c.length-1,u=I.bbU[z],l=I.bbL[z],v=u!=null&&u>l?(x.c-l)/(u-l)*100:50;return[v.toFixed(0)+'%',v>100?['Above band','u']:v<0?['Below band','d']:['Inside','m']]},'Where price sits between the Bollinger Bands. 100% is the top band, 0% the bottom.'],
+ vol:['Volume',(x,a,D,I)=>{const v=I.K[I.K.length-1].v,avg=I.v20[I.v20.length-1]||v;return[kfmt(v),v>avg*1.5?['Above avg','u']:v<avg*.6?['Light','m']:['Normal','m']]},'Volume of the current bar compared with the 20-bar average.',a=>a.b]
+};
+const INDDEF=['vwap','ema921','rsi','rvol','macd','ma50','ma200','atr','flow','squeeze','adx','tsi'];
+if(!Array.isArray(P.ind))P.ind=INDDEF.slice();P.ind=P.ind.filter(k=>IND[k]);
+let indEdit=false,indDrag=null;
+function renderInd(force){if(indEdit&&!force)return;const a=A[P.sel],x=lastCalc.last,I=lastCalc,D=v=>fN(v,a.d),b=$('#indBody');
+ if(indEdit){const rest=Object.keys(IND).filter(k=>!P.ind.includes(k));
+  b.innerHTML=`<p class="m" style="margin:0 0 6px;font-size:12px">Drag ⋮⋮ to reorder. ✕ removes. Add more at the bottom. Saves automatically.</p>`+P.ind.map(k=>`<div class="indE" draggable="true" data-k="${k}"><span class="hd">⋮⋮</span><span>${IND[k][0]}</span><button type="button" class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')+
+  `<div class="indAdd">${rest.length?`<select id="indAddSel"><option value="">+ Add an indicator…</option>${rest.map(k=>`<option value="${k}">${IND[k][0]}</option>`).join('')}</select>`:'<span class="m">All indicators are shown.</span>'}<button type="button" class="btn" id="indReset">Reset to default</button></div>`;return}
+ b.innerHTML=P.ind.filter(k=>!IND[k][3]||IND[k][3](a)).map(k=>{const[n,fn,e]=IND[k];let v,s,c;try{[v,[s,c]]=fn(x,a,D,I)}catch(err){v='–';s='–';c='m'}return`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`}).join('')||'<p class="m">No indicators. Click Edit to add some.</p>'}
+$('#indEditBtn').onclick=()=>{indEdit=!indEdit;$('#indEditBtn').textContent=indEdit?'Done':'Edit';$('#indEditBtn').classList.toggle('pri',indEdit);renderInd(true)};
+$('#indBody').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){P.ind=P.ind.filter(k=>k!==r.dataset.rm);saveP();renderInd(true)}if(e.target.id==='indReset'){P.ind=INDDEF.slice();saveP();renderInd(true)}});
+$('#indBody').addEventListener('change',e=>{if(e.target.id==='indAddSel'&&e.target.value){P.ind.push(e.target.value);saveP();renderInd(true)}});
+$('#indBody').addEventListener('dragstart',e=>{const r=e.target.closest('.indE');if(!r)return;indDrag=r.dataset.k;r.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',indDrag)}catch(_){}});
+$('#indBody').addEventListener('dragover',e=>{const r=e.target.closest('.indE');if(!r||!indDrag)return;e.preventDefault();const k=r.dataset.k;if(k===indDrag)return;const from=P.ind.indexOf(indDrag),to=P.ind.indexOf(k);P.ind.splice(from,1);P.ind.splice(to,0,indDrag);const el=$(`.indE[data-k="${indDrag}"]`);if(from<to)r.after(el);else r.before(el)});
+$('#indBody').addEventListener('dragend',()=>{indDrag=null;saveP();renderInd(true)});
 function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;const lq=LIQ.filter(l=>l.s===a.s).slice(0,6);
   $('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv"><span>Funding (8h)</span><span class="${c.fund>.03?'d':c.fund<0?'u':''}">${c.fund.toFixed(4)}%</span><span class="m">${(c.fund*3*365).toFixed(1)}% /yr</span>
   <span>Open interest</span><span>${usd(c.oi)}</span><span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>
