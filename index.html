@@ -68,8 +68,8 @@ h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
 /* workstation */
 #pg-workstation{margin:-8px}
-.ws{display:grid;gap:1px;background:var(--ln);border-bottom:1px solid var(--ln);grid-template-columns:228px minmax(0,1fr) 300px 310px;grid-template-rows:270px minmax(300px,calc(100vh - 680px)) 330px;grid-template-areas:"wl ix rc fd" "wl nw rc fd" "st st st fd"}
-.ws.bigc{grid-template-rows:minmax(540px,calc(100vh - 410px)) 330px;grid-template-areas:"wl ch rc fd" "nw st st fd"}
+.ws{display:grid;gap:1px;background:var(--ln);border-bottom:1px solid var(--ln);grid-template-columns:228px minmax(0,1fr) 300px 310px;grid-template-rows:270px minmax(300px,calc(100vh - 680px)) 330px;grid-template-areas:"wl ix rc fd" "wl nw rc fd" "st st st st"}
+.ws.bigc{grid-template-rows:minmax(540px,calc(100vh - 410px)) 330px;grid-template-areas:"wl ch rc fd" "nw st st st"}
 .ws:not(.bigc) .chp,.ws.bigc .ixp{display:none}
 .ixp{grid-area:ix}.ixq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ln)}
 .ixq button{background:none;border:0;border-right:1px solid var(--ln);color:var(--ink);text-align:left;padding:6px 10px;cursor:pointer;font:inherit;min-width:0}.ixq button:last-child{border-right:0}.ixq button:hover,.ixq button.sel{background:var(--p2)}
@@ -80,6 +80,7 @@ h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
 .mf .tabs button{flex:1;font-size:12px;padding:4px 2px}
 #mfComp{display:flex;flex-direction:column;gap:6px;padding:8px;border-bottom:1px solid var(--ln)}
 #mfComp textarea{min-height:52px}
+.mfmore{flex:none;display:block;text-align:center;padding:8px;border-top:1px solid var(--ln);background:var(--p2);font-weight:600}.mfmore:hover{background:var(--p3)}
 #mfList .post{border:0;border-bottom:1px solid var(--ln);border-radius:0;margin:0;padding:9px 10px}
 #mfList .post p{margin:4px 0 0!important}
 .tabs{display:flex;gap:2px;padding:6px 6px;border-bottom:1px solid var(--ln);flex-wrap:wrap}#wlTabs{flex-wrap:nowrap}#wlTabs button{padding:4px 6px;font-size:12.5px}
@@ -309,10 +310,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  </div>
  <div class="pn nwp"><div class="ph">News<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">live · click to open</span></div><div class="pb" id="newsBody"></div></div>
  <div class="pn mf">
-  <div class="ph">Trader feed<span class="sp"></span><a class="lnk" href="#feed">Full feed ›</a></div>
+  <div class="ph">Trader feed<span class="sp"></span><a class="lnk" href="#feed">See full feed ›</a></div>
   <div class="tabs" id="mfTabs"><button data-t="chat" class="on">Market chat</button><button data-t="wl">Wins/losses</button><button data-t="ideas">Ideas</button></div>
   <form id="mfComp"><textarea id="mfT" maxlength="280" placeholder="Share what you see in the market…"></textarea><div style="display:flex;gap:6px;align-items:center"><span class="m" id="mfHint" style="flex:1;font-size:12px"></span><button class="btn pri">Post</button></div></form>
   <div class="pb" id="mfList" style="padding:0"></div>
+  <a class="mfmore" href="#feed">See the full feed →</a>
  </div>
 </div>
 </section>
