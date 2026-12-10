@@ -131,6 +131,14 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .lv{display:grid;grid-template-columns:40px minmax(0,1fr) auto 60px;gap:2px 8px;align-items:center;padding:3px 4px;border-radius:4px}
 .lv .m{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}.lv.near{background:rgba(229,182,74,.1)}.lv .n{font-weight:600}.lv .ds{text-align:right;font-size:12px}
 .lv.px{background:var(--p3);font-weight:600}
+.itg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);height:100%;min-height:100%}
+.itv{grid-column:1/-1;background:var(--p2);padding:5px 9px;display:flex;gap:8px;align-items:baseline;font-size:12px;white-space:nowrap;overflow:hidden}.itv b{font-size:13px}
+.it{background:var(--p1);padding:6px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:help}
+.it .l{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.it .iw{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .iw.m{color:var(--mut)}
+.it .v{font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap}.it .v small{font-size:12px;font-weight:600}
+.it svg{width:100%;height:16px;display:block;margin-top:auto}
+.gg{position:relative;height:6px;border-radius:3px;margin:auto 0 4px;background:linear-gradient(90deg,var(--dn),var(--p3) 50%,var(--up))}
+.gg b{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mut);opacity:.6}.gg i{position:absolute;top:-4px;width:4px;height:14px;background:var(--ink);border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 1px var(--p1)}
 .lvsym{margin-left:8px;display:inline-flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden;white-space:nowrap}.lvsym b{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px;font-size:13px}.lvsym span{color:var(--mut);font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis}
 .star{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;line-height:1;padding:0 2px}.star:hover,.star.on{color:var(--wa)}
 .favs{display:flex;flex-wrap:wrap;gap:4px;padding:6px 8px;border-bottom:1px solid var(--ln);flex:none}
@@ -503,7 +511,7 @@ function stepAll(ts,dt,vm,live){
   }
  }
  if(live){
-  INT.tick=Math.round(clamp(F.eq*330+GD.eq*7000+randn()*90,-1600,1600));INT.th.push(INT.tick);if(INT.th.length>120)INT.th.shift();
+  INT.fz=(INT.fz||0)*.85+FZ.eq*.15;if(ts-(INT.tt||0)>=1000){INT.tt=ts;INT.tick=Math.round(clamp(INT.fz*700+GD.eq*9000+randn()*140,-1600,1600));INT.th.push(INT.tick);if(INT.th.length>120)INT.th.shift();(INT.ah=INT.ah||[]).push(INT.add);(INT.vh=INT.vh||[]).push(INT.vold);if(INT.ah.length>120){INT.ah.shift();INT.vh.shift()}}
   INT.add=clamp(INT.add*.998+F.eq*12+GD.eq*110,-2600,2600);INT.vold=INT.vold*.998+F.eq*9e5+GD.eq*7e6;INT.trin=clamp(1-GD.eq*2.5+randn()*.03,.3,2.6);
  }
 }
@@ -803,22 +811,26 @@ function renderInd(){const a=A[P.sel],x=lastCalc.last,D=v=>fN(v,a.d);
  if(a.b)rows.push(['Rel volume',x.rvol.toFixed(2)+'x',x.rvol>1.5?['Heavy','u']:x.rvol<.7?['Quiet','m']:['Normal','m'],'Volume now compared to usual. Above 1.5x means real interest.'],['Order flow',(x.cvdCh>0?'+':'')+kfmt(Math.abs(x.cvdCh))*1===0?'0':(x.cvdCh>0?'+':'−')+kfmt(Math.abs(x.cvdCh)),x.cvdCh>0?['Buyers lead','u']:['Sellers lead','d'],'Aggressive buys minus aggressive sells over the last 12 bars.']);
  $('#indBody').innerHTML=rows.map(([n,v,[s,c],e])=>`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`).join('')}
 function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;const lq=LIQ.filter(l=>l.s===a.s).slice(0,6);
-  $('#intBody').innerHTML=`<div class="kv"><span>Funding (8h)</span><span class="${c.fund>.03?'d':c.fund<0?'u':''}">${c.fund.toFixed(4)}%</span><span class="m">${(c.fund*3*365).toFixed(1)}% /yr</span>
+  $('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv"><span>Funding (8h)</span><span class="${c.fund>.03?'d':c.fund<0?'u':''}">${c.fund.toFixed(4)}%</span><span class="m">${(c.fund*3*365).toFixed(1)}% /yr</span>
   <span>Open interest</span><span>${usd(c.oi)}</span><span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>
   <span>Long / short</span><span>${c.lsr.toFixed(2)}</span><span class="m">${(c.lsr/(1+c.lsr)*100).toFixed(0)}% long</span>
   <span>Basis (annual)</span><span>${c.basis.toFixed(2)}%</span><span></span>
   <span>DVOL</span><span>${A.DVOL.last.toFixed(1)}</span><span class="${cls(A.DVOL.last-A.DVOL.PC)}">${pct((A.DVOL.last/A.DVOL.PC-1)*100)}</span></div>
   <div class="bx" style="color:var(--mut);margin:6px 0">High funding plus rising open interest means lots of leveraged longs: risky if price dips.</div>
   <div style="margin-top:8px;color:var(--mut);font-weight:600">Recent liquidations</div>${lq.map(l=>`<div class="ts"><span class="m">${hms(l.ts)}</span><span class="${l.side==='L'?'d':'u'}">${l.side==='L'?'Longs':'Shorts'} @ ${fN(l.p,a.d)}</span><span>${usd(l.usd)}</span></div>`).join('')||'<p class="m">None yet</p>'}`;return}
- const th=INT.th,t=INT.tick,mx=1600;
- $('#intBody').innerHTML=`<div style="display:flex;justify-content:space-between;align-items:baseline"><span class="m">$TICK</span><span class="big2 ${cls(t)}">${t>0?'+':''}${t}</span></div>
- <div class="bars">${th.slice(-60).map(v=>`<i style="height:${Math.max(4,Math.abs(v)/mx*100)}%;background:${v>=0?C.up:C.dn};opacity:${Math.abs(v)>800?1:.55};align-self:${v>=0?'flex-end':'flex-start'}"></i>`).join('')}</div>
- <div class="bx" style="color:var(--mut);margin:4px 0">Above +800 means a wave of buying across most stocks; below −800, a wave of selling.</div>
- <div class="kv" style="margin-top:8px"><span>ADD</span><span class="${cls(INT.add)}">${INT.add>0?'+':''}${INT.add.toFixed(0)}</span><span></span>
- <span>VOLD</span><span class="${cls(INT.vold)}">${(INT.vold/1e6).toFixed(1)}M</span><span></span>
- <span>TRIN</span><span class="${INT.trin<1?'u':'d'}">${INT.trin.toFixed(2)}</span><span class="m">${INT.trin<1?'bullish':'bearish'}</span>
- <span>VIX</span><span>${A.VIX.last.toFixed(2)}</span><span class="${cls(-(A.VIX.last-A.VIX.PC))}">${pct((A.VIX.last/A.VIX.PC-1)*100)}</span>
- <span>ES vs NQ</span><span class="${cls(dayStats(A.ES).ch)}">${pct(dayStats(A.ES).ch)}</span><span class="${cls(dayStats(A.NQ).ch)}">${pct(dayStats(A.NQ).ch)}</span></div>`}
+ $('#intBody').style.padding='0';const t=INT.tick,vx=A.VIX,vch=(vx.last/vx.PC-1)*100,es=dayStats(A.ES).ch,nq=dayStats(A.NQ).ch,sp=(arr,c)=>spark(arr.length>1?arr:[0,0],c,120,16);
+ const tw=t>800?['Strong buying','u']:t>200?['Buying','u']:t<-800?['Strong selling','d']:t<-200?['Selling','d']:['Balanced','m'];
+ const votes=[t>200?1:t<-200?-1:0,Math.sign(INT.add),Math.sign(INT.vold),INT.trin<.95?1:INT.trin>1.05?-1:0,vch<0?1:vch>0?-1:0,nq>es?1:-1],bu=votes.filter(v=>v>0).length,be=votes.filter(v=>v<0).length,ov=bu>=be+2?['Bullish','u']:be>=bu+2?['Bearish','d']:['Mixed','m'];
+ const tile=(l,v,vc,w,wc,viz,tip)=>`<div class="it" title="${tip}"><div class="l"><span>${l}</span></div><div class="v ${vc}">${v}</div><div class="iw ${wc}">${w}</div>${viz}</div>`;
+ const gauge=(x,lo,hi,marks)=>`<div class="gg">${marks.map(m=>`<b style="left:${(m-lo)/(hi-lo)*100}%"></b>`).join('')}<i style="left:${clamp((x-lo)/(hi-lo),0,1)*100}%"></i></div>`;
+ $('#intBody').innerHTML=`<div class="itg"><div class="itv"><span>Overall</span><b class="${ov[1]}">${ov[0]}</b><span class="m">${bu} of 6 bullish · ${be} bearish</span></div>
+ ${tile('$TICK',(t>0?'+':'')+t,cls(t),tw[0],tw[1],gauge(t,-1500,1500,[-800,0,800]),'NYSE stocks ticking up minus ticking down. Above +800 is a wave of buying, below −800 a wave of selling.')}
+ ${tile('ADD · breadth',(INT.add>0?'+':'')+INT.add.toFixed(0),cls(INT.add),INT.add>0?'More stocks up':'More stocks down',cls(INT.add),sp(INT.ah||[],INT.add>=0?C.up:C.dn),'Advancing minus declining stocks. Positive and rising means most of the market is joining the move.')}
+ ${tile('VOLD · volume',(INT.vold>0?'+':'')+(INT.vold/1e6).toFixed(1)+'M',cls(INT.vold),INT.vold>0?'Buyers heavier':'Sellers heavier',cls(INT.vold),sp(INT.vh||[],INT.vold>=0?C.up:C.dn),'Volume in rising stocks minus volume in falling stocks.')}
+ ${tile('TRIN',INT.trin.toFixed(2),INT.trin<1?'u':'d',INT.trin<.95?'Buyers in control':INT.trin>1.05?'Sellers in control':'Neutral',INT.trin<.95?'u':INT.trin>1.05?'d':'m',gauge(2-INT.trin,0,2,[1]),'Arms index. Below 1 means buying pressure, above 1 selling pressure.')}
+ ${tile('VIX · fear',vx.last.toFixed(2)+' <small class="'+cls(-vch)+'">'+pct(vch)+'</small>','',vch>0?'Fear rising':'Fear easing',cls(-vch),sp(closes(vx,90),vch>0?C.dn:C.up),'Volatility index. Rising VIX usually means stocks are under pressure.')}
+ ${tile('Tech vs S&P','NQ '+pct(nq),cls(nq),nq>es?'Tech leading':'Tech lagging',nq>es?'u':'d','<div class="l" style="margin-top:auto"><span>S&P (ES) '+pct(es)+'</span></div>','Nasdaq (tech) vs S&P 500 today. Tech leading is usually a healthy sign for the rally.')}
+ </div>`}
 let TSlast=0;
 function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';return}
  const nw=a.prints.filter(p=>p.ts>TSlast);if(!nw.length)return;TSlast=a.prints[a.prints.length-1].ts;
