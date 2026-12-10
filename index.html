@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZentraMarket trading terminal</title>
-<meta name="claude:search" content="A working prototype of a one-screen trading terminal for day and swing traders, running on fast simulated market data. It has a watchlist of Mag 7 stocks, crypto and futures, live candle charts with VWAP, EMAs, key levels and volume profile, indicators, market internals, crypto derivatives, macro, company research, an AI buddy that explains its full reasoning, and a trader feed. Dark, dense, Bloomberg-like workstation.">
+<meta name="claude:search" content="A working prototype of a one-screen trading terminal for day and swing traders, running on fast simulated market data. It has a watchlist of Mag 7 stocks, crypto and futures, live candle charts with VWAP, EMAs, key levels and volume profile, indicators, market internals, crypto derivatives, macro, company research, Oracle, an AI partner that explains its full reasoning, and a trader feed. Dark, dense, Bloomberg-like workstation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -268,7 +268,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  <a href="#macro" data-p="macro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Macro</a>
  <a href="#crypto" data-p="crypto"><svg viewBox="0 0 24 24"><path d="M12 2l8 5v10l-8 5-8-5V7z"/><path d="M12 7v10M9 9.5h4.5a1.8 1.8 0 010 3.5H9h5a1.8 1.8 0 010 3.5H9"/></svg>Crypto</a>
  <a href="#research" data-p="research"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Research</a>
- <a href="#buddy" data-p="buddy"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>AI buddy</a>
+ <a href="#buddy" data-p="buddy"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Oracle</a>
  <a href="#feed" data-p="feed"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Feed</a>
  <a href="#prefs" data-p="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
  <div class="foot" id="sideFoot"></div>
@@ -288,7 +288,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="tb" id="ixTf" style="padding:5px 10px;gap:6px"></div>
   <div class="ixq" id="ixQ"></div>
   <div class="cv"><canvas id="cIdx"></canvas></div>
-  <div class="explain bx">The three main US stock indexes on one chart. Above the dashed line means higher than yesterday's close. Click one to load it into the AI buddy.</div>
+  <div class="explain bx">The three main US stock indexes on one chart. Above the dashed line means higher than yesterday's close. Click one to load it into Oracle.</div>
  </div>
  <div class="pn chp">
   <div class="qh" id="qh"><span class="sym" id="qSym"></span><span class="nm" id="qNm"></span><span class="big" id="qPx"></span><span id="qCh"></span>
@@ -305,7 +305,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="explain bx">Each candle is one slice of time: green closed higher than it opened, red closed lower. <i style="background:var(--wa)"></i>VWAP is the average price everyone paid today; buyers are in control above it. <i style="background:var(--ac)"></i>EMA 9 and <i style="background:var(--pu)"></i>EMA 21 show the short trend: 9 above 21 means up. Dashed lines are key levels where price often reacts.</div>
  </div>
  <div class="rcol">
-  <div class="pn" style="flex:1.15"><div class="ph bdh"><span style="flex:none">AI buddy</span><span class="m" id="bdSym"></span><span class="seg bdv" id="bdView"><button data-v="clean">Clean</button><button data-v="det">Detailed</button></span><a class="lnk" href="#buddy" id="bdAsk">Ask ›</a></div><div class="pb" id="bdCard"></div></div>
+  <div class="pn" style="flex:1.15"><div class="ph bdh"><span style="flex:none">Oracle</span><span class="m" id="bdSym"></span><span class="seg bdv" id="bdView"><button data-v="clean">Clean</button><button data-v="det">Detailed</button></span><a class="lnk" href="#buddy" id="bdAsk">Ask Oracle ›</a></div><div class="pb" id="bdCard"></div></div>
   <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="lvsym" id="lvSym"></span><span class="sp"></span><button class="star" id="lvStar" type="button" title="Add to favorites">☆</button></div><div class="favs" id="lvFav"></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
@@ -365,7 +365,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
    <div class="pn"><div class="stat" id="rsStat"></div></div>
    <div class="pn" style="height:300px"><div class="ph">Price<span class="sp"></span><a href="#workstation" class="lnk" id="rsOpen">Open in workstation ›</a></div><div class="cv"><canvas id="cRs"></canvas></div></div>
    <div class="pn"><div class="ph">Revenue and earnings per share, last 8 quarters<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">sample numbers</span></div><div class="pb"><div class="fbar" id="rsRev"></div><div class="fbar" id="rsEps" style="height:90px"></div><div class="bx" style="color:var(--mut);margin-top:6px">Blue bars are sales. Teal bars are profit per share. A green tick means the company beat what analysts expected; red means it missed.</div></div></div>
-   <div class="pn"><div class="ph">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Buddy</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
+   <div class="pn"><div class="ph">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
   </div>
   <div class="grid">
    <div class="pn"><div class="ph">What they do</div><div class="pb" id="rsDesc" style="line-height:1.55"></div></div>
@@ -380,7 +380,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 <section class="page" id="pg-buddy">
  <div class="grid bd">
   <div class="pn">
-   <div class="ph">AI buddy<span class="sp"></span><span class="m" style="font-weight:400">shows every step of its reasoning</span></div>
+   <div class="ph">Oracle<span class="sp"></span><span class="m" style="font-weight:400">shows every step of its reasoning</span></div>
    <div class="pb" id="chat"></div>
    <div class="qp" id="qp"></div>
    <form id="askF"><input id="askIn" placeholder="Ask anything: should I buy NVDA? explain VWAP, where are BTC's levels?" autocomplete="off"><button class="btn pri">Ask</button></form>
@@ -421,7 +421,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   <div class="srow"><div>Mode<small>Beginner explains every panel in plain English</small></div><div class="seg" id="sMode"><button data-v="beg">Beginner</button><button data-v="pro">Pro</button></div></div>
   <div class="srow"><div>Ticker tape</div><div class="seg" id="sTape"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
   <div class="srow"><div>Price flashes</div><div class="seg" id="sFlash"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-  <div class="srow"><div>AI signal pop-ups<small>When the buddy changes its mind on the chart you're viewing</small></div><div class="seg" id="sSig"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+  <div class="srow"><div>AI signal pop-ups<small>When Oracle changes its mind on the chart you're viewing</small></div><div class="seg" id="sSig"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
  </div></div>
  <div class="pn"><div class="ph">Price alerts</div><div class="pb">
   <form id="alF" class="srow" style="justify-content:flex-start"><select id="alFS"></select><input id="alFP" placeholder="Price" inputmode="decimal" style="width:120px"><button class="btn pri">Add alert</button></form>
@@ -982,7 +982,7 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
  ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr!=null?r.rr.toFixed(1):'–'} to 1.</p>`:''}
  <p style="margin:6px 0"><b>What would change my mind:</b> ${esc(r.flip)}</p>${fine}`}
 const QPS=()=>[`Should I buy ${P.sel}?`,`Where are ${P.sel}'s key levels?`,'What is the market mood?','Compare NVDA vs TSLA','Explain VWAP','What is funding?',`Position size for ${P.sel} with $25,000`,`Swing view on BTC`];
-function buildQP(){$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm your trading buddy.</h4><p style="margin:0">I watch every chart on your watchlist and score it for three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Ask about any symbol, indicator or the market as a whole.</p>`)}
+function buildQP(){$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I watch every chart on your watchlist and score it for three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Ask about any symbol, indicator or the market as a whole.</p>`)}
 $('#qp').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
 $('#askF').onsubmit=e=>{e.preventDefault();ask($('#askIn').value);$('#askIn').value=''};
 let SBH=P.hz;
@@ -1010,7 +1010,7 @@ const saveFeed=()=>{const m={v:2};['wl','chat','ideas'].forEach(k=>m[k]=FEED[k].
 const BAD=/(guarantee|100x|1000x|10x guaranteed|dm me|can'?t lose|free signals|pump it|to the moon guaranteed|join my (vip|group|telegram))/i;
 function postH(p,t){const hd=`<div class="hd"><span class="av" style="background:${avc(p.u)}">${esc(p.u.slice(0,2).toUpperCase())}</span><b>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
  if(p.removed)return`<div class="post removed" data-id="${p.id}">Removed by moderator: ${esc(p.removed)}</div>`;
- const act=`<div class="act"><button data-like="${p.id}" class="${p.liked?'on':''}">♥ ${p.likes||0}</button><button data-reply="${esc(p.u)}">Reply</button>${p.sym?`<button data-askb="${esc(p.sym)}">Ask buddy about $${esc(p.sym)}</button>`:''}</div>`;
+ const act=`<div class="act"><button data-like="${p.id}" class="${p.liked?'on':''}">♥ ${p.likes||0}</button><button data-reply="${esc(p.u)}">Reply</button>${p.sym?`<button data-askb="${esc(p.sym)}">Ask Oracle about $${esc(p.sym)}</button>`:''}</div>`;
  if(t==='wl')return`<div class="post" data-id="${p.id}">${hd}<span class="pill ${p.res==='win'?'u':'d'}">${p.res==='win'?'Win':'Loss'}</span> <b class="${p.res==='win'?'u':'d'}">${esc(p.pnl||'')}</b><p style="margin:6px 0 0">${esc(p.text)}</p><div class="lesson"><b>Lesson:</b> ${esc(p.lesson)}</div>${act}</div>`;
  if(t==='ideas'){const a=A[p.sym];return`<div class="post idea" data-id="${p.id}">${hd}<span class="pill ${p.dir==='L'?'u':'d'}">${p.dir==='L'?'Long':'Short'} ${esc(p.sym)}</span> <span class="m">${(p.tags||[]).map(esc).join(' · ')}</span><div class="lvls"><span>Entry <b>${fN(p.entry,a.d)}</b></span><span>Stop <b class="d">${fN(p.stop,a.d)}</b></span><span>Target <b class="u">${fN(p.target,a.d)}</b></span><span>R:R <b>${(Math.abs(p.target-p.entry)/Math.abs(p.entry-p.stop)).toFixed(1)}</b></span><span>Now <b data-live="${p.id}"></b></span></div><div class="prog"><i data-prog="${p.id}"></i></div><p style="margin:4px 0 0">${esc(p.text)}</p>${act}</div>`}
  return`<div class="post" data-id="${p.id}">${hd}<p style="margin:0">${esc(p.text)}</p>${act}</div>`}
@@ -1018,7 +1018,7 @@ function renderFeed(){$$('#fTabs button').forEach(b=>b.classList.toggle('on',b.d
  const opts=P.wl.map(s=>`<option ${s===sy?'selected':''}>${s}</option>`).join('');
  $('#comp').innerHTML=FT==='wl'?`<div class="row"><select id="cS">${opts}</select><div class="seg" id="cRes"><button type="button" data-v="win" class="on">Win</button><button type="button" data-v="loss">Loss</button></div><input id="cPnl" placeholder="Result, e.g. +$450 or −1R"></div><textarea id="cT" rows="2" placeholder="What did you trade and why?" maxlength="500"></textarea><input id="cL" placeholder="The lesson (required)" maxlength="200"><div class="row" style="justify-content:flex-end"><span class="m" style="flex:3">Posting as <b>${esc(P.handle)}</b></span><button class="btn pri" style="flex:0 0 auto">Post</button></div>`:
  FT==='chat'?`<div class="row"><select id="cS"><option value="">No ticker</option>${opts}</select><input id="cT" placeholder="Say something to the room…" maxlength="280" style="flex:4"><button class="btn pri" style="flex:0 0 auto">Send</button></div>`:
- `<div class="row"><select id="cS">${opts}</select><div class="seg" id="cDir"><button type="button" data-v="L" class="${r.bias!=='S'?'on':''}">Long</button><button type="button" data-v="S" class="${r.bias==='S'?'on':''}">Short</button></div><input id="cE" placeholder="Entry" inputmode="decimal"><input id="cSt" placeholder="Stop" inputmode="decimal"><input id="cTg" placeholder="Target" inputmode="decimal"></div><textarea id="cT" rows="2" placeholder="Your thesis: what do the technicals show?" maxlength="500"></textarea><div class="row" id="cTags" style="flex-wrap:wrap">${['VWAP','EMA','RSI','MACD','ADX','Levels','Volume','Order flow','Squeeze','Funding'].map(t=>`<button type="button" class="chip" style="flex:0 0 auto">${t}</button>`).join('')}</div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="cFill" style="flex:0 0 auto">Fill from AI buddy plan</button><button class="btn pri" style="flex:0 0 auto">Post idea</button></div>`;
+ `<div class="row"><select id="cS">${opts}</select><div class="seg" id="cDir"><button type="button" data-v="L" class="${r.bias!=='S'?'on':''}">Long</button><button type="button" data-v="S" class="${r.bias==='S'?'on':''}">Short</button></div><input id="cE" placeholder="Entry" inputmode="decimal"><input id="cSt" placeholder="Stop" inputmode="decimal"><input id="cTg" placeholder="Target" inputmode="decimal"></div><textarea id="cT" rows="2" placeholder="Your thesis: what do the technicals show?" maxlength="500"></textarea><div class="row" id="cTags" style="flex-wrap:wrap">${['VWAP','EMA','RSI','MACD','ADX','Levels','Volume','Order flow','Squeeze','Funding'].map(t=>`<button type="button" class="chip" style="flex:0 0 auto">${t}</button>`).join('')}</div><div class="row" style="justify-content:flex-end"><button type="button" class="btn" id="cFill" style="flex:0 0 auto">Fill from Oracle plan</button><button class="btn pri" style="flex:0 0 auto">Post idea</button></div>`;
  $('#fList').innerHTML=FEED[FT].map(p=>postH(p,FT)).join('')||'<p class="m">No posts yet.</p>';
  const tc={};['wl','chat','ideas'].forEach(k=>FEED[k].forEach(p=>{if(p.sym)tc[p.sym]=(tc[p.sym]||0)+1}));$('#fTrend').innerHTML=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([s,n])=>`<div class="lv" style="grid-template-columns:60px 1fr auto"><b>$${s}</b><span class="m">${n} posts</span><span class="${cls(dayStats(A[s]).ch)}">${pct(dayStats(A[s]).ch)}</span></div>`).join('');
  renderIdeasLive()}
@@ -1032,7 +1032,7 @@ $('#comp').onsubmit=e=>{e.preventDefault();const T=($('#cT').value||'').trim(),s
  if(FT==='wl'){const L=$('#cL').value.trim();if(!T||!L){toast('Add what you traded and the lesson. The lesson is required.');return}FEED.wl.unshift({...base,res:$('#cRes .on').dataset.v,pnl:$('#cPnl').value.trim(),lesson:L})}
  else if(FT==='chat'){if(!T)return;FEED.chat.unshift(base)}
  else{const n=v=>parseFloat(String(v).replace(/,/g,'')),E=n($('#cE').value),S=n($('#cSt').value),G=n($('#cTg').value),d=$('#cDir .on').dataset.v;
-  if(![E,S,G].every(isFinite)){toast('Ideas need an entry, a stop and a target. Try "Fill from AI buddy plan".');return}
+  if(![E,S,G].every(isFinite)){toast('Ideas need an entry, a stop and a target. Try "Fill from Oracle plan".');return}
   if(d==='L'?!(S<E&&G>E):!(S>E&&G<E)){toast(d==='L'?'For a long, the stop goes below entry and the target above.':'For a short, the stop goes above entry and the target below.');return}
   if(!T){toast('Add a short thesis: what do the technicals show?');return}FEED.ideas.unshift({...base,dir:d,entry:E,stop:S,target:G,tags:$$('#cTags .chip.on').map(c=>c.textContent)})}
  saveFeed();renderFeed();renderMF();toast('<b>Posted.</b>')};
@@ -1049,7 +1049,7 @@ function chatTick(){const s=pick(P.wl),u=pick(CU),bad=rn()<.08;const p={id:'c'+D
 /* mini feed on workstation */
 let MFT='chat';
 function renderMF(){$$('#mfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===MFT));
- $('#mfHint').innerHTML=MFT==='chat'?`Posting to market chat as <b>${esc(P.handle)}</b>`:MFT==='wl'?'Write what you traded, then "Lesson: …"':`Posts a $${P.sel} idea using the AI buddy's plan`;
+ $('#mfHint').innerHTML=MFT==='chat'?`Posting to market chat as <b>${esc(P.handle)}</b>`:MFT==='wl'?'Write what you traded, then "Lesson: …"':`Posts a $${P.sel} idea using Oracle's plan`;
  $('#mfT').placeholder=MFT==='chat'?'Share what you see in the market…':MFT==='wl'?'Took NQ long at VWAP, +$300. Lesson: wait for the reclaim':'Your thesis: what do the technicals show?';
  $('#mfList').innerHTML=FEED[MFT].slice(0,60).map(p=>postH(p,MFT)).join('');renderIdeasLive()}
 $('#mfTabs').onclick=e=>{const b=e.target.closest('button');if(b){MFT=b.dataset.t;renderMF()}};
