@@ -110,6 +110,8 @@ body.noflash .f1,body.noflash .f2,body.noflash .g1,body.noflash .g2{animation:no
 .chp .qh{padding:6px 10px;gap:4px 12px}.chp .qh .big{font-size:21px}.chp .qh .sym{font-size:17px}
 .ovd{position:relative}.ovd summary{list-style:none;cursor:pointer}.ovd summary::-webkit-details-marker{display:none}.ovd[open] summary{border-color:var(--ac)}
 .ovd #ovChips{position:absolute;z-index:20;top:calc(100% + 4px);left:0;display:flex;flex-direction:column;gap:4px;padding:8px;background:var(--p2);border:1px solid var(--ln2);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.45);min-width:180px}.ovd #ovChips .chip{justify-content:flex-start}
+.lvm{position:absolute;z-index:20;top:calc(100% + 4px);left:0;padding:8px;background:var(--p2);border:1px solid var(--ln2);border-radius:7px;box-shadow:0 8px 24px rgba(0,0,0,.45);width:230px;font-size:12px}
+.lvm .q{display:flex;gap:6px;margin-bottom:6px}.lvm .q button{flex:1}.lvm label{display:flex;align-items:center;gap:7px;padding:3px 2px;cursor:pointer;white-space:nowrap}.lvm label b{width:34px}.lvm label span{color:var(--mut)}.lvm input{accent-color:var(--wa);margin:0}
 .explain{padding:7px 12px;border-top:1px solid var(--ln);color:var(--mut);line-height:1.5}
 .explain i{display:inline-block;width:12px;height:3px;border-radius:2px;vertical-align:middle;margin:0 4px 0 8px}
 .pop{position:absolute;right:10px;top:40px;z-index:5;background:var(--p2);border:1px solid var(--ln2);border-radius:7px;padding:10px;display:flex;gap:6px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5);flex-wrap:wrap;max-width:330px}
@@ -303,7 +305,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
    <div class="st"><span>High <b id="qH"></b></span><span>Low <b id="qL"></b></span><span>Vol <b id="qV"></b></span><span>Rel vol <b id="qR"></b></span></div></div>
   <div class="tb">
    <span id="tfSeg" style="display:inline-flex;gap:6px"></span><span class="sep"></span>
-   <details class="ovd"><summary class="btn">Overlays ▾</summary><span id="ovChips"></span></details><span class="sep"></span>
+   <details class="ovd"><summary class="btn">Overlays ▾</summary><span id="ovChips"></span></details><details class="ovd" id="lvd"><summary class="btn">Levels ▾</summary><span class="lvm" id="lvMenu"></span></details><span class="sep"></span>
    <div class="seg" id="subSeg"><button data-s="rsi">RSI</button><button data-s="macd">MACD</button><button data-s="delta">Delta / CVD</button></div>
    <span style="flex:1"></span><button class="btn" id="alBtn" type="button">Set alert</button><button class="btn" id="ixBtn" type="button" title="Swap the big chart for the small index chart">Index view</button>
    <form class="pop" id="alPop" hidden><span>Alert me when <b id="alSym"></b> crosses</span><input id="alPx" inputmode="decimal" style="width:110px"><button class="btn pri">Set</button><button class="btn" type="button" id="alX">Cancel</button></form>
@@ -709,7 +711,7 @@ function drawCandles(cv,a,m,o){
  if(o.ma)line(x,I.m50,s0,cw,y,C.mut,1.3);
  if(o.ema){line(x,I.e9,s0,cw,y,C.ac,1.5);line(x,I.e21,s0,cw,y,C.pu,1.5)}
  if(o.vwap)line(x,I.vwap,s0,cw,y,C.wa,1.8);
- if(o.lv&&a.L){const off=[],on=[];Object.entries(a.L).forEach(([k,v])=>{if(v<lo||v>hi){off.push([k,v]);return}on.push([k,v,y(v)])});on.sort((q,w)=>q[2]-w[2]);
+ if(o.lv&&a.L){const off=[],on=[],LO=P.lvOff||[];Object.entries(a.L).filter(([k])=>!LO.includes(k)).forEach(([k,v])=>{if(v<lo||v>hi){off.push([k,v]);return}on.push([k,v,y(v)])});on.sort((q,w)=>q[2]-w[2]);
   const grp=[];on.forEach(o2=>{const g2=grp[grp.length-1];if(g2&&o2[2]-g2.y<15){g2.t+='  ·  '+o2[0]+' '+fN(o2[1],a.d)}else grp.push({y:o2[2],t:o2[0]+' '+fN(o2[1],a.d)})});
   on.forEach(([k,v,Y])=>{x.strokeStyle=alpha(C.wa,.5);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.setLineDash([])});
   grp.forEach(g2=>{const tw=x.measureText(g2.t).width+8;x.fillStyle=alpha(C.bg,.88);x.fillRect(4,g2.y-8,tw,16);x.fillStyle=C.wa;x.fillText(g2.t,8,g2.y)})
@@ -781,12 +783,15 @@ $('#wlAdd').onsubmit=e=>{e.preventDefault();const s=findSym($('#wlAddIn').value)
 const OVL=[['vwap','VWAP','var(--wa)'],['ema','EMA 9/21','var(--ac)'],['ma','MA 50','var(--mut)'],['bands','Bollinger + Keltner','var(--te)'],['lv','Levels','var(--wa)'],['prof','Volume profile','var(--ac)'],['vol','Volume','var(--dim)']];
 const tfHtml=(G,Kk)=>`<div class="seg">${[['day','Day traders'],['swing','Swing traders']].map(([g,n])=>`<button data-g="${g}" class="${P[G]===g?'on':''}">${n}</button>`).join('')}</div><div class="seg">${TFG[P[G]].map(([k])=>`<button data-k="${k}" class="${P[Kk]===k?'on':''}">${k}</button>`).join('')}</div>`;
 const tfPick=(G,Kk,after)=>e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){P[G]=b.dataset.g;P[Kk]=TFG[P[G]][1][0]}else P[Kk]=b.dataset.k;saveP();buildToolbar();dirty=1;after&&after()};
-function buildToolbar(){$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfHtml('ixg','ixk');$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obTf').innerHTML=tfHtml('obg','obk');
+function buildLvMenu(){const LO=P.lvOff||[],ks=Object.keys(LVN).filter(k=>k!=='PDC');$('#lvMenu').innerHTML=`<div class="q"><button type="button" class="btn" data-all="1">All</button><button type="button" class="btn" data-all="0">None</button></div>`+ks.map(k=>`<label><input type="checkbox" data-lv="${k}" ${LO.includes(k)?'':'checked'}><b>${k}</b><span>${LVN[k]}</span></label>`).join('')}
+function buildToolbar(){buildLvMenu();$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfHtml('ixg','ixk');$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obTf').innerHTML=tfHtml('obg','obk');
  $('#ovChips').innerHTML=OVL.map(([k,n,c])=>`<button class="chip ${P.ov[k]?'on':''} ${k==='prof'||k==='bands'?'pro':''}" data-k="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
  $$('#subSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===P.sub))}
 $('#tfSeg').onclick=tfPick('tfg','tfk');$('#obTf').onclick=tfPick('obg','obk',()=>renderDOM());$('#ixTf').onclick=tfPick('ixg','ixk');
 $('#ovChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.ov[b.dataset.k]=P.ov[b.dataset.k]?0:1;saveP();buildToolbar();dirty=1};
-document.addEventListener('click',e=>{const d=$('.ovd');if(d&&d.open&&!d.contains(e.target))d.open=false});
+document.addEventListener('click',e=>{if(!document.contains(e.target))return;$$('.ovd').forEach(d=>{if(d.open&&!d.contains(e.target))d.open=false})});
+$('#lvMenu').addEventListener('change',e=>{const k=e.target.dataset.lv;if(!k)return;const LO=new Set(P.lvOff||[]);e.target.checked?LO.delete(k):LO.add(k);P.lvOff=[...LO];if(e.target.checked)P.ov.lv=1;saveP();buildToolbar();$('#lvd').open=true;dirty=1});
+$('#lvMenu').addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;P.lvOff=b.dataset.all==='1'?[]:Object.keys(LVN);if(b.dataset.all==='1')P.ov.lv=1;saveP();buildToolbar();$('#lvd').open=true;dirty=1});
 $('#subSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.sub=b.dataset.s;saveP();buildToolbar();dirty=1};
 ['cMain','cSub','cRs'].forEach(id=>{const c=$('#'+id);c.onmousemove=e=>{const r=c.getBoundingClientRect();HOV[id]={x:e.clientX-r.left,y:e.clientY-r.top};dirty=1};c.onmouseleave=()=>{HOV[id]=null;dirty=1}});
 $('#alBtn').onclick=()=>{const p=$('#alPop');p.hidden=!p.hidden;if(!p.hidden){$('#alSym').textContent=P.sel;$('#alPx').value=fN(A[P.sel].last,A[P.sel].d).replace(/,/g,'');$('#alPx').focus();$('#alPx').select()}};
