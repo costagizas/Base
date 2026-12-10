@@ -270,6 +270,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  </div>
  <div class="pn ixp">
   <div class="ph">Major indexes<span class="m" id="ixLbl" style="font-weight:400;font-size:12px">% change today</span><span class="sp"></span><button class="btn" id="bigcBtn" type="button" title="Bring back the big candle chart">Show big chart</button></div>
+  <div class="tb" id="ixTf" style="padding:5px 10px;gap:6px"></div>
   <div class="ixq" id="ixQ"></div>
   <div class="cv"><canvas id="cIdx"></canvas></div>
   <div class="explain bx">The three main US stock indexes on one chart. Above the dashed line means higher than yesterday's close. Click one to load it into the AI buddy.</div>
@@ -427,7 +428,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('base_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
+const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',ixg:'day',ixk:'5m',hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
 const saveP=()=>LS.set('prefs',P);if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
 const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -757,10 +758,10 @@ $('#wlAdd').onsubmit=e=>{e.preventDefault();const s=findSym($('#wlAddIn').value)
 const OVL=[['vwap','VWAP','var(--wa)'],['ema','EMA 9/21','var(--ac)'],['ma','MA 50','var(--mut)'],['bands','Bollinger + Keltner','var(--te)'],['lv','Levels','var(--wa)'],['prof','Volume profile','var(--ac)'],['vol','Volume','var(--dim)']];
 const tfHtml=(G,Kk)=>`<div class="seg">${[['day','Day traders'],['swing','Swing traders']].map(([g,n])=>`<button data-g="${g}" class="${P[G]===g?'on':''}">${n}</button>`).join('')}</div><div class="seg">${TFG[P[G]].map(([k])=>`<button data-k="${k}" class="${P[Kk]===k?'on':''}">${k}</button>`).join('')}</div>`;
 const tfPick=(G,Kk,after)=>e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){P[G]=b.dataset.g;P[Kk]=TFG[P[G]][1][0]}else P[Kk]=b.dataset.k;saveP();buildToolbar();dirty=1;after&&after()};
-function buildToolbar(){$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#obTf').innerHTML=tfHtml('obg','obk');
+function buildToolbar(){$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfHtml('ixg','ixk');$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obTf').innerHTML=tfHtml('obg','obk');
  $('#ovChips').innerHTML=OVL.map(([k,n,c])=>`<button class="chip ${P.ov[k]?'on':''} ${k==='prof'||k==='bands'?'pro':''}" data-k="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
  $$('#subSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===P.sub))}
-$('#tfSeg').onclick=tfPick('tfg','tfk');$('#obTf').onclick=tfPick('obg','obk',()=>renderDOM());
+$('#tfSeg').onclick=tfPick('tfg','tfk');$('#obTf').onclick=tfPick('obg','obk',()=>renderDOM());$('#ixTf').onclick=tfPick('ixg','ixk');
 $('#ovChips').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.ov[b.dataset.k]=P.ov[b.dataset.k]?0:1;saveP();buildToolbar();dirty=1};
 $('#subSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.sub=b.dataset.s;saveP();buildToolbar();dirty=1};
 ['cMain','cSub','cRs'].forEach(id=>{const c=$('#'+id);c.onmousemove=e=>{const r=c.getBoundingClientRect();HOV[id]={x:e.clientX-r.left,y:e.clientY-r.top};dirty=1};c.onmouseleave=()=>{HOV[id]=null;dirty=1}});
@@ -1072,8 +1073,8 @@ function buildIx(){$('#ixQ').innerHTML=IX.map(([s,n,c])=>`<button type="button" 
  $('#ixQ').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};$('#bigcBtn').onclick=()=>setBig(1);$('#ixBtn').onclick=()=>setBig(0)}
 function renderIxQ(){$$('#ixQ button').forEach(b=>{const a=A[b.dataset.s],ch=(a.last/a.PC-1)*100;b.classList.toggle('sel',P.sel===a.s);b.children[1].textContent=fN(a.last,a.d);const c=b.children[2];c.textContent=pct(ch);c.className=cls(ch)})}
 function drawIdx(){const cv=$('#cIdx'),g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);
- const tms=CP,R=62,top=10,bot=H-20,n=Math.min(A.ES.K.length,Math.max(40,Math.floor((W-R)/3))),cw=(W-R)/n,K0=A.ES.K.slice(-n);
- const S=IX.map(([s,nm,c])=>{const a=A[s],arr=a.K.slice(-n).map(k=>(k.c/a.PC-1)*100);arr[arr.length-1]=(a.last/a.PC-1)*100;return{nm,col:C[c],arr}});
+ const tms=TFMIN(P.ixk)*60000,BB=IX.map(([s])=>barsFor(A[s],tms)),R=62,top=10,bot=H-20,n=Math.min(...BB.map(b=>b.length),Math.max(20,Math.floor((W-R)/3))),cw=(W-R)/n,K0=BB[0].slice(-n);
+ const S=IX.map(([s,nm,c],j)=>{const a=A[s],ks=BB[j].slice(-n),base=tms<3600000?a.PC:ks[0].c,arr=ks.map(k=>(k.c/base-1)*100);arr[arr.length-1]=(a.last/base-1)*100;return{nm,col:C[c],arr}});
  let hi=-Infinity,lo=Infinity;S.forEach(q=>q.arr.forEach(v=>{if(v>hi)hi=v;if(v<lo)lo=v}));hi=Math.max(hi,0);lo=Math.min(lo,0);const pad=(hi-lo)*.12||.05;hi+=pad;lo-=pad;
  const y=v=>top+(hi-v)/(hi-lo)*(bot-top),st=niceStep((hi-lo)/4);x.font='12px Inter,sans-serif';x.lineWidth=1;
  for(let v=Math.ceil(lo/st)*st;v<=hi;v+=st){const Y=Math.round(y(v))+.5;x.strokeStyle=C.ln;x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.fillStyle=C.dim;x.fillText((v>0?'+':'')+(Math.abs(v)<1e-9?0:v).toFixed(2)+'%',W-R+6,Y+4)}
