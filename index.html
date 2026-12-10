@@ -306,7 +306,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  </div>
  <div class="rcol">
   <div class="pn" style="flex:1.15"><div class="ph bdh"><span style="flex:none">Oracle</span><span class="sp"></span><span class="seg bdv" id="bdView"><button data-v="clean">Clean</button><button data-v="det">Detailed</button></span><a class="lnk" href="#buddy" id="bdAsk">Ask Oracle ›</a></div><div class="pb" id="bdCard"></div><div class="bdf">Showing <span id="bdSym"></span></div></div>
-  <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">nearest to price</span></div><div class="favs" id="lvFav"></div><div class="lvsel"><span class="lvsym" id="lvSym"></span></div><div class="pb" id="lvBody"></div></div>
+  <div class="pn" style="flex:1.25"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">nearest to price</span></div><div class="lvsel"><span class="lvsym" id="lvSym"></span></div><div class="pb" id="lvBody"></div></div>
  </div>
  <div class="strip">
   <div class="pn"><div class="ph">Indicators</div><div class="pb" id="indBody"></div></div>
@@ -820,8 +820,8 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
 $('#bdView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.bdv=b.dataset.v;saveP();renderBuddyCard()};
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
 $('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
-function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t;let items=Object.entries(a.L).map(([k,v])=>({k,v}));if(lastCalc&&lastCalc.last.vwap!=null)items.push({k:'VWAP',v:lastCalc.last.vwap});const up=items.filter(o=>o.v>=p).sort((q,w)=>q.v-w.v).slice(0,4).reverse(),dn=items.filter(o=>o.v<p).sort((q,w)=>w.v-q.v).slice(0,4);items=up.concat([{k:'PX',v:p}],dn);
- $('#lvBody').innerHTML=items.map(o=>o.k==='PX'?`<div class="lv px"><span>Price</span><span></span><span>${fN(p,a.d)}</span><span></span></div>`:`<div class="lv ${Math.abs(o.v-p)<atr*1.5?'near':''}"><span class="n">${o.k}</span><span class="m">${o.k==='VWAP'?'Volume-weighted avg':LVN[o.k]}</span><span>${fN(o.v,a.d)}</span><span class="ds ${cls(o.v-p)}">${pct((o.v/p-1)*100)}</span></div>`).join('')+`<div class="bx" style="color:var(--mut);margin-top:6px">The 4 nearest levels above and below the price. Highlighted ones are close: expect a bounce or a break there.</div>`}
+function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t;let items=Object.entries(a.L).map(([k,v])=>({k,v}));if(lastCalc&&lastCalc.last.vwap!=null)items.push({k:'VWAP',v:lastCalc.last.vwap});const up=items.filter(o=>o.v>=p).sort((q,w)=>q.v-w.v).slice(0,5).reverse(),dn=items.filter(o=>o.v<p).sort((q,w)=>w.v-q.v).slice(0,5);items=up.concat([{k:'PX',v:p}],dn);
+ $('#lvBody').innerHTML=items.map(o=>o.k==='PX'?`<div class="lv px"><span>Price</span><span></span><span>${fN(p,a.d)}</span><span></span></div>`:`<div class="lv ${Math.abs(o.v-p)<atr*1.5?'near':''}"><span class="n">${o.k}</span><span class="m">${o.k==='VWAP'?'Volume-weighted avg':LVN[o.k]}</span><span>${fN(o.v,a.d)}</span><span class="ds ${cls(o.v-p)}">${pct((o.v/p-1)*100)}</span></div>`).join('')+`<div class="bx" style="color:var(--mut);margin-top:6px">The 5 nearest levels above and below the price. Highlighted ones are close: expect a bounce or a break there.</div>`}
 function renderInd(){const a=A[P.sel],x=lastCalc.last,D=v=>fN(v,a.d);
  const rows=[
  ['RSI 14',x.rsi.toFixed(1),x.rsi>70?['Overbought','d']:x.rsi<30?['Oversold','u']:x.rsi>55?['Bullish','u']:x.rsi<45?['Bearish','d']:['Neutral','m'],'Speed of recent moves, 0 to 100. Above 70 is stretched up, below 30 stretched down.'],
@@ -1097,9 +1097,8 @@ function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now
 if(!Array.isArray(P.fav))P.fav=['ES','NQ','YM','BTC','NVDA'];P.fav=P.fav.filter(s=>A[s]);
 function buildFav(){const a=A[P.sel];
  $('#lvSym').innerHTML=`<b>${a.s}</b><span>${esc(a.n)}</span>`;
- $('#lvFav').innerHTML=P.fav.length?P.fav.map(s=>`<button type="button" data-s="${s}" class="${s===a.s?'on':''}" title="Show ${s} levels"><b>${s}</b><span></span></button>`).join(''):'<span class="m" style="font-size:12px">Tap ☆ to pin an asset here for quick switching.</span>';renderFav()}
+ }
 function renderFav(){$$('#lvFav button').forEach(b=>{const a=A[b.dataset.s],ch=(a.last/a.PC-1)*100,c=b.children[1];c.textContent=pct(ch);c.className=cls(ch)})}
-$('#lvFav').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};
 
 /* ---------- major indexes ---------- */
 const IX=[['ES','S&P 500','ac'],['NQ','Nasdaq','pu'],['YM','Dow','wa']];
