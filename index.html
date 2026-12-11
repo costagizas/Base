@@ -67,6 +67,15 @@ main{padding:8px;min-width:0}
 .grid>.pn{border:0;border-radius:0}.grid .cv{min-height:0}
 .fd{background:none!important;gap:12px!important}.fd>.grid{background:none;gap:10px}.fd>.grid>.pn{border:1px solid var(--ln);border-radius:7px}
 #pg-macro .grid.mac,#pg-crypto .grid.cr,#pg-research .grid.rs,#pg-buddy .grid.bd{border:1px solid var(--ln)}
+#hm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;padding:18px}#hm[hidden]{display:none}
+.hmbox{flex:1;display:flex;flex-direction:column;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.hmh{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--ln)}
+.hmleg{display:flex;gap:1px;font-size:11px}.hmleg i{font-style:normal;padding:3px 7px;color:#fff}
+#hmMap{flex:1;position:relative;margin:6px;min-height:0}
+.hms{position:absolute;box-sizing:border-box;border:1px solid var(--bg)}.hms>span{position:absolute;left:0;right:0;top:0;height:16px;padding:0 5px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;background:var(--p2)}
+.hmt{position:absolute;box-sizing:border-box;border:1px solid var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;text-align:center;cursor:default;line-height:1.15}.hmt:hover{outline:2px solid #fff;z-index:2}
+.hmt b{font-weight:700}.hmt small{opacity:.9}
+#hmTip{position:fixed;z-index:61;background:var(--p3);border:1px solid var(--ln2);border-radius:7px;padding:8px 11px;font-size:12px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:170px}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
@@ -371,7 +380,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <section class="page" id="pg-macro">
  <h1>Macro and markets <small>rates, dollar, volatility, metals, energy</small></h1>
  <div class="grid mac" style="margin-bottom:10px">
-   <div class="pn"><div class="ph">Sectors today</div><div class="pb"><div class="heat" id="secHeat"></div></div></div>
+   <div class="pn"><div class="ph">Sectors today<span class="sp"></span><button class="btn" type="button" id="hmOpen" title="See the whole market as a heatmap">⤢ Market heatmap</button></div><div class="pb"><div class="heat" id="secHeat"></div></div></div>
    <div class="pn"><div class="ph">Fear and greed</div><div class="pb gauge" id="fg"></div></div>
  </div>
  <div class="grid mac">
@@ -385,6 +394,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   </div>
  </div>
 </section>
+<div id="hm" hidden><div class="hmbox"><div class="hmh"><b style="font-size:16px;color:var(--ink)">S&amp;P 500 heatmap</b><span class="m" style="font-size:12px">Size = market cap · Color = % change today</span><span class="sp" style="flex:1"></span><span class="hmleg" id="hmLeg"></span><button class="btn" type="button" id="hmClose" title="Close (Esc)">✕ Close</button></div><div id="hmMap"></div></div><div id="hmTip" hidden></div></div>
 <!-- CRYPTO -->
 <section class="page" id="pg-crypto">
  <h1>Crypto desk <small>derivatives, positioning and flows</small></h1>
@@ -1014,6 +1024,45 @@ function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD
  const y=A.US10Y,yc=(y.last-y.PC)*100,dx=dayStats(A.DXY).ch,vx=A.VIX.last;
  $('#macRead').innerHTML=`<p style="margin:0 0 6px"><b>${fg>55?'Risk-on':fg<45?'Risk-off':'Mixed'} tape.</b> The 10-year is ${yc>=0?'up':'down'} ${Math.abs(yc).toFixed(1)} basis points at ${y.last.toFixed(3)}%, the dollar is ${dx>=0?'firmer':'softer'} (${pct(dx)}), and the VIX sits at ${vx.toFixed(2)}${vx>20?', which is elevated':', which is calm'}.</p><p style="margin:0" class="m">${yc>3?'Rising yields are a headwind for Nasdaq and Mag 7 names; watch NQ relative to ES.':yc<-3?'Falling yields are a tailwind for growth stocks and gold.':'Rates are not the story right now; focus on levels and internals.'} ${dx>.2?'A strong dollar tends to cap crypto and metals.':dx<-.2?'A softer dollar usually helps crypto and gold.':''}</p>`}
 let SECN=new Array(14).fill(0);
+/* ---------- market heatmap ---------- */
+const HMS=[['Technology',0,[['MSFT','Microsoft',3300],['AAPL','Apple',3500],['NVDA','Nvidia',3400],['AVGO','Broadcom',1050],['ORCL','Oracle',480],['CRM','Salesforce',310],['AMD','AMD',230],['ADBE','Adobe',220],['CSCO','Cisco',235],['ACN','Accenture',220],['QCOM','Qualcomm',180],['TXN','Texas Instruments',175],['INTU','Intuit',180],['IBM','IBM',205],['NOW','ServiceNow',215],['AMAT','Applied Materials',145],['MU','Micron',110],['INTC','Intel',90],['PANW','Palo Alto',120],['LRCX','Lam Research',95]]],
+['Comm. services',1,[['GOOGL','Alphabet',2300],['META','Meta Platforms',1550],['NFLX','Netflix',380],['TMUS','T-Mobile',260],['DIS','Disney',200],['VZ','Verizon',175],['T','AT&T',165],['CMCSA','Comcast',150]]],
+['Consumer disc.',2,[['AMZN','Amazon',2350],['TSLA','Tesla',1250],['HD','Home Depot',400],['MCD',"McDonald's",210],['BKNG','Booking',165],['LOW',"Lowe's",150],['TJX','TJX',135],['SBUX','Starbucks',110],['NKE','Nike',115]]],
+['Financials',3,[['BRK.B','Berkshire',1000],['JPM','JPMorgan',690],['V','Visa',600],['MA','Mastercard',490],['BAC','Bank of America',340],['WFC','Wells Fargo',250],['GS','Goldman Sachs',185],['MS','Morgan Stanley',210],['AXP','American Express',210],['SPGI','S&P Global',160],['BLK','BlackRock',150],['C','Citigroup',135]]],
+['Health care',7,[['LLY','Eli Lilly',750],['UNH','UnitedHealth',470],['JNJ','J&J',370],['ABBV','AbbVie',320],['MRK','Merck',250],['TMO','Thermo Fisher',200],['ABT','Abbott',200],['ISRG','Intuitive Surgical',190],['AMGN','Amgen',150],['PFE','Pfizer',150],['DHR','Danaher',165]]],
+['Industrials',4,[['GE','GE Aerospace',200],['CAT','Caterpillar',185],['RTX','RTX',165],['UBER','Uber',160],['HON','Honeywell',145],['UNP','Union Pacific',145],['BA','Boeing',125],['LMT','Lockheed',115],['DE','Deere',120],['UPS','UPS',105]]],
+['Staples',9,[['WMT','Walmart',720],['COST','Costco',420],['PG','Procter & Gamble',400],['KO','Coca-Cola',270],['PEP','PepsiCo',210],['PM','Philip Morris',200],['MDLZ','Mondelez',90]]],
+['Energy',6,[['XOM','Exxon Mobil',490],['CVX','Chevron',280],['COP','ConocoPhillips',125],['EOG','EOG',70],['SLB','Schlumberger',60]]],
+['Utilities',10,[['NEE','NextEra',150],['SO','Southern',95],['DUK','Duke',85],['CEG','Constellation',75]]],
+['Real estate',8,[['PLD','Prologis',105],['AMT','American Tower',95],['EQIX','Equinix',85],['WELL','Welltower',80]]],
+['Materials',5,[['LIN','Linde',215],['SHW','Sherwin-Williams',90],['APD','Air Products',65],['FCX','Freeport',65]]]];
+const HMO={};HMS.forEach(([,,L])=>L.forEach(([t])=>{HMO[t]=randn()*.9}));let HMR=[];
+const hmCol=v=>{const t=clamp(v/2.5,-1,1),n=[65,69,84],g=[48,204,90],r=[246,53,56],e=t>=0?g:r,k=Math.abs(t);return`rgb(${n.map((c,i)=>Math.round(c+(e[i]-c)*k)).join(',')})`};
+const hmPct=(t,si)=>{if(A[t]&&A[t].c==='stk')return dayStats(A[t]).ch;const b=[1.2,1.1,1.05,.9,.85,.8,.5,.6,.7,.4,.3][si];return dayStats(A.ES).ch*b+SECN[si]+HMO[t]};
+function sqf(items,x,y,w,h){const out=[];let rest=items.slice().sort((a,b)=>b.v-a.v);let tot=rest.reduce((a,b)=>a+b.v,0);
+ while(rest.length){const sh=Math.min(w,h),sc=w*h/tot;let row=[],best=Infinity;
+  for(let i=0;i<rest.length;i++){const rr=rest.slice(0,i+1),S=rr.reduce((a,b)=>a+b.v,0)*sc,mx=rr[0].v*sc,mn=rr[i].v*sc,wo=Math.max(sh*sh*mx/(S*S),S*S/(sh*sh*mn));if(wo>best)break;best=wo;row=rr}
+  const S=row.reduce((a,b)=>a+b.v,0),f=S/tot;
+  if(w>=h){const rw=w*f;let yy=y;row.forEach(it=>{const hh=h*it.v/S;out.push({it,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}else{const rh=h*f;let xx=x;row.forEach(it=>{const ww=w*it.v/S;out.push({it,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}
+  rest=rest.slice(row.length);tot-=S}
+ return out}
+function hmLayout(){const m=$('#hmMap'),W=m.clientWidth,H=m.clientHeight;if(W<50)return;let h='';HMR=[];
+ const secs=HMS.map(([n,si,L])=>({n,si,L,v:L.reduce((a,b)=>a+b[2],0)}));
+ sqf(secs,0,0,W,H).forEach(({it:S,x,y,w,h:hh})=>{h+=`<div class="hms" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px"><span>${esc(S.n)}</span></div>`;
+  sqf(S.L.map(([t,n,c])=>({t,n,c,v:c})),x+1,y+17,w-2,hh-18).forEach(({it,x:tx,y:ty,w:tw,h:th})=>{const fs=clamp(Math.min(tw/4.2,th/2.6),0,30);HMR.push({t:it.t,si:S.si});
+   h+=`<div class="hmt" data-t="${it.t}" data-n="${esc(it.n)}" data-c="${it.c}" data-s="${esc(S.n)}" style="left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px;font-size:${fs}px">${fs>=8?`<b>${it.t}</b>${th>34?'<small></small>':''}`:''}</div>`})});
+ m.innerHTML=h;$('#hmLeg').innerHTML=[-3,-2,-1,0,1,2,3].map(v=>`<i style="background:${hmCol(v)}">${v>0?'+':''}${v}%</i>`).join('');hmPaint()}
+function hmPaint(){$$('#hmMap .hmt').forEach((d,i)=>{const R=HMR[i],v=hmPct(R.t,R.si);d.style.background=hmCol(v);d.dataset.v=v;const sm=d.querySelector('small');if(sm)sm.textContent=pct(v)})}
+$('#hmOpen').onclick=()=>{$('#hm').hidden=false;hmLayout()};
+const hmClose=()=>{$('#hm').hidden=true;$('#hmTip').hidden=true};
+$('#hmClose').onclick=hmClose;$('#hm').onclick=e=>{if(e.target.id==='hm')hmClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#hm').hidden)hmClose()});
+addEventListener('resize',()=>{if(!$('#hm').hidden)hmLayout()});
+$('#hmMap').onmousemove=e=>{const d=e.target.closest('.hmt'),tp=$('#hmTip');if(!d){tp.hidden=true;return}const v=+d.dataset.v,a=A[d.dataset.t]&&A[d.dataset.t].c==='stk'?A[d.dataset.t]:null;
+ tp.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><b style="font-size:14px;color:var(--ink)">${d.dataset.t}</b><b class="${cls(v)}">${pct(v)}</b></div><div class="m">${d.dataset.n} · ${d.dataset.s}</div><div class="m" style="margin-top:4px">Market cap ~$${fN(+d.dataset.c,0)}B${a?` · Price ${fN(a.last,a.d)}`:''}</div>${a?'<div style="margin-top:4px;color:var(--ac)">Click to open on the workstation</div>':''}`;
+ tp.hidden=false;const X=Math.min(e.clientX+14,innerWidth-tp.offsetWidth-8),Y=Math.min(e.clientY+14,innerHeight-tp.offsetHeight-8);tp.style.left=X+'px';tp.style.top=Y+'px'};
+$('#hmMap').onmouseleave=()=>{$('#hmTip').hidden=true};
+$('#hmMap').onclick=e=>{const d=e.target.closest('.hmt');if(d&&A[d.dataset.t]&&A[d.dataset.t].c==='stk'){hmClose();select(d.dataset.t,'#workstation')}};
 function fearGreed(){const es=A.ES,K=es.K,mo=(es.last/K[Math.max(0,K.length-60)].c-1)*100;return Math.round(clamp(50-(A.VIX.last-15)*3.2+mo*40+INT.add/60,2,98))}
 $('#macTiles').onclick=e=>{const t=e.target.closest('[data-s]');if(t)select(t.dataset.s,'#workstation')};
 function renderCal(){const now=Date.now(),nx=CAL.find(e=>e.act==null);
@@ -1245,7 +1294,7 @@ let dirty=1,loopT=null,slow=0,slow2=0,lastNews=0,nextNews=0,nextChat=0;
 let lastT=Date.now();function tick(){const now=Date.now(),dt=clamp((now-lastT)/1000,.01,1);lastT=now;stepAll(now,dt,1,true);checkAlerts();dirty=1}
 function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
 function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
- if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);
+ if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
   if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}
   if(PG==='buddy'){renderSB();renderLog()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
