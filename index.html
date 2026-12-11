@@ -78,6 +78,18 @@ main{padding:8px;min-width:0}
 #hmTip{position:fixed;z-index:61;background:var(--p3);border:1px solid var(--ln2);border-radius:7px;padding:8px 11px;font-size:12px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:170px}
 .secbr{display:flex;align-items:center;gap:8px;font-size:12px;flex:none}.secbr .bb{flex:1;max-width:260px;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--p3)}.secbr .bb i{display:block;height:100%}
 #secHeat .ssp{display:block;margin-top:4px;height:22px}#secHeat .ssp svg{width:100%;height:22px;display:block;opacity:.9}#secHeat>div{display:flex;flex-direction:column;justify-content:space-between}
+.mrh>span:first-child{font-size:16px;color:var(--ink);font-weight:700}
+#macRead{padding:14px 16px;line-height:1.5}.mrtop{display:flex;align-items:center;gap:10px;margin-bottom:6px}.mrb{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.mrb.on{background:var(--upbg);color:var(--up)}.mrb.off{background:var(--dnbg);color:var(--dn)}.mrb.mix{background:var(--p3);color:var(--mut)}
+.mrhd{font-size:16px;font-weight:600;color:var(--ink);line-height:1.4;margin-bottom:12px}
+.mrchips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:14px}.mrchips div{background:var(--p2);border:1px solid var(--ln);border-radius:7px;padding:7px 9px}.mrchips span{display:block;font-size:11px;color:var(--mut)}.mrchips b{font-size:15px;color:var(--ink)}.mrchips small{font-size:11px;margin-left:4px}
+.mrsec{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin:12px 0 6px}
+.mrul{margin:0;padding-left:18px}.mrul li{margin-bottom:4px;color:var(--ink)}
+.mrimp{display:grid;gap:5px}.mrimp div{display:grid;grid-template-columns:70px 88px minmax(0,1fr);gap:8px;align-items:center;font-size:13px}.mrimp div>b{color:var(--ink)}
+.mrt{font-size:11px;font-weight:700;padding:2px 8px;border-radius:4px;text-align:center}.mrt.tw{background:var(--upbg);color:var(--up)}.mrt.hw{background:var(--dnbg);color:var(--dn)}.mrt.nt{background:var(--p3);color:var(--mut)}
+.mrw{background:rgba(229,182,74,.08);border:1px solid rgba(229,182,74,.3);border-radius:7px;padding:8px 10px;font-size:13px;color:var(--ink)}
+.mrft{margin-top:12px;font-size:11px;color:var(--dim)}
+@media(max-width:1300px){.mrchips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
@@ -404,7 +416,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="grid mac">
   <div class="grid">
    <div class="pn"><div class="ph">Economic calendar<span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
-   <div class="pn"><div class="ph">AI macro read</div><div class="pb" id="macRead" style="line-height:1.55"></div></div>
+   <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
    <div class="pn"><div class="ph">Earnings coming up</div><div class="pb" style="padding:0"><table><tbody id="earnBody"></tbody></table></div></div>
   </div>
   <div class="grid">
@@ -1046,7 +1058,31 @@ function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD
  $('#secBr').innerHTML=`<span class="u"><b>${nu}</b> up</span><span class="bb"><i style="width:${bp}%;background:var(--up)"></i><i style="width:${100-bp}%;background:var(--dn)"></i></span><span class="d"><b>${nd}</b> down</span><span class="m" style="margin-left:6px">${nu>=10?'Broad rally':nu>=8?'Mostly up':nd>=10?'Broad selling':nd>=8?'Mostly down':'Mixed'}</span>`;
  $('#secHeat').innerHTML=tiles;
  const y=A.US10Y,yc=(y.last-y.PC)*100,dx=dayStats(A.DXY).ch,vx=A.VIX.last;
- $('#macRead').innerHTML=`<p style="margin:0 0 6px"><b>${fg>55?'Risk-on':fg<45?'Risk-off':'Mixed'} tape.</b> The 10-year is ${yc>=0?'up':'down'} ${Math.abs(yc).toFixed(1)} basis points at ${y.last.toFixed(3)}%, the dollar is ${dx>=0?'firmer':'softer'} (${pct(dx)}), and the VIX sits at ${vx.toFixed(2)}${vx>20?', which is elevated':', which is calm'}.</p><p style="margin:0" class="m">${yc>3?'Rising yields are a headwind for Nasdaq and Mag 7 names; watch NQ relative to ES.':yc<-3?'Falling yields are a tailwind for growth stocks and gold.':'Rates are not the story right now; focus on levels and internals.'} ${dx>.2?'A strong dollar tends to cap crypto and metals.':dx<-.2?'A softer dollar usually helps crypto and gold.':''}</p>`}
+ if(!MRT||Date.now()-MRT>60000)macReadGen(fg,y,yc,dx,vx);$('#mrAgo').textContent='Updated '+(Date.now()-MRT<5000?'just now':fmtAgo(Date.now()-MRT)+' ago')}
+let MRT=0;const fmtAgo=ms=>{const s=ms/1000|0;return s<60?s+'s':(s/60|0)+'m'};
+function macReadGen(fg,y,yc,dx,vx){MRT=Date.now();const cl=dayStats(A.CL).ch,gc=dayStats(A.GC).ch,es=dayStats(A.ES).ch,nq=dayStats(A.NQ).ch,bt=dayStats(A.BTC).ch;
+ const bias=fg>55?'on':fg<45?'off':'mix',bl={on:'Risk-on',off:'Risk-off',mix:'Mixed'}[bias];
+ const head=bias==='on'?`Buyers are in control: stocks ${es>=0?'firm':'holding'} while the VIX stays calm at ${vx.toFixed(1)}.`:bias==='off'?`Caution is building: ${yc>0?'rising yields':'a jittery tape'} and a ${vx>18?'firmer':'twitchy'} VIX are keeping buyers careful.`:`No clear direction yet. Rates and the dollar are quiet, so levels and internals matter more than macro today.`;
+ const ar=v=>v>0?'<small class="u">▲</small>':v<0?'<small class="d">▼</small>':'';
+ const chips=[['10Y yield',y.last.toFixed(2)+'%',yc,(yc>=0?'+':'')+yc.toFixed(1)+'bp'],['Dollar (DXY)',A.DXY.last.toFixed(2),dx,pct(dx)],['VIX',vx.toFixed(2),dayStats(A.VIX).ch,pct(dayStats(A.VIX).ch)],['Crude oil',A.CL.last.toFixed(2),cl,pct(cl)]];
+ const drv=[];
+ drv.push(Math.abs(yc)>2?`<b>Yields ${yc>0?'up':'down'} ${Math.abs(yc).toFixed(1)}bp.</b> ${yc>0?'A headwind for tech and growth names.':'A tailwind for tech, growth and gold.'}`:`<b>Rates are flat.</b> The 10-year isn't driving today's moves.`);
+ drv.push(Math.abs(dx)>.15?`<b>Dollar ${dx>0?'firmer':'softer'} (${pct(dx)}).</b> ${dx>0?'That tends to cap crypto, gold and multinationals.':'That usually helps crypto, gold and commodities.'}`:`<b>Dollar steady.</b> No pressure from FX right now.`);
+ drv.push(vx>20?`<b>VIX elevated at ${vx.toFixed(1)}.</b> Expect wider swings, so size down.`:vx<14?`<b>VIX very low at ${vx.toFixed(1)}.</b> Moves are compressed, so watch for a volatility pop.`:`<b>VIX normal at ${vx.toFixed(1)}.</b> Typical day-trading ranges.`);
+ if(Math.abs(cl)>.8)drv.push(`<b>Oil ${cl>0?'up':'down'} ${Math.abs(cl).toFixed(1)}%.</b> ${cl>0?'Inflation worries can lift yields.':'Easing inflation pressure.'}`);
+ const tag=v=>v>0?'<span class="mrt tw">Tailwind</span>':v<0?'<span class="mrt hw">Headwind</span>':'<span class="mrt nt">Neutral</span>';
+ const sS=(bias==='on'?1:bias==='off'?-1:0)+(yc<-2?1:yc>2?-1:0),sC=(dx<-.15?1:dx>.15?-1:0)+(bias==='on'?1:bias==='off'?-1:0),sF=(vx<18?1:vx>22?-1:0)+(bias==='off'?-1:0);
+ const imp=[['Stocks',Math.sign(sS),sS>0?`Leaning higher. NQ ${pct(nq)}, ES ${pct(es)}.`:sS<0?`Pressure on growth. Watch NQ vs ES.`:`Range day likely. Trade the levels.`],
+  ['Crypto',Math.sign(sC),sC>0?`Supportive. BTC ${pct(bt)} with a ${dx<0?'soft':'steady'} dollar.`:sC<0?`A strong dollar is a drag. BTC ${pct(bt)}.`:`Following its own flows. BTC ${pct(bt)}.`],
+  ['Futures',Math.sign(sF),sF>0?`Clean conditions for trend trades.`:sF<0?`Choppy, so use wider stops or smaller size.`:`Normal ranges. Respect VWAP and opening range.`]];
+ const nx=CAL.find(e=>e.act==null&&e.imp==='H')||CAL.find(e=>e.act==null);
+ $('#macRead').innerHTML=`<div class="mrtop"><span class="mrb ${bias}">${bl}</span><span class="m" style="font-size:12px">Fear &amp; greed ${fg}</span></div>
+ <div class="mrhd">${head}</div>
+ <div class="mrchips">${chips.map(([l,v,c,t])=>`<div><span>${l}</span><b>${v}</b>${ar(c)}<small class="${cls(c)}">${t}</small></div>`).join('')}</div>
+ <div class="mrsec">Key drivers</div><ul class="mrul">${drv.map(d=>`<li>${d}</li>`).join('')}</ul>
+ <div class="mrsec">What it means</div><div class="mrimp">${imp.map(([k,v,t])=>`<div><b>${k}</b>${tag(v)}<span>${t}</span></div>`).join('')}</div>
+ ${nx?`<div class="mrsec">Watch next</div><div class="mrw">⏱ <b>${esc(nx.name)}</b> at ${hm(nx.at)} (in ${fmtCd(nx.at-Date.now())}). ${nx.imp==='H'?'High impact: expect a fast move, and consider flattening before the release.':'Medium impact: it may nudge rates and the dollar.'}</div>`:''}
+ <div class="mrft">Written by Oracle from rates, dollar, volatility, oil and the calendar. Refreshes every minute. Sample data, not financial advice.</div>`}
 let SECN=new Array(14).fill(0);
 /* ---------- market heatmap ---------- */
 const HMS=[['Technology',0,[['MSFT','Microsoft',3300],['AAPL','Apple',3500],['NVDA','Nvidia',3400],['AVGO','Broadcom',1050],['ORCL','Oracle',480],['CRM','Salesforce',310],['AMD','AMD',230],['ADBE','Adobe',220],['CSCO','Cisco',235],['ACN','Accenture',220],['QCOM','Qualcomm',180],['TXN','Texas Instruments',175],['INTU','Intuit',180],['IBM','IBM',205],['NOW','ServiceNow',215],['AMAT','Applied Materials',145],['MU','Micron',110],['INTC','Intel',90],['PANW','Palo Alto',120],['LRCX','Lam Research',95]]],
@@ -1077,6 +1113,7 @@ function hmLayout(){const m=$('#hmMap'),W=m.clientWidth,H=m.clientHeight;if(W<50
    h+=`<div class="hmt" data-t="${it.t}" data-n="${esc(it.n)}" data-c="${it.c}" data-s="${esc(S.n)}" style="left:${tx}px;top:${ty}px;width:${tw}px;height:${th}px;font-size:${fs}px">${fs>=8?`<b>${it.t}</b>${th>34?'<small></small>':''}`:''}</div>`})});
  m.innerHTML=h;$('#hmLeg').innerHTML=[-3,-2,-1,0,1,2,3].map(v=>`<i style="background:${hmCol(v)}">${v>0?'+':''}${v}%</i>`).join('');hmPaint()}
 function hmPaint(){$$('#hmMap .hmt').forEach((d,i)=>{const R=HMR[i],v=hmPct(R.t,R.si);d.style.background=hmCol(v);d.dataset.v=v;const sm=d.querySelector('small');if(sm)sm.textContent=pct(v)})}
+$('#mrRef').onclick=()=>{MRT=0;renderMac()};
 $('#hmOpen').onclick=()=>{$('#hm').hidden=false;hmLayout()};
 const hmClose=()=>{$('#hm').hidden=true;$('#hmTip').hidden=true};
 $('#hmClose').onclick=hmClose;$('#hm').onclick=e=>{if(e.target.id==='hm')hmClose()};
