@@ -261,17 +261,24 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .ftabs button.on{border-color:var(--ac);background:rgba(76,141,255,.1)}
 /* settings */
 .set{max-width:760px}
-.prof{max-width:900px}.prof h1{margin:4px 0 10px}
-.phero{display:flex;gap:18px;align-items:center;padding:16px}.pav{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background-size:cover;background-position:center;position:relative;overflow:hidden}
-.pav label{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);font-size:11px;font-weight:600;text-align:center;padding:4px 0;cursor:pointer;opacity:0;transition:opacity .15s}.pav:hover label{opacity:1}
-.pname{font-size:20px;font-weight:700;color:var(--ink)}.phandle{color:var(--mut)}.pbio{margin-top:6px;color:var(--ink);white-space:pre-wrap;max-width:560px}
-.pstats{display:flex;gap:16px;margin-top:8px}.pstats button{background:none;border:0;color:var(--mut);cursor:pointer;padding:0;font:inherit}.pstats b{color:var(--ink)}.pstats button:hover b{color:var(--ac)}
-.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptag{background:var(--p3);color:var(--ink);border:1px solid var(--ln2);border-radius:999px;padding:3px 10px;font-size:12px}
-.tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick button{background:var(--p2);color:var(--mut);border:1px solid var(--ln2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}.tagpick button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-.pform label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12px;font-weight:600}.pform input[type=text],.pform textarea{width:100%;box-sizing:border-box}.pform textarea{min-height:70px;resize:vertical}
-.plist .pu{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--ln)}.plist .pu:last-child{border:0}.plist .pu small{color:var(--dim);display:block}
+.prof{max-width:none}.prof h1{display:none}
+.pban{height:150px;background:linear-gradient(120deg,#16305e 0%,#1d1840 45%,#0f3b3a 100%);position:relative}.pban::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.03) 38px 39px)}
+.phero{display:flex;gap:24px;align-items:flex-start;padding:0 28px 22px;margin-top:-62px;position:relative;z-index:1}
+.pav{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background-size:cover;background-position:center;position:relative;overflow:hidden;border:4px solid var(--p1)}
+.pav label{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);font-size:12px;font-weight:600;text-align:center;padding:6px 0;cursor:pointer;opacity:0;transition:opacity .15s}.pav:hover label{opacity:1}
+.pname{font-size:28px;font-weight:700;color:var(--ink);line-height:1.15}.phandle{color:var(--mut);font-size:15px}
+.pstats{display:flex;gap:26px;margin-top:10px;font-size:15px}.pstats button{background:none;border:0;color:var(--mut);cursor:pointer;padding:0;font:inherit}.pstats b{color:var(--ink);font-size:18px}.pstats button:hover b{color:var(--ac)}
+.ptags{display:flex;flex-wrap:wrap;gap:8px}.ptag{background:var(--p3);color:var(--ink);border:1px solid var(--ln2);border-radius:999px;padding:5px 13px;font-size:13px}
+.pbio{color:var(--ink);white-space:pre-wrap;font-size:16px;line-height:1.55;margin-bottom:16px}
+.psec{color:var(--mut);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px}
+.ptiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ptile{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}.ptile b{display:block;font-size:22px;color:var(--ink)}.ptile span{color:var(--mut);font-size:12px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start;margin-top:10px}.pgrid .pb{padding:16px 18px}
+.tagpick{display:flex;flex-wrap:wrap;gap:8px}.tagpick button{background:var(--p2);color:var(--mut);border:1px solid var(--ln2);border-radius:999px;padding:6px 13px;font:inherit;font-size:13px;cursor:pointer}.tagpick button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.pform label.f{display:block;margin:14px 0 6px;color:var(--mut);font-size:13px;font-weight:600}.pform label.f:first-child{margin-top:0}.pform input[type=text],.pform textarea{width:100%;box-sizing:border-box;font-size:14px;padding:8px 10px}.pform textarea{min-height:96px;resize:vertical}
+.plist .pu{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--ln)}.plist .pu:last-child{border:0}.plist .pu b{font-size:14px}.plist .pu small{color:var(--dim);display:block;font-size:12px;margin-top:2px}.plist .av{width:38px;height:38px;font-size:13px}
+@media(max-width:1250px){.pgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pgrid>.pn:first-child{grid-row:span 2}}
 img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
-@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)!important}.pgrid>.pn:first-child{grid-row:auto}.phero{flex-direction:column;align-items:flex-start}}
 .set .pn{margin-bottom:10px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .srow:last-child{border:0}.srow small{display:block;color:var(--mut)}
@@ -450,13 +457,12 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <section class="page" id="pg-profile">
  <div class="prof">
  <h1>Profile</h1>
- <div class="pn"><div class="phero">
+ <div class="pn"><div class="pban"></div><div class="phero">
   <div class="pav" id="prAv"><span id="prIni"></span><label for="prPic">Change photo</label></div>
-  <div style="min-width:0;flex:1"><div class="pname" id="prName"></div><div class="phandle" id="prHandle"></div>
-   <div class="pstats"><button type="button" data-l="followers"><b id="prFrs"></b> followers</button><button type="button" data-l="following"><b id="prFng"></b> following</button><span class="m"><b style="color:var(--ink)" id="prPosts"></b> posts</span></div>
-   <div class="ptags" id="prTags"></div><div class="pbio" id="prBio"></div></div>
+  <div style="min-width:0;flex:1;padding-top:74px"><div class="pname" id="prName"></div><div class="phandle" id="prHandle"></div>
+   <div class="pstats"><button type="button" data-l="followers"><b id="prFrs"></b> followers</button><button type="button" data-l="following"><b id="prFng"></b> following</button><span class="m"><b style="color:var(--ink);font-size:18px" id="prPosts"></b> posts</span></div></div>
  </div></div>
- <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start" class="pgrid">
+ <div class="pgrid">
   <div class="pn"><div class="ph">Edit profile</div><div class="pb pform">
    <label class="f" for="prNameIn">Display name</label><input type="text" id="prNameIn" maxlength="30" placeholder="Your name">
    <label class="f" for="prHandleIn">Username (shown on your posts)</label><input type="text" id="prHandleIn" maxlength="20" placeholder="your_handle">
@@ -464,7 +470,12 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <label class="f" for="prBioIn">Bio</label><textarea id="prBioIn" maxlength="280" placeholder="What do you trade, and how? e.g. NQ scalper, swing crypto on the weekly."></textarea><small class="m" id="prBioN"></small>
    <label class="f">What I trade</label><div class="tagpick" id="prAssets"></div>
    <label class="f">My style</label><div class="tagpick" id="prStyles"></div>
-   <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn pri" type="button" id="prSave">Save profile</button><small class="m" id="prSaved"></small></div>
+   <div style="margin-top:18px;display:flex;gap:10px;align-items:center"><button class="btn pri" type="button" id="prSave" style="padding:8px 18px">Save profile</button><small class="m" id="prSaved"></small></div>
+  </div></div>
+  <div class="pn"><div class="ph">About</div><div class="pb">
+   <div class="pbio" id="prBio"></div>
+   <div class="psec">Specializes in</div><div class="ptags" id="prTags"></div>
+   <div class="psec">Activity</div><div class="ptiles" id="prTiles"></div>
   </div></div>
   <div class="pn"><div class="ph"><div class="seg" id="prTab"><button data-l="following">Following</button><button data-l="followers">Followers</button><button data-l="suggest">Who to follow</button></div></div><div class="pb plist" id="prList"></div></div>
  </div>
@@ -1203,7 +1214,8 @@ function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');
  $('#prName').textContent=nm;$('#prHandle').textContent='@'+h;$('#prFrs').textContent=fN(PR.followers.length+117,0);$('#prFng').textContent=PR.following.length;
  $('#prPosts').textContent=FEED?['wl','chat','ideas'].reduce((n,k)=>n+(FEED[k]||[]).filter(p=>p.mine).length,0):0;
  const tg=PR.assets.concat(PR.styles);$('#prTags').innerHTML=tg.length?tg.map(t=>`<span class="ptag">${esc(t)}</span>`).join(''):'<span class="m" style="font-size:12px">Pick what you trade below so others know your specialty.</span>';
- $('#prBio').textContent=PR.bio||'';
+ $('#prBio').innerHTML=PR.bio?esc(PR.bio):'<span class="m">No bio yet. Tell traders what you trade and how.</span>';
+ if(!PR.since){PR.since=Date.now();saveProf()}const myp=FEED?['wl','chat','ideas'].map(k=>(FEED[k]||[]).filter(p=>p.mine)):[[],[],[]];$('#prTiles').innerHTML=[[myp[0].length,'Wins / losses shared'],[myp[2].length,'Trade ideas'],[myp[1].length,'Chat messages'],[new Date(PR.since).toLocaleDateString(undefined,{month:'short',year:'numeric'}),'Member since']].map(([v,l])=>`<div class="ptile"><b>${v}</b><span>${l}</span></div>`).join('');
  if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice()};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio}
  $('#prBioN').textContent=$('#prBioIn').value.length+' / 280';
  $('#prAssets').innerHTML=PRA.map(t=>`<button type="button" class="${PRD.assets.includes(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
