@@ -67,7 +67,7 @@ main{padding:8px;min-width:0}
 .grid>.pn{border:0;border-radius:0}.grid .cv{min-height:0}
 .fd{background:none!important;gap:12px!important}.fd>.grid{background:none;gap:10px}.fd>.grid>.pn{border:1px solid var(--ln);border-radius:7px}
 #pg-macro .grid.mac,#pg-crypto .grid.cr,#pg-research .grid.rs,#pg-buddy .grid.bd{border:1px solid var(--ln)}
-#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
+#secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box}#secHeat>*{font-size:14px}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
 /* workstation */
@@ -370,16 +370,18 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- MACRO -->
 <section class="page" id="pg-macro">
  <h1>Macro and markets <small>rates, dollar, volatility, metals, energy</small></h1>
- <div class="tiles" id="macTiles"></div>
- <div class="grid mac" style="border-top:0">
+ <div class="grid mac" style="margin-bottom:10px">
+   <div class="pn"><div class="ph">Sectors today</div><div class="pb"><div class="heat" id="secHeat"></div></div></div>
+   <div class="pn"><div class="ph">Fear and greed</div><div class="pb gauge" id="fg"></div></div>
+ </div>
+ <div class="grid mac">
   <div class="grid">
    <div class="pn"><div class="ph">Economic calendar<span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table><thead><tr><th>Time</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">High-impact events (red) can move every market in seconds. Pros often flatten positions a minute before them.</div></div>
-   <div class="pn"><div class="ph">Sectors today</div><div class="pb"><div class="heat" id="secHeat"></div></div></div>
-  </div>
-  <div class="grid">
-   <div class="pn"><div class="ph">Fear and greed</div><div class="pb gauge" id="fg"></div></div>
    <div class="pn"><div class="ph">AI macro read</div><div class="pb" id="macRead" style="line-height:1.55"></div></div>
    <div class="pn"><div class="ph">Earnings coming up</div><div class="pb" style="padding:0"><table><tbody id="earnBody"></tbody></table></div></div>
+  </div>
+  <div class="grid">
+   <div class="pn"><div class="ph">Rates, dollar and volatility</div><div class="tiles" id="macTiles" style="border:0"></div></div>
   </div>
  </div>
 </section>
