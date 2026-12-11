@@ -261,6 +261,17 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .ftabs button.on{border-color:var(--ac);background:rgba(76,141,255,.1)}
 /* settings */
 .set{max-width:760px}
+.prof{max-width:900px}.prof h1{margin:4px 0 10px}
+.phero{display:flex;gap:18px;align-items:center;padding:16px}.pav{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:34px;font-weight:700;color:#fff;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.pav label{position:absolute;inset:auto 0 0 0;background:rgba(0,0,0,.6);font-size:11px;font-weight:600;text-align:center;padding:4px 0;cursor:pointer;opacity:0;transition:opacity .15s}.pav:hover label{opacity:1}
+.pname{font-size:20px;font-weight:700;color:var(--ink)}.phandle{color:var(--mut)}.pbio{margin-top:6px;color:var(--ink);white-space:pre-wrap;max-width:560px}
+.pstats{display:flex;gap:16px;margin-top:8px}.pstats button{background:none;border:0;color:var(--mut);cursor:pointer;padding:0;font:inherit}.pstats b{color:var(--ink)}.pstats button:hover b{color:var(--ac)}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.ptag{background:var(--p3);color:var(--ink);border:1px solid var(--ln2);border-radius:999px;padding:3px 10px;font-size:12px}
+.tagpick{display:flex;flex-wrap:wrap;gap:6px}.tagpick button{background:var(--p2);color:var(--mut);border:1px solid var(--ln2);border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;cursor:pointer}.tagpick button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.pform label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:12px;font-weight:600}.pform input[type=text],.pform textarea{width:100%;box-sizing:border-box}.pform textarea{min-height:70px;resize:vertical}
+.plist .pu{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid var(--ln)}.plist .pu:last-child{border:0}.plist .pu small{color:var(--dim);display:block}
+img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
+@media(max-width:820px){.pgrid{grid-template-columns:minmax(0,1fr)!important}}
 .set .pn{margin-bottom:10px}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--ln);flex-wrap:wrap}
 .srow:last-child{border:0}.srow small{display:block;color:var(--mut)}
@@ -292,6 +303,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  <a href="#research" data-p="research"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Research</a>
  <a href="#buddy" data-p="buddy"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Oracle</a>
  <a href="#feed" data-p="feed"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Feed</a>
+ <a href="#profile" data-p="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
  <a href="#prefs" data-p="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
  <div class="foot" id="sideFoot"></div>
 </nav>
@@ -434,6 +446,30 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
   </div>
  </div>
 </section>
+<!-- PROFILE -->
+<section class="page" id="pg-profile">
+ <div class="prof">
+ <h1>Profile</h1>
+ <div class="pn"><div class="phero">
+  <div class="pav" id="prAv"><span id="prIni"></span><label for="prPic">Change photo</label></div>
+  <div style="min-width:0;flex:1"><div class="pname" id="prName"></div><div class="phandle" id="prHandle"></div>
+   <div class="pstats"><button type="button" data-l="followers"><b id="prFrs"></b> followers</button><button type="button" data-l="following"><b id="prFng"></b> following</button><span class="m"><b style="color:var(--ink)" id="prPosts"></b> posts</span></div>
+   <div class="ptags" id="prTags"></div><div class="pbio" id="prBio"></div></div>
+ </div></div>
+ <div style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start" class="pgrid">
+  <div class="pn"><div class="ph">Edit profile</div><div class="pb pform">
+   <label class="f" for="prNameIn">Display name</label><input type="text" id="prNameIn" maxlength="30" placeholder="Your name">
+   <label class="f" for="prHandleIn">Username (shown on your posts)</label><input type="text" id="prHandleIn" maxlength="20" placeholder="your_handle">
+   <label class="f">Profile picture</label><div style="display:flex;gap:8px;align-items:center"><label class="btn" for="prPic" style="cursor:pointer">Upload photo</label><button class="btn" type="button" id="prPicRm">Remove</button><input type="file" id="prPic" accept="image/*" hidden><small class="m">Stays on this device</small></div>
+   <label class="f" for="prBioIn">Bio</label><textarea id="prBioIn" maxlength="280" placeholder="What do you trade, and how? e.g. NQ scalper, swing crypto on the weekly."></textarea><small class="m" id="prBioN"></small>
+   <label class="f">What I trade</label><div class="tagpick" id="prAssets"></div>
+   <label class="f">My style</label><div class="tagpick" id="prStyles"></div>
+   <div style="margin-top:12px;display:flex;gap:8px;align-items:center"><button class="btn pri" type="button" id="prSave">Save profile</button><small class="m" id="prSaved"></small></div>
+  </div></div>
+  <div class="pn"><div class="ph"><div class="seg" id="prTab"><button data-l="following">Following</button><button data-l="followers">Followers</button><button data-l="suggest">Who to follow</button></div></div><div class="pb plist" id="prList"></div></div>
+ </div>
+ </div>
+</section>
 <!-- SETTINGS -->
 <section class="page" id="pg-prefs">
  <div class="set">
@@ -469,6 +505,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('base_'+k,JSON.stringify(v))}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',ixg:'day',ixk:'5m',hz:1,sel:'NQ',wl:null},LS.get('prefs',{}));
+let PR=Object.assign({name:'',bio:'',pic:'',assets:[],styles:[],following:['deltaneutral','tapereader_mo','orb_queen','vwap_vince','ticktock_trader'],followers:['wickhunter','mag7maxi','scalpgod_not','pivotpete','fundingfarmer','slowandsteady','chartwizard','swingsmith','nightowl_fx']},LS.get('profile',{}));
 const saveP=()=>LS.set('prefs',P);if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
 const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -751,9 +788,9 @@ function drawSub(cv,a,m,kind){
 function toast(h,fn){const d=document.createElement('div');d.className='toast';d.innerHTML=h;d.onclick=()=>{fn&&fn();d.remove()};$('#toasts').prepend(d);setTimeout(()=>d.remove(),6500);while($('#toasts').children.length>4)$('#toasts').lastChild.remove()}
 
 /* ---------- routing / mode ---------- */
-const PAGES=['workstation','macro','crypto','research','buddy','feed','prefs'];let PG='workstation';
+const PAGES=['workstation','macro','crypto','research','buddy','feed','profile','prefs'];let PG='workstation';
 function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
- if(PG==='feed')renderFeed();if(PG==='buddy'){renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='macro')renderCal();dirty=1}
+ if(PG==='feed')renderFeed();if(PG==='buddy'){renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='profile')renderProf();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
 function sidePeek(on){const s=$('#side');if(on){const t=Math.max(0,$('#app').getBoundingClientRect().top);s.style.top=t+'px';s.style.height=(innerHeight-t)+'px'}s.classList.toggle('peek',on)}
@@ -1089,7 +1126,7 @@ let FEED=LS.get('feed',null);
 function initFeed(){if(FEED&&FEED.v===2)return;FEED={v:2,wl:SEEDF.wl.map((p,i)=>({...p,id:'s'+i})),chat:SEEDF.chat.map((p,i)=>({...p,id:'c'+i})),ideas:[['chartwizard','NVDA','L','Bull flag on the 1m above VWAP; MACD curling up, ADX 28.',['VWAP','MACD','ADX','Flag']],['swingsmith','ETH','L','Reclaimed the weekly open with spot CVD leading perps. Funding flat.',['Levels','CVD','Funding']],['bearcave','TSLA','S','Lower highs under EMA 21, RSI under 45, failed at prior day high.',['EMA','RSI','Levels']],['futures_fred','ES','L','Squeeze firing on the 15s with $TICK above +500. Target overnight high.',['Squeeze','Internals']]].map(([u,s,d,t,tags],i)=>{const a=A[s],at=calc(a.K).last.atr*3,e=a.last*(1+(d==='L'?-1:1)*.0008),st=d==='L'?e-at*1.4:e+at*1.4,tg=d==='L'?e+at*3:e-at*3;return{id:'i'+i,u,sym:s,dir:d,entry:e,stop:st,target:tg,text:t,tags,likes:15+i*11,ts:now0-(i+1)*25*60000}})};saveFeed()}
 const saveFeed=()=>{const m={v:2};['wl','chat','ideas'].forEach(k=>m[k]=FEED[k].slice(0,120));LS.set('feed',m)};
 const BAD=/(guarantee|100x|1000x|10x guaranteed|dm me|can'?t lose|free signals|pump it|to the moon guaranteed|join my (vip|group|telegram))/i;
-function postH(p,t){const hd=`<div class="hd"><span class="av" style="background:${avc(p.u)}">${esc(p.u.slice(0,2).toUpperCase())}</span><b>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
+function postH(p,t){const hd=`<div class="hd">${p.mine&&PR.pic?`<img class="avi" src="${PR.pic}" alt="">`:`<span class="av" style="background:${avc(p.u)}">${esc(p.u.slice(0,2).toUpperCase())}</span>`}<b>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
  if(p.removed)return`<div class="post removed" data-id="${p.id}">Removed by moderator: ${esc(p.removed)}</div>`;
  const act=`<div class="act"><button data-like="${p.id}" class="${p.liked?'on':''}">♥ ${p.likes||0}</button><button data-reply="${esc(p.u)}">Reply</button>${p.sym?`<button data-askb="${esc(p.sym)}">Ask Oracle about $${esc(p.sym)}</button>`:''}</div>`;
  if(t==='wl')return`<div class="post" data-id="${p.id}">${hd}<span class="pill ${p.res==='win'?'u':'d'}">${p.res==='win'?'Win':'Loss'}</span> <b class="${p.res==='win'?'u':'d'}">${esc(p.pnl||'')}</b><p style="margin:6px 0 0">${esc(p.text)}</p><div class="lesson"><b>Lesson:</b> ${esc(p.lesson)}</div>${act}</div>`;
@@ -1156,6 +1193,35 @@ const segH=(id,fn)=>$('#'+id).onclick=e=>{const b=e.target.closest('button');if(
 segH('sCandle',v=>{P.candle=+v;seed();initCal();buildToolbar();Object.keys(SIG).forEach(k=>delete SIG[k]);LOG.length=0;toast('History rebuilt with '+(v==60?'1-minute':v+'-second')+' candles.')});
 segH('sCol',v=>P.cb=+v);segH('sDen',v=>P.roomy=+v);segH('sMode',v=>P.mode=v);segH('sTape',v=>P.tape=+v);segH('sFlash',v=>P.flash=+v);segH('sSig',v=>P.sig=+v);
 $('#sHandle').onchange=e=>{P.handle=e.target.value.trim().replace(/\s+/g,'_')||'you';saveP()};
+/* ---------- profile ---------- */
+const PRA=['Stocks','Futures','Crypto','Options','Forex','Commodities','Indexes','ETFs'],PRS=['Scalping','Day trading','Swing trading','Investing','Order flow','Technical analysis','Fundamentals','Macro'];
+const PRBIO={deltaneutral:'NQ and ES day trader. Order flow and VWAP.',mag7maxi:'Mega cap tech swing trader.',tapereader_mo:'Reading the tape on ES since 2014.',wickhunter:'Crypto scalper. Liquidation wicks.',orb_queen:'Opening range breakouts, futures.',scalpgod_not:'Learning to scalp, posting every loss.',vwap_vince:'Everything is VWAP.',fundingfarmer:'Crypto funding and basis trades.',ticktock_trader:'$TICK and breadth for index futures.',pivotpete:'Floor pivots and key levels.',slowandsteady:'Long-term investor, dividend growth.',chartwizard:'Patterns and momentum on stocks.',swingsmith:'Swing crypto on the daily and weekly.',bearcave:'Short sellers welcome.',futures_fred:'ES/NQ futures, squeeze setups.',nightowl_fx:'Overnight session and FX.'};
+let PRT='following',PRD=null;
+const saveProf=()=>LS.set('profile',PR);
+function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');
+ av.style.backgroundImage=PR.pic?`url(${PR.pic})`:'';av.style.backgroundColor=PR.pic?'':avc(h);$('#prIni').textContent=PR.pic?'':nm.slice(0,2).toUpperCase();
+ $('#prName').textContent=nm;$('#prHandle').textContent='@'+h;$('#prFrs').textContent=fN(PR.followers.length+117,0);$('#prFng').textContent=PR.following.length;
+ $('#prPosts').textContent=FEED?['wl','chat','ideas'].reduce((n,k)=>n+(FEED[k]||[]).filter(p=>p.mine).length,0):0;
+ const tg=PR.assets.concat(PR.styles);$('#prTags').innerHTML=tg.length?tg.map(t=>`<span class="ptag">${esc(t)}</span>`).join(''):'<span class="m" style="font-size:12px">Pick what you trade below so others know your specialty.</span>';
+ $('#prBio').textContent=PR.bio||'';
+ if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice()};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio}
+ $('#prBioN').textContent=$('#prBioIn').value.length+' / 280';
+ $('#prAssets').innerHTML=PRA.map(t=>`<button type="button" class="${PRD.assets.includes(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
+ $('#prStyles').innerHTML=PRS.map(t=>`<button type="button" class="${PRD.styles.includes(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
+ renderProfList()}
+function renderProfList(){$$('#prTab button').forEach(b=>b.classList.toggle('on',b.dataset.l===PRT));
+ const L=PRT==='following'?PR.following:PRT==='followers'?PR.followers:Object.keys(PRBIO).filter(u=>!PR.following.includes(u));
+ const extra=PRT==='followers'?'<p class="m" style="font-size:12px;margin:8px 2px 0">and 117 more</p>':'';
+ $('#prList').innerHTML=(L.length?L.map(u=>{const f=PR.following.includes(u);return`<div class="pu"><span class="av" style="background:${avc(u)}">${esc(u.slice(0,2).toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(u)}</b><small>${esc(PRBIO[u]||'Trader')}</small></div><button class="btn ${f?'':'pri'}" type="button" data-f="${u}">${f?'Following':'Follow'}</button></div>`}).join(''):'<p class="m">No one here yet.</p>')+extra}
+$('#prTab').onclick=e=>{const b=e.target.closest('button');if(b){PRT=b.dataset.l;renderProfList()}};
+$$('.pstats button').forEach(b=>b.onclick=()=>{PRT=b.dataset.l;renderProfList()});
+$('#prList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const u=b.dataset.f,i=PR.following.indexOf(u);if(i>=0){PR.following.splice(i,1);toast(`Unfollowed <b>${esc(u)}</b>.`)}else{PR.following.push(u);toast(`Following <b>${esc(u)}</b>.`)}saveProf();renderProf()};
+$('#prAssets').onclick=$('#prStyles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=e.currentTarget.id==='prAssets'?'assets':'styles',t=b.dataset.t,L=PRD[k],i=L.indexOf(t);i>=0?L.splice(i,1):L.push(t);b.classList.toggle('on',i<0);$('#prSaved').textContent='Unsaved changes'};
+$('#prBioIn').oninput=()=>{$('#prBioN').textContent=$('#prBioIn').value.length+' / 280';$('#prSaved').textContent='Unsaved changes'};
+$('#prNameIn').oninput=$('#prHandleIn').oninput=()=>{$('#prSaved').textContent='Unsaved changes'};
+$('#prSave').onclick=()=>{PR.name=$('#prNameIn').value.trim();PR.bio=$('#prBioIn').value.trim();PR.assets=PRD.assets.slice();PR.styles=PRD.styles.slice();const hd=$('#prHandleIn').value.trim().replace(/\s+/g,'_').replace(/[^\w]/g,'');P.handle=hd||'you';saveP();saveProf();PRD=null;renderProf();$('#prSaved').textContent='Saved';toast('Profile saved.')};
+$('#prPic').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Pick an image file.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=160;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);PR.pic=c.toDataURL('image/jpeg',.85);saveProf();renderProf();toast('Photo updated.')};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+$('#prPicRm').onclick=()=>{PR.pic='';saveProf();renderProf()};
 $('#sWlReset').onclick=()=>{P.wl=DEFWL.slice();saveP();buildWl();toast('Watchlist reset.')};
 $('#sReset').onclick=()=>{$('#sResetY').hidden=false};
 $('#sResetY').onclick=()=>{try{['prefs','alerts','feed'].forEach(k=>localStorage.removeItem('base_'+k))}catch(e){}location.hash='#workstation';location.reload()};
