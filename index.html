@@ -223,6 +223,22 @@ td{padding:6px 8px;border-bottom:1px solid var(--ln);white-space:nowrap}
 td.n,th.n{text-align:right}
 tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
+.calt td{padding-top:9px;padding-bottom:9px;vertical-align:middle}.calt tbody tr{cursor:pointer}.calt tbody tr:hover td{background:var(--p2)}
+.calt tr.cday td{background:var(--p2);color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;cursor:default}
+.calt tr.cnext td{background:rgba(76,141,255,.08)}.calt tr.cnext td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
+.calt tr.cdone td{color:var(--mut)}.calt .cur{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px}
+.ib{display:inline-flex;gap:2px;vertical-align:middle}.ib i{width:5px;height:12px;border-radius:1px;background:var(--p3)}.ib.H i{background:var(--dn)}.ib.M i:nth-child(-n+2){background:#f08a4b}.ib.L i:first-child{background:var(--wa)}
+.cdp{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--p3);color:var(--ink);margin-left:6px}.cnext .cdp{background:var(--ac);color:#fff;font-weight:600}
+.calt .act b{font-size:14px}.calt .det{background:none;border:1px solid var(--ln2);border-radius:50%;width:22px;height:22px;color:var(--mut);cursor:pointer;font:600 12px/1 inherit;padding:0}.calt tr:hover .det{color:var(--ink);border-color:var(--ac)}
+#evm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#evm[hidden]{display:none}
+.evbox{width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.evh{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--ln)}.evh h2{margin:0;font-size:19px;color:var(--ink)}
+.evb{padding:14px 18px 18px;display:grid;gap:14px;align-content:start}.evb h3{margin:0 0 5px;font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}.evb p{margin:0;line-height:1.55;color:var(--ink)}
+.evnums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.evnums div{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}.evnums b{display:block;font-size:20px;color:var(--ink)}.evnums span{font-size:12px;color:var(--mut)}
+.evgb{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}.evgb>div{border-radius:8px;padding:10px 12px;border:1px solid var(--ln)}.evgb .g{background:rgba(31,199,126,.08);border-color:rgba(31,199,126,.35)}.evgb .evbad{background:rgba(240,70,90,.08);border-color:rgba(240,70,90,.35)}
+.evfx{width:100%;border-collapse:collapse;font-size:13px}.evfx td{padding:6px 8px;border-bottom:1px solid var(--ln)}.evfx td:first-child{color:var(--mut);width:90px}
+.evmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}.evmeta div span{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){.evgb,.evnums,.evmeta{grid-template-columns:1fr}}
 .mac{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 .gauge{display:flex;flex-direction:column;align-items:center}
 .cr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
@@ -387,7 +403,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  </div>
  <div class="grid mac">
   <div class="grid">
-   <div class="pn"><div class="ph">Economic calendar<span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table><thead><tr><th>Time</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">High-impact events (red) can move every market in seconds. Pros often flatten positions a minute before them.</div></div>
+   <div class="pn"><div class="ph">Economic calendar<span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
    <div class="pn"><div class="ph">AI macro read</div><div class="pb" id="macRead" style="line-height:1.55"></div></div>
    <div class="pn"><div class="ph">Earnings coming up</div><div class="pb" style="padding:0"><table><tbody id="earnBody"></tbody></table></div></div>
   </div>
@@ -397,6 +413,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  </div>
 </section>
 <div id="hm" hidden><div class="hmbox"><div class="hmh"><b style="font-size:16px;color:var(--ink)">S&amp;P 500 heatmap</b><span class="m" style="font-size:12px">Size = market cap · Color = % change today</span><span class="sp" style="flex:1"></span><span class="hmleg" id="hmLeg"></span><button class="btn" type="button" id="hmClose" title="Close (Esc)">✕ Close</button></div><div id="hmMap"></div></div><div id="hmTip" hidden></div></div>
+<div id="evm" hidden><div class="evbox" id="evBox"></div></div>
 <!-- CRYPTO -->
 <section class="page" id="pg-crypto">
  <h1>Crypto desk <small>derivatives, positioning and flows</small></h1>
@@ -1072,10 +1089,46 @@ $('#hmMap').onmouseleave=()=>{$('#hmTip').hidden=true};
 $('#hmMap').onclick=e=>{const d=e.target.closest('.hmt');if(d&&A[d.dataset.t]&&A[d.dataset.t].c==='stk'){hmClose();select(d.dataset.t,'#workstation')}};
 function fearGreed(){const es=A.ES,K=es.K,mo=(es.last/K[Math.max(0,K.length-60)].c-1)*100;return Math.round(clamp(50-(A.VIX.last-15)*3.2+mo*40+INT.add/60,2,98))}
 $('#macTiles').onclick=e=>{const t=e.target.closest('[data-s]');if(t)select(t.dataset.s,'#workstation')};
-function renderCal(){const now=Date.now(),nx=CAL.find(e=>e.act==null);
- $('#calBody').innerHTML=CAL.map(e=>{const c=e.imp==='H'?C.dn:e.imp==='M'?'#f08a4b':C.wa,done=e.act!=null,f=v=>v==null?'':v+e.u;const cmp=done&&e.f!=null&&e.act!=='done'?(e.act>e.f?'u':e.act<e.f?'d':''):'';
-  return`<tr style="${done?'opacity:.7':''}"><td>${hm(e.at)}${!done?` <span class="m">in ${fmtCd(e.at-now)}</span>`:''}</td><td><span class="imp" style="background:${c}"></span>${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'}</td><td>${esc(e.name)}</td><td class="n ${cmp}"><b>${done?(e.act==='done'?'Spoke':f(e.act)):''}</b></td><td class="n">${f(e.f)}</td><td class="n m">${f(e.prev)}</td></tr>`}).join('');
- $('#nextEv').textContent=nx?`Next: ${nx.name} in ${fmtCd(nx.at-now)}`:''}
+const EVI={
+'Initial jobless claims':{w:'How many people filed for unemployment benefits for the first time last week.',why:'It is the most up-to-date read on the job market. A rising trend can be an early warning of layoffs and a slowing economy.',g:'Fewer claims than expected: the job market is holding up. That supports the dollar and yields.',b:'More claims than expected: layoffs may be picking up. That raises the odds of Fed rate cuts.',fx:['Mixed. Strong jobs help earnings, but can delay rate cuts','Stronger','Higher','Lower','Lower'],fq:'Weekly, Thursday 8:30 AM ET',src:'US Department of Labor',typ:'NQ ±0.3% · 10Y ±4bp'},
+'ISM services PMI':{w:'A survey of purchasing managers at service companies. Above 50 means services are growing, below 50 means they are shrinking.',why:'Services are about 70% of the US economy, so this is one of the best early reads on overall growth.',g:'Higher than expected: the economy is stronger than thought.',b:'Lower than expected, especially under 50: growth is slowing. Recession worries rise.',fx:['Up if growth worries ease','Stronger','Higher','Lower','Mixed'],fq:'Monthly, 3rd business day, 10:00 AM ET',src:'Institute for Supply Management',typ:'ES ±0.4% · DXY ±0.2%'},
+'Crude inventories (EIA)':{w:'The weekly change in US crude oil barrels held in storage.',why:'It shows the balance between oil supply and demand, and it moves oil prices and energy stocks.',g:'A bigger draw (lower number) than expected: demand is strong, so oil rises.',b:'A surprise build (higher number): supply is piling up, so oil falls.',fx:['Energy stocks follow oil','Small effect','Small effect','Small effect','None'],fq:'Weekly, Wednesday 10:30 AM ET',src:'US Energy Information Administration',typ:'CL ±1.5%'},
+'Fed governor speaks':{w:'A scheduled speech or interview by a Federal Reserve official.',why:'Traders listen for hints about where interest rates are going next. One sentence can reprice rate-cut odds.',g:'Hawkish tone (rates stay high): good for the dollar and yields.',b:'Dovish tone (open to cuts): weaker dollar, and usually good for stocks, gold and crypto.',fx:['Dovish is bullish, hawkish is bearish','Hawkish is stronger','Hawkish is higher','Dovish is higher','Dovish is higher'],fq:'Several times a month',src:'Federal Reserve',typ:'Depends on the speaker'},
+'10-year note auction':{w:'The average yield the US Treasury paid to sell new 10-year bonds.',why:'It shows how much demand there is for US debt. Weak demand pushes yields up across the whole curve.',g:'A lower yield than expected: strong demand for Treasuries.',b:'A higher yield than expected (a "tail"): weak demand, so yields jump.',fx:['A weak auction weighs on tech','A weak auction is stronger','A weak auction is higher','A weak auction is lower','A weak auction is lower'],fq:'Monthly',src:'US Treasury',typ:'10Y ±3bp'},
+'Consumer sentiment':{w:'A University of Michigan survey of how confident households feel about money and the economy.',why:'Confident consumers spend more, and spending drives most of the economy. It also includes inflation expectations.',g:'Higher than expected: consumers are upbeat and spending should hold up.',b:'Lower than expected: households are worried and may cut back.',fx:['Up','Slightly stronger','Slightly higher','Slightly lower','Small effect'],fq:'Twice a month, Friday 10:00 AM ET',src:'University of Michigan',typ:'ES ±0.2%'},
+'CPI m/m':{w:'The monthly change in the prices consumers pay for goods and services. It is the main inflation number.',why:'Inflation decides what the Fed does with rates. This is often the biggest market mover of the month.',g:'Lower than expected (cooler inflation): rate cuts get closer, which is usually bullish for stocks and crypto.',b:'Higher than expected (hot inflation): rates stay high for longer. Yields and the dollar jump, and stocks often drop.',fx:['Hot is bearish','Hot is stronger','Hot is higher','Hot is lower','Hot is lower'],fq:'Monthly, about the 10th–15th, 8:30 AM ET',src:'Bureau of Labor Statistics',typ:'NQ ±1.2% · 10Y ±10bp · BTC ±2%'},
+'Retail sales m/m':{w:'The monthly change in total sales at US stores and online retailers.',why:'Consumer spending is about two-thirds of the economy. This shows if shoppers are still spending.',g:'Higher than expected: strong spending and a healthy economy.',b:'Lower than expected: consumers are pulling back, so slowdown fears rise.',fx:['Usually up, unless it delays rate cuts','Stronger','Higher','Lower','Mixed'],fq:'Monthly, about the 15th, 8:30 AM ET',src:'US Census Bureau',typ:'ES ±0.5% · DXY ±0.3%'},
+'New home sales':{w:'The number of newly built single-family homes sold last month, at an annual rate.',why:'Housing is very sensitive to interest rates. It is a read on how mortgage rates are hitting buyers.',g:'Higher than expected: housing demand is holding up despite rates.',b:'Lower than expected: high rates are hurting housing.',fx:['Homebuilders move most','Small effect','Small effect','Small effect','None'],fq:'Monthly, 10:00 AM ET',src:'US Census Bureau',typ:'XHB ±1%'},
+'Natural gas storage':{w:'The weekly change in natural gas held in US underground storage, in billions of cubic feet.',why:'It moves natural gas prices, especially in winter when heating demand is high.',g:'A bigger withdrawal than expected: demand is strong, so gas prices rise.',b:'A smaller withdrawal or an injection: supply is ample, so gas prices fall.',fx:['Gas producers move','None','None','None','None'],fq:'Weekly, Thursday 10:30 AM ET',src:'US Energy Information Administration',typ:'NG ±2%'}};
+const EVH={};
+function evHist(e){if(EVH[e.name])return EVH[e.name];const d=EVN.find(x=>x[0]===e.name),L=[];if(d&&d[5]){const[lo,hi]=d[5],dg=e.u==='%'?1:e.u==='K'?0:1;for(let i=6;i>=1;i--){const f=+(lo+rn()*(hi-lo)).toFixed(dg),a=+(f+(rn()-.5)*(hi-lo)*.5).toFixed(dg);L.push({lab:e.name.includes('claims')||e.name.includes('inventor')||e.name.includes('storage')?i+'w ago':new Date(Date.now()-i*30*864e5).toLocaleDateString('en-US',{month:'short',year:'2-digit'}),a,f})}}return EVH[e.name]=L}
+const evCmp=e=>e.act==null||e.act==='done'||e.f==null?'':((e.act-e.f)*(e.dir||1)>0?'u':e.act===e.f?'':'d');
+function renderCal(){const now=Date.now(),nx=CAL.find(e=>e.act==null);let h='',lastD='';
+ CAL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
+  const done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),nxt=e===nx;
+  h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${hm(e.at)}</b>${!done?`<span class="cdp">${nxt?'next · ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):''}</b></td><td class="n">${e.f==null?'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
+ $('#calBody').innerHTML=h;$('#nextEv').textContent=nx?`Next: ${nx.name} in ${fmtCd(nx.at-now)}`:'';
+ if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
+let EVO=null;
+function evOpen(i,upd){const e=CAL[i];if(!e)return;EVO=i;const I=EVI[e.name]||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),H=evHist(e);
+ const imp=e.imp==='H'?'High':e.imp==='M'?'Medium':'Low',ic=e.imp==='H'?'var(--dn)':e.imp==='M'?'#f08a4b':'var(--wa)';
+ $('#evBox').innerHTML=`<div class="evh"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="cur" style="font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px">USD</span><span class="ib ${e.imp}"><i></i><i></i><i></i></span><span style="color:${ic};font-size:12px;font-weight:600">${imp} impact</span></div><h2>${esc(e.name)}</h2><div class="m" style="margin-top:3px">${hm(e.at)} · ${done?'Released':'In '+fmtCd(e.at-now)}</div></div><button class="btn" type="button" id="evX">✕ Close</button></div>
+ <div class="evb">
+  ${e.f!=null?`<div class="evnums"><div><span>Actual</span><b class="${cm}">${done?f(e.act):'–'}</b></div><div><span>Forecast</span><b>${f(e.f)}</b></div><div><span>Previous</span><b>${f(e.prev)}</b></div></div>`:''}
+  ${done&&cm?`<p class="${cm}" style="font-weight:600">${cm==='u'?'Better than expected for the dollar.':'Worse than expected for the dollar.'}</p>`:''}
+  <div><h3>What it measures</h3><p>${I.w}</p></div>
+  <div><h3>Why traders care</h3><p>${I.why}</p></div>
+  <div class="evgb"><div class="g"><h3 style="color:var(--up)">Better than expected</h3><p>${I.g}</p></div><div class="evbad"><h3 style="color:var(--dn)">Worse than expected</h3><p>${I.b}</p></div></div>
+  <div><h3>How markets usually react to a ${e.name.includes('Fed')?'hawkish':'higher'} reading</h3><table class="evfx">${['Stocks','US dollar','Yields','Gold','Crypto'].map((k,j)=>`<tr><td>${k}</td><td>${I.fx[j]}</td></tr>`).join('')}</table></div>
+  ${H.length?`<div><h3>Recent history</h3><table class="evfx"><tr><td></td><td class="m">Actual</td><td class="m">Forecast</td><td class="m"></td></tr>${H.map(x=>{const c=(x.a-x.f)*(e.dir||1)>0?'u':x.a===x.f?'m':'d';return`<tr><td>${x.lab}</td><td class="${c}"><b>${x.a}${e.u}</b></td><td>${x.f}${e.u}</td><td class="${c}" style="font-size:12px">${c==='u'?'Beat':c==='d'?'Miss':'In line'}</td></tr>`}).join('')}</table></div>`:''}
+  <div class="evmeta"><div><span>Frequency</span>${I.fq}</div><div><span>Source</span>${I.src}</div><div><span>Typical move</span>${I.typ}</div></div>
+  <p class="m" style="font-size:12px">Sample data for the prototype. Not financial advice.</p>
+ </div>`;
+ $('#evX').onclick=evClose;if(!upd)$('#evm').hidden=false}
+const evClose=()=>{$('#evm').hidden=true;EVO=null};
+$('#calBody').onclick=e=>{const t=e.target.closest('tr[data-i]');if(t)evOpen(+t.dataset.i)};
+$('#evm').onclick=e=>{if(e.target.id==='evm')evClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#evm').hidden)evClose()});
 const fmtCd=ms=>{const s=Math.max(0,ms/1000|0);return s>=3600?(s/3600|0)+'h '+((s%3600)/60|0)+'m':(s/60|0)+'m '+String(s%60).padStart(2,'0')+'s'};
 const EARN=[['TSLA','Jan 27'],['MSFT','Jan 28'],['META','Jan 28'],['AAPL','Jan 29'],['GOOGL','Feb 3'],['AMZN','Feb 5'],['NVDA','Feb 24']];
 $('#earnBody').innerHTML=EARN.map(([s,d])=>`<tr class="click" data-s="${s}"><td><b>${s}</b></td><td class="m">${esc(A[s].n)}</td><td class="n">${d}</td><td class="m">after close</td></tr>`).join('')+'<tr><td colspan="4" class="m" style="white-space:normal">Sample dates for the prototype.</td></tr>';
