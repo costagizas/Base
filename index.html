@@ -169,8 +169,14 @@ details.full summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:12
 .pill{padding:1px 6px;border-radius:4px;font-size:12px;white-space:nowrap}
 .pill.u{background:var(--upbg)}.pill.d{background:var(--dnbg)}.pill.m{background:var(--p3)}
 .ind .bx{color:var(--mut);font-size:12px;margin-top:2px}
-.ts{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:6px;padding:1px 4px;border-radius:3px}
-.ts.big{font-weight:700;background:rgba(76,141,255,.12)}
+.ts{display:grid;grid-template-columns:62px minmax(0,1fr) auto 30px;gap:6px;padding:1px 5px;border-radius:3px;margin-bottom:1px}
+.ts .sd{font-size:10px;text-align:right;opacity:.8;align-self:center}
+.ts.b{background:rgba(31,199,126,.09);color:var(--up)}.ts.s{background:rgba(240,70,90,.09);color:var(--dn)}
+.ts.big{font-weight:700;font-size:14px;padding:3px 5px}.ts.b.big{background:rgba(31,199,126,.26)}.ts.s.big{background:rgba(240,70,90,.26)}
+.tsh{display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;padding:5px 8px;border-bottom:1px solid var(--ln);flex:none;font-size:12px}
+.tsh .seg button{min-height:22px;padding:2px 8px;font-size:12px}.tsh select{font-size:12px;padding:2px 4px;background:var(--p2);color:var(--ink);border:1px solid var(--ln2);border-radius:5px}
+.tsbar{padding:5px 8px 6px;border-bottom:1px solid var(--ln);flex:none;font-size:12px}.tsbar .bb{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:4px;background:var(--p3)}.tsbar .bb i{display:block;height:100%}
+#tsCv{flex:1;min-height:0;position:relative}#tsCv canvas{position:absolute;inset:0;width:100%;height:100%}
 .dom{display:grid;grid-template-columns:1fr 80px 1fr;gap:4px;align-items:center;padding:1px 0}
 .dom .b,.dom .a{position:relative;height:17px;text-align:right;padding:0 4px;font-size:12px;line-height:17px}
 .dom .a{text-align:left}.dom .b i,.dom .a i{position:absolute;top:0;bottom:0;opacity:.28;border-radius:2px}
@@ -327,7 +333,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
  <div class="strip">
   <div class="pn"><div class="ph">Indicators<span class="sp"></span><button class="btn" id="indEditBtn" type="button" style="min-height:24px;padding:2px 9px;font-size:12px">Edit</button></div><div class="pb" id="indBody"></div></div>
   <div class="pn"><div class="ph" id="intTitle">Market internals</div><div class="pb" id="intBody"></div></div>
-  <div class="pn"><div class="ph">Time and sales<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">big prints highlighted</span></div><div class="pb" id="tsBody" style="padding:4px 6px"></div></div>
+  <div class="pn"><div class="ph">Time and sales<span class="sp"></span><div class="seg" id="tsView"><button data-v="list">List</button><button data-v="bub">Bubbles</button></div></div>
+  <div class="tsbar" id="tsBar"></div>
+  <div class="tsh"><select id="tsMin" title="Minimum trade size"><option value="0">All sizes</option><option value="1.5">Above average</option><option value="3.2">Big prints only</option></select><span class="sp" style="flex:1"></span><span class="m" title="Green: buyer hit the ask. Red: seller hit the bid."><span class="u">■</span> Ask buy <span class="d">■</span> Bid sell</span></div>
+  <div class="pb" id="tsBody" style="padding:4px 6px"></div><div id="tsCv" hidden><canvas id="cTs"></canvas></div></div>
   <div class="pn pro"><div class="ph">Order book</div><div class="tb obtf" id="obTf"></div><div class="pb" id="domBody" style="padding:4px 6px"></div></div>
  </div>
  <div class="pn nwp"><div class="ph">News<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">live · click to open</span></div><div class="pb" id="newsBody"></div></div>
@@ -529,7 +538,7 @@ function stepAll(ts,dt,vm,live){
    if(a.b){sz=a.b*n*(.4+(-Math.log(rn())))*(1+z*.5);if(rn()<.03*n)sz*=3+rn()*4;sz=a.c==='cr'?+sz.toFixed(a.s==='BTC'?3:2):Math.max(1,Math.round(sz))}}
   addTick(a,ts,sz,side,vm);
   if(live&&n){
-   if(sz){a.prints.push({ts,p:a.last,sz,side,big:sz>a.b*3.2});if(a.prints.length>60)a.prints.shift()}
+   if(sz){a.prints.push({ts,p:a.last,sz,side,big:sz>a.b*3.2});if(a.prints.length>400)a.prints.shift()}
    if(a.c==='cr')crStep(a,r,sig*sq,ts);
   }
  }
@@ -913,9 +922,25 @@ function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;cons
  ${tile('Tech vs S&P','NQ '+pct(nq),cls(nq),nq>es?'Tech leading':'Tech lagging',nq>es?'u':'d','<div class="l" style="margin-top:auto"><span>S&P (ES) '+pct(es)+'</span></div>','Nasdaq (tech) vs S&P 500 today. Tech leading is usually a healthy sign for the rally.')}
  </div>`}
 let TSlast=0;
-function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';return}
+function tsUI(){const v=P.tsv||'list';$$('#tsView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#tsBody').hidden=v!=='list';$('#tsCv').hidden=v==='list';$('#tsMin').value=String(P.tsm||0)}
+let TSbar=0;
+function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';$('#tsBar').innerHTML='';return}
+ const tn=Date.now(),mn=(P.tsm||0)*a.b,fz=v=>a.c==='cr'?(+v).toFixed(a.s==='BTC'?3:2):fN(v,0);
+ if(tn-TSbar>500){TSbar=tn;let bu=0,se=0;for(const p of a.prints)if(p.ts>tn-60000){if(p.side)bu+=p.sz;else se+=p.sz}const t=bu+se||1,bp=Math.round(bu/t*100);
+  $('#tsBar').innerHTML=`<div style="display:flex;gap:10px"><span class="m">Last 60s</span><span class="u">Buy ${fz(bu)} · ${bp}%</span><span class="sp" style="flex:1"></span><span class="d">Sell ${fz(se)} · ${100-bp}%</span></div><div class="bb"><i style="width:${bp}%;background:var(--up)"></i><i style="width:${100-bp}%;background:var(--dn)"></i></div>`}
+ if((P.tsv||'list')==='bub'){drawTsB(a,mn);return}
  const nw=a.prints.filter(p=>p.ts>TSlast);if(!nw.length)return;TSlast=a.prints[a.prints.length-1].ts;
- const fr=document.createDocumentFragment();nw.forEach(p=>{const d=document.createElement('div');d.className='ts'+(p.big?' big':'');d.innerHTML=`<span class="m">${hms(p.ts)}</span><span class="${p.side?'u':'d'}">${fN(p.p,a.d)}</span><span>${a.c==='cr'?p.sz:fN(p.sz,0)}</span>`;fr.prepend(d)});b.prepend(fr);while(b.children.length>70)b.lastChild.remove()}
+ const fr=document.createDocumentFragment();nw.forEach(p=>{if(p.sz<mn)return;const d=document.createElement('div');d.className='ts '+(p.side?'b':'s')+(p.big?' big':'');d.innerHTML=`<span class="m">${hms(p.ts)}</span><span>${fN(p.p,a.d)}</span><span>${fz(p.sz)}</span><span class="sd">${p.side?'ASK':'BID'}</span>`;fr.prepend(d)});b.prepend(fr);while(b.children.length>70)b.lastChild.remove()}
+function drawTsB(a,mn){const c=prep($('#cTs'));if(!c)return;const{x,W,H}=c,tn=Date.now(),span=120000,L=a.prints.filter(p=>p.ts>tn-span&&p.sz>=mn);x.clearRect(0,0,W,H);
+ const pr=a.prints.filter(p=>p.ts>tn-span).map(p=>p.p);if(!pr.length){x.fillStyle='#5d6b7c';x.font='12px system-ui';x.fillText('Waiting for trades…',10,20);return}
+ let lo=Math.min(...pr),hi=Math.max(...pr);const pad=Math.max(a.t*2,(hi-lo)*.15);lo-=pad;hi+=pad;const R=46,X=t=>4+(t-(tn-span))/span*(W-R-10),Y=p=>8+(hi-p)/(hi-lo)*(H-24);
+ x.strokeStyle='#1f2935';x.fillStyle='#5d6b7c';x.font='10px system-ui';x.lineWidth=1;for(let i=0;i<=3;i++){const p=lo+(hi-lo)*i/3,y=Y(p);x.beginPath();x.moveTo(0,y);x.lineTo(W-R,y);x.stroke();x.fillText(fN(p,a.d),W-R+3,y+3)}
+ for(let s=0;s<=2;s++){const t=tn-span+s*60000;x.fillText(s===2?'now':(s===0?'-2m':'-1m'),Math.min(X(t),W-R-24),H-3)}
+ const ml=Math.max(...L.map(p=>p.sz),a.b);L.forEach(p=>{const rr=Math.max(2,Math.sqrt(p.sz/ml)*16);x.beginPath();x.arc(X(p.ts),Y(p.p),rr,0,7);x.fillStyle=p.side?'rgba(31,199,126,.35)':'rgba(240,70,90,.35)';x.fill();x.strokeStyle=p.side?'#1fc77e':'#f0465a';x.lineWidth=p.big?1.6:.8;x.stroke()});
+ x.setLineDash([3,3]);x.strokeStyle='#8796a8';const y=Y(a.last);x.beginPath();x.moveTo(0,y);x.lineTo(W-R,y);x.stroke();x.setLineDash([])}
+$('#tsView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.tsv=b.dataset.v;saveP();tsUI();$('#tsBody').innerHTML='';TSlast=0};
+$('#tsMin').onchange=e=>{P.tsm=+e.target.value;saveP();$('#tsBody').innerHTML='';TSlast=0};
+tsUI();
 function renderDOM(){const a=A[P.sel];if(!a.b){$('#domBody').innerHTML='<p class="m">No order book for this instrument.</p>';return}const p=a.last,t=a.t*(a.c==='stk'?1:a.c==='cr'?Math.max(1,Math.round(a.last*.00005/a.t)):1),now=Date.now()/900;
  const sz=(px,side)=>{const h=Math.abs(Math.sin(px*12.9898/a.t)*43758.5453)%1,rnd=Math.abs(px/(t*20)-Math.round(px/(t*20)))<.01?3.5:1;return a.b*(1.5+h*5)*rnd*(1+.35*Math.sin(now+h*9+(side?1:2)))};
  const N=14,asks=[],bids=[];for(let i=1;i<=N;i++)asks.push([p+i*t,sz(p+i*t,0)]);for(let i=0;i<N;i++)bids.push([p-i*t,sz(p-i*t,1)]);
