@@ -52,9 +52,9 @@ body.notape #tape{display:none}
 #side a.on{background:var(--p3);color:var(--ink);box-shadow:inset 2px 0 0 var(--ac)}
 #side svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
 #side .foot{margin-top:auto;color:var(--dim);font-size:12px;padding:10px;line-height:1.5}
-#app.nb{grid-template-columns:minmax(0,1fr)}#app.nb .ws{grid-template-rows:270px minmax(400px,calc(100vh - 560px)) 330px}
+#app.nf{grid-template-columns:300px minmax(0,1fr)}#app.nf .ws{grid-template-columns:248px minmax(0,1fr) 300px;grid-template-areas:"wl ix rc" "wl nw rc" "st st st"}#app.nf .ws.bigc{grid-template-areas:"wl ch rc" "wl ch rc" "nw st st"}#side .mf{flex:1 1 0;min-height:420px;margin-top:8px}#app.nf #side .foot{display:none}
+@media(max-width:1500px){#app.nf{grid-template-columns:285px minmax(0,1fr)}#app.nf .ws{grid-template-columns:233px minmax(0,1fr) 290px}}
 .lcol{grid-area:wl;display:flex;flex-direction:column;gap:1px;background:var(--ln);min-height:0}.lcol>.wl{flex:1;min-height:0}
-.lcol #side{border:0;padding:6px;gap:1px;flex:none}.lcol #side a{padding:6px 10px}.lcol #side .foot{display:none}
 main{padding:8px;min-width:0}
 .page{display:none}.page.on{display:block}
 .pn{background:var(--p1);border:1px solid var(--ln);border-radius:7px;display:flex;flex-direction:column;overflow:hidden;min-height:0}
@@ -743,7 +743,7 @@ const PAGES=['workstation','macro','crypto','research','buddy','feed','prefs'];l
 function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));placeNav();
  if(PG==='feed')renderFeed();if(PG==='buddy'){renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
-function placeNav(){const s=$('#side'),L=$('#lcol'),ap=$('#app'),w=PG==='workstation'&&innerWidth>1150;if(w){if(s.parentNode!==L)L.prepend(s)}else if(s.parentNode!==ap)ap.prepend(s);ap.classList.toggle('nb',w)}
+function placeNav(){const s=$('#side'),f=$('.mf'),ws=$('.ws'),ap=$('#app'),w=PG==='workstation'&&innerWidth>1150;if(w){if(f.parentNode!==s)s.insertBefore(f,$('#sideFoot'))}else if(f.parentNode!==ws)ws.appendChild(f);ap.classList.toggle('nf',w)}
 addEventListener('resize',placeNav);
 function applyP(){document.body.classList.toggle('beg',P.mode==='beg');document.body.classList.toggle('cb',!!P.cb);document.body.classList.toggle('roomy',!!P.roomy);document.body.classList.toggle('notape',!P.tape);document.body.classList.toggle('noflash',!P.flash);
  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===P.mode));readC();dirty=1}
