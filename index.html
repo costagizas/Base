@@ -127,6 +127,13 @@ main{padding:8px;min-width:0}
 .erw2 .emp{color:var(--dim);font-size:12px;margin:auto}
 #erTip{position:fixed;z-index:61;background:var(--p3);border:1px solid var(--ln2);border-radius:8px;padding:9px 12px;font-size:12px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:190px}#erTip[hidden]{display:none}
 @media(max-width:1000px){.erw2{grid-template-columns:70px repeat(5,minmax(0,1fr))}.ert2.xl{width:62px}.ert2.xl .lg{width:52px;height:52px}}
+.errc{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;padding:10px!important}
+.erk2{background:var(--p2);border:1px solid var(--ln);border-radius:10px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:9px;transition:border-color .12s}.erk2:hover{border-color:var(--ac)}
+.erk2 .top{display:flex;align-items:center;gap:10px}.erk2 .top .lg{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:11px;flex:none}.erk2 .top b{color:var(--ink);font-size:15px}.erk2 .top small{display:block;color:var(--mut);font-size:12px}
+.erbadge{margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:6px}.erbadge.beat{background:var(--up);color:#04170e}.erbadge.miss{background:var(--dn);color:#fff}
+.ermet{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12px}.ermet .k{color:var(--mut)}.ermet .bars{display:flex;align-items:center;gap:8px;height:auto}.smt{position:relative;flex:1;height:8px;border-radius:4px;background:var(--p3)}.smt .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mut)}.smt .f{position:absolute;top:0;bottom:0;border-radius:4px}.spc{font-size:12px;font-weight:700;width:46px;text-align:right}.ermet .v{text-align:right;white-space:nowrap}.ermet .v b{font-size:13px}
+.erre{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--ln);padding-top:8px}.erre b{font-size:24px}.erre span{font-size:12px;color:var(--mut)}
+.ertk{font-size:13px;color:var(--ink);line-height:1.4}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
@@ -469,7 +476,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="erbar"><div class="seg" id="erWk"><button data-w="-1">‹ Last week</button><button data-w="0">This week</button><button data-w="1">Next week</button><button data-w="2">In 2 weeks ›</button></div><div class="erwh" id="erWh"></div><span class="sp" style="flex:1"></span><div class="seg" id="erF"><button data-f="all">All</button><button data-f="wl">My watchlist</button><button data-f="big">Mega caps</button></div></div>
  <div class="erweek" id="erWeek"></div>
  <div class="ergrid">
-  <div class="pn"><div class="ph">Recently reported<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">click a row for details</span></div><div class="pb" style="padding:0"><table class="ert"><thead><tr><th>Company</th><th>Reported</th><th class="n">EPS est.</th><th class="n">EPS actual</th><th class="n">Revenue est.</th><th class="n">Revenue actual</th><th class="n">Expected move</th><th class="n">Reaction</th></tr></thead><tbody id="erRec"></tbody></table></div></div>
+  <div class="pn"><div class="ph">Recently reported<span class="sp" style="flex:1"></span><div class="seg" id="erRF"><button data-r="all">All</button><button data-r="beat">Beats</button><button data-r="miss">Misses</button><button data-r="move">Biggest movers</button></div></div><div class="pb errc" id="erRec"></div></div>
   <div class="pn"><div class="ph">Biggest expected moves, next 2 weeks</div><div class="pb" id="erBig" style="padding:0"></div></div>
  </div>
 </section>
@@ -1135,7 +1142,7 @@ function macReadGen(fg,y,yc,dx,vx){MRT=Date.now();const cl=dayStats(A.CL).ch,gc=
 let SECN=new Array(14).fill(0);
 /* ---------- earnings ---------- */
 const mb32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-let ERW=0,ERF='all',ERL=null,ERO=null;
+let ERR='all',ERW=0,ERF='all',ERL=null,ERO=null;
 const erMon=o=>{const d=new Date();d.setHours(0,0,0,0);const wd=(d.getDay()+6)%7;d.setDate(d.getDate()-wd+o*7);return d};
 function erBuild(){if(ERL)return ERL;ERL=[];const all=[];HMS.forEach(([sec,,L])=>L.forEach(([t,n,c])=>all.push({t,n,c,sec})));
  all.forEach(o=>{const R=mb32(hsh(o.t)*7+3),w=Math.floor(R()*4)-1,day=Math.floor(R()*5),amc=R()<.62,d=erMon(w);d.setDate(d.getDate()+day);d.setHours(amc?16:7,amc?5:30,0,0);
@@ -1163,8 +1170,14 @@ function renderEr(){const L=erFilt(erBuild()),mon=erMon(ERW),td=new Date().toDat
  $('#erWh').innerHTML=`<b>${days[0].toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${days[4].toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b><span>${W.length} reports</span>${(m=>`<span>${m} mega cap${m===1?'':'s'}</span>`)(W.filter(e=>e.c>=900).length)}${rep.length?`<span><span class="u">${bt} beat</span> · <span class="d">${rep.length-bt} missed</span></span>`:''}`;
  $('#erWeek').className='erw2';
  $('#erWeek').innerHTML=h;
- const rec=L.filter(e=>e.act!=null).sort((a,b)=>b.at-a.at).slice(0,14);
- $('#erRec').innerHTML=rec.map(e=>`<tr data-t="${e.t}"><td><b style="color:var(--ink)">${e.t}</b> <span class="m">${esc(e.n)}</span></td><td class="m">${new Date(e.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} ${e.amc?'AMC':'BMO'}</td><td class="n">$${e.est.toFixed(2)}</td><td class="n ${e.act>=e.est?'u':'d'}"><b>$${e.act.toFixed(2)}</b></td><td class="n">${erB(e.rest)}</td><td class="n ${e.ract>=e.rest?'u':'d'}">${erB(e.ract)}</td><td class="n">±${e.em}%</td><td class="n ${cls(e.re)}"><b>${e.re>0?'+':''}${e.re}%</b></td></tr>`).join('')||'<tr><td colspan="8" class="m">Nothing reported yet.</td></tr>';
+ let rec=L.filter(e=>e.act!=null).sort((a,b)=>b.at-a.at);if(ERR==='beat')rec=rec.filter(e=>e.act>=e.est);if(ERR==='miss')rec=rec.filter(e=>e.act<e.est);if(ERR==='move')rec=rec.slice().sort((a,b)=>Math.abs(b.re)-Math.abs(a.re));rec=rec.slice(0,12);
+ $$('#erRF button').forEach(b=>b.classList.toggle('on',b.dataset.r===ERR));
+ const bar=(a,es,fmt)=>{const ok=a>=es,sp=(a/es-1)*100,w=Math.min(50,Math.abs(sp)*5);return`<span class="bars" title="Surprise ${sp>0?'+':''}${sp.toFixed(1)}%"><span class="smt"><span class="z"></span><span class="f" style="${sp>=0?'left:50%':'right:50%'};width:${w}%;background:${ok?'var(--up)':'var(--dn)'}"></span></span><span class="spc ${ok?'u':'d'}">${sp>0?'+':''}${sp.toFixed(1)}%</span></span><span class="v"><b class="${ok?'u':'d'}">${fmt(a)}</b> <span class="m">vs ${fmt(es)}</span></span>`};
+ const take=e=>{const b=e.act>=e.est,up=e.re>0,big=Math.abs(e.re)>e.em,low=/below/.test(e.gd),hi=/above|Raised/.test(e.gd);
+  return b&&up?`Beat${hi?' and raised the outlook':''}, and the stock rallied${big?', more than expected':''}.`:b&&!up?`Beat, but ${low?'guided lower':'the stock sold off anyway'}${low?', so the stock fell':''}.`:!b&&!up?`Missed, and the stock dropped${big?' more than expected':''}.`:`Missed, but ${hi?'a strong outlook':'buyers'} lifted the stock.`};
+ $('#erRec').innerHTML=rec.map(e=>{const b=e.act>=e.est;return`<div class="erk2" data-t="${e.t}"><div class="top"><span class="lg" style="background:linear-gradient(145deg,${erCol(e.t)},${alpha(erCol(e.t),.55)})">${e.t.slice(0,4)}</span><div style="min-width:0"><b>${e.t}</b> <span class="m" style="font-size:13px">${esc(e.n)}</span><small>${new Date(e.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} · ${e.amc?'After close':'Before open'}</small></div><span class="erbadge ${b?'beat':'miss'}">${b?'BEAT':'MISS'}</span></div>
+  <div class="ermet"><span class="k">EPS</span>${bar(e.act,e.est,v=>'$'+v.toFixed(2))}<span class="k">Revenue</span>${bar(e.ract,e.rest,erB)}</div>
+  <div class="erre"><b class="${cls(e.re)}">${e.re>0?'▲ +':'▼ '}${e.re}%</b><span>stock reaction · expected ±${e.em}%</span></div><div class="ertk">${take(e)}</div></div>`}).join('')||'<p class="m">Nothing here yet.</p>';
  const up=L.filter(e=>e.act==null&&e.at<Date.now()+14*864e5).sort((a,b)=>b.em-a.em).slice(0,10),mx=Math.max(...up.map(e=>e.em),1);
  $('#erBig').innerHTML=up.map(e=>`<div class="erbg" data-t="${e.t}"><b style="width:52px;color:var(--ink)">${e.t}</b><span class="bar"><i style="width:${e.em/mx*100}%"></i></span><b style="width:52px;text-align:right">±${e.em}%</b><span class="m" style="width:96px;font-size:12px">${new Date(e.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})} ${e.amc?'AMC':'BMO'}</span></div>`).join('')||'<p class="m" style="padding:12px">No upcoming reports.</p>'}
 function erDots(e){const Q=e.q,W=760,H=200,pl=44,pr=16,pt=26,pb=44,vals=Q.flatMap(q=>[q.est,q.act]),lo=Math.min(...vals)*.92,hi=Math.max(...vals)*1.06,X=i=>pl+(i+.5)*(W-pl-pr)/Q.length,Y=v=>pt+(hi-v)/(hi-lo)*(H-pt-pb);
@@ -1201,6 +1214,7 @@ const erClose=()=>{$('#erm').hidden=true;ERO=null};
 $('#erm').onclick=e=>{if(e.target.id==='erm')erClose()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#erm').hidden)erClose()});
 $('#erWk').onclick=e=>{const b=e.target.closest('button');if(b){ERW=+b.dataset.w;renderEr()}};
+$('#erRF').onclick=e=>{const b=e.target.closest('button');if(b){ERR=b.dataset.r;renderEr()}};
 $('#erF').onclick=e=>{const b=e.target.closest('button');if(b){ERF=b.dataset.f;renderEr()}};
 $('#erWeek').addEventListener('mousemove',ev=>{const d=ev.target.closest('.ert2'),tp=$('#erTip');if(!d){tp.hidden=true;return}const e=erBuild().find(x=>x.t===d.dataset.t);if(!e)return;
  tp.innerHTML=`<div style="display:flex;justify-content:space-between;gap:10px"><b style="font-size:14px;color:var(--ink)">${e.t}</b>${erRes(e)}</div><div class="m">${esc(e.n)} · ${esc(e.sec)}</div><div style="margin-top:6px;display:grid;grid-template-columns:auto auto;gap:2px 12px"><span class="m">When</span><span>${new Date(e.at).toLocaleDateString('en-US',{weekday:'short'})} ${e.amc?'after close':'before open'}</span><span class="m">EPS ${e.act!=null?'actual':'est.'}</span><span>${e.act!=null?`<b class="${e.act>=e.est?'u':'d'}">$${e.act.toFixed(2)}</b> vs $${e.est.toFixed(2)}`:'$'+e.est.toFixed(2)}</span><span class="m">Expected move</span><span>±${e.em}%</span>${e.re!=null?`<span class="m">Reaction</span><span class="${cls(e.re)}"><b>${e.re>0?'+':''}${e.re}%</b></span>`:''}<span class="m">Market cap</span><span>${erB(e.c)}</span></div><div style="margin-top:6px;color:var(--ac)">Click for full details</div>`;
