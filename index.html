@@ -134,6 +134,16 @@ main{padding:8px;min-width:0}
 .ermet{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 8px;align-items:center;font-size:12px}.ermet .k{color:var(--mut)}.ermet .bars{display:flex;align-items:center;gap:8px;height:auto}.smt{position:relative;flex:1;height:8px;border-radius:4px;background:var(--p3)}.smt .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:var(--mut)}.smt .f{position:absolute;top:0;bottom:0;border-radius:4px}.spc{font-size:12px;font-weight:700;width:46px;text-align:right}.ermet .v{text-align:right;white-space:nowrap}.ermet .v b{font-size:13px}
 .erre{display:flex;align-items:baseline;gap:8px;border-top:1px solid var(--ln);padding-top:8px}.erre b{font-size:24px}.erre span{font-size:12px;color:var(--mut)}
 .ertk{font-size:13px;color:var(--ink);line-height:1.4}
+.lqp .ph{flex-wrap:wrap;gap:6px}.lqsym{background:var(--p2);border:1px solid var(--ln2);border-radius:5px;padding:1px 7px;font-size:12px;margin-left:6px}
+.lqwrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:0;border-top:1px solid var(--ln)}@media(max-width:1150px){.lqwrap{grid-template-columns:1fr}}
+.lqmain{display:flex;flex-direction:column;min-width:0}.lqleg{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:7px 10px;font-size:12px;color:var(--mut)}.lqleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.lqsh i{background:#c9d2e3;margin:0 3px 0 8px}.lqp .cv.lqcv{height:470px;min-height:470px;flex:none}
+.lqside{border-left:1px solid var(--ln);padding:10px 12px;font-size:13px;display:flex;flex-direction:column;gap:12px;min-width:0}@media(max-width:1150px){.lqside{border-left:0;border-top:1px solid var(--ln)}}
+.lqside h4{margin:0 0 5px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.lqread{background:var(--p2);border:1px solid var(--ln2);border-radius:8px;padding:9px 10px;line-height:1.45}.lqread b.lean{display:inline-block;border-radius:5px;padding:1px 7px;margin-bottom:5px;font-size:12px}
+.lqrisk{width:100%;border-collapse:collapse;font-size:12.5px}.lqrisk td{padding:4px 2px;border-bottom:1px solid var(--ln)}.lqrisk td.n{text-align:right;font-variant-numeric:tabular-nums}
+.lqcl{display:flex;flex-direction:column;gap:4px}.lqcl div{display:grid;grid-template-columns:52px 1fr auto;gap:6px;align-items:center;font-size:12.5px}.lqcl em{font-style:normal;font-size:11px;border-radius:4px;padding:1px 5px;text-align:center;font-weight:600}
+.lqcl .bar{height:5px;border-radius:3px}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
 h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
@@ -489,7 +499,9 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="pn" style="margin-bottom:8px"><div class="stat" id="crStat"></div></div>
  <div class="grid cr">
   <div class="grid">
-   <div class="pn" style="height:400px"><div class="ph">Liquidation heatmap<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">brighter = more leverage would be wiped out there</span></div><div class="cv"><canvas id="cHeat"></canvas></div><div class="bx explain">Price is pulled toward big bright bands, because forced selling or buying there adds fuel to the move.</div></div>
+   <div class="pn lqp"><div class="ph">Liquidation map <b id="lqSym" class="lqsym"></b><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px;margin-right:8px">look-back</span><div class="seg" id="lqTf"><button data-t="12h">12h</button><button data-t="24h">24h</button><button data-t="3d">3d</button><button data-t="7d">7d</button></div></div>
+    <div class="lqwrap"><div class="lqmain"><div class="lqleg"><span><i style="background:#2fe39a"></i>Shorts wiped out (above)</span><span><i style="background:#ff6b7a"></i>Longs wiped out (below)</span><span class="sp" style="flex:1"></span><span class="m">Leverage:</span><span class="lqsh"><i style="opacity:.35"></i>10x<i style="opacity:.55"></i>25x<i style="opacity:.78"></i>50x<i style="opacity:1"></i>100x</span></div><div class="cv lqcv"><canvas id="cHeat"></canvas></div></div><div class="lqside" id="lqSide"></div></div>
+    <div class="bx explain">Each bar is how much money would be force-closed if price reached that level. Big clusters act like magnets: price often runs into them, and the forced buying or selling there can speed up the move, then it often reverses.</div></div>
    <div class="pn" style="height:250px"><div class="ph">Spot vs perp CVD<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px"><i style="display:inline-block;width:10px;height:3px;background:var(--te);vertical-align:middle"></i> spot <i style="display:inline-block;width:10px;height:3px;background:var(--pu);vertical-align:middle;margin-left:6px"></i> perps</span></div><div class="cv"><canvas id="cCvd"></canvas></div><div class="bx explain">CVD adds up buying minus selling. If spot buyers lead, the move is sturdier than one driven by leveraged perps.</div></div>
   </div>
   <div class="grid">
@@ -1321,13 +1333,63 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  <div style="margin-top:10px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days <span style="font-weight:400">(sample)</span></div><div class="fbar" style="height:90px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
  <div class="bx m">ETF inflows mean big money is buying spot bitcoin through funds. Rising stablecoin supply is dry powder waiting to buy.</div>`;
  drawHeat();drawCvd()}
-function drawHeat(){const cv=$('#cHeat'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=A[CS],c=CRY[CS],R=70,top=8,bot=H-18,n=Math.min(a.K.length,Math.floor((W-R)/4)),K=a.K.slice(-n),cw=(W-R)/n;
- let hi=-Infinity,lo=Infinity;K.forEach(k=>{hi=Math.max(hi,k.h);lo=Math.min(lo,k.l)});const mid=(hi+lo)/2,span=Math.max(hi-lo,a.last*.02)*.85;hi=mid+span;lo=mid-span;const y=p=>top+(hi-p)/(hi-lo)*(bot-top);
- x.fillStyle='#0b0818';x.fillRect(0,0,W,H);const mx=Math.max(...c.liq.map(q=>q.usd));
- c.liq.forEach(q=>{if(q.p<lo||q.p>hi)return;let i0=K.findIndex(k=>k.t>=q.born);if(i0<0)i0=n-1;const t=clamp(q.usd/mx,0,1),col=t>.7?`rgba(250,226,90,${.5+t*.5})`:t>.35?`rgba(64,196,170,${.35+t*.6})`:`rgba(120,70,200,${.3+t*.8})`;x.fillStyle=col;x.fillRect(i0*cw,y(q.p)-2,W-R-i0*cw,Math.max(3,(bot-top)*.012))});
- x.beginPath();K.forEach((k,i)=>{const X=(i+.5)*cw;i?x.lineTo(X,y(k.c)):x.moveTo(X,y(k.c))});x.strokeStyle='#fff';x.lineWidth=1.5;x.stroke();
- x.font='12px Inter,sans-serif';x.textBaseline='middle';x.fillStyle=C.dim;for(let i=0;i<=4;i++){const p=lo+(hi-lo)*i/4;x.fillText(fN(p,a.d),W-R+6,y(p))}
- x.fillStyle=C.ink;x.fillRect(W-R+1,y(a.last)-9,R-2,18);x.fillStyle='#000';x.font='600 12px Inter,sans-serif';x.fillText(fN(a.last,a.d),W-R+5,y(a.last))}
+const LQTF={'12h':[12*3600e3,900e3,.06],'24h':[24*3600e3,900e3,.08],'3d':[72*3600e3,3600e3,.12],'7d':[168*3600e3,3600e3,.18]};
+const LQL=[[10,.34],[25,.3],[50,.22],[100,.14]];let LQC={};
+const LQCOL={L:'#ff6b7a',S:'#2fe39a'},LQOP=[.35,.55,.78,1];
+function lqData(){const tf=P.lqtf||'24h',[span,bm,rg]=LQTF[tf],a=A[CS],c=CRY[CS],p=a.last,key=CS+tf+Math.round(Date.now()/4000);
+ if(LQC.key===key)return LQC.d;
+ const vf={BTC:1,ETH:1.1,SOL:1.2,XRP:1.15,DOGE:1.25}[CS]||1.15,R=rg*vf,lo=p*(1-R),hi=p*(1+R),N=64,st=(hi-lo)/N;
+ const rows=[...Array(N)].map((_,i)=>({p:lo+st*(i+.5),L:[0,0,0,0],S:[0,0,0,0]}));
+ const now=Date.now(),B=barsFor(a,bm).filter(k=>k.t>=now-span);const rnd=mb32(hsh(CS+tf));
+ let mx=-Infinity,mn=Infinity;
+ B.forEach((k,bi)=>{const w=(k.v||1)*(.6+rnd()*.8);LQL.forEach(([lev,sh],li)=>{
+  const ent=k.c,lp=ent*(1-.92/lev),sp=ent*(1+.92/lev);
+  const il=Math.floor((lp-lo)/st),is=Math.floor((sp-lo)/st);
+  if(il>=0&&il<N)rows[il].L[li]+=w*sh*(.7+rnd()*.6);
+  if(is>=0&&is<N)rows[is].S[li]+=w*sh*(.7+rnd()*.6)})});
+ // round-number and swing-point bumps
+ const rs=Math.pow(10,Math.floor(Math.log10(p*.01)));rows.forEach(r=>{const near=Math.abs(r.p/rs-Math.round(r.p/rs))<.12;if(near){r.L=r.L.map(v=>v*1.6);r.S=r.S.map(v=>v*1.6)}});
+ // levels price already passed got swept: cut them
+ B.forEach(k=>{mx=Math.max(mx,k.h);mn=Math.min(mn,k.l)});
+ rows.forEach(r=>{if(r.p<p&&r.p>=mn){r.L=r.L.map(v=>v*.25)}if(r.p>p&&r.p<=mx){r.S=r.S.map(v=>v*.25)}if(r.p<p)r.S=[0,0,0,0];else r.L=[0,0,0,0]});
+ let tot=0;rows.forEach(r=>{r.l=r.L.reduce((a,b)=>a+b,0);r.s=r.S.reduce((a,b)=>a+b,0);tot+=r.l+r.s});
+ const sc=tot?c.oi*.22*(span/(24*3600e3))**.35/tot:0;rows.forEach(r=>{r.L=r.L.map(v=>v*sc);r.S=r.S.map(v=>v*sc);r.l*=sc;r.s*=sc;r.t=r.l+r.s});
+ const d={rows,lo,hi,st,p,tf};LQC={key,d};return d}
+function drawHeat(){const cv=$('#cHeat'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=A[CS],D=lqData(),{rows,lo,hi}=D,p=a.last,PL=78,PR=12,top=22,bot=H-22;
+ $('#lqSym').textContent=CS+' · '+fN(a.last,a.d);
+ const y=v=>top+(hi-v)/(hi-lo)*(bot-top),rh=(bot-top)/rows.length,mxv=Math.max(...rows.map(r=>r.t),1),bw=W-PL-PR;
+ x.fillStyle=C.p1;x.fillRect(0,0,W,H);
+ x.fillStyle='rgba(47,227,154,.035)';x.fillRect(PL,top,bw,y(p)-top);x.fillStyle='rgba(255,107,122,.035)';x.fillRect(PL,y(p),bw,bot-y(p));
+ // grid + axis
+ x.font='11px Inter,sans-serif';x.textBaseline='middle';x.textAlign='right';
+ for(let i=0;i<=8;i++){const v=lo+(hi-lo)*i/8,Y=y(v);x.strokeStyle='rgba(255,255,255,.05)';x.beginPath();x.moveTo(PL,Y);x.lineTo(W-PR,Y);x.stroke();x.fillStyle=C.dim;x.fillText(fN(v,a.d),PL-8,Y)}
+ // $ scale on top
+ x.textAlign='center';x.fillStyle=C.dim;[.25,.5,.75,1].forEach(f=>{const X=PL+bw*f;x.textAlign=f===1?'right':'center';x.strokeStyle='rgba(255,255,255,.04)';x.beginPath();x.moveTo(X,top);x.lineTo(X,bot);x.stroke();x.fillText(usd(mxv*f),X,top-11)});
+ // bars
+ rows.forEach(r=>{const Y=y(r.p)-rh/2+.5,h=Math.max(1,rh-1);let X=PL;const side=r.p<p?'L':'S',arr=r[side];arr.forEach((v,li)=>{if(!v)return;const w=v/mxv*bw;x.globalAlpha=LQOP[li];x.fillStyle=LQCOL[side];x.fillRect(X,Y,w,h);X+=w});x.globalAlpha=1});
+ // top clusters
+ const top4=[];rows.filter(r=>r.t>0).sort((m,n)=>n.t-m.t).forEach(r=>{if(top4.length<4&&Math.abs(y(r.p)-y(p))>=16&&top4.every(q=>Math.abs(y(q.p)-y(r.p))>=24))top4.push(r)});
+ x.font='600 12px Inter,sans-serif';x.textAlign='left';
+ top4.forEach(r=>{const Y=y(r.p),w=r.t/mxv*bw,dp=(r.p/p-1)*100,t=`${usd(r.t)} · ${fN(r.p,a.d)} (${dp>0?'+':''}${dp.toFixed(1)}%)`,tw=x.measureText(t).width+12;let X=PL+w+8;if(X+tw>W-PR)X=W-PR-tw;
+  x.fillStyle='rgba(8,11,18,.88)';x.strokeStyle=r.p<p?LQCOL.L:LQCOL.S;x.lineWidth=1;x.beginPath();x.roundRect?x.roundRect(X,Y-10,tw,20,4):x.rect(X,Y-10,tw,20);x.fill();x.stroke();x.fillStyle='#fff';x.fillText(t,X+6,Y+.5)});
+ // price line
+ const Yp=y(p);x.setLineDash([5,4]);x.strokeStyle='#fff';x.lineWidth=1.2;x.beginPath();x.moveTo(PL,Yp);x.lineTo(W-PR,Yp);x.stroke();x.setLineDash([]);
+ x.fillStyle='#fff';x.fillRect(0,Yp-10,PL-2,20);x.fillStyle='#000';x.font='700 12px Inter,sans-serif';x.textAlign='center';x.fillText(fN(p,a.d),(PL-2)/2,Yp+.5);
+ x.font='600 11px Inter,sans-serif';x.textAlign='right';x.fillStyle=LQCOL.S;x.fillText('▲ SHORTS ABOVE PRICE',W-PR-6,top+10);x.fillStyle=LQCOL.L;x.fillText('▼ LONGS BELOW PRICE',W-PR-6,bot-10);
+ x.textAlign='left';x.fillStyle=C.dim;x.font='11px Inter,sans-serif';x.fillText('$ that would be liquidated at each price, built from the last '+D.tf+' of positions',PL,H-9);
+ lqSide(D)}
+function lqSide(D){const a=A[CS],{rows}=D,p=a.last,sum=(f,lo,hi)=>rows.filter(r=>r.p>=lo&&r.p<=hi).reduce((s,r)=>s+r[f],0);
+ const s2=sum('s',p,p*1.02),l2=sum('l',p*.98,p),s5=sum('s',p,p*1.05),l5=sum('l',p*.95,p);
+ const big=rows.filter(r=>r.t>0).sort((m,n)=>n.t-m.t),b=big[0],bd=b?(b.p/p-1)*100:0;
+ const up=s5>l5*1.15,dn=l5>s5*1.15,lean=up?['Lean up','u','rgba(47,227,154,.15)']:dn?['Lean down','d','rgba(255,107,122,.15)']:['Balanced','m','rgba(255,255,255,.08)'];
+ const side=b&&b.p>p?'shorts':'longs';
+ const read=b?`The biggest pile is <b>${usd(b.t)}</b> of ${side} at <b>${fN(b.p,a.d)}</b>, ${Math.abs(bd).toFixed(1)}% ${bd>0?'above':'below'} price. ${up?'There is more short fuel above than long fuel below, so a push up could squeeze shorts and run.':dn?'There is more long fuel below than short fuel above, so a dip could cascade as longs get flushed.':'Fuel is roughly even on both sides, so watch which cluster price reaches first.'}`:'Not enough positions yet.';
+ const mxl=Math.max(...big.slice(0,5).map(r=>r.t),1);
+ $('#lqSide').innerHTML=`<div><h4>Plain-English read</h4><div class="lqread"><b class="lean ${lean[1]}" style="background:${lean[2]}">${lean[0]}</b><br>${read}</div></div>
+ <div><h4>At risk if price moves</h4><table class="lqrisk"><tr><td class="m"></td><td class="n m">±2%</td><td class="n m">±5%</td></tr><tr><td><span class="u">▲ Shorts</span> above</td><td class="n">${usd(s2)}</td><td class="n">${usd(s5)}</td></tr><tr><td><span class="d">▼ Longs</span> below</td><td class="n">${usd(l2)}</td><td class="n">${usd(l5)}</td></tr></table></div>
+ <div><h4>Biggest clusters</h4><div class="lqcl">${big.slice(0,5).map(r=>{const dp=(r.p/p-1)*100,sh=r.p>p;return`<div><em style="background:${sh?'rgba(47,227,154,.15)':'rgba(255,107,122,.15)'};color:${sh?LQCOL.S:LQCOL.L}">${sh?'SHORTS':'LONGS'}</em><span>${fN(r.p,a.d)} <span class="m">${dp>0?'+':''}${dp.toFixed(1)}%</span><div class="bar" style="width:${r.t/mxl*100}%;background:${sh?LQCOL.S:LQCOL.L};opacity:.7"></div></span><b>${usd(r.t)}</b></div>`}).join('')}</div></div>`}
+function lqTfUI(){$$('#lqTf button').forEach(b=>b.classList.toggle('on',b.dataset.t===(P.lqtf||'24h')))}
+$('#lqTf').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.lqtf=b.dataset.t;saveP();LQC={};lqTfUI();drawHeat()};lqTfUI();
 function drawCvd(){const cv=$('#cCvd'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=A[CS],I=calc(a.K),n=Math.min(a.K.length,Math.floor(W/4)),s0=a.K.length-n,cw=W/n;x.fillStyle=C.p1;x.fillRect(0,0,W,H);
  const nr=arr=>{let h=-Infinity,l=Infinity;for(let i=s0;i<arr.length;i++){h=Math.max(h,arr[i]);l=Math.min(l,arr[i])}return v=>8+(h-v)/((h-l)||1)*(H-16)};line(x,I.cvds,s0,cw,nr(I.cvds),C.te,1.8);line(x,I.cvd,s0,cw,nr(I.cvd),C.pu,1.8);line(x,I.c,s0,cw,nr(I.c),alpha(C.ink,.25),1)}
 
