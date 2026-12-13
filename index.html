@@ -171,6 +171,9 @@ main{padding:8px;min-width:0}
 .lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lsr .wh{font-size:13px;line-height:1;text-align:center;width:18px;height:16px;overflow:hidden}.lsr{overflow:hidden;white-space:nowrap}
 .lsr.b1 .us{font-weight:700}.lsr.b2{background:rgba(255,193,77,.08)}.lsr.b2 .us{font-weight:800;color:#ffc14d}.lsr.lsnew{animation:lsfl 1.2s ease-out}@keyframes lsfl{from{background:rgba(255,255,255,.12)}to{background:transparent}}
 .lsr .us u{position:absolute;right:0;bottom:1px;height:2px;border-radius:1px;text-decoration:none;opacity:.55}
+.cvp{display:flex;flex-direction:column}.cvp .ph{gap:6px}.cvlg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);margin-right:6px}.cvlg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-left:6px}
+.cvs{display:flex;align-items:center;gap:6px;padding:4px 10px;border-bottom:1px solid var(--ln);font-size:12px;white-space:nowrap;overflow:hidden}.cvs .k{color:var(--mut)}.cvs .v{font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}.cvs b.ch{border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:auto}
+.cvp .cv.cvcv{flex:1;min-height:0}
 .crempty{font-size:12.5px;color:var(--dim)}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
@@ -530,7 +533,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="pn lqp"><div class="ph">Liquidation map <b id="lqSym" class="lqsym"></b><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px;margin-right:8px">look-back</span><div class="seg" id="lqTf"><button data-t="12h">12h</button><button data-t="24h">24h</button><button data-t="3d">3d</button><button data-t="7d">7d</button></div></div>
     <div class="lqwrap"><div class="lqmain"><div class="lqleg"><span><i style="background:#2fe39a"></i>Shorts wiped out (above)</span><span><i style="background:#ff6b7a"></i>Longs wiped out (below)</span><span class="sp" style="flex:1"></span><span class="m">Leverage:</span><span class="lqsh"><i style="opacity:.35"></i>10x<i style="opacity:.55"></i>25x<i style="opacity:.78"></i>50x<i style="opacity:1"></i>100x</span></div><div class="cv lqcv"><canvas id="cHeat"></canvas></div></div><div class="lqside" id="lqSide"></div></div>
     <div class="bx explain">Each bar is how much money would be force-closed if price reached that level. Big clusters act like magnets: price often runs into them, and the forced buying or selling there can speed up the move, then it often reverses.</div></div>
-   <div class="pn" style="height:250px"><div class="ph">Spot vs perp CVD<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px"><i style="display:inline-block;width:10px;height:3px;background:var(--te);vertical-align:middle"></i> spot <i style="display:inline-block;width:10px;height:3px;background:var(--pu);vertical-align:middle;margin-left:6px"></i> perps</span></div><div class="cv"><canvas id="cCvd"></canvas></div><div class="bx explain">CVD adds up buying minus selling. If spot buyers lead, the move is sturdier than one driven by leveraged perps.</div></div>
+   <div class="pn cvp" style="height:250px"><div class="ph">Spot vs perp CVD<span class="fdq" title="CVD (cumulative volume delta) adds up market buys minus market sells. Spot is people buying the actual coin. Perps are leveraged futures. Who is doing the buying tells you how sturdy a move is.">?</span><span class="sp" style="flex:1"></span><span class="cvlg"><i style="background:#2fd3c4"></i>Spot <i style="background:#a78bfa"></i>Perps <i style="background:rgba(255,255,255,.45);height:1px"></i>Price</span><div class="seg" id="cvW"><button data-w="1h">1h</button><button data-w="4h">4h</button><button data-w="12h">12h</button></div></div><div class="cvs" id="cvS"></div><div class="cv cvcv"><canvas id="cCvd"></canvas></div><div class="fdt" id="cvT"></div></div>
   </div>
   <div class="grid">
    <div class="pn fdp"><div class="ph">Funding by exchange<span class="fdq" title="Perpetual futures have a small fee paid every 8 hours between traders. If longs pay shorts, more people are betting up with leverage. If shorts pay longs, more are betting down.">?</span><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px" id="fdNext"></span></div><div class="pb" style="padding:0" id="fundBody"></div><div class="bx explain">Funding is a fee leveraged traders pay each other every 8 hours. Longs paying a lot means the crowd is all-in on up, which often comes before a flush down. Shorts paying means a squeeze up is possible.</div></div>
@@ -1490,8 +1493,49 @@ function lqSide(D){const a=A[CS],{rows}=D,p=a.last,sum=(f,lo,hi)=>rows.filter(r=
  <div><h4>Biggest clusters</h4><div class="lqcl">${big.slice(0,5).map(r=>{const dp=(r.p/p-1)*100,sh=r.p>p;return`<div><em style="background:${sh?'rgba(47,227,154,.15)':'rgba(255,107,122,.15)'};color:${sh?LQCOL.S:LQCOL.L}">${sh?'SHORTS':'LONGS'}</em><span>${fN(r.p,a.d)} <span class="m">${dp>0?'+':''}${dp.toFixed(1)}%</span><div class="bar" style="width:${r.t/mxl*100}%;background:${sh?LQCOL.S:LQCOL.L};opacity:.7"></div></span><b>${usd(r.t)}</b></div>`}).join('')}</div></div>`}
 function lqTfUI(){$$('#lqTf button').forEach(b=>b.classList.toggle('on',b.dataset.t===(P.lqtf||'24h')))}
 $('#lqTf').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.lqtf=b.dataset.t;saveP();LQC={};lqTfUI();drawHeat()};lqTfUI();
-function drawCvd(){const cv=$('#cCvd'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=A[CS],I=calc(a.K),n=Math.min(a.K.length,Math.floor(W/4)),s0=a.K.length-n,cw=W/n;x.fillStyle=C.p1;x.fillRect(0,0,W,H);
- const nr=arr=>{let h=-Infinity,l=Infinity;for(let i=s0;i<arr.length;i++){h=Math.max(h,arr[i]);l=Math.min(l,arr[i])}return v=>8+(h-v)/((h-l)||1)*(H-16)};line(x,I.cvds,s0,cw,nr(I.cvds),C.te,1.8);line(x,I.cvd,s0,cw,nr(I.cvd),C.pu,1.8);line(x,I.c,s0,cw,nr(I.c),alpha(C.ink,.25),1)}
+const CVW={'1h':[3600e3,60e3],'4h':[4*3600e3,240e3],'12h':[12*3600e3,600e3]};
+function cvData(){const a=A[CS],[span,bk]=CVW[P.cvw||'4h'],now=Date.now(),t0=now-span,B=[];
+ for(const k of a.K){if(k.t<t0)continue;const t=k.t-k.t%bk,l=B[B.length-1],ds=k.ds*k.c,dp=k.dp*k.c;if(!l||l.t!==t)B.push({t,c:k.c,ds,dp});else{l.c=k.c;l.ds+=ds;l.dp+=dp}}
+ let S=0,Pp=0;const pts=[{t:B.length?B[0].t:t0,s:0,p:0,c:B.length?B[0].c:a.last}];B.forEach(b=>{S+=b.ds;Pp+=b.dp;pts.push({t:b.t+bk,s:S,p:Pp,c:b.c})});
+ const pc=pts.length>1?(pts[pts.length-1].c/pts[0].c-1)*100:0;return{pts,S,Pp,pc,bk}}
+function cvVerdict(S,Pp,pc){const m=Math.max(Math.abs(S),Math.abs(Pp)),sm=m<1;if(sm||Math.abs(pc)<.05&&m<Math.abs(Pp)+1&&Math.abs(S)<Math.abs(Pp)*.2)return['Quiet','rgba(255,255,255,.08)','var(--ink)','Not much buying or selling pressure either way. Wait for one side to take control.'];
+ if(pc>=0){if(S>0&&S>=Pp*.5)return['Spot-led rally','rgba(47,211,196,.16)','#2fd3c4','Real buyers on spot are driving this move, not borrowed money. Spot-led rallies tend to hold better.'];
+  if(S<=0&&Pp>0)return['Leverage-led rally','rgba(167,139,250,.18)','#a78bfa','Perps (leveraged traders) are pushing price up while spot is selling into it. Moves like this often fade or get flushed.'];
+  if(Pp>0)return['Leverage-led rally','rgba(167,139,250,.18)','#a78bfa','Perps are doing most of the buying and spot is lagging. Be careful chasing it: leverage-led moves often fade.'];
+  return['Sellers stuck','rgba(255,193,77,.16)','#ffc14d','Both spot and perps are net selling, yet price is holding up. Sellers are not getting follow-through, which can turn into a squeeze up.']}
+ if(S<0&&S<=Pp*.5)return['Spot selling','rgba(255,107,122,.16)','#ff6b7a','Real holders are selling on spot, not just traders shorting. Spot-led drops are harder to buy.'];
+ if(S>=0&&Pp>=0)return['Buyers absorbed','rgba(255,193,77,.16)','#ffc14d','Both spot and perps are net buying, but price still slips. Big sellers are soaking up the buying, so be careful catching this.'];
+ if(S>=0&&Pp<0)return['Spot buying the dip','rgba(47,211,196,.16)','#2fd3c4','Price is falling on perps, but spot buyers are stepping in. That is often how a bottom starts.'];
+ return['Leverage-led dip','rgba(167,139,250,.18)','#a78bfa','Perps are pushing price down while spot is barely selling. Leverage-led dips often get bought back.']}
+function drawCvd(){const cv=$('#cCvd'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=A[CS],D=cvData(),{pts,S,Pp,pc}=D;
+ const v=cvVerdict(S,Pp,pc),fu=n=>(n>=0?'+':'-')+lsU(Math.abs(n)).replace(/K$/,'K');
+ const sh=`<span class="k">Spot</span><span class="v" style="color:#2fd3c4">${fu(S)}</span><span class="k">Perps</span><span class="v" style="color:#a78bfa">${fu(Pp)}</span><span class="k">Price</span><span class="v ${cls(pc)}">${pct(pc)}</span><b class="ch" style="background:${v[1]};color:${v[2]}">${v[0]}</b>`;
+ const ss=$('#cvS');if(ss.dataset.h!==sh){ss.dataset.h=sh;ss.innerHTML=sh}
+ const lead=Math.abs(S)>Math.abs(Pp)*1.2?'Spot':Math.abs(Pp)>Math.abs(S)*1.2?'Perps':'',th=`<b>What it means:</b> ${v[3]}${lead?` ${lead} ${lead==='Spot'?'is':'are'} in charge over the last ${P.cvw||'4h'}.`:''}`;
+ const ft=$('#cvT');if(ft.dataset.h!==th){ft.dataset.h=th;ft.innerHTML=th}
+ x.fillStyle=C.p1;x.fillRect(0,0,W,H);if(pts.length<2)return;
+ const PR=78,L=6,T=6,B=H-14,pw=W-L-PR,n=pts.length,X=i=>L+i/(n-1)*pw;
+ // price band (top 38%) and CVD band
+ const pb=T+(B-T)*.36,cT=pb+8;let ph=-Infinity,pl=Infinity;pts.forEach(q=>{ph=Math.max(ph,q.c);pl=Math.min(pl,q.c)});const py=c=>T+(ph-c)/((ph-pl)||1)*(pb-T);
+ let hi=0,lo=0;pts.forEach(q=>{hi=Math.max(hi,q.s,q.p);lo=Math.min(lo,q.s,q.p)});const pad=(hi-lo)*.08||1;hi+=pad;lo-=pad;const y=v=>cT+(hi-v)/(hi-lo)*(B-cT);
+ // price
+ x.beginPath();pts.forEach((q,i)=>i?x.lineTo(X(i),py(q.c)):x.moveTo(X(i),py(q.c)));x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1.2;x.stroke();
+ x.lineTo(X(n-1),pb);x.lineTo(X(0),pb);x.closePath();const gr=x.createLinearGradient(0,T,0,pb);gr.addColorStop(0,'rgba(255,255,255,.08)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fill();
+ // gap between spot and perps, shaded by who leads
+ for(let i=1;i<n;i++){const q0=pts[i-1],q=pts[i],up=(q.s+q0.s)>=(q.p+q0.p);x.beginPath();x.moveTo(X(i-1),y(q0.s));x.lineTo(X(i),y(q.s));x.lineTo(X(i),y(q.p));x.lineTo(X(i-1),y(q0.p));x.closePath();x.fillStyle=up?'rgba(47,211,196,.13)':'rgba(167,139,250,.13)';x.fill()}
+ // zero line
+ x.setLineDash([3,4]);x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=1;x.beginPath();x.moveTo(L,y(0));x.lineTo(L+pw,y(0));x.stroke();x.setLineDash([]);
+ x.fillStyle=C.dim;x.font='10px Inter,sans-serif';x.textAlign='left';x.textBaseline='bottom';x.fillText('0',L+2,y(0)-1);
+ const ln=(f,col)=>{x.beginPath();pts.forEach((q,i)=>i?x.lineTo(X(i),y(q[f])):x.moveTo(X(i),y(q[f])));x.strokeStyle=col;x.lineWidth=1.8;x.stroke()};ln('p','#a78bfa');ln('s','#2fd3c4');
+ // end labels (no overlap)
+ const tag=(Y,txt,col)=>{x.font='600 11px Inter,sans-serif';const w=x.measureText(txt).width+10;x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(L+pw+4,Y-8,Math.min(w,PR-6),16,3):x.rect(L+pw+4,Y-8,Math.min(w,PR-6),16);x.fill();x.fillStyle='#0b0f17';x.textAlign='left';x.textBaseline='middle';x.fillText(txt,L+pw+9,Y+.5)};
+ let ys=y(S),yp=y(Pp);if(Math.abs(ys-yp)<17){const m=(ys+yp)/2,d=ys<=yp?-1:1;ys=m+d*8.5;yp=m-d*8.5}
+ tag(yp,fu(Pp),'#a78bfa');tag(ys,fu(S),'#2fd3c4');
+ const lp=pts[n-1].c;x.font='11px Inter,sans-serif';x.fillStyle='rgba(255,255,255,.7)';x.textAlign='left';x.textBaseline='middle';x.fillText(fN(lp,a.d),L+pw+6,clamp(py(lp),T+6,pb-4));
+ // time axis
+ x.fillStyle=C.dim;x.font='10px Inter,sans-serif';x.textBaseline='alphabetic';x.textAlign='left';x.fillText(hm(pts[0].t),L,H-2);x.textAlign='right';x.fillText('now',L+pw,H-2)}
+function cvUI(){$$('#cvW button').forEach(b=>b.classList.toggle('on',b.dataset.w===(P.cvw||'4h')))}
+$('#cvW').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.cvw=b.dataset.w;saveP();cvUI();drawCvd()};cvUI();
 
 /* ---------- research ---------- */
 const FUN={AAPL:{sh:15.0e9,rev:94,g:.06,om:31,gm:46.5,pe:31,desc:'Designs the iPhone, Mac, iPad and wearables, and runs a fast-growing services business: the App Store, iCloud, Music, TV and payments. Services carry much higher margins than hardware.',bull:['Huge loyal installed base that keeps buying','Services keep growing with fat margins','Large buybacks shrink the share count'],bear:['iPhone growth is slow','China sales and regulation risk','Valuation is rich for single-digit growth']},
