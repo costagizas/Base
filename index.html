@@ -161,7 +161,16 @@ main{padding:8px;min-width:0}
 .fdr .n{text-align:right;font-variant-numeric:tabular-nums}.fdr .pay{font-size:11px;text-align:right;white-space:nowrap}
 .fdb{position:relative;height:8px;background:rgba(255,255,255,.04);border-radius:4px}.fdb i{position:absolute;top:0;bottom:0;border-radius:4px}.fdb .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ln2)}.fdb .nr{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed rgba(255,255,255,.35)}
 .fdh{display:grid;grid-template-columns:78px minmax(0,1fr) 62px 74px;gap:8px;padding:3px 10px 1px;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.fdh span:nth-child(2){display:flex;justify-content:space-between}
-.fdt{padding:4px 10px 5px;border-top:1px solid var(--ln);margin-top:2px;font-size:12px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:42px;box-sizing:border-box}.fdt b{color:var(--ink)}
+.fdt{padding:4px 10px 0;border-top:1px solid var(--ln);margin-top:2px;font-size:12px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:37px;box-sizing:border-box}.fdt b{color:var(--ink)}
+.lsp{display:flex;flex-direction:column}.lsb{flex:1;min-height:0;display:flex;flex-direction:column}
+.lss{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12px;border-bottom:1px solid var(--ln);white-space:nowrap}.lss .sb{flex:1;height:6px;border-radius:3px;overflow:hidden;display:flex;background:var(--p2)}.lss .sb i{display:block;height:100%}
+.lsl{flex:1;min-height:0;overflow:auto}
+.lsr{display:grid;grid-template-columns:34px 50px 74px minmax(0,1fr) 66px;gap:6px;align-items:center;padding:0 10px;height:21px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.03)}
+.lsr .ag{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}.lsr .tg{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px;text-align:center}
+.lsr .tg.L{background:rgba(255,107,122,.15);color:#ff6b7a}.lsr .tg.S{background:rgba(47,227,154,.14);color:#2fe39a}
+.lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;position:relative}
+.lsr.b1 .us{font-weight:700}.lsr.b2{background:rgba(255,193,77,.08)}.lsr.b2 .us{font-weight:800;color:#ffc14d}.lsr.nw{animation:lsfl 1.2s ease-out}@keyframes lsfl{from{background:rgba(255,255,255,.12)}to{background:transparent}}
+.lsr .us u{position:absolute;right:0;bottom:1px;height:2px;border-radius:1px;text-decoration:none;opacity:.55}
 .crempty{font-size:12.5px;color:var(--dim)}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
@@ -525,7 +534,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   </div>
   <div class="grid">
    <div class="pn fdp"><div class="ph">Funding by exchange<span class="fdq" title="Perpetual futures have a small fee paid every 8 hours between traders. If longs pay shorts, more people are betting up with leverage. If shorts pay longs, more are betting down.">?</span><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px" id="fdNext"></span></div><div class="pb" style="padding:0" id="fundBody"></div><div class="bx explain">Funding is a fee leveraged traders pay each other every 8 hours. Longs paying a lot means the crowd is all-in on up, which often comes before a flush down. Shorts paying means a squeeze up is possible.</div></div>
-   <div class="pn" style="height:250px"><div class="ph">Liquidations stream</div><div class="pb" id="liqBody"></div></div>
+   <div class="pn lsp" style="height:250px"><div class="ph">Liquidations stream<span class="fdq" title="A liquidation is when an exchange force-closes a leveraged trade because it lost too much. Longs get liquidated when price drops, shorts when it rises.">?</span><span class="sp" style="flex:1"></span><div class="seg" id="lsF"><button data-f="all">All coins</button><button data-f="one" id="lsOne">BTC</button></div></div><div class="lsb" id="liqBody"></div></div>
    <div class="pn"><div class="ph">Market structure</div><div class="pb" id="crStruct"></div></div>
   </div>
  </div>
@@ -737,11 +746,11 @@ function crStep(a,r,v,ts){
  c.oi*=1+r*.45+randn()*v*.25;c.lsr=clamp(c.lsr*.995+(1.05+GD.cr*1.8)*.005,.6,1.8);c.basis=c.basis*.995+(8.5+GD.cr*25)*.005;
  for(let i=c.liq.length-1;i>=0;i--){const q=c.liq[i];
   if((q.side==='L'&&a.last<=q.p)||(q.side==='S'&&a.last>=q.p)){
-   LIQ.unshift({ts,s:a.s,side:q.side,usd:q.usd,p:q.p});if(LIQ.length>60)LIQ.pop();
+   LIQ.unshift({ts,s:a.s,side:q.side,usd:q.usd,p:q.p});if(LIQ.length>200)LIQ.pop();
    if(q.usd>15e6*c.ls)news({s:a.s,txt:`${usd(q.usd)} of ${a.s} ${q.side==='L'?'longs':'shorts'} liquidated at ${fN(q.p,a.d)}`,sent:q.side==='L'?-1:1});
    c.liq.splice(i,1);c.liq.push(mkCl(a,q.side,ts,true));
   }}
- if(Math.abs(r/v)>2.4&&rn()<.25){LIQ.unshift({ts,s:a.s,side:r<0?'L':'S',usd:(rn()*rn()*3e6+1e5)*c.ls,p:a.last});if(LIQ.length>60)LIQ.pop()}
+ if(Math.abs(r/v)>2.4&&rn()<.25){LIQ.unshift({ts,s:a.s,side:r<0?'L':'S',usd:(rn()*rn()*3e6+1e5)*c.ls,p:a.last});if(LIQ.length>200)LIQ.pop()}
 }
 function mkCl(a,side,born,far){const d=(far?.006+rn()*.02:.0012+rn()*.02)*(side==='L'?-1:1);return{side,p:a.last*(1+d),usd:(rn()*rn()*45+2)*1e6*CRY[a.s].ls,born}}
 function seed(){
@@ -757,7 +766,7 @@ function seed(){
    const o=q,h=Math.max(...ps)*(1+Math.abs(randn())*sd*.25),l=Math.min(...ps)*(1-Math.abs(randn())*sd*.25);H.push({t,o:rt(o),h:rt(h),l:rt(l),c:rt(c),v:vb*(.5+rn())*(1+Math.max(0,lv)),dp:0,ds:0});{const z=H[H.length-1];z.dp=z.v*clamp((z.c-z.o)/((z.h-z.l)||1),-1,1)*.4}c=o;t-=3600000}
   a.H=H.reverse()});
  Object.keys(CRY).forEach(s=>{const c=CRY[s],a=A[s];c.fund=.01+rn()*.01;c.lsr=1.05;c.basis=9;c.oi0=c.oi;c.liq=[];for(let i=0;i<16;i++){c.liq.push(mkCl(a,'L',start+rn()*N*CP*.9));c.liq.push(mkCl(a,'S',start+rn()*N*CP*.9))}});
- INT.th=[];LIQ=[];
+ INT.th=[];LIQ=[];{const ks=Object.keys(CRY).filter(k=>!CRY[k].idx),t0=Date.now();for(let i=0;i<40;i++){const k=ks[Math.floor(Math.pow(rn(),1.8)*ks.length)],a=A[k],sd=rn()<.55?'L':'S';LIQ.push({ts:t0-i*(4000+rn()*9000),s:k,side:sd,usd:(rn()*rn()*3e6+1e5)*CRY[k].ls*(rn()<.06?6:1),p:a.last*(1+(sd==='L'?-1:1)*rn()*.004)})}}
 }
 function levelsInit(a){
  const K=a.K,si=K.findIndex(k=>k.t>=SESS),on=K.slice(0,si),ss=K.slice(si);
@@ -1372,7 +1381,25 @@ $('#crTabs').ondrop=e=>{e.preventDefault();const c=e.target.closest('.crc[dragga
 $('#crTabs').ondragend=()=>{CRDG=null;buildCr()};
 $('#crGo').onclick=()=>select(CS,'#workstation');
 const EXO={'Binance':0,'Bybit':.002,'OKX':-.001,'Hyperliquid':.004,'Deribit':-.002};
-let lqShown=0;
+let lqShown=0,LSF='all',LSN=0;
+const lsU=v=>v>=1e9?"$"+(v/1e9).toFixed(2)+"B":v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1e3)+"K";
+const lsAgo=ms=>{const t=Math.max(0,ms/1000|0);return t<60?t+"s":t<3600?(t/60|0)+"m":(t/3600|0)+"h"};
+
+function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':CS;$('#lsOne').textContent=nm;$$('#lsF button').forEach(b=>b.classList.toggle('on',b.dataset.f===LSF));
+ const src=LIQ.filter(l=>!CRY[l.s]||!CRY[l.s].idx).filter(l=>!one||l.s===CS),W=src.filter(l=>now-l.ts<=5*60e3);
+ const lw=W.filter(l=>l.side==='L').reduce((t,l)=>t+l.usd,0),sw=W.filter(l=>l.side==='S').reduce((t,l)=>t+l.usd,0),tot=lw+sw,lp=tot?lw/tot*100:50;
+ const big=W.reduce((m,l)=>!m||l.usd>m.usd?l:m,null);
+ let mean;if(!W.length)mean=one&&CRIDX(CS)?`Indexes don't get liquidated. Switch to a coin or All coins.`:`Quiet. Nobody has been forced out in the last 5 minutes, so leverage isn't being tested right now.`;
+ else if(tot<(one?2e5:1e6))mean=`Only small amounts are being wiped out. Nothing is forcing the price either way.`;
+ else if(lp>=65)mean=`Mostly <b class="d">longs</b> are being wiped out. Forced selling is pushing price down. When it dries up, a bounce often follows.`;
+ else if(lp<=35)mean=`Mostly <b class="u">shorts</b> are being squeezed. Forced buying is pushing price up. Once it slows, the move often fades.`;
+ else mean=`Both sides are getting hit. Choppy market shaking out leverage both ways, no clear direction yet.`;
+ if(big&&big.usd>=2e6)mean+=` Biggest: a ${lsU(big.usd)} ${big.s} ${big.side==='L'?'long':'short'}.`;
+ const L=src.slice(0,30),mx=Math.max(...L.map(l=>l.usd),1),top=L.length?L[0].ts:0,nw=top!==LSN;LSN=top;
+ const ol=$('#liqBody .lsl'),st=ol?ol.scrollTop:0;$('#liqBody').innerHTML=`<div class="lss"><span class="m">Last 5 min</span><span class="d">▼ Longs ${lsU(lw)}</span><span class="sb"><i style="width:${lp}%;background:#ff6b7a"></i><i style="width:${100-lp}%;background:#2fe39a"></i></span><span class="u">${lsU(sw)} Shorts ▲</span></div>
+ <div class="lsl">${L.length?L.map((l,i)=>{const a=A[l.s],b=l.usd>=5e6?'b2':l.usd>=1e6?'b1':'';return`<div class="lsr ${b} ${i===0&&nw?'nw':''}" title="${l.s} ${l.side==='L'?'long':'short'} force-closed at ${fN(l.p,a.d)}, ${hms(l.ts)}"><span class="ag">${lsAgo(now-l.ts)}</span><b>${l.s}</b><span class="tg ${l.side}">${l.side==='L'?'LONG ▼':'SHORT ▲'}</span><span class="px">@ ${fN(l.p,a.d)}</span><span class="us">${l.usd>=5e6?'🐋 ':''}${lsU(l.usd)}</span></div>`}).join(''):'<p class="m" style="padding:10px;margin:0">No liquidations yet.</p>'}</div>
+ <div class="fdt"><b>What it means:</b> ${mean}</div>`;if(st)$('#liqBody .lsl').scrollTop=st}
+$('#lsF').onclick=e=>{const b=e.target.closest('button');if(b){LSF=b.dataset.f;LSN=0;lsRender()}};
 function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  $('#crStat').innerHTML=[[c.idx?'Value':'Price',`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h',c.fund.toFixed(4)+'%'],['Open interest',usd(c.oi)],['OI change',`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short',c.lsr.toFixed(2)],['Basis (annual)',c.basis.toFixed(2)+'%'],['Market cap',c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  {const F=Object.entries(EXO).map(([n,o])=>[n,c.fund+o+Math.sin(Date.now()/5000+o*900)*.0015]),av=F.reduce((t,f)=>t+f[1],0)/F.length,NR=.01,MX=.05;
@@ -1387,7 +1414,7 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
 
  ${F.map(([n,f])=>{const a=pos(0),b=pos(f),col=f<0?'#2fe39a':f>.03?'#ff6b7a':f>.014?'#ffc14d':'#7f8ba3';return`<div class="fdr ${n===hot[0]&&Math.abs(dev)>=.002?'hot':''}" title="${n}: ${f.toFixed(4)}% per 8h, about ${(f*1095).toFixed(1)}% a year"><span class="nm">${n}</span><span class="fdb"><span class="z"></span><span class="nr" style="left:${pos(NR)}%" title="normal 0.01%"></span><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${col}"></i></span><span class="n" style="color:${col}">${f>=0?'+':''}${f.toFixed(4)}%</span><span class="pay ${f>=0?'d':'u'}">${f>=0?'longs → shorts':'shorts → longs'}</span></div>`}).join('')}
  <div class="fdt" title="${(mean+' '+take).replace(/<[^>]+>/g,'')}"><b>What it means:</b> ${mean} ${take}</div>`}
- const L=LIQ.slice(0,30),ln=L.length?L[0].ts:0;if(ln!==lqShown){lqShown=ln;$('#liqBody').innerHTML=L.map(l=>`<div class="ts ${l.usd>5e6?'big':''}"><span class="m">${hms(l.ts)}</span><span><b>${l.s}</b> <span class="${l.side==='L'?'d':'u'}">${l.side==='L'?'long':'short'} liquidated</span></span><span>${usd(l.usd)}</span></div>`).join('')||'<p class="m">Waiting for the first liquidation…</p>'}
+ lsRender();
  const btc=A.BTC.last*CRY.BTC.sup,dom=clamp(57.4+GD.cr*-4,50,65),tot=btc/(dom/100),eth=A.ETH.last*CRY.ETH.sup;
  $('#crStruct').innerHTML=`<div class="kv"><span>BTC dominance</span><span>${dom.toFixed(2)}%</span><span></span><span>ETH / BTC</span><span>${(A.ETH.last/A.BTC.last).toFixed(5)}</span><span></span><span>TOTAL (all crypto)</span><span>${usd(tot)}</span><span></span><span>TOTAL2 (ex BTC)</span><span>${usd(tot-btc)}</span><span></span><span>TOTAL3 (ex BTC, ETH)</span><span>${usd(tot-btc-eth)}</span><span></span><span>Stablecoin supply</span><span>${usd(214.6e9+Math.sin(Date.now()/60000)*3e8)}</span><span class="u">+0.4% wk</span></div>
  <div style="margin-top:10px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days <span style="font-weight:400">(sample)</span></div><div class="fbar" style="height:90px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
