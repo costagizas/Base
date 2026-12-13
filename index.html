@@ -165,11 +165,11 @@ main{padding:8px;min-width:0}
 .lsp{display:flex;flex-direction:column}.lsb{flex:1;min-height:0;display:flex;flex-direction:column}
 .lss{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12px;border-bottom:1px solid var(--ln);white-space:nowrap}.lss .sb{flex:1;height:6px;border-radius:3px;overflow:hidden;display:flex;background:var(--p2)}.lss .sb i{display:block;height:100%}
 .lsl{flex:1;min-height:0;overflow:auto}
-.lsr{display:grid;grid-template-columns:34px 50px 74px minmax(0,1fr) 66px;gap:6px;align-items:center;padding:0 10px;height:21px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.03)}
+.lsr{display:grid;grid-template-columns:34px 50px 74px minmax(0,1fr) 18px 58px;gap:6px;align-items:center;padding:0 10px;height:21px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.03)}
 .lsr .ag{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}.lsr .tg{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px;text-align:center}
 .lsr .tg.L{background:rgba(255,107,122,.15);color:#ff6b7a}.lsr .tg.S{background:rgba(47,227,154,.14);color:#2fe39a}
-.lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;position:relative}
-.lsr.b1 .us{font-weight:700}.lsr.b2{background:rgba(255,193,77,.08)}.lsr.b2 .us{font-weight:800;color:#ffc14d}.lsr.nw{animation:lsfl 1.2s ease-out}@keyframes lsfl{from{background:rgba(255,255,255,.12)}to{background:transparent}}
+.lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lsr .wh{font-size:13px;line-height:1;text-align:center;width:18px;height:16px;overflow:hidden}.lsr{overflow:hidden;white-space:nowrap}
+.lsr.b1 .us{font-weight:700}.lsr.b2{background:rgba(255,193,77,.08)}.lsr.b2 .us{font-weight:800;color:#ffc14d}.lsr.lsnew{animation:lsfl 1.2s ease-out}@keyframes lsfl{from{background:rgba(255,255,255,.12)}to{background:transparent}}
 .lsr .us u{position:absolute;right:0;bottom:1px;height:2px;border-radius:1px;text-decoration:none;opacity:.55}
 .crempty{font-size:12.5px;color:var(--dim)}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
@@ -1385,7 +1385,11 @@ let lqShown=0,LSF='all',LSN=0;
 const lsU=v=>v>=1e9?"$"+(v/1e9).toFixed(2)+"B":v>=1e6?"$"+(v/1e6).toFixed(1)+"M":"$"+Math.round(v/1e3)+"K";
 const lsAgo=ms=>{const t=Math.max(0,ms/1000|0);return t<60?t+"s":t<3600?(t/60|0)+"m":(t/3600|0)+"h"};
 
-function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':CS;$('#lsOne').textContent=nm;$$('#lsF button').forEach(b=>b.classList.toggle('on',b.dataset.f===LSF));
+let LSK='',LSSEEN=new Set();
+function lsRow(l,fresh){const a=A[l.s],b=l.usd>=5e6?'b2':l.usd>=1e6?'b1':'';return`<div class="lsr ${b} ${fresh?'lsnew':''}" data-ts="${l.ts}" data-k="${l.ts+l.s}" title="${l.s} ${l.side==='L'?'long':'short'} force-closed at ${fN(l.p,a.d)}, ${hms(l.ts)}"><span class="ag"></span><b>${l.s}</b><span class="tg ${l.side}">${l.side==='L'?'LONG ▼':'SHORT ▲'}</span><span class="px">@ ${fN(l.p,a.d)}</span><span class="wh">${l.usd>=5e6?'🐋':''}</span><span class="us">${lsU(l.usd)}</span></div>`}
+function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':CS;
+ if(!$('#liqBody .lsl'))$('#liqBody').innerHTML='<div class="lss"></div><div class="lsl"></div><div class="fdt"></div>';
+ if($('#lsOne').textContent!==nm)$('#lsOne').textContent=nm;$$('#lsF button').forEach(b=>b.classList.toggle('on',b.dataset.f===LSF));
  const src=LIQ.filter(l=>!CRY[l.s]||!CRY[l.s].idx).filter(l=>!one||l.s===CS),W=src.filter(l=>now-l.ts<=5*60e3);
  const lw=W.filter(l=>l.side==='L').reduce((t,l)=>t+l.usd,0),sw=W.filter(l=>l.side==='S').reduce((t,l)=>t+l.usd,0),tot=lw+sw,lp=tot?lw/tot*100:50;
  const big=W.reduce((m,l)=>!m||l.usd>m.usd?l:m,null);
@@ -1395,10 +1399,19 @@ function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':
  else if(lp<=35)mean=`Mostly <b class="u">shorts</b> are being squeezed. Forced buying is pushing price up. Once it slows, the move often fades.`;
  else mean=`Both sides are getting hit. Choppy market shaking out leverage both ways, no clear direction yet.`;
  if(big&&big.usd>=2e6)mean+=` Biggest: a ${lsU(big.usd)} ${big.s} ${big.side==='L'?'long':'short'}.`;
- const L=src.slice(0,30),mx=Math.max(...L.map(l=>l.usd),1),top=L.length?L[0].ts:0,nw=top!==LSN;LSN=top;
- const ol=$('#liqBody .lsl'),st=ol?ol.scrollTop:0;$('#liqBody').innerHTML=`<div class="lss"><span class="m">Last 5 min</span><span class="d">▼ Longs ${lsU(lw)}</span><span class="sb"><i style="width:${lp}%;background:#ff6b7a"></i><i style="width:${100-lp}%;background:#2fe39a"></i></span><span class="u">${lsU(sw)} Shorts ▲</span></div>
- <div class="lsl">${L.length?L.map((l,i)=>{const a=A[l.s],b=l.usd>=5e6?'b2':l.usd>=1e6?'b1':'';return`<div class="lsr ${b} ${i===0&&nw?'nw':''}" title="${l.s} ${l.side==='L'?'long':'short'} force-closed at ${fN(l.p,a.d)}, ${hms(l.ts)}"><span class="ag">${lsAgo(now-l.ts)}</span><b>${l.s}</b><span class="tg ${l.side}">${l.side==='L'?'LONG ▼':'SHORT ▲'}</span><span class="px">@ ${fN(l.p,a.d)}</span><span class="us">${l.usd>=5e6?'🐋 ':''}${lsU(l.usd)}</span></div>`}).join(''):'<p class="m" style="padding:10px;margin:0">No liquidations yet.</p>'}</div>
- <div class="fdt"><b>What it means:</b> ${mean}</div>`;if(st)$('#liqBody .lsl').scrollTop=st}
+ const sh=`<span class="m">Last 5 min</span><span class="d">▼ Longs ${lsU(lw)}</span><span class="sb"><i style="width:${lp.toFixed(1)}%;background:#ff6b7a"></i><i style="width:${(100-lp).toFixed(1)}%;background:#2fe39a"></i></span><span class="u">${lsU(sw)} Shorts ▲</span>`;
+ const ss=$('#liqBody .lss');if(ss.dataset.h!==sh){ss.dataset.h=sh;ss.innerHTML=sh}
+ const fh=`<b>What it means:</b> ${mean}`,ft=$('#liqBody .fdt');if(ft.dataset.h!==fh){ft.dataset.h=fh;ft.innerHTML=fh}
+ // list: only touch rows when the set of liquidations changes, never re-create rows every tick
+ const L=src.slice(0,30),key=LSF+'|'+CS+'|'+L.map(l=>l.ts+l.s).join(','),box=$('#liqBody .lsl');
+ if(key!==LSK){const first=!LSK||LSK.split('|').slice(0,2).join('|')!==LSF+'|'+CS;LSK=key;
+  if(!L.length)box.innerHTML='<p class="m" style="padding:10px;margin:0">No liquidations yet.</p>';
+  else{const ks=L.map(l=>l.ts+l.s),cur=[...box.querySelectorAll('.lsr')],ck=cur.map(r=>r.dataset.k),keep=ks.filter(k=>ck.includes(k)),fresh=L.filter(l=>!ck.includes(l.ts+l.s));
+   // new liquidations always arrive on top: add them there, drop the oldest, keep every other row as it is
+   if(!first&&cur.length&&keep.length&&ks.slice(fresh.length).join()===keep.join()&&fresh.every((l,i)=>ks[i]===l.ts+l.s)){cur.forEach(r=>{if(!ks.includes(r.dataset.k))r.remove()});if(fresh.length)box.insertAdjacentHTML('afterbegin',fresh.map(l=>lsRow(l,1)).join(''))}
+   else{const st=box.scrollTop;box.innerHTML=L.map(l=>lsRow(l,0)).join('');box.scrollTop=st}}
+  LSSEEN=new Set(L.map(l=>l.ts+l.s))}
+ box.querySelectorAll('.lsr').forEach(r=>{const t=lsAgo(now-+r.dataset.ts),e=r.firstChild;if(e.textContent!==t)e.textContent=t})}
 $('#lsF').onclick=e=>{const b=e.target.closest('button');if(b){LSF=b.dataset.f;LSN=0;lsRender()}};
 function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  $('#crStat').innerHTML=[[c.idx?'Value':'Price',`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h',c.fund.toFixed(4)+'%'],['Open interest',usd(c.oi)],['OI change',`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short',c.lsr.toFixed(2)],['Basis (annual)',c.basis.toFixed(2)+'%'],['Market cap',c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
