@@ -174,6 +174,12 @@ main{padding:8px;min-width:0}
 .cvp{display:flex;flex-direction:column}.cvp .ph{gap:6px}.cvlg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);margin-right:6px}.cvlg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-left:6px}
 .cvs{display:flex;align-items:center;gap:6px;padding:4px 10px;border-bottom:1px solid var(--ln);font-size:12px;white-space:nowrap;overflow:hidden}.cvs .k{color:var(--mut)}.cvs .v{font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}.cvs b.ch{border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:auto}
 .cvp .cv.cvcv{flex:1;min-height:0}
+.msg{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-weight:400}.msg .tr{position:relative;width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,#f7931a,#5b6476 50%,#2fe39a)}.msg .tr i{position:absolute;top:-3px;width:4px;height:12px;border-radius:2px;background:#fff;margin-left:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.5)}.msg b{color:var(--ink);font-weight:600}
+.msr{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px 70px 132px;gap:8px;align-items:center;height:21px;white-space:nowrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.04)}
+.msr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msr .nm small{color:var(--dim);font-size:11px;margin-left:4px}.msr .sk svg{width:54px;height:16px;display:block}
+.msr .n{text-align:right;font-variant-numeric:tabular-nums}.msr .tg{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-self:start;max-width:100%}
+@media(max-width:1300px){.msr{grid-template-columns:minmax(86px,1fr) 60px 66px minmax(0,1.1fr);gap:6px}.msr .sk{display:none}.msr .nm small{display:none}}
+.mst{margin:6px -10px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
 .crempty{font-size:12.5px;color:var(--dim)}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
@@ -538,7 +544,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   <div class="grid">
    <div class="pn fdp"><div class="ph">Funding by exchange<span class="fdq" title="Perpetual futures have a small fee paid every 8 hours between traders. If longs pay shorts, more people are betting up with leverage. If shorts pay longs, more are betting down.">?</span><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px" id="fdNext"></span></div><div class="pb" style="padding:0" id="fundBody"></div><div class="bx explain">Funding is a fee leveraged traders pay each other every 8 hours. Longs paying a lot means the crowd is all-in on up, which often comes before a flush down. Shorts paying means a squeeze up is possible.</div></div>
    <div class="pn lsp" style="height:250px"><div class="ph">Liquidations stream<span class="fdq" title="A liquidation is when an exchange force-closes a leveraged trade because it lost too much. Longs get liquidated when price drops, shorts when it rises.">?</span><span class="sp" style="flex:1"></span><div class="seg" id="lsF"><button data-f="all">All coins</button><button data-f="one" id="lsOne">BTC</button></div></div><div class="lsb" id="liqBody"></div></div>
-   <div class="pn"><div class="ph">Market structure</div><div class="pb" id="crStruct"></div></div>
+   <div class="pn"><div class="ph">Market structure<span class="fdq" title="Where money is flowing inside crypto: into Bitcoin, into altcoins, or out of crypto altogether.">?</span><span class="sp" style="flex:1"></span><span class="msg" id="msG"></span></div><div class="pb" id="crStruct"></div></div>
   </div>
  </div>
 </section>
@@ -1431,10 +1437,27 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  ${F.map(([n,f])=>{const a=pos(0),b=pos(f),col=f<0?'#2fe39a':f>.03?'#ff6b7a':f>.014?'#ffc14d':'#7f8ba3';return`<div class="fdr ${n===hot[0]&&Math.abs(dev)>=.002?'hot':''}" title="${n}: ${f.toFixed(4)}% per 8h, about ${(f*1095).toFixed(1)}% a year"><span class="nm">${n}</span><span class="fdb"><span class="z"></span><span class="nr" style="left:${pos(NR)}%" title="normal 0.01%"></span><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${col}"></i></span><span class="n" style="color:${col}">${f>=0?'+':''}${f.toFixed(4)}%</span><span class="pay ${f>=0?'d':'u'}">${f>=0?'longs → shorts':'shorts → longs'}</span></div>`}).join('')}
  <div class="fdt" title="${(mean+' '+take).replace(/<[^>]+>/g,'')}"><b>What it means:</b> ${mean} ${take}</div>`}
  lsRender();
- const btc=A.BTC.last*CRY.BTC.sup,dom=clamp(57.4+GD.cr*-4,50,65),tot=btc/(dom/100),eth=A.ETH.last*CRY.ETH.sup;
- $('#crStruct').innerHTML=`<div class="kv"><span>BTC dominance</span><span>${dom.toFixed(2)}%</span><span></span><span>ETH / BTC</span><span>${(A.ETH.last/A.BTC.last).toFixed(5)}</span><span></span><span>TOTAL (all crypto)</span><span>${usd(tot)}</span><span></span><span>TOTAL2 (ex BTC)</span><span>${usd(tot-btc)}</span><span></span><span>TOTAL3 (ex BTC, ETH)</span><span>${usd(tot-btc-eth)}</span><span></span><span>Stablecoin supply</span><span>${usd(214.6e9+Math.sin(Date.now()/60000)*3e8)}</span><span class="u">+0.4% wk</span></div>
- <div style="margin-top:10px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days <span style="font-weight:400">(sample)</span></div><div class="fbar" style="height:90px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
- <div class="bx m">ETF inflows mean big money is buying spot bitcoin through funds. Rising stablecoin supply is dry powder waiting to buy.</div>`;
+ {const now=Date.now(),t24=now-864e5,ser=(a,f)=>{const K=a.K.filter(k=>k.t>=t24),st=Math.max(1,Math.floor(K.length/36));const o=[];for(let i=0;i<K.length;i+=st)o.push(f?f(K[i],i):K[i].c);if(K.length)o.push(f?f(K[K.length-1],K.length-1):K[K.length-1].c);return o};
+ const ch=k=>dayStats(A[k]).ch,dPt=A.BTCD.last-A.BTCD.PC,eb=A.ETH.last/A.BTC.last,ebPC=A.ETH.PC/A.BTC.PC,ebc=(eb/ebPC-1)*100;
+ const bK=A.BTC.K,eK=A.ETH.K,off=bK.length-eK.length,ebS=ser(A.ETH,(k,i)=>{const b=bK[A.ETH.K.indexOf(k)+off];return b?k.c/b.c:k.c/A.BTC.last});
+ const tc=ch('TOTAL'),t2=ch('TOTAL2'),t3=ch('TOTAL3'),bc=ch('BTC'),stv=214.6e9*(1+GD.cr*.01)+Math.sin(now/60000)*3e8,swk=.4+GD.cr*3;
+ const stS=[...Array(30)].map((_,i)=>i*swk/29+Math.sin(i*.9+now/600000)*.05);
+ const T=(t,c)=>`<span class="tg" style="background:${c==='u'?'rgba(47,227,154,.14)':c==='d'?'rgba(255,107,122,.14)':c==='a'?'rgba(247,147,26,.16)':'rgba(255,255,255,.07)'};color:${c==='u'?'#2fe39a':c==='d'?'#ff6b7a':c==='a'?'#f7a84a':'var(--mut)'}">${t}</span>`;
+ const col=v=>v>0?C.up:v<0?C.dn:C.dim,sg=v=>v>0?'+':'';
+ const rows=[
+  ['BTC dominance','BTC.D',ser(A.BTCD),A.BTCD.last.toFixed(2)+'%',`<span class="${cls(dPt)}">${sg(dPt)}${dPt.toFixed(2)} pt</span>`,dPt>.15?T('Money hiding in BTC','a'):dPt<-.15?T('Flowing to alts','u'):T('Steady','n'),dPt],
+  ['ETH / BTC','',ebS,eb.toFixed(5),`<span class="${cls(ebc)}">${pct(ebc)}</span>`,ebc>.5?T('ETH leading','u'):ebc<-.5?T('ETH lagging','d'):T('In line','n'),ebc],
+  ['Total market','TOTAL',ser(A.TOTAL),usd(A.TOTAL.last*1e9),`<span class="${cls(tc)}">${pct(tc)}</span>`,tc>1?T('Money coming in','u'):tc<-1?T('Money leaving','d'):T('Flat','n'),tc],
+  ['Alts ex BTC','TOTAL2',ser(A.TOTAL2),usd(A.TOTAL2.last*1e9),`<span class="${cls(t2)}">${pct(t2)}</span>`,t2-bc>.3?T('Alts beating BTC','u'):t2-bc<-.3?T('Alts trailing BTC','d'):T('Moving with BTC','n'),t2],
+  ['Small alts','TOTAL3',ser(A.TOTAL3),usd(A.TOTAL3.last*1e9),`<span class="${cls(t3)}">${pct(t3)}</span>`,t3-bc>.5?T('Small caps hot','u'):t3-bc<-.5?T('Small caps cold','d'):T('Neutral','n'),t3],
+  ['Stablecoin supply','7d',stS,usd(stv),`<span class="${cls(swk)}">${sg(swk)}${swk.toFixed(1)}% wk</span>`,swk>0?T('Dry powder building','u'):T('Cash leaving','d'),swk]];
+ const alt=clamp(50+(t3-bc)*12-dPt*40,5,95),altW=alt<35?'Bitcoin season':alt>65?'Altcoin season':'Mixed';
+ const gh=`<span>BTC</span><span class="tr"><i style="left:${alt.toFixed(0)}%"></i></span><span>Alts</span><b>${altW}</b>`,gg=$('#msG');if(gg.dataset.h!==gh){gg.dataset.h=gh;gg.innerHTML=gh}
+ let mean=tc>.3&&dPt>.05?'Crypto is rising, but money is piling into Bitcoin first. Favor BTC; alts tend to lag until dominance turns down.':tc>.3?'Money is coming in and spreading into altcoins. A risk-on mood where alts can outrun BTC.':tc<-.3&&dPt>.05?'Money is leaving crypto and hiding in Bitcoin. Alts usually get hit hardest here, so be careful with them.':tc<-.3?'The whole market is cooling, with Bitcoin leading the drop. Watch whether alts hold up.':'A quiet day with no clear rotation between Bitcoin and alts.';
+ mean+=swk>0?' Stablecoin supply is growing, so there is cash on the sidelines ready to buy.':' Stablecoin supply is shrinking, so less fresh cash is coming in.';
+ $('#crStruct').innerHTML=rows.map(([n,sb,sp,v,c,tg,d])=>`<div class="msr"><span class="nm">${n}${sb?`<small>${sb}</small>`:''}</span><span class="sk">${spark(sp,col(d),54,16)}</span><span class="n">${v}</span><span class="n">${c}</span>${tg}</div>`).join('')+`<div class="fdt mst"><b>What it means:</b> ${mean}</div>`
++`<div style="margin-top:8px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days <span style="font-weight:400">(sample)</span></div><div class="fbar" style="height:74px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
+ <div class="bx m">ETF inflows mean big money is buying spot bitcoin through funds. Rising stablecoin supply is dry powder waiting to buy.</div>`}
  drawHeat();drawCvd()}
 const LQTF={'12h':[12*3600e3,900e3,.06],'24h':[24*3600e3,900e3,.08],'3d':[72*3600e3,3600e3,.12],'7d':[168*3600e3,3600e3,.18]};
 const LQL=[[10,.34],[25,.3],[50,.22],[100,.14]];let LQC={};
