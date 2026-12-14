@@ -1981,12 +1981,11 @@ const MOVES={'Technology':['Quarterly results and the guidance for next quarter'
 
 
 /* "How it makes money": three looks to compare (A donut, B ranked rows, C cards) */
-function cpMoney(S,cols){const v=P.cpv||'A',nm=x=>esc(x[0]);
+function cpMoney(S,cols){const v='A',nm=x=>esc(x[0]);
  if(v==='A'){let a0=-Math.PI/2;const R=46,r=30,cx=60,cy=60,arc=(p,c)=>{const a1=a0+p/100*Math.PI*2-.03,lg=a1-a0>Math.PI?1:0,P1=[cx+R*Math.cos(a0),cy+R*Math.sin(a0)],P2=[cx+R*Math.cos(a1),cy+R*Math.sin(a1)],P3=[cx+r*Math.cos(a1),cy+r*Math.sin(a1)],P4=[cx+r*Math.cos(a0),cy+r*Math.sin(a0)];const d=`M${P1}A${R},${R} 0 ${lg} 1 ${P2}L${P3}A${r},${r} 0 ${lg} 0 ${P4}Z`;a0+=p/100*Math.PI*2;return`<path d="${d}" fill="${c}"/>`};
   return`<div class="cpdon"><svg viewBox="0 0 120 120" width="128" height="128">${S.map((x,i)=>arc(x[1],cols[i%7])).join('')}<text x="60" y="58" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">${S[0][1]}%</text><text x="60" y="74" text-anchor="middle" fill="#8a93a6" font-size="9">of sales</text></svg><div class="cpleg">${S.map((x,i)=>`<span><i style="background:${cols[i%7]}"></i>${nm(x)}</span><b>${x[1]}%</b>`).join('')}</div></div>`}
  if(v==='B')return`<div class="cprows">${S.map((x,i)=>`<div class="cprow"><div class="cprt"><span>${nm(x)}</span><b>${x[1]}%</b></div><div class="cprb"><i style="width:${x[1]}%;background:${cols[i%7]}"></i></div></div>`).join('')}</div>`;
  return`<div class="cpcards">${S.map((x,i)=>`<div class="cpcard" style="border-top-color:${cols[i%7]}"><b style="color:${cols[i%7]}">${x[1]}%</b><span>${nm(x)}</span></div>`).join('')}</div>`}
-$('#rsDesc').addEventListener('click',e=>{const b=e.target.closest('#cpLook [data-v]');if(!b)return;P.cpv=b.dataset.v;saveP();rsProf()});
 function rsProf(){const t=RS,u=RU[t],f=rsFun(t),pr=PROF[t],a=A[t];if(!pr){$('#rsDesc').innerText=f.desc;return}
  const[ind,ceo,hq,yr,emp,seg,prods,comp]=pr,age=new Date().getFullYear()-yr,cols=['#4c8dff','#1fc77e','#e5b64a','#b07cff','#4fd1c5','#ff8c2e','#f0465a'],S=seg.slice().sort((x,y)=>y[1]-x[1]),top=S[0];
  const empT=emp>=1000?(emp/1000).toFixed(1).replace('.0','')+' million':emp>=1?Math.round(emp).toLocaleString('en-US')+',000':Math.round(emp*1000).toLocaleString('en-US');
@@ -1995,7 +1994,7 @@ function rsProf(){const t=RS,u=RU[t],f=rsFun(t),pr=PROF[t],a=A[t];if(!pr){$('#rs
  $('#rsDesc').innerHTML=`<div class="cphd"><span class="erlogo" style="background:${erCol(t)}">${t.slice(0,4)}</span><div><h3>${esc(u.full)}</h3><div class="m">${t} · ${NASDAQ.has(t)?'Nasdaq':'NYSE'} · ${usd(a.last*f.sh)} market cap</div><div class="cptags"><span class="cptag">${esc(rsSec(u.sec))}</span><span class="cptag">${esc(ind)}</span></div></div></div>
  <p class="cpsum">${esc(f.desc)}</p>
  <div class="cpfacts"><div><small>CEO</small><b>${esc(ceo)}</b></div><div><small>Headquarters</small><b>${esc(hq)}</b></div><div><small>Founded</small><b>${yr} <span class="m" style="font-weight:400">(${age} yrs)</span></b></div><div><small>Employees</small><b>${empT}</b></div><div><small>Revenue, last 4 qtrs</small><b>${erB(f.q.slice(-4).reduce((x,q)=>x+q.rv,0))}</b></div><div><small>Sales growth</small><b class="${cls(f.g)}">${(f.g*100).toFixed(0)}% a year</b></div></div>
- <div class="cpsec"><h5 style="display:flex;align-items:center">How it makes money<span style="flex:1"></span><span class="seg cplook" id="cpLook">${['A','B','C'].map(k=>`<button type="button" data-v="${k}" class="${(P.cpv||'A')===k?'on':''}">Look ${k}</button>`).join('')}</span></h5>${cpMoney(S,cols)}</div>
+ <div class="cpsec"><h5>How it makes money</h5>${cpMoney(S,cols)}</div>
  <div class="cpsec"><h5>Key products</h5><div class="cpchips">${prods.split(/,\s*(?![^()]*\))/).map(x=>`<span class="cpchip">${esc(x)}</span>`).join('')}</div></div>
  <div class="cpsec"><h5>Main competitors</h5><div class="cpchips">${compH}</div></div>
  <div class="cpsec"><h5>What usually moves the stock</h5><ul class="cpmv">${MOVES[u.sec].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
