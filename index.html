@@ -391,6 +391,30 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .rsr .nm{color:var(--ink)}.rsr .sec{color:var(--mut);font-size:11.5px;white-space:nowrap}.rsr .mc,.rsr .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rsr .mc{color:var(--mut)}
 @media(max-width:1400px){#rsPeers td .m{display:none}}
 @media(max-width:700px){.rsr{grid-template-columns:54px minmax(0,1fr) 62px}.rsr .sec,.rsr .mc{display:none}}
+.fnlg{display:flex;gap:12px;font-size:12px;font-weight:400;color:var(--mut)}.fnlg span{display:flex;align-items:center;gap:5px;white-space:nowrap}.fnlg i{display:inline-block}
+.fnlg .lr{width:9px;height:9px;border-radius:2px;background:rgba(76,141,255,.55)}.fnlg .le{width:8px;height:8px;border-radius:50%;background:var(--up)}.fnlg .lo{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--mut)}
+.fnpb{overflow:hidden;display:flex;flex-direction:column;gap:8px}
+.fnst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--ln);border-radius:6px;background:var(--p2)}
+.fnst>div{padding:5px 10px;border-left:1px solid var(--ln);min-width:0}.fnst>div:first-child{border-left:0}
+.fnst small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.fnst b{font-size:15px;font-weight:600;margin-right:6px}.fnst em{font-style:normal;font-size:12px;white-space:nowrap}
+.fnch{position:relative;flex:none;height:164px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto auto}
+.fnc{grid-row:1/4;position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto auto;border-radius:4px;cursor:default}
+.fnc:hover,.fnc.on{background:rgba(255,255,255,.035)}
+.fnplot{position:relative}
+.fnbar{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:44%;max-width:34px;border-radius:3px 3px 0 0;background:rgba(76,141,255,.38);border-top:2px solid var(--ac)}
+.fnc.last .fnbar{background:rgba(76,141,255,.6)}
+.fnrv{position:absolute;left:0;right:0;text-align:center;font-size:11px;color:var(--mut);white-space:nowrap}
+.fndot{position:absolute;left:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;z-index:2}
+.fndot.a.u{background:var(--up)}.fndot.a.d{background:var(--dn)}.fndot.o{border:1.5px solid var(--mut);width:8px;height:8px;margin:-4px 0 0 -4px;z-index:1;background:var(--p1)}
+.fnstem{position:absolute;left:50%;width:2px;margin-left:-1px;opacity:.55}
+.fneps{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:600;white-space:nowrap}
+.fnq{text-align:center;font-size:12px;color:var(--mut);padding-top:3px;white-space:nowrap}
+.fnbm{text-align:center;padding:3px 0 2px}.fnbm span{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.fnbm .u{background:var(--upbg)}.fnbm .d{background:var(--dnbg)}
+.fnln{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1}
+#fnTip{position:fixed;z-index:70;background:var(--p1);border:1px solid var(--ln2);border-radius:8px;padding:8px 10px;font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.5);pointer-events:none;min-width:190px}
+#fnTip h6{margin:0 0 5px;font-size:13px}#fnTip div{display:flex;justify-content:space-between;gap:14px;line-height:1.6}#fnTip span{color:var(--mut)}
 .fbar{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:14px}
 .fbar div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
 .fbar i{width:100%;max-width:34px;border-radius:3px 3px 0 0;background:var(--ac)}
@@ -602,7 +626,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="pn rschp"><div class="ph">Price chart<button type="button" class="fdq" data-q="rschart" aria-label="What is this?">?</button><span class="m" id="rsTfL" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><a href="#workstation" class="lnk" id="rsOpen">Open in workstation ›</a></div>
    <div class="tb rstb"><span id="rsTf" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><span class="sep"></span><details class="ovd" id="rsIndD"><summary class="btn">Indicators ▾</summary><div class="rsind" id="rsInd"></div></details><span class="rsactive" id="rsAct"></span></div>
    <div class="cv rscv"><canvas id="cRs"></canvas></div><div class="cv sub" id="rsSubW"><canvas id="cRsSub"></canvas></div><div class="fdt rsmean" id="rsMean"></div></div>
-   <div class="pn"><div class="ph">Revenue and earnings per share, last 8 quarters<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">sample numbers</span></div><div class="pb"><div class="fbar" id="rsRev"></div><div class="fbar" id="rsEps" style="height:90px"></div><div class="bx" style="color:var(--mut);margin-top:6px">Blue bars are sales. Teal bars are profit per share. A green tick means the company beat what analysts expected; red means it missed.</div></div></div>
+   <div class="pn"><div class="ph">Revenue and EPS, last 8 quarters<button type="button" class="fdq" data-q="rsfin" aria-label="What is this?">?</button><span class="sp"></span><span class="fnlg"><span><i class="lr"></i>Revenue</span><span><i class="le"></i>EPS</span><span><i class="lo"></i>Estimate</span></span></div><div class="pb fnpb"><div class="fnst" id="rsFst"></div><div class="fnch" id="rsFch"></div></div></div>
    <div class="pn"><div class="ph" id="rsPeerH">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
   </div>
   <div class="grid">
@@ -1688,6 +1712,7 @@ const QH={
  cvd:['Spot vs perp CVD','CVD adds up market buys minus market sells over time. Spot is people buying the actual coin. Perps are leveraged futures traders.','It tells you who is really moving price. Rallies driven by spot buyers tend to last. Rallies driven by perps (borrowed money) often fade or get flushed.',['Price up with spot rising too: healthier move, easier to hold.','Price up with only perps rising: be careful chasing, it may be a squeeze.','Price falling while spot keeps buying: often an early sign of a bottom.']],
  fund:['Funding by exchange','Perpetual futures charge a small fee every 8 hours between traders. When it is positive, longs pay shorts. When it is negative, shorts pay longs.','It shows which side is crowded. When too many traders are long with leverage and paying a lot to stay in, a flush down becomes more likely. The same goes for crowded shorts and squeezes up.',['Around 0.01% is normal. Well above it means longs are crowded.','Negative funding while price holds up is fuel for a short squeeze.','One exchange far from the rest shows where the crowded traders are.']],
  lstream:['Liquidations stream','A live feed of trades that exchanges are force-closing because the trader ran out of margin. A long gets liquidated when price drops, a short when it rises.','Liquidations are forced market orders, so they push price further in the same direction. Big waves often mark the end of a move: once the weak hands are flushed out, price can snap back.',['Lots of longs getting wiped out on a drop: watch for a bounce when it dries up.','Lots of shorts getting squeezed on a rise: the move may fade once it slows.','🐋 rows are $5M or more, the ones that can move price on their own.']],
+ rsfin:['Revenue and EPS','Revenue is everything the company sold in a quarter. EPS (earnings per share) is the profit for each share. The filled dot is the real EPS; the hollow dot is what analysts expected. Green means it beat, red means it missed.','Stocks follow profits over time. A company that keeps growing sales and keeps beating estimates usually gets rewarded; a miss can knock the stock down fast.',['Look at the blue bars first: rising bars mean sales are growing.','Then the dots: mostly green with a rising line is a healthy business.','Check the Beat/Miss tags under each quarter. A streak of misses is a warning sign before the next report.','Hover any quarter for the exact numbers.']],
  rschart:['Price chart','A candlestick chart of the stock. Each candle is one slice of time: green means it closed higher than it opened, red means lower. Pick how much time each candle covers and which indicators to show.','The chart shows the trend and where buyers and sellers stepped in. Investors usually look at daily or weekly candles. Day traders look at minutes.',['Day traders: use 1m to 15m candles with VWAP and EMA 9 / 21.','Swing traders and investors: use 1D or 1W candles with MA 50 and MA 200. Price above both means the long-term trend is up.','Add RSI or MACD in the lower panel to see if a move is stretched or losing steam.']],
  rsprof:['Company profile','A quick, plain-English picture of the business: what it sells, who runs it, how big it is, where its money comes from and who it competes with.','Before you buy a stock you should know what you own. Knowing where the money comes from tells you which news will move the stock, and which numbers to watch at earnings.',['Check "Revenue by segment": the biggest slice is what Wall Street watches most at earnings.','Click a competitor to compare it in one step.','"What usually moves the stock" tells you which news and data to keep an eye on.']],
  erbig:['Biggest expected moves','How much the options market expects each stock to jump or drop the day after it reports earnings. The blue band is that expected move, up or down. The white ticks show how much the stock has actually moved after its last 8 reports, on average.','Earnings are the biggest scheduled risk for a stock. A ±9% expected move means a stock can gap that much overnight, right past your stop. When the expected move is bigger than the usual one, traders are bracing for a big surprise.',['Holding through earnings? Size smaller on names with big expected moves.','Blue band wider than the white ticks: options expect a bigger move than usual (more risk, and options cost more).','White ticks outside the band: the stock tends to move more than options expect, so it often surprises.']],
@@ -1998,15 +2023,34 @@ function rsProf(){const t=RS,u=RU[t],f=rsFun(t),pr=PROF[t],a=A[t];if(!pr){$('#rs
  <div class="cpsec"><h5>Main competitors</h5><div class="cpchips">${compH}</div></div>
  <div class="cpsec"><h5>What usually moves the stock</h5><ul class="cpmv">${MOVES[u.sec].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 $('#rsDesc').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)rsPick(b.dataset.s)};
+function rsFin(f){const Q=f.q,n=Q.length,L=Q[n-1],Y=Q[n-5],sp=q=>(q.eps/q.est-1)*100,bt=Q.filter(q=>q.beat).length,avs=Q.reduce((x,q)=>x+sp(q),0)/n,
+  yy=(a,b)=>{const v=(a/b-1)*100;return`<em class="${cls(v)}">${v>=0?'+':''}${v.toFixed(0)}% y/y</em>`};
+ $('#rsFst').innerHTML=`<div><small>Revenue, last qtr</small><b>${erB(L.rv)}</b>${yy(L.rv,Y.rv)}</div><div><small>EPS, last qtr</small><b>$${L.eps.toFixed(2)}</b>${yy(L.eps,Y.eps)}</div><div><small>Beat estimates</small><b>${bt} of ${n}</b><em class="m">quarters</em></div><div><small>Avg EPS surprise</small><b class="${cls(avs)}">${avs>=0?'+':''}${avs.toFixed(1)}%</b><em class="m">vs estimates</em></div>`;
+ const mx=Math.max(...Q.map(q=>q.rv)),ev=Q.flatMap(q=>[q.eps,q.est]),lo=Math.min(...ev),hi=Math.max(...ev),rg=hi-lo||1;
+ const ey=v=>100-((v-lo)/rg)*100,H=($('#rsFch').clientHeight||164)-41,dy=y=>19+y/100*H*.22,bh=v=>v/mx*(H*.4);
+ $('#rsFch').innerHTML=Q.map((q,i)=>{const s=sp(q),c=q.beat?'u':'d',ya=ey(q.eps),ye=ey(q.est);return`<div class="fnc${i===n-1?' last':''}" data-i="${i}"><div class="fnplot">
+  <div class="fneps ${c}" style="top:${(Math.min(dy(ya),dy(ye))-19).toFixed(1)}px">$${q.eps.toFixed(2)}</div>
+  <div class="fnstem" style="top:${Math.min(dy(ya),dy(ye)).toFixed(1)}px;height:${Math.abs(dy(ya)-dy(ye)).toFixed(1)}px;background:var(--${q.beat?'up':'dn'})"></div>
+  <div class="fndot o" style="top:${dy(ye).toFixed(1)}px"></div><div class="fndot a ${c}" style="top:${dy(ya).toFixed(1)}px"></div>
+  <div class="fnbar" style="height:${bh(q.rv).toFixed(1)}px"></div>
+  <div class="fnrv" style="bottom:${(bh(q.rv)+2).toFixed(1)}px">${erB(q.rv)}</div>
+ </div><div class="fnq">${q.q}</div><div class="fnbm"><span class="${c}">${q.beat?'Beat':'Miss'} ${s>=0?'+':''}${s.toFixed(1)}%</span></div></div>`}).join('');
+ const Hc=H+41;$('#rsFch').insertAdjacentHTML('beforeend',`<svg class="fnln" viewBox="0 0 800 ${Hc}" preserveAspectRatio="none" style="height:${Hc}px"><polyline points="${Q.map((q,i)=>((i+.5)*100).toFixed(1)+','+dy(ey(q.eps)).toFixed(1)).join(' ')}" fill="none" stroke="rgba(220,227,235,.35)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg>`);
+ RSF=f}
+let RSF=null;
+$('#rsFch').addEventListener('mousemove',e=>{const c=e.target.closest('.fnc');let t=$('#fnTip');if(!c||!RSF){if(t)t.hidden=true;$$('.fnc.on').forEach(x=>x.classList.remove('on'));return}
+ if(!t){t=document.createElement('div');t.id='fnTip';document.body.appendChild(t)}const P1=v=>(v>=0?'+':'')+v.toFixed(1)+'%',i=+c.dataset.i,q=RSF.q[i],p=i>=4?RSF.q[i-4]:null,s=(q.eps/q.est-1)*100;
+ $$('.fnc.on').forEach(x=>x!==c&&x.classList.remove('on'));c.classList.add('on');
+ t.innerHTML=`<h6>${q.q} <span class="${q.beat?'u':'d'}" style="font-size:12px">${q.beat?'Beat':'Missed'} estimates</span></h6><div><span>Revenue</span><b>${erB(q.rv)}</b></div>${p?`<div><span>Revenue vs a year ago</span><b class="${cls(q.rv-p.rv)}">${P1((q.rv/p.rv-1)*100)}</b></div>`:''}<div><span>EPS (actual)</span><b>$${q.eps.toFixed(2)}</b></div><div><span>EPS (estimate)</span><b>$${q.est.toFixed(2)}</b></div><div><span>Surprise</span><b class="${cls(s)}">${P1(s)}</b></div>${p?`<div><span>EPS vs a year ago</span><b class="${cls(q.eps-p.eps)}">${P1((q.eps/p.eps-1)*100)}</b></div>`:''}`;
+ t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';t.style.top=Math.max(8,e.clientY-h-12)+'px'});
+$('#rsFch').addEventListener('mouseleave',()=>{const t=$('#fnTip');if(t)t.hidden=true;$$('.fnc.on').forEach(x=>x.classList.remove('on'))});
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
 function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;rsProf();
  $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
  rsPeerList().forEach(rsMk);
- const mx=Math.max(...f.q.map(q=>q.rv)),me=Math.max(...f.q.map(q=>q.eps));
- $('#rsRev').innerHTML=f.q.map(q=>`<div><span>$${q.rv.toFixed(1)}B</span><i style="height:${q.rv/mx*80}%"></i>${q.q}</div>`).join('');
- $('#rsEps').innerHTML=f.q.map(q=>`<div><span class="${q.beat?'u':'d'}">${q.beat?'✓':'✗'} $${q.eps.toFixed(2)}</span><i class="e" style="height:${q.eps/me*70}%"></i></div>`).join('');
+ rsFin(f);{const t=$('#fnTip');if(t)t.hidden=true}
  const tot=f.an[0]+f.an[1]+f.an[2],p=a.last;
  $('#rsAn').innerHTML=`<div style="display:flex;justify-content:space-between"><span><b class="u">${f.an[0]}</b> buy</span><span><b>${f.an[1]}</b> hold</span><span><b class="d">${f.an[2]}</b> sell</span></div><div class="ratings"><i style="width:${f.an[0]/tot*100}%;background:var(--up)"></i><i style="width:${f.an[1]/tot*100}%;background:var(--mut)"></i><i style="width:${f.an[2]/tot*100}%;background:var(--dn)"></i></div>
  <div class="kv" style="margin-top:8px"><span>Price target low</span><span>$${fN(p*f.pt[0],2)}</span><span class="${cls(f.pt[0]-1)}">${pct((f.pt[0]-1)*100)}</span><span>Average target</span><span>$${fN(p*f.pt[1],2)}</span><span class="u">${pct((f.pt[1]-1)*100)}</span><span>High target</span><span>$${fN(p*f.pt[2],2)}</span><span class="u">${pct((f.pt[2]-1)*100)}</span></div><div class="bx m" style="margin-top:6px">Analysts are often too optimistic. Treat targets as a mood check, not a promise.</div>`;
