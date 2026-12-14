@@ -2055,12 +2055,12 @@ $('#rsFch').addEventListener('mousemove',e=>{const c=e.target.closest('.fnc');le
  t.innerHTML=`<h6>${q.q} <span class="${q.beat?'u':'d'}" style="font-size:12px">${q.beat?'Beat':'Missed'} estimates</span></h6><div><span>Revenue</span><b>${erB(q.rv)}</b></div>${p?`<div><span>Revenue vs a year ago</span><b class="${cls(q.rv-p.rv)}">${P1((q.rv/p.rv-1)*100)}</b></div>`:''}<div><span>EPS (actual)</span><b>$${q.eps.toFixed(2)}</b></div><div><span>EPS (estimate)</span><b>$${q.est.toFixed(2)}</b></div><div><span>Surprise</span><b class="${cls(s)}">${P1(s)}</b></div>${p?`<div><span>EPS vs a year ago</span><b class="${cls(q.eps-p.eps)}">${P1((q.eps/p.eps-1)*100)}</b></div>`:''}`;
  t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';t.style.top=Math.max(8,e.clientY-h-12)+'px'});
 $('#rsFch').addEventListener('mouseleave',()=>{const t=$('#fnTip');if(t)t.hidden=true;$$('.fnc.on').forEach(x=>x.classList.remove('on'))});
-function rsPeerSet(){const u=RU[RS],ind=PROF[RS]&&PROF[RS][0],o=RUL.filter(x=>x.t!==RS),same=o.filter(x=>ind&&PROF[x.t]&&PROF[x.t][0]===ind),sec=o.filter(x=>x.sec===u.sec&&!same.includes(x));return{L:[RS,...same.concat(sec).slice(0,5).map(x=>x.t)],lab:same.length>=5?ind:same.length?ind+' and '+rsSec(u.sec):rsSec(u.sec)}}
+function rsPeerSet(){const u=RU[RS],ind=PROF[RS]&&PROF[RS][0],o=RUL.filter(x=>x.t!==RS),same=o.filter(x=>ind&&PROF[x.t]&&PROF[x.t][0]===ind),G=same.length?same:o.filter(x=>x.sec===u.sec);return{L:G.slice(0,5).map(x=>x.t),lab:same.length?ind:rsSec(u.sec)}}
 function rsPeerList(){return rsPeerSet().L}
 function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;rsProf();
- {const ps=rsPeerSet();$('#rsPeerH').textContent=`vs the ${ps.L.length-1} biggest peers in ${ps.lab}`}
+ {const ps=rsPeerSet();$('#rsPeerH').textContent=ps.L.length?`${ps.L.length===1?'The closest peer':'The '+ps.L.length+' biggest peers'} in ${ps.lab}`:'No close peers in our list'}
  rsPeerList().forEach(rsMk);
  rsFin(f);{const t=$('#fnTip');if(t)t.hidden=true}
  const tot=f.an[0]+f.an[1]+f.an[2],p=a.last;
