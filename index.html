@@ -1997,8 +1997,7 @@ function rsProf(){const t=RS,u=RU[t],f=rsFun(t),pr=PROF[t],a=A[t];if(!pr){$('#rs
  <div class="cpsec"><h5>Revenue by segment</h5>${cpMoney(S,cols)}</div>
  <div class="cpsec"><h5>Key products</h5><div class="cpchips">${prods.split(/,\s*(?![^()]*\))/).map(x=>`<span class="cpchip">${esc(x)}</span>`).join('')}</div></div>
  <div class="cpsec"><h5>Main competitors</h5><div class="cpchips">${compH}</div></div>
- <div class="cpsec"><h5>What usually moves the stock</h5><ul class="cpmv">${MOVES[u.sec].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
- <div class="fdt" style="margin-top:12px"><b>What it means:</b> ${mix}</div>`}
+ <div class="cpsec"><h5>What usually moves the stock</h5><ul class="cpmv">${MOVES[u.sec].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 $('#rsDesc').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)rsPick(b.dataset.s)};
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
 function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
