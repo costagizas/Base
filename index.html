@@ -366,8 +366,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .cr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .stat{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px}.stat div small{display:block;color:var(--mut);font-size:12px}.stat div b{font-size:16px;font-weight:600}
 .rs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.rsfind{display:flex;flex-direction:row;justify-content:flex-start;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 12px;margin:0 0 8px;overflow:visible}.rsfl{font-weight:700;font-size:14px;white-space:nowrap}
-.rssrch{width:380px}.rssrch input{padding:9px 12px 9px 32px;font-size:14px}.rsrec{display:flex;align-items:center;gap:8px;flex:1;min-width:0}.rsrl{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.rsrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}.rssrch{width:330px}@media(max-width:1400px){.rssrch{width:230px}}
 .rsdd{width:600px}.rsr{display:grid;grid-template-columns:58px minmax(0,1fr) auto 58px 62px;gap:10px;align-items:center;padding:6px 12px;cursor:pointer;font-size:13px}.rsr:hover,.rsr.hi{background:var(--p2)}.rsr.cur b{color:var(--ac)}
 .rsr .nm{color:var(--ink)}.rsr .sec{color:var(--mut);font-size:11.5px;white-space:nowrap}.rsr .mc,.rsr .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rsr .mc{color:var(--mut)}
 @media(max-width:1400px){#rsPeers td .m{display:none}}
@@ -575,8 +574,8 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 </section>
 <!-- RESEARCH -->
 <section class="page" id="pg-research">
- <div class="pn rsfind"><div class="rsfl">Research a stock</div><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Ticker or company, e.g. AMD or Costco"><div class="crdd rsdd" id="rsDd" hidden></div></div><div class="rsrec"><span class="rsrl">Recent</span><div class="crfav" id="rsTabs"></div></div></div>
  <h1 id="rsTitle"></h1>
+ <div class="rsrow"><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD"><div class="crdd rsdd" id="rsDd" hidden></div></div><div class="crfav" id="rsTabs"></div></div>
  <div class="grid rs">
   <div class="grid">
    <div class="pn"><div class="stat" id="rsStat"></div></div>
@@ -1806,18 +1805,17 @@ function rsMk(t){if(A[t])return A[t];const u=RU[t],f=rsFun(t),S=RSEC[u.sec],R=mb
  for(let j=TH.length-1;j>=0;j--){const b=TH[j],rr=k*(rh*rH[j]+ri*sH*randn())-Math.log(cl/p0)*.0004,op=cl*Math.exp(-rr),hw=Math.log(b.h/Math.max(b.o,b.c))*k,lw=Math.log(Math.min(b.o,b.c)/b.l)*k,O=rt(op),C=rt(cl);
   const v=b.v*bs*(.6+rn()*.8);H[j]={t:b.t,o:O,h:Math.max(O,C,rt(Math.max(op,cl)*Math.exp(Math.abs(hw)))),l:Math.min(O,C,rt(Math.min(op,cl)*Math.exp(-Math.abs(lw)))),c:C,v,dp:0,ds:0};H[j].dp=v*clamp((C-O)/((H[j].h-H[j].l)||1),-1,1)*.4;cl=op}
  a.H=H;A[t]=a;AL.push(a);levelsInit(a);return a}
-if(!Array.isArray(P.rsRec)||!P.rsRec.length)P.rsRec=MAG7.slice();P.rsRec=P.rsRec.filter(t=>RU[t]).slice(0,7);
-let RS=P.rsRec[0]||'NVDA',rsPrice=0,RSH=0;const RSAN={};
+let RS=RU[P.rs]?P.rs:'NVDA',rsPrice=0,RSH=0;const RSAN={};
 const rsCh=t=>A[t]?dayStats(A[t]).ch:hmPct(t,RU[t].si);
 const rsNorm=s=>s.toUpperCase().replace(/[^A-Z0-9&]/g,'');
 function rsList(q){q=q.trim();if(!q)return null;const Q=rsNorm(q),ql=q.toLowerCase();
  return RUL.map(u=>{const tk=rsNorm(u.t),nm=(u.full+' '+u.n).toLowerCase();const s=tk===Q?0:tk.startsWith(Q)?1:u.full.toLowerCase().startsWith(ql)||u.n.toLowerCase().startsWith(ql)?2:new RegExp('\\b'+ql.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(nm)?3:nm.includes(ql)?4:9;return{u,s}}).filter(x=>x.s<9).sort((x,y)=>x.s-y.s||y.u.c-x.u.c).slice(0,40).map(x=>x.u.t)}
 const rsFind=q=>{const L=rsList(q);return L&&L.length?L[0]:null};
-function rsGroups(){const L=rsList($('#rsQ').value);if(L)return[['Matches',L]];const rec=P.rsRec;return[['Recent',rec],['Biggest companies',RUL.filter(u=>!rec.includes(u.t)).slice(0,12).map(u=>u.t)]]}
+function rsGroups(){const L=rsList($('#rsQ').value);if(L)return[['Matches',L]];return[['Biggest companies',RUL.filter(u=>!MAG7.includes(u.t)).slice(0,15).map(u=>u.t)]]}
 function rsDd(){const G=rsGroups();let n=0,h='';G.forEach(([lab,L])=>{if(!L.length)return;h+=`<h5>${lab}</h5>`+L.map(t=>{const u=RU[t],ch=rsCh(t);return`<div class="rsr ${n++===RSH?'hi':''} ${t===RS?'cur':''}" data-s="${t}"><b>${t}</b><span class="nm">${esc(u.full)}</span><span class="sec">${esc(rsSec(u.sec))}</span><span class="mc">${erB(u.c)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`}).join('')});
  $('#rsDd').innerHTML=h||`<p class="m" style="padding:10px 12px;margin:0">No stock matches “${esc($('#rsQ').value.trim())}”. Try a ticker like AMD or a name like Costco.</p>`;RSH=Math.min(RSH,Math.max(0,n-1));$('#rsDd').hidden=false;const hi=$('#rsDd .rsr.hi');if(hi)hi.scrollIntoView({block:'nearest'})}
 const rsOrd=()=>rsGroups().flatMap(g=>g[1]);
-function rsPick(t){if(!RU[t])return;RS=t;P.rsRec=[t].concat(P.rsRec.filter(x=>x!==t)).slice(0,7);saveP();$('#rsQ').value='';$('#rsDd').hidden=true;$('#rsQ').blur();buildRs()}
+function rsPick(t){if(!RU[t])return;RS=t;P.rs=t;saveP();$('#rsQ').value='';$('#rsDd').hidden=true;$('#rsQ').blur();buildRs()}
 $('#rsQ').oninput=()=>{RSH=0;rsDd()};$('#rsQ').onfocus=()=>{RSH=0;rsDd()};
 $('#rsQ').onkeydown=e=>{const L=rsOrd();if(e.key==='ArrowDown'){RSH=Math.min(L.length-1,RSH+1);rsDd();e.preventDefault()}else if(e.key==='ArrowUp'){RSH=Math.max(0,RSH-1);rsDd();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(L[RSH])rsPick(L[RSH])}else if(e.key==='Escape'){$('#rsDd').hidden=true;$('#rsQ').blur()}};
 $('#rsDd').onmousedown=e=>e.preventDefault();
@@ -1825,7 +1823,7 @@ $('#rsDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)rsPick(r.dataset.s)
 $('#rsQ').onblur=()=>setTimeout(()=>{$('#rsDd').hidden=true},120);
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
 function buildRs(){if(!RU[RS])RS='NVDA';const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
- $('#rsTabs').innerHTML=P.rsRec.map(s=>`<button type="button" class="crc ${s===RS?'on':''}" data-s="${s}"><b>${s}</b><span class="ch ${cls(rsCh(s))}">${pct(rsCh(s))}</span></button>`).join('');
+ $('#rsTabs').innerHTML=MAG7.map(s=>`<button type="button" class="crc ${s===RS?'on':''}" data-s="${s}"><b>${s}</b><span class="ch ${cls(rsCh(s))}">${pct(rsCh(s))}</span></button>`).join('');
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
  $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
  rsPeerList().forEach(rsMk);
