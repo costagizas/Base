@@ -1995,7 +1995,6 @@ function rsProf(){const t=RS,u=RU[t],f=rsFun(t),pr=PROF[t],a=A[t];if(!pr){$('#rs
  <p class="cpsum">${esc(f.desc)}</p>
  <div class="cpfacts"><div><small>CEO</small><b>${esc(ceo)}</b></div><div><small>Headquarters</small><b>${esc(hq)}</b></div><div><small>Founded</small><b>${yr} <span class="m" style="font-weight:400">(${age} yrs)</span></b></div><div><small>Employees</small><b>${empT}</b></div><div><small>Revenue, last 4 qtrs</small><b>${erB(f.q.slice(-4).reduce((x,q)=>x+q.rv,0))}</b></div><div><small>Sales growth</small><b class="${cls(f.g)}">${(f.g*100).toFixed(0)}% a year</b></div></div>
  <div class="cpsec"><h5>Revenue by segment</h5>${cpMoney(S,cols)}</div>
- <div class="cpsec"><h5>Key products</h5><div class="cpchips">${prods.split(/,\s*(?![^()]*\))/).map(x=>`<span class="cpchip">${esc(x)}</span>`).join('')}</div></div>
  <div class="cpsec"><h5>Main competitors</h5><div class="cpchips">${compH}</div></div>
  <div class="cpsec"><h5>What usually moves the stock</h5><ul class="cpmv">${MOVES[u.sec].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`}
 $('#rsDesc').onclick=e=>{const b=e.target.closest('button[data-s]');if(b)rsPick(b.dataset.s)};
