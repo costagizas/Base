@@ -1593,12 +1593,12 @@ function lqSide(D){const k=LQC.key;if(k===lqSideK)return;lqSideK=k;const a=A[CS]
   <div class="lqcw">A ${m.dp>=0?'+':'−'}${Math.abs(m.dp).toFixed(1)}% move wipes out <b>${usd(w)}</b> of ${up?'shorts':'longs'}</div></div>`};
  const sw=D.sweeps.slice().sort((u,v)=>v.t-u.t).slice(0,4);
  $('#lqSide').innerHTML=`<div><h4>Biggest clusters <span class="lqv ${R.verdict[1]}">${R.verdict[0]}</span></h4>${card(mu,true)}${card(md,false)}</div>
-  <div><h4>Fuel within ±${F.w}%</h4><div class="lqtug"><i style="width:${F.l/tot*100}%;background:${LQCOL.L}"></i><i style="width:${F.s/tot*100}%;background:${LQCOL.S}"></i></div><div class="lqtugl"><span><b class="d">${usd(F.l)}</b> longs</span><span>shorts <b class="u">${usd(F.s)}</b></span></div></div>
   <div><h4>Recent sweeps</h4><div class="lqsw">${sw.map(s=>{const rev=s.after==null?null:(s.sd==='S')!==(s.after>0);return`<div><b style="color:${LQCOL[s.sd]}">◆</b><span class="tm">${lqAgo(s.t)}</span><span>${usd(s.usd)} ${s.sd==='L'?'longs':'shorts'}</span><span class="af ${s.after==null||s.flat?'m':cls(s.after)}">${s.after==null?'just now':s.flat?'flat':(s.after>=0?'+':'')+s.after.toFixed(2)+'% '+(rev?'↩':'→')}</span></div>`}).join('')||'<p class="m" style="margin:0">No sweeps in this window yet.</p>'}</div>
   <div class="lqnote" style="margin-top:4px">→ kept going after the sweep · ↩ reversed</div></div>
   <div class="lqnote">Estimated from open interest, leverage and price history. Exchanges don't publish exact positions.</div>`;
  const M=R.verdict[1]==='u'?mu:R.verdict[1]==='d'?md:null;
- const mean=`${R.hd}${M?` If price sweeps ${fN(M.p,a.d)} and stalls, a reversal is likely.`:' The first clean sweep usually tells you who is trapped.'}`;
+ const fz=R.ratio>1.25?` More shorts than longs sit within ${F.w}% (${usd(F.s)} vs ${usd(F.l)}), so squeeze risk is up.`:R.ratio<.8?` More longs than shorts sit within ${F.w}% (${usd(F.l)} vs ${usd(F.s)}), so flush risk is down.`:'';
+ const mean=`${R.hd}${fz}${M?` If price sweeps ${fN(M.p,a.d)} and stalls, a reversal is likely.`:' The first clean sweep usually tells you who is trapped.'}`;
  const ft=$('#lqMean');ft.title=mean.replace(/<[^>]+>/g,'');ft.innerHTML=`<b>What it means:</b> ${mean}`}
 function lqTfUI(){$$('#lqTf button').forEach(b=>b.classList.toggle('on',b.dataset.t===(P.lqtf||'24h')));$$('#lqLv button').forEach(b=>b.classList.toggle('on',b.dataset.v===(P.lqlv||'all')))}
 $('#lqTf').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.lqtf=b.dataset.t;saveP();LQC={};lqTfUI();drawHeat()};
