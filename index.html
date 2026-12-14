@@ -637,7 +637,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="tb rstb"><span id="rsTf" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><span class="sep"></span><details class="ovd" id="rsIndD"><summary class="btn">Indicators ▾</summary><div class="rsind" id="rsInd"></div></details><span class="rsactive" id="rsAct"></span></div>
    <div class="cv rscv"><canvas id="cRs"></canvas></div><div class="cv sub" id="rsSubW"><canvas id="cRsSub"></canvas></div><div class="fdt rsmean" id="rsMean"></div></div>
    <div class="pn"><div class="ph">Revenue and EPS, last 8 quarters<button type="button" class="fdq" data-q="rsfin" aria-label="What is this?">?</button><span class="sp"></span><span class="fnlg"><span><i class="lr"></i>Revenue</span><span><i class="le"></i>EPS</span><span><i class="lo"></i>Estimate</span></span></div><div class="pb fnpb"><div class="fnst" id="rsFst"></div><div class="fnch" id="rsFch"></div></div></div>
-   <div class="pn"><div class="ph" id="rsPeerH">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
+   <div class="pn"><div class="ph">Peer comparison<span class="m" id="rsPeerH" style="font-weight:400;margin-left:8px"></span></div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
   </div>
   <div class="grid">
    <div class="pn"><div class="ph">Company profile<button type="button" class="fdq" data-q="rsprof" aria-label="What is this?">?</button></div><div class="pb cpf" id="rsDesc"></div></div>
@@ -2055,11 +2055,12 @@ $('#rsFch').addEventListener('mousemove',e=>{const c=e.target.closest('.fnc');le
  t.innerHTML=`<h6>${q.q} <span class="${q.beat?'u':'d'}" style="font-size:12px">${q.beat?'Beat':'Missed'} estimates</span></h6><div><span>Revenue</span><b>${erB(q.rv)}</b></div>${p?`<div><span>Revenue vs a year ago</span><b class="${cls(q.rv-p.rv)}">${P1((q.rv/p.rv-1)*100)}</b></div>`:''}<div><span>EPS (actual)</span><b>$${q.eps.toFixed(2)}</b></div><div><span>EPS (estimate)</span><b>$${q.est.toFixed(2)}</b></div><div><span>Surprise</span><b class="${cls(s)}">${P1(s)}</b></div>${p?`<div><span>EPS vs a year ago</span><b class="${cls(q.eps-p.eps)}">${P1((q.eps/p.eps-1)*100)}</b></div>`:''}`;
  t.hidden=false;const w=t.offsetWidth,h=t.offsetHeight;t.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';t.style.top=Math.max(8,e.clientY-h-12)+'px'});
 $('#rsFch').addEventListener('mouseleave',()=>{const t=$('#fnTip');if(t)t.hidden=true;$$('.fnc.on').forEach(x=>x.classList.remove('on'))});
-function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
+function rsPeerSet(){const u=RU[RS],ind=PROF[RS]&&PROF[RS][0],o=RUL.filter(x=>x.t!==RS),same=o.filter(x=>ind&&PROF[x.t]&&PROF[x.t][0]===ind),sec=o.filter(x=>x.sec===u.sec&&!same.includes(x));return{L:[RS,...same.concat(sec).slice(0,5).map(x=>x.t)],lab:same.length>=5?ind:same.length?ind+' and '+rsSec(u.sec):rsSec(u.sec)}}
+function rsPeerList(){return rsPeerSet().L}
 function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;rsProf();
- $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
+ {const ps=rsPeerSet();$('#rsPeerH').textContent=`vs the ${ps.L.length-1} biggest peers in ${ps.lab}`}
  rsPeerList().forEach(rsMk);
  rsFin(f);{const t=$('#fnTip');if(t)t.hidden=true}
  const tot=f.an[0]+f.an[1]+f.an[2],p=a.last;
