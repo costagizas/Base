@@ -366,7 +366,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .cr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .stat{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px}.stat div small{display:block;color:var(--mut);font-size:12px}.stat div b{font-size:16px;font-weight:600}
 .rs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
-.rsrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}.rssrch{width:330px}@media(max-width:1400px){.rssrch{width:230px}}
+.rsrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 8px}.rssrch{width:300px}
 .rsdd{width:600px}.rsr{display:grid;grid-template-columns:58px minmax(0,1fr) auto 58px 62px;gap:10px;align-items:center;padding:6px 12px;cursor:pointer;font-size:13px}.rsr:hover,.rsr.hi{background:var(--p2)}.rsr.cur b{color:var(--ac)}
 .rsr .nm{color:var(--ink)}.rsr .sec{color:var(--mut);font-size:11.5px;white-space:nowrap}.rsr .mc,.rsr .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rsr .mc{color:var(--mut)}
 @media(max-width:1400px){#rsPeers td .m{display:none}}
@@ -575,7 +575,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- RESEARCH -->
 <section class="page" id="pg-research">
  <h1 id="rsTitle"></h1>
- <div class="rsrow"><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD"><div class="crdd rsdd" id="rsDd" hidden></div></div><div class="crfav" id="rsTabs"></div></div>
+ <div class="rsrow"><div class="tabs" id="rsTabs" style="border:0;padding:0"></div><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD or Costco"><div class="crdd rsdd" id="rsDd" hidden></div></div></div>
  <div class="grid rs">
   <div class="grid">
    <div class="pn"><div class="stat" id="rsStat"></div></div>
@@ -1823,7 +1823,7 @@ $('#rsDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)rsPick(r.dataset.s)
 $('#rsQ').onblur=()=>setTimeout(()=>{$('#rsDd').hidden=true},120);
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
 function buildRs(){if(!RU[RS])RS='NVDA';const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
- $('#rsTabs').innerHTML=MAG7.map(s=>`<button type="button" class="crc ${s===RS?'on':''}" data-s="${s}"><b>${s}</b><span class="ch ${cls(rsCh(s))}">${pct(rsCh(s))}</span></button>`).join('');
+ $('#rsTabs').innerHTML=MAG7.map(s=>`<button type="button" class="${s===RS?'on':''}" data-s="${s}">${s}</button>`).join('');
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
  $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
  rsPeerList().forEach(rsMk);
