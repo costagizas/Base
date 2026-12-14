@@ -179,14 +179,14 @@ main{padding:8px;min-width:0}
 .fdr .n{text-align:right;font-variant-numeric:tabular-nums}.fdr .pay{font-size:11px;text-align:right;white-space:nowrap}
 .fdb{position:relative;height:8px;background:rgba(255,255,255,.04);border-radius:4px}.fdb i{position:absolute;top:0;bottom:0;border-radius:4px}.fdb .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ln2)}.fdb .nr{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed rgba(255,255,255,.35)}
 .fdh{display:grid;grid-template-columns:78px minmax(0,1fr) 62px 74px;gap:8px;padding:3px 10px 1px;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.fdh span:nth-child(2){display:flex;justify-content:space-between}
-.fdt{padding:4px 10px 0;border-top:1px solid var(--ln);margin-top:2px;font-size:12px;color:var(--mut);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-height:37px;box-sizing:border-box}.fdt b{color:var(--ink)}
+.fdt{padding:5px 10px 7px;border-top:1px solid var(--ln);margin-top:2px;font-size:12px;color:var(--mut);line-height:1.45;display:block;overflow:visible;flex:none}.fdt b{color:var(--ink)}
 .lsp{display:flex;flex-direction:column}.lsb{flex:1;min-height:0;display:flex;flex-direction:column}
 .lss{display:flex;align-items:center;gap:8px;padding:5px 10px;font-size:12px;border-bottom:1px solid var(--ln);white-space:nowrap}.lss .sb{flex:1;height:6px;border-radius:3px;overflow:hidden;display:flex;background:var(--p2)}.lss .sb i{display:block;height:100%}
 .lsl{flex:1;min-height:0;overflow:auto}
 .lsr{display:grid;grid-template-columns:34px 50px 74px minmax(0,1fr) 18px 58px;gap:6px;align-items:center;padding:0 10px;height:21px;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.03)}
 .lsr .ag{color:var(--dim);font-size:11px;font-variant-numeric:tabular-nums}.lsr .tg{font-size:10.5px;font-weight:700;border-radius:4px;padding:1px 5px;text-align:center}
 .lsr .tg.L{background:rgba(255,107,122,.15);color:#ff6b7a}.lsr .tg.S{background:rgba(47,227,154,.14);color:#2fe39a}
-.lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lsr .wh{font-size:13px;line-height:1;text-align:center;width:18px;height:16px;overflow:hidden}.lsr{overflow:hidden;white-space:nowrap}
+.lsr .px{color:var(--mut);font-size:11.5px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsr .us{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.lsr .wh{font-size:13px;line-height:normal;text-align:center;width:18px}.lsr{overflow:hidden;white-space:nowrap}
 .lsr.b1 .us{font-weight:700}.lsr.b2{background:rgba(255,193,77,.08)}.lsr.b2 .us{font-weight:800;color:#ffc14d}.lsr.lsnew{animation:lsfl 1.2s ease-out}@keyframes lsfl{from{background:rgba(255,255,255,.12)}to{background:transparent}}
 .lsr .us u{position:absolute;right:0;bottom:1px;height:2px;border-radius:1px;text-decoration:none;opacity:.55}
 .cvp{display:flex;flex-direction:column}.cvp .ph{gap:6px}.cvlg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);margin-right:6px}.cvlg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-left:6px}
@@ -196,8 +196,9 @@ main{padding:8px;min-width:0}
 .msr{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px 70px 132px;gap:8px;align-items:center;height:21px;white-space:nowrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.04)}
 .msr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msr .nm small{color:var(--dim);font-size:11px;margin-left:4px}.msr .sk svg{width:54px;height:16px;display:block}
 .msr .n{text-align:right;font-variant-numeric:tabular-nums}.msr .tg{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-self:start;max-width:100%}
-@media(max-width:1300px){.msr{grid-template-columns:minmax(86px,1fr) 60px 66px minmax(0,1.1fr);gap:6px}.msr .sk{display:none}.msr .nm small{display:none}}
+@media(max-width:1440px){.msr{grid-template-columns:minmax(0,1fr) 58px 64px max-content;gap:6px}.msr .tg{max-width:none}.msr .sk{display:none}.msr .nm small{display:none}}
 .mst{margin:6px -10px 0;border-top:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+#app .wr .nm{font-size:11px}#app .lv .m{font-size:11.5px}@media(max-width:1440px){.msr .nm small{display:none}}@media(max-width:1440px){#app .lv .m{font-size:10.5px}#app .wr .nm{font-size:10.5px;letter-spacing:-.1px}}@media(max-width:1250px){#app .ixq .n{font-size:10px}#app .ixq .n .m{display:none}#app .lv .m{font-size:10px}}@media(max-width:1300px){.fdv{white-space:normal}.fdv>span{overflow:visible}}
 .crempty{font-size:12.5px;color:var(--dim)}
 #secHeat{height:100%;grid-auto-rows:1fr;box-sizing:border-box;grid-template-columns:repeat(7,minmax(0,1fr))}@media(max-width:1000px){#secHeat{grid-template-columns:repeat(2,minmax(0,1fr))}}#secHeat>*{font-size:13px;min-width:0;overflow-wrap:break-word}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}#macTiles{gap:1px;background:var(--p1);border:1px solid var(--ln)}#macTiles .tile{border:0;border-radius:0;box-shadow:1px 0 0 var(--ln),0 1px 0 var(--ln)}
 h1{font-size:22px;margin:4px 2px 10px;line-height:1.15;font-weight:700}
@@ -806,7 +807,7 @@ function levelsInit(a){
  const orr=L.ORH-L.ORL;L.AU=rt(L.ORH+orr*.35);L.AD=rt(L.ORL-orr*.35);
  a.L=L;a.SO=ss[0].o;
 }
-const LVN={PDH:'Prior day high',PDC:'Prior day close',PDL:'Prior day low',ONH:'Overnight high',ONL:'Overnight low',ORH:'Opening range high',ORL:'Opening range low',WO:'Weekly open',MO:'Monthly open',P:'Floor pivot',R1:'Pivot R1',S1:'Pivot S1',AU:'ACD A up',AD:'ACD A down'};
+const LVN={PDH:'Prior day high',PDC:'Prior day close',PDL:'Prior day low',ONH:'Overnight high',ONL:'Overnight low',ORH:'First 30m high',ORL:'First 30m low',WO:'Weekly open',MO:'Monthly open',P:'Floor pivot',R1:'Pivot R1',S1:'Pivot S1',AU:'ACD A up',AD:'ACD A down'};
 
 /* ---------- indicators ---------- */
 const ema=(x,n)=>{const k=2/(n+1),o=new Array(x.length);let e=x[0];for(let i=0;i<x.length;i++){e=i?x[i]*k+e*(1-k):x[0];o[i]=e}return o};
@@ -1006,7 +1007,7 @@ function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{
 let WLF='all';const WLR={};
 function buildWl(){const b=$('#wlBody'),grp={stk:'Stocks · Mag 7',cr:'Crypto',fut:'Futures',mac:'Macro'};let h='',last='';
  P.wl.filter(s=>WLF==='all'||A[s].c===WLF).forEach(s=>{const a=A[s];if(WLF==='all'&&a.c!==last){h+=`<div class="grp">${grp[a.c]}</div>`;last=a.c}
-  h+=`<div class="wr" data-s="${s}" tabindex="0"><i class="dot"></i><b>${s}</b><span class="px"></span><span class="spk"></span><button class="x" data-x="${s}" title="Remove" aria-label="Remove ${s}">×</button><span class="nm">${esc(a.n)}</span><span class="ch"></span></div>`});
+  h+=`<div class="wr" data-s="${s}" tabindex="0"><i class="dot"></i><b>${s}</b><span class="px"></span><span class="spk"></span><button class="x" data-x="${s}" title="Remove" aria-label="Remove ${s}">×</button><span class="nm">${esc(a.n.replace(/ E-mini$/,'').replace('Meta Platforms','Meta'))}</span><span class="ch"></span></div>`});
  b.innerHTML=h||'<p class="m" style="padding:8px">Nothing here yet. Use + Add.</p>';
  for(const k in WLR)delete WLR[k];$$('#wlBody .wr').forEach(r=>{WLR[r.dataset.s]={r,px:r.querySelector('.px'),ch:r.querySelector('.ch'),sp:r.querySelector('.spk'),dot:r.querySelector('.dot'),lp:null,f:0}});markWl()}
 const sortWl=()=>{const o={stk:0,cr:1,fut:2,mac:3};P.wl.sort((a,b)=>o[A[a].c]-o[A[b].c])};
@@ -1079,7 +1080,7 @@ $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=
 $('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 const LVORD=['PDH','PDL','VWAP','ONH','ONL','ORH','ORL','PDC','WO','MO','P','R1','S1','AU','AD'];
 function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.PC};if(lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
- const nm=k=>k==='VWAP'?'Volume-weighted avg':k==='PDC'?'Prior day close':LVN[k];
+ const nm=k=>k==='VWAP'?'VWAP':k==='PDC'?'Prior day close':LVN[k];
  $('#lvPx').textContent=fN(p,a.d);
  $('#lvBody').innerHTML=LVORD.filter(k=>L[k]!=null).map(k=>{const v=L[k];return`<div class="lv ${Math.abs(v-p)<atr*1.5?'near':''}"><span class="n">${k}</span><span class="m">${nm(k)}</span><span>${fN(v,a.d)}</span><span class="ds ${cls(v-p)}">${v>=p?'▲':'▼'} ${pct((v/p-1)*100).replace(/^[+-]/,'')}</span></div>`}).join('')+`<div class="bx" style="color:var(--mut);margin-top:5px;font-size:11.5px">Most-watched levels first. ▲ above price, ▼ below. Highlighted = close to price.</div>`}
 /* ---------- indicators: registry, default order (most used first), user list ---------- */
@@ -1396,7 +1397,7 @@ function buildCr(){const chip=(k,tmp)=>{const ch=crCh(k),fav=P.crFav.includes(k)
 function crStar(k){const i=P.crFav.indexOf(k);if(i>=0){P.crFav.splice(i,1);toast((k==='BTCD'?'BTC.D':k)+' removed from your bar')}else{P.crFav.push(k);toast((k==='BTCD'?'BTC.D':k)+' pinned to your bar')}saveP();buildCr();if(!$('#crDd').hidden)crDd()}
 let CRH=0;
 function crList(){const q=$('#crQ').value.trim().toUpperCase().replace('.','');return Object.keys(CRY).filter(k=>!q||k.startsWith(q)||A[k].n.toUpperCase().includes(q)).sort((m,n)=>{const a=m.startsWith(q)?0:1,b=n.startsWith(q)?0:1;return a-b})}
-function crDd(){const L=crList(),row=(k,i)=>{const a=A[k],ch=crCh(k),fav=P.crFav.includes(k);return`<div class="crr ${i===CRH?'hi':''}" data-s="${k}"><button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Unstar':'Star to pin it'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="nm">${esc(a.n)}</span><span class="px">${fN(a.last,a.d)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`};
+function crDd(){const L=crList(),row=(k,i)=>{const a=A[k],ch=crCh(k),fav=P.crFav.includes(k);return`<div class="crr ${i===CRH?'hi':''}" data-s="${k}"><button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Unstar':'Star to pin it'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="nm">${esc(a.n.replace(/ E-mini$/,'').replace('Meta Platforms','Meta'))}</span><span class="px">${fN(a.last,a.d)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`};
  const co=L.filter(k=>!CRIDX(k)),ix=L.filter(k=>CRIDX(k));let n=0;
  $('#crDd').innerHTML=L.length?(co.length?'<h5>Coins</h5>'+co.map(k=>row(k,n++)).join(''):'')+(ix.length?'<h5>Crypto indexes</h5>'+ix.map(k=>row(k,n++)).join(''):''):'<p class="m" style="padding:8px 12px;margin:0">Nothing matches that. Try BTC, SOL or TOTAL.</p>';
  CRH=Math.min(CRH,Math.max(0,L.length-1));$('#crDd').hidden=false}
@@ -1475,7 +1476,7 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
   ['Total market','TOTAL',ser(A.TOTAL),usd(A.TOTAL.last*1e9),`<span class="${cls(tc)}">${pct(tc)}</span>`,tc>1?T('Money coming in','u'):tc<-1?T('Money leaving','d'):T('Flat','n'),tc],
   ['Alts ex BTC','TOTAL2',ser(A.TOTAL2),usd(A.TOTAL2.last*1e9),`<span class="${cls(t2)}">${pct(t2)}</span>`,t2-bc>.3?T('Alts beating BTC','u'):t2-bc<-.3?T('Alts trailing BTC','d'):T('Moving with BTC','n'),t2],
   ['Small alts','TOTAL3',ser(A.TOTAL3),usd(A.TOTAL3.last*1e9),`<span class="${cls(t3)}">${pct(t3)}</span>`,t3-bc>.5?T('Small caps hot','u'):t3-bc<-.5?T('Small caps cold','d'):T('Neutral','n'),t3],
-  ['Stablecoin supply','7d',stS,usd(stv),`<span class="${cls(swk)}">${sg(swk)}${swk.toFixed(1)}% wk</span>`,swk>0?T('Dry powder building','u'):T('Cash leaving','d'),swk]];
+  ['Stablecoins','7d',stS,usd(stv),`<span class="${cls(swk)}">${sg(swk)}${swk.toFixed(1)}% wk</span>`,swk>0?T('Dry powder building','u'):T('Cash leaving','d'),swk]];
  const alt=clamp(50+(t3-bc)*12-dPt*40,5,95),altW=alt<35?'Bitcoin season':alt>65?'Altcoin season':'Mixed';
  const gh=`<span>BTC</span><span class="tr"><i style="left:${alt.toFixed(0)}%"></i></span><span>Alts</span><b>${altW}</b>`,gg=$('#msG');if(gg.dataset.h!==gh){gg.dataset.h=gh;gg.innerHTML=gh}
  let mean=tc>.3&&dPt>.05?'Crypto is rising, but money is piling into Bitcoin first. Favor BTC; alts tend to lag until dominance turns down.':tc>.3?'Money is coming in and spreading into altcoins. A risk-on mood where alts can outrun BTC.':tc<-.3&&dPt>.05?'Money is leaving crypto and hiding in Bitcoin. Alts usually get hit hardest here, so be careful with them.':tc<-.3?'The whole market is cooling, with Bitcoin leading the drop. Watch whether alts hold up.':'A quiet day with no clear rotation between Bitcoin and alts.';
@@ -1689,7 +1690,7 @@ function buildRs(){if(!FUN[RS])RS='NVDA';$('#rsTabs').innerHTML=Object.keys(FUN)
  $('#rsCall').innerHTML=`<ul style="margin:0;padding-left:18px"><li>Tone: ${g>.15?'confident, demand ahead of supply':g>.05?'steady, focused on margins':'cautious, guiding conservatively'}</li><li>Guidance: ${beats>=6?'raised for next quarter':'kept roughly unchanged'}</li><li>Most repeated topics: AI, ${RS==='TSLA'?'autonomy and energy':RS==='AAPL'?'services and buybacks':'capacity and spending'}, margins</li><li>Analyst questions focused on ${pick(['spending plans','China','pricing','competition'])}</li></ul>`;
  rsPrice=0;dirty=1}
 function renderRs(){const f=FUN[RS],a=A[RS],p=a.last,mc=p*f.sh,pe=p/f.ttm,d=dayStats(a),r=SIG[RS+2]?SIG[RS+2].r:analyze(a,2),fpe=pe/(1+f.g),peg=pe/(f.g*100);
- $('#rsStat').innerHTML=[['Price',`<span class="${cls(d.ch)}">$${fN(p,2)}</span>`],['Today',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Market cap',usd(mc)],['P/E (trailing)',pe.toFixed(1)],['Forward P/E',fpe.toFixed(1)],['Next earnings',(EARN.find(e=>e[0]===RS)||['',''])[1]]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+ $('#rsStat').innerHTML=[['Price',`<span class="${cls(d.ch)}">$${fN(p,2)}</span>`],['Today',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Market cap',usd(mc)],['P/E (trailing)',pe.toFixed(1)],['Forward P/E',fpe.toFixed(1)],['Next earnings',(()=>{const e=erBuild().filter(x=>x.t===RS&&x.act==null).sort((m,n)=>m.at-n.at)[0];return e?new Date(e.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(e.amc?' after close':' pre-market'):'Not in the next 2 weeks'})()]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  $('#rsVal').innerHTML=`<div class="kv"><span>PEG ratio</span><span>${peg.toFixed(2)}</span><span class="m">${peg<1.2?'cheap for its growth':peg>2.5?'pricey for its growth':'fair'}</span><span>Revenue growth (yr)</span><span class="${cls(f.g)}">${(f.g*100).toFixed(0)}%</span><span></span><span>Gross margin</span><span>${f.gm}%</span><span></span><span>Operating margin</span><span>${f.om}%</span><span></span><span>EPS (last 4 quarters)</span><span>$${f.ttm.toFixed(2)}</span><span></span><span>Beat estimates</span><span>${f.q.filter(q=>q.beat).length} of 8</span><span></span></div><div class="bx m" style="margin-top:6px">P/E is the price you pay for $1 of yearly profit. PEG divides that by growth: under 1 can mean cheap.</div>`;
  $('#rsAi').innerHTML=`<div class="bias"><span class="tag ${r.bias}">${BN[r.bias]}</span><span>Swing view, quant score <b>${r.q}</b>/100 · ${r.conv} conviction</span></div><div class="case"><div><b class="u">Bull case</b><ul>${f.bull.map(x=>`<li>${x}</li>`).join('')}<li>Sales growing ${(f.g*100).toFixed(0)}% a year</li></ul></div><div><b class="d">Bear case</b><ul>${f.bear.map(x=>`<li>${x}</li>`).join('')}<li>P/E of ${pe.toFixed(0)} ${pe>35?'leaves little room for misses':'is not demanding'}</li></ul></div></div><p class="m" style="margin:6px 0 0">Chart: ${esc(r.f[0].txt)}; ${esc(r.f[1].txt)}. ${esc(r.flip)}</p>`;
  $('#rsPeers').innerHTML=Object.entries(FUN).map(([s,q])=>{const b=A[s],dd=dayStats(b),o=SIG[s+P.hz];return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o?o.bias==='L'?'u':o.bias==='S'?'d':'m':'m'}">${o?BN[o.bias]:'–'}</td></tr>`}).join('');
