@@ -367,6 +367,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .stat{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px}.stat div small{display:block;color:var(--mut);font-size:12px}.stat div b{font-size:16px;font-weight:600}
 .rs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
 .rsrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 8px}.rssrch{width:300px}
+.rschp .cv.rscv{flex:none;height:330px;min-height:330px}.rschp .cv.sub{height:110px;min-height:110px}.rstb{gap:6px;padding:6px 10px}.rstb .seg button{padding:3px 9px;font-size:12.5px}
+.rsind{position:absolute;z-index:30;top:calc(100% + 4px);left:0;width:250px;padding:8px;background:var(--p2);border:1px solid var(--ln2);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.rsind h6{margin:4px 4px 6px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.rsind label{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:5px;cursor:pointer;font-size:13px}.rsind label:hover{background:var(--p3)}.rsind label i{width:12px;height:3px;border-radius:2px;flex:none}.rsind input{min-height:0;padding:0;margin:0;width:14px;height:14px;accent-color:var(--ac);flex:none}.rsind label small{color:var(--dim);margin-left:auto;font-size:11px}
+.rsind .seg{margin:0 4px 4px}.rsactive{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--mut)}.rsactive span{display:inline-flex;align-items:center;gap:5px}.rsactive i{width:10px;height:3px;border-radius:2px}
+.rsmean{padding:8px 12px;border-top:1px solid var(--ln)}
 .rsdd{width:600px}.rsr{display:grid;grid-template-columns:58px minmax(0,1fr) auto 58px 62px;gap:10px;align-items:center;padding:6px 12px;cursor:pointer;font-size:13px}.rsr:hover,.rsr.hi{background:var(--p2)}.rsr.cur b{color:var(--ac)}
 .rsr .nm{color:var(--ink)}.rsr .sec{color:var(--mut);font-size:11.5px;white-space:nowrap}.rsr .mc,.rsr .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rsr .mc{color:var(--mut)}
 @media(max-width:1400px){#rsPeers td .m{display:none}}
@@ -579,7 +585,9 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="grid rs">
   <div class="grid">
    <div class="pn"><div class="stat" id="rsStat"></div></div>
-   <div class="pn" style="height:300px"><div class="ph">Price<span class="sp"></span><a href="#workstation" class="lnk" id="rsOpen">Open in workstation ›</a></div><div class="cv"><canvas id="cRs"></canvas></div></div>
+   <div class="pn rschp"><div class="ph">Price chart<button type="button" class="fdq" data-q="rschart" aria-label="What is this?">?</button><span class="m" id="rsTfL" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><a href="#workstation" class="lnk" id="rsOpen">Open in workstation ›</a></div>
+   <div class="tb rstb"><span id="rsTf" style="display:inline-flex;gap:6px;flex-wrap:wrap"></span><span class="sep"></span><details class="ovd" id="rsIndD"><summary class="btn">Indicators ▾</summary><div class="rsind" id="rsInd"></div></details><span class="rsactive" id="rsAct"></span></div>
+   <div class="cv rscv"><canvas id="cRs"></canvas></div><div class="cv sub" id="rsSubW"><canvas id="cRsSub"></canvas></div><div class="fdt rsmean" id="rsMean"></div></div>
    <div class="pn"><div class="ph">Revenue and earnings per share, last 8 quarters<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">sample numbers</span></div><div class="pb"><div class="fbar" id="rsRev"></div><div class="fbar" id="rsEps" style="height:90px"></div><div class="bx" style="color:var(--mut);margin-top:6px">Blue bars are sales. Teal bars are profit per share. A green tick means the company beat what analysts expected; red means it missed.</div></div></div>
    <div class="pn"><div class="ph" id="rsPeerH">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
   </div>
@@ -797,10 +805,16 @@ function seed(){
  AL.forEach(a=>{const H=[],sd0=a.v*.42*60,k0=a.K[0],vb=a.K.reduce((s,k)=>s+k.v,0)/a.K.length*(3600000/CP),rt=x=>Math.max(a.t,Math.round(x/a.t)*a.t),G=GS[a.g],rh=a.rho,ri=Math.sqrt(1-rh*rh);let t=Math.floor(k0.t/3600000)*3600000-3600000,c=k0.o,ti=0;
   for(let i=0;i<NH;i++){ti=ti*.995+randn()*.0006;const lv=G.lv[i],sd=sd0*Math.exp(lv),tr=G.tr[i]*Math.sign(rh||1)+ti,ps=[c];let q=c;for(let j=0;j<4;j++){q=q/Math.exp((rh*G.z[i*4+j]+ri*randn())*sd/2+tr*sd/4);ps.push(q)}
    const o=q,h=Math.max(...ps)*(1+Math.abs(randn())*sd*.25),l=Math.min(...ps)*(1-Math.abs(randn())*sd*.25);H.push({t,o:rt(o),h:rt(h),l:rt(l),c:rt(c),v:vb*(.5+rn())*(1+Math.max(0,lv)),dp:0,ds:0});{const z=H[H.length-1];z.dp=z.v*clamp((z.c-z.o)/((z.h-z.l)||1),-1,1)*.4}c=o;t-=3600000}
-  a.H=H.reverse()});
+  a.H=H.reverse();tameH(a)});
  Object.keys(CRY).forEach(s=>{const c=CRY[s],a=A[s];c.fund=.01+rn()*.01;c.lsr=1.05;c.basis=9;c.oi0=c.oi;c.liq=[];for(let i=0;i<16;i++){c.liq.push(mkCl(a,'L',start+rn()*N*CP*.9));c.liq.push(mkCl(a,'S',start+rn()*N*CP*.9))}});
  INT.th=[];LIQ=[];{const ks=Object.keys(CRY).filter(k=>!CRY[k].idx),t0=Date.now();for(let i=0;i<40;i++){const k=ks[Math.floor(Math.pow(rn(),1.8)*ks.length)],a=A[k],sd=rn()<.55?'L':'S';LIQ.push({ts:t0-i*(4000+rn()*9000),s:k,side:sd,usd:(rn()*rn()*3e6+1e5)*CRY[k].ls*(rn()<.06?6:1),p:a.last*(1+(sd==='L'?-1:1)*rn()*.004)})}}
 }
+/* Tame the long-run drift of the synthetic hourly history: keep every candle's shape,
+   but shrink the slow multi-week trend so a year of history stays in a believable range. */
+function tameH(a){const H=a.H;if(!H||H.length<600)return;const n=H.length,cl=H[n-1].c,d=H.map(k=>Math.log(k.c/cl)),ps=new Float64Array(n+1);for(let i=0;i<n;i++)ps[i+1]=ps[i]+d[i];
+ const w=240,T=new Float64Array(n);for(let i=0;i<n;i++){const lo=Math.max(0,i-w),hi=Math.min(n,i+w+1);T[i]=(ps[hi]-ps[lo])/(hi-lo)}const T0=T[n-1];let mx=0;for(let i=0;i<n;i++){T[i]-=T0;mx=Math.max(mx,Math.abs(T[i]))}
+ const lim=a.c==='cr'?.55:a.c==='stk'?.32:.2,f=Math.min(1,lim/(mx||1));if(f>=1)return;const rt=x=>Math.max(a.t,Math.round(x/a.t)*a.t);
+ for(let i=0;i<n;i++){const m=Math.exp(-T[i]*(1-f)*Math.min(1,(n-1-i)/w)),k=H[i];k.o=rt(k.o*m);k.c=rt(k.c*m);k.h=Math.max(rt(k.h*m),k.o,k.c);k.l=Math.min(rt(k.l*m),k.o,k.c)}}
 function levelsInit(a){
  const K=a.K,si=K.findIndex(k=>k.t>=SESS),on=K.slice(0,si),ss=K.slice(si);
  const hi=x=>Math.max(...x.map(k=>k.h)),lo=x=>Math.min(...x.map(k=>k.l)),rt=x=>Math.round(x/a.t)*a.t;
@@ -938,7 +952,7 @@ function drawCandles(cv,a,m,o){
  const n=Math.min(K.length,Math.max(30,Math.floor((W-R)/(o.cw||7)))),s0=K.length-n,cw=(W-R)/n;
  let hi=-Infinity,lo=Infinity;for(let i=s0;i<K.length;i++){hi=Math.max(hi,K[i].h);lo=Math.min(lo,K[i].l)}
  const inc=arr=>{for(let i=s0;i<arr.length;i++){const v=arr[i];if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v)}}};
- if(o.vwap)inc(I.vwap);if(o.ema){inc(I.e9);inc(I.e21)}if(o.bands){inc(I.bbU);inc(I.bbL)}
+ const m200=o.ma200?sma(K.map(k=>k.c),200):null;if(o.vwap)inc(I.vwap);if(o.ema){inc(I.e9);inc(I.e21)}if(o.bands){inc(I.bbU);inc(I.bbL)}if(o.rs&&o.ma)inc(I.m50);if(o.rs&&m200)inc(m200);
  const pad=(hi-lo)*.07||a.t*5;hi+=pad;lo-=pad;const ph=bot-top-volH,y=p=>top+(hi-p)/(hi-lo)*ph;
  x.font='12px Inter,sans-serif';x.textBaseline='middle';
  for(let i=0;i<=5;i++){const p=lo+(hi-lo)*i/5,Y=y(p);x.strokeStyle=C.ln;x.lineWidth=1;x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.fillStyle=C.dim;x.fillText(fN(p,a.d),W-R+6,Y)}
@@ -950,7 +964,7 @@ function drawCandles(cv,a,m,o){
   x.fillStyle=C.ac;x.fillText('POC',W-R-34,top+ph-(poc+.5)*bh)}
  if(o.bands){line(x,I.bbU,s0,cw,y,alpha(C.te,.7),1);line(x,I.bbL,s0,cw,y,alpha(C.te,.7),1);line(x,I.kcU,s0,cw,y,alpha(C.mut,.6),1,[2,3]);line(x,I.kcL,s0,cw,y,alpha(C.mut,.6),1,[2,3])}
  for(let i=s0;i<K.length;i++){const k=K[i],X=(i-s0+.5)*cw,up=k.c>=k.o;x.strokeStyle=x.fillStyle=up?C.up:C.dn;x.lineWidth=1;x.beginPath();x.moveTo(X,y(k.h));x.lineTo(X,y(k.l));x.stroke();const b1=y(Math.max(k.o,k.c)),b2=y(Math.min(k.o,k.c));x.fillRect(X-cw*.36,b1,Math.max(1,cw*.72),Math.max(1,b2-b1))}
- if(o.ma)line(x,I.m50,s0,cw,y,C.mut,1.3);
+ if(o.ma)line(x,I.m50,s0,cw,y,o.rs?C.wa:C.mut,1.4);if(m200)line(x,m200,s0,cw,y,C.dn,1.4);
  if(o.ema){line(x,I.e9,s0,cw,y,C.ac,1.5);line(x,I.e21,s0,cw,y,C.pu,1.5)}
  if(o.vwap)line(x,I.vwap,s0,cw,y,C.wa,1.8);
  if(o.lv&&a.L){const off=[],on=[],LO=P.lvOff||[];Object.entries(a.L).filter(([k])=>!LO.includes(k)).forEach(([k,v])=>{if(v<lo||v>hi){off.push([k,v]);return}on.push([k,v,y(v)])});on.sort((q,w)=>q[2]-w[2]);
@@ -959,14 +973,14 @@ function drawCandles(cv,a,m,o){
   grp.forEach(g2=>{const tw=x.measureText(g2.t).width+8;x.fillStyle=alpha(C.bg,.88);x.fillRect(4,g2.y-8,tw,16);x.fillStyle=C.wa;x.fillText(g2.t,8,g2.y)})
   const ab=off.filter(q=>q[1]>hi).sort((q,w)=>q[1]-w[1])[0],be=off.filter(q=>q[1]<lo).sort((q,w)=>w[1]-q[1])[0];x.fillStyle=C.dim;if(ab)x.fillText(`▲ ${ab[0]} ${fN(ab[1],a.d)}`,W-R-130,top+8);if(be)x.fillText(`▼ ${be[0]} ${fN(be[1],a.d)}`,W-R-130,bot-volH-8)}
  const lp=K[K.length-1].c,LY=y(lp),up=lp>=a.PC;x.strokeStyle=alpha(up?C.up:C.dn,.6);x.setLineDash([2,2]);x.beginPath();x.moveTo(0,LY);x.lineTo(W-R,LY);x.stroke();x.setLineDash([]);x.fillStyle=up?C.up:C.dn;x.fillRect(W-R+1,LY-9,R-2,18);x.fillStyle='#fff';x.font='600 12px Inter,sans-serif';x.fillText(fN(lp,a.d),W-R+5,LY);x.font='12px Inter,sans-serif';
- let lg=[];if(o.vwap&&I.last.vwap!=null)lg.push([C.wa,'VWAP '+fN(I.last.vwap,a.d)]);if(o.ema)lg.push([C.ac,'EMA9 '+fN(I.last.e9,a.d)],[C.pu,'EMA21 '+fN(I.last.e21,a.d)]);if(o.ma&&I.last.m50!=null)lg.push([C.mut,'MA50 '+fN(I.last.m50,a.d)]);
+ let lg=[];if(o.vwap&&I.last.vwap!=null)lg.push([C.wa,'VWAP '+fN(I.last.vwap,a.d)]);if(o.ema)lg.push([C.ac,'EMA9 '+fN(I.last.e9,a.d)],[C.pu,'EMA21 '+fN(I.last.e21,a.d)]);if(o.ma&&I.last.m50!=null)lg.push([o.rs?C.wa:C.mut,'MA50 '+fN(I.last.m50,a.d)]);if(m200&&m200[m200.length-1]!=null)lg.push([C.dn,'MA200 '+fN(m200[m200.length-1],a.d)]);
  const h=HOV[cv.id];if(h&&h.x<W-R){const i=s0+Math.floor(h.x/cw);if(K[i]){const k=K[i];x.strokeStyle=alpha(C.ink,.3);x.beginPath();x.moveTo((i-s0+.5)*cw,top);x.lineTo((i-s0+.5)*cw,bot);x.moveTo(0,h.y);x.lineTo(W-R,h.y);x.stroke();
-  lg=[[C.ink,`${hms(k.t)}  O ${fN(k.o,a.d)}  H ${fN(k.h,a.d)}  L ${fN(k.l,a.d)}  C ${fN(k.c,a.d)}${a.b?'  V '+kfmt(k.v):''}`]];const pv=hi-(h.y-top)/ph*(hi-lo);if(h.y<top+ph){x.fillStyle=C.p3;x.fillRect(W-R+1,h.y-9,R-2,18);x.fillStyle=C.ink;x.fillText(fN(pv,a.d),W-R+5,h.y)}}}
+  lg=[[C.ink,`${tms>=86400000?new Date(k.t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}):hms(k.t)}  O ${fN(k.o,a.d)}  H ${fN(k.h,a.d)}  L ${fN(k.l,a.d)}  C ${fN(k.c,a.d)}${a.b?'  V '+kfmt(k.v):''}`]];const pv=hi-(h.y-top)/ph*(hi-lo);if(h.y<top+ph){x.fillStyle=C.p3;x.fillRect(W-R+1,h.y-9,R-2,18);x.fillStyle=C.ink;x.fillText(fN(pv,a.d),W-R+5,h.y)}}}
  let lx=8;if(!o.noLegend)lg.forEach(([c,t])=>{x.fillStyle=c;x.fillText(t,lx,top+6);lx+=x.measureText(t).width+14});
- return{K,I,s0,cw,R};
+ return{K,I,s0,cw,R,m200};
 }
-function drawSub(cv,a,m,kind){
- const g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);const K=barsFor(a,CP*m),I=calc(K),R=66,n=Math.min(K.length,Math.max(30,Math.floor((W-R)/7))),s0=K.length-n,cw=(W-R)/n,t=14,b=H-6;
+function drawSub(cv,a,m,kind,cw0){
+ const g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);const K=barsFor(a,CP*m),I=calc(K),R=66,n=Math.min(K.length,Math.max(30,Math.floor((W-R)/(cw0||7)))),s0=K.length-n,cw=(W-R)/n,t=14,b=H-6;
  x.font='12px Inter,sans-serif';x.textBaseline='middle';
  const rng=(arrs)=>{let h=-Infinity,l=Infinity;arrs.forEach(r=>{for(let i=s0;i<r.length;i++)if(r[i]!=null){h=Math.max(h,r[i]);l=Math.min(l,r[i])}});if(h===l){h+=1;l-=1}return[h,l]};
  if(kind==='rsi'){const y=v=>t+(100-v)/100*(b-t);x.fillStyle=alpha(C.ac,.07);x.fillRect(0,y(70),W-R,y(30)-y(70));[30,50,70].forEach(v=>{x.strokeStyle=C.ln;x.beginPath();x.moveTo(0,y(v));x.lineTo(W-R,y(v));x.stroke();x.fillStyle=C.dim;x.fillText(v,W-R+6,y(v))});line(x,I.rsi,s0,cw,y,C.pu,1.6);x.fillStyle=C.pu;x.fillText('RSI 14  '+I.last.rsi.toFixed(1),8,7)}
@@ -1042,7 +1056,7 @@ document.addEventListener('click',e=>{if(!document.contains(e.target))return;$$(
 $('#lvMenu').addEventListener('change',e=>{const k=e.target.dataset.lv;if(!k)return;const LO=new Set(P.lvOff||[]);e.target.checked?LO.delete(k):LO.add(k);P.lvOff=[...LO];if(e.target.checked)P.ov.lv=1;saveP();buildToolbar();$('#lvd').open=true;dirty=1});
 $('#lvMenu').addEventListener('click',e=>{const b=e.target.closest('[data-all]');if(!b)return;P.lvOff=b.dataset.all==='1'?[]:Object.keys(LVN);if(b.dataset.all==='1')P.ov.lv=1;saveP();buildToolbar();$('#lvd').open=true;dirty=1});
 $('#subSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.sub=b.dataset.s;saveP();buildToolbar();dirty=1};
-['cMain','cSub','cRs'].forEach(id=>{const c=$('#'+id);c.onmousemove=e=>{const r=c.getBoundingClientRect();HOV[id]={x:e.clientX-r.left,y:e.clientY-r.top};dirty=1};c.onmouseleave=()=>{HOV[id]=null;dirty=1}});
+['cMain','cSub','cRs','cRsSub'].forEach(id=>{const c=$('#'+id);c.onmousemove=e=>{const r=c.getBoundingClientRect();HOV[id]={x:e.clientX-r.left,y:e.clientY-r.top};dirty=1};c.onmouseleave=()=>{HOV[id]=null;dirty=1}});
 $('#alBtn').onclick=()=>{const p=$('#alPop');p.hidden=!p.hidden;if(!p.hidden){$('#alSym').textContent=P.sel;$('#alPx').value=fN(A[P.sel].last,A[P.sel].d).replace(/,/g,'');$('#alPx').focus();$('#alPx').select()}};
 $('#alX').onclick=()=>$('#alPop').hidden=true;
 $('#alPop').onsubmit=e=>{e.preventDefault();addAlert(P.sel,$('#alPx').value);$('#alPop').hidden=true};
@@ -1660,6 +1674,7 @@ const QH={
  cvd:['Spot vs perp CVD','CVD adds up market buys minus market sells over time. Spot is people buying the actual coin. Perps are leveraged futures traders.','It tells you who is really moving price. Rallies driven by spot buyers tend to last. Rallies driven by perps (borrowed money) often fade or get flushed.',['Price up with spot rising too: healthier move, easier to hold.','Price up with only perps rising: be careful chasing, it may be a squeeze.','Price falling while spot keeps buying: often an early sign of a bottom.']],
  fund:['Funding by exchange','Perpetual futures charge a small fee every 8 hours between traders. When it is positive, longs pay shorts. When it is negative, shorts pay longs.','It shows which side is crowded. When too many traders are long with leverage and paying a lot to stay in, a flush down becomes more likely. The same goes for crowded shorts and squeezes up.',['Around 0.01% is normal. Well above it means longs are crowded.','Negative funding while price holds up is fuel for a short squeeze.','One exchange far from the rest shows where the crowded traders are.']],
  lstream:['Liquidations stream','A live feed of trades that exchanges are force-closing because the trader ran out of margin. A long gets liquidated when price drops, a short when it rises.','Liquidations are forced market orders, so they push price further in the same direction. Big waves often mark the end of a move: once the weak hands are flushed out, price can snap back.',['Lots of longs getting wiped out on a drop: watch for a bounce when it dries up.','Lots of shorts getting squeezed on a rise: the move may fade once it slows.','🐋 rows are $5M or more, the ones that can move price on their own.']],
+ rschart:['Price chart','A candlestick chart of the stock. Each candle is one slice of time: green means it closed higher than it opened, red means lower. Pick how much time each candle covers and which indicators to show.','The chart shows the trend and where buyers and sellers stepped in. Investors usually look at daily or weekly candles. Day traders look at minutes.',['Day traders: use 1m to 15m candles with VWAP and EMA 9 / 21.','Swing traders and investors: use 1D or 1W candles with MA 50 and MA 200. Price above both means the long-term trend is up.','Add RSI or MACD in the lower panel to see if a move is stretched or losing steam.']],
  erbig:['Biggest expected moves','How much the options market expects each stock to jump or drop the day after it reports earnings. The blue band is that expected move, up or down. The white ticks show how much the stock has actually moved after its last 8 reports, on average.','Earnings are the biggest scheduled risk for a stock. A ±9% expected move means a stock can gap that much overnight, right past your stop. When the expected move is bigger than the usual one, traders are bracing for a big surprise.',['Holding through earnings? Size smaller on names with big expected moves.','Blue band wider than the white ticks: options expect a bigger move than usual (more risk, and options cost more).','White ticks outside the band: the stock tends to move more than options expect, so it often surprises.']],
  struct:['Market structure','Where money is flowing inside crypto: into Bitcoin, into altcoins, or out of crypto altogether. It also covers stablecoins (cash waiting on the sidelines) and spot Bitcoin ETF flows.','Coins rarely move alone. Knowing whether money is rotating into BTC, into alts, or leaving entirely helps you pick what to trade and how much risk to take.',['BTC dominance rising: money is hiding in Bitcoin, and alts usually lag.','TOTAL2 and TOTAL3 beating BTC: risk-on, alts can outrun Bitcoin.','Rising stablecoin supply and ETF inflows mean fresh money is ready to buy.']]};
 let QK=null;
@@ -1804,7 +1819,7 @@ function rsMk(t){if(A[t])return A[t];const u=RU[t],f=rsFun(t),S=RSEC[u.sec],R=mb
  const TH=T.H||[],rH=TH.map(b=>Math.log(b.c/b.o)),sH=sd(rH.length?rH:[0,.001]),H=new Array(TH.length);let cl=a.K[0].o;
  for(let j=TH.length-1;j>=0;j--){const b=TH[j],rr=k*(rh*rH[j]+ri*sH*randn())-Math.log(cl/p0)*.0004,op=cl*Math.exp(-rr),hw=Math.log(b.h/Math.max(b.o,b.c))*k,lw=Math.log(Math.min(b.o,b.c)/b.l)*k,O=rt(op),C=rt(cl);
   const v=b.v*bs*(.6+rn()*.8);H[j]={t:b.t,o:O,h:Math.max(O,C,rt(Math.max(op,cl)*Math.exp(Math.abs(hw)))),l:Math.min(O,C,rt(Math.min(op,cl)*Math.exp(-Math.abs(lw)))),c:C,v,dp:0,ds:0};H[j].dp=v*clamp((C-O)/((H[j].h-H[j].l)||1),-1,1)*.4;cl=op}
- a.H=H;A[t]=a;AL.push(a);levelsInit(a);return a}
+ a.H=H;tameH(a);A[t]=a;AL.push(a);levelsInit(a);return a}
 let RS=RU[P.rs]?P.rs:'NVDA',rsPrice=0,RSH=0;const RSAN={};
 const rsCh=t=>A[t]?dayStats(A[t]).ch:hmPct(t,RU[t].si);
 const rsNorm=s=>s.toUpperCase().replace(/[^A-Z0-9&]/g,'');
@@ -1821,8 +1836,26 @@ $('#rsQ').onkeydown=e=>{const L=rsOrd();if(e.key==='ArrowDown'){RSH=Math.min(L.l
 $('#rsDd').onmousedown=e=>e.preventDefault();
 $('#rsDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)rsPick(r.dataset.s)};
 $('#rsQ').onblur=()=>setTimeout(()=>{$('#rsDd').hidden=true},120);
+
+/* Research chart: own timeframe and indicators, saved separately from the Workstation */
+const RSIND=[['vol','Volume','var(--dim)',''],['ma','MA 50','var(--wa)',''],['ma200','MA 200','var(--dn)',''],['ema','EMA 9 / 21','var(--ac)',''],['vwap','VWAP','var(--wa)','intraday only'],['bands','Bollinger + Keltner','var(--te)','']];
+if(!P.rov)P.rov={vol:1,ma:1,ma200:1,ema:0,vwap:0,bands:0};if(!P.rtg){P.rtg='swing';P.rtk='1D'}if(!P.rsub)P.rsub='none';
+function rsTb(){$('#rsTf').innerHTML=tfHtml('rtg','rtk');
+ $('#rsInd').innerHTML='<h6>On the chart</h6>'+RSIND.map(([k,n,c,nt])=>`<label><input type="checkbox" data-k="${k}" ${P.rov[k]?'checked':''}><i style="background:${c}"></i>${n}${nt?`<small>${nt}</small>`:''}</label>`).join('')+`<h6 style="margin-top:10px">Lower panel</h6><div class="seg" id="rsSubS">${[['none','None'],['rsi','RSI'],['macd','MACD']].map(([k,n])=>`<button type="button" data-s="${k}" class="${P.rsub===k?'on':''}">${n}</button>`).join('')}</div>`;
+ const intra=TFMIN(P.rtk)<60;$('#rsAct').innerHTML=RSIND.filter(([k])=>P.rov[k]&&k!=='vol'&&!(k==='vwap'&&!intra)).map(([k,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')+(P.rsub!=='none'?`<span>${P.rsub.toUpperCase()} below</span>`:'')+(P.rov.ma200&&TFMIN(P.rtk)>=10080?'<span style="color:var(--dim)">MA 200 needs 200 candles, so it shows on 1D and shorter</span>':'');
+ $('#rsSubW').style.display=P.rsub==='none'?'none':'';const tf=TFMIN(P.rtk);$('#rsTfL').textContent=tf>=10080?'each candle = 1 week':tf>=1440?'each candle = 1 day':tf>=60?`each candle = ${tf/60} hour${tf>60?'s':''}`:`each candle = ${tf} minute${tf>1?'s':''}`;dirty=1}
+$('#rsTf').onclick=tfPick('rtg','rtk',rsTb);
+$('#rsInd').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;P.rov[k]=e.target.checked?1:0;saveP();rsTb();$('#rsIndD').open=true});
+$('#rsInd').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;P.rsub=b.dataset.s;saveP();rsTb();$('#rsIndD').open=true});
+let RSL=null;
+function rsDraw(){const a=A[RS];if(!a)return;const tf=TFMIN(P.rtk),m=tf*60000/CP,cw=tf>=240?5:7,o={...P.rov,lv:0,prof:0,rs:1,cw};RSL=drawCandles($('#cRs'),a,m,o);if(P.rsub!=='none')drawSub($('#cRsSub'),a,m,P.rsub,cw)}
+function rsMeanTxt(){if(!RSL)return'';const I=RSL.I,K=RSL.K,p=K[K.length-1].c,m50=I.last.m50,m2=RSL.m200?RSL.m200[RSL.m200.length-1]:null,tf=TFMIN(P.rtk),span=tf>=1440?'long-term':tf>=60?'medium-term':'short-term',r=I.last.rsi,out=[];
+ if(m50!=null&&m2!=null)out.push(p>m50&&m50>m2?`Price is above its 50 and 200 averages and the 50 is above the 200: the ${span} trend is up.`:p<m50&&m50<m2?`Price is below its 50 and 200 averages and the 50 is below the 200: the ${span} trend is down.`:p>m2?`Price is above its 200 average but the trend is mixed: it may be pulling back inside an uptrend.`:`Price is below its 200 average: buyers still need to prove themselves.`);
+ else if(m50!=null)out.push(p>m50?`Price is above its 50 average: the ${span} trend leans up.`:`Price is below its 50 average: the ${span} trend leans down.`);
+ if(r!=null)out.push(r>70?`RSI ${r.toFixed(0)} is stretched to the upside, so chasing here is risky.`:r<30?`RSI ${r.toFixed(0)} is stretched to the downside, so a bounce is likely.`:`RSI ${r.toFixed(0)} is neither stretched up nor down.`);
+ return '<b>What it means:</b> '+out.join(' ')}
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
-function buildRs(){if(!RU[RS])RS='NVDA';const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
+function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
  $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
@@ -1842,7 +1875,7 @@ function renderRs(){const f=FUN[RS],a=A[RS],p=a.last,mc=p*f.sh,pe=p/f.ttm,d=dayS
  $('#rsAi').innerHTML=`<div class="bias"><span class="tag ${r.bias}">${BN[r.bias]}</span><span>Swing view, quant score <b>${r.q}</b>/100 · ${r.conv} conviction</span></div><div class="case"><div><b class="u">Bull case</b><ul>${f.bull.map(x=>`<li>${x}</li>`).join('')}<li>Sales growing ${(f.g*100).toFixed(0)}% a year</li></ul></div><div><b class="d">Bear case</b><ul>${f.bear.map(x=>`<li>${x}</li>`).join('')}<li>P/E of ${pe.toFixed(0)} ${pe>35?'leaves little room for misses':'is not demanding'}</li></ul></div></div><p class="m" style="margin:6px 0 0">Chart: ${esc(r.f[0].txt)}; ${esc(r.f[1].txt)}. ${esc(r.flip)}</p>`;
  const now=Date.now();$('#rsPeers').innerHTML=rsPeerList().map(s=>{const q=rsFun(s),b=rsMk(s),dd=dayStats(b);let o=SIG[s+P.hz];if(!o){const c=RSAN[s];if(!c||now-c.t>5000||c.h!==P.hz)RSAN[s]={t:now,h:P.hz,o:analyze(b,P.hz)};o=RSAN[s].o}return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</td></tr>`}).join('');
 
- drawCandles($('#cRs'),a,12,{vwap:0,ema:1,ma:1,lv:0,vol:1,cw:6})}
+ $('#rsMean').innerHTML=rsMeanTxt()}
 $('#rsPeers').onclick=e=>{const r=e.target.closest('[data-s]');if(r)rsPick(r.dataset.s)};
 $('#rsOpen').onclick=e=>{e.preventDefault();select(RS,'#workstation')};
 
@@ -2012,6 +2045,7 @@ function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now
   if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}
   if(PG==='buddy'){renderSB();renderLog()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
+ if(PG==='research')rsDraw();
  if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));drawSub($('#cSub'),a,m,P.sub);
   if(!P.bigc){drawIdx();renderIxQ()}renderWl();renderQuote();renderTS();
   if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderFav();renderInd();renderInt();if(P.mode!=='beg')renderDOM()}}
