@@ -366,6 +366,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .cr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
 .stat{display:flex;gap:18px;flex-wrap:wrap;padding:10px 12px}.stat div small{display:block;color:var(--mut);font-size:12px}.stat div b{font-size:16px;font-weight:600}
 .rs{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+.rsrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 8px}.rssrch{width:300px}
+.rsdd{width:600px}.rsr{display:grid;grid-template-columns:58px minmax(0,1fr) auto 58px 62px;gap:10px;align-items:center;padding:6px 12px;cursor:pointer;font-size:13px}.rsr:hover,.rsr.hi{background:var(--p2)}.rsr.cur b{color:var(--ac)}
+.rsr .nm{color:var(--ink)}.rsr .sec{color:var(--mut);font-size:11.5px;white-space:nowrap}.rsr .mc,.rsr .ch{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.rsr .mc{color:var(--mut)}
+@media(max-width:1400px){#rsPeers td .m{display:none}}
+@media(max-width:700px){.rsr{grid-template-columns:54px minmax(0,1fr) 62px}.rsr .sec,.rsr .mc{display:none}}
 .fbar{display:flex;align-items:flex-end;gap:6px;height:130px;padding-top:14px}
 .fbar div{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end;font-size:12px;color:var(--mut)}
 .fbar i{width:100%;max-width:34px;border-radius:3px 3px 0 0;background:var(--ac)}
@@ -570,13 +575,13 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- RESEARCH -->
 <section class="page" id="pg-research">
  <h1 id="rsTitle"></h1>
- <div class="tabs" id="rsTabs" style="border:0;padding:0 0 8px"></div>
+ <div class="rsrow"><div class="tabs" id="rsTabs" style="border:0;padding:0"></div><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD or Costco"><div class="crdd rsdd" id="rsDd" hidden></div></div></div>
  <div class="grid rs">
   <div class="grid">
    <div class="pn"><div class="stat" id="rsStat"></div></div>
    <div class="pn" style="height:300px"><div class="ph">Price<span class="sp"></span><a href="#workstation" class="lnk" id="rsOpen">Open in workstation ›</a></div><div class="cv"><canvas id="cRs"></canvas></div></div>
    <div class="pn"><div class="ph">Revenue and earnings per share, last 8 quarters<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">sample numbers</span></div><div class="pb"><div class="fbar" id="rsRev"></div><div class="fbar" id="rsEps" style="height:90px"></div><div class="bx" style="color:var(--mut);margin-top:6px">Blue bars are sales. Teal bars are profit per share. A green tick means the company beat what analysts expected; red means it missed.</div></div></div>
-   <div class="pn"><div class="ph">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
+   <div class="pn"><div class="ph" id="rsPeerH">Mag 7 compared</div><div class="pb" style="padding:0;overflow-x:auto"><table><thead><tr><th>Company</th><th class="n">Price</th><th class="n">Today</th><th class="n">Mkt cap</th><th class="n">P/E</th><th class="n">Rev growth</th><th class="n">Op margin</th><th>Oracle</th></tr></thead><tbody id="rsPeers"></tbody></table></div></div>
   </div>
   <div class="grid">
    <div class="pn"><div class="ph">What they do</div><div class="pb" id="rsDesc" style="line-height:1.55"></div></div>
@@ -991,7 +996,7 @@ function select(s,pg){if(!A[s])return;P.sel=s;saveP();buildQuote();markWl();$('#
 
 /* ---------- search ---------- */
 const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:null};
-$('#sf').onsubmit=e=>{e.preventDefault();const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='research'&&FUN[s]){RS=s;buildRs()}else if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
+$('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
 /* ---------- tape & clock ---------- */
@@ -1677,9 +1682,151 @@ TSLA:{sh:3.22e9,rev:25,g:.02,om:8,gm:18,pe:110,desc:'Makes electric cars and ene
 const hsh=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
 const srnd=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 Object.entries(FUN).forEach(([s,f])=>{const r=srnd(hsh(s)),Q=['Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'];f.q=Q.map((q,i)=>{const rv=f.rev*Math.pow(1+f.g,(i-7)/4)*(1+(r()-.5)*.06),eps=rv*1e9*f.om/100*.82/f.sh,est=eps*(1+(r()-.6)*.08);return{q,rv,eps,beat:eps>=est,est}});f.ttm=f.q.slice(-4).reduce((a,b)=>a+b.eps,0);f.an=[Math.round(25+r()*30),Math.round(5+r()*15),Math.round(r()*5)];f.pt=[.82+r()*.1,1.08+r()*.12,1.3+r()*.25]});
-let RS='NVDA',rsPrice=0;
-function buildRs(){if(!FUN[RS])RS='NVDA';$('#rsTabs').innerHTML=Object.keys(FUN).map(s=>`<button data-s="${s}" class="${s===RS?'on':''}">${s}</button>`).join('');const f=FUN[RS],a=A[RS];
- $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · Nasdaq · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
+const RD={AVGO:['Broadcom','Makes networking and custom AI chips for data centers, plus infrastructure software from its VMware purchase.'],
+ORCL:['Oracle','Sells database software and a fast-growing cloud business that rents out AI computing power.'],
+CRM:['Salesforce','Sells cloud software that companies use to manage sales, customer service and marketing.'],
+AMD:['Advanced Micro Devices','Designs processors for PCs and servers and AI chips that compete with Nvidia.'],
+ADBE:['Adobe','Makes creative software such as Photoshop and Acrobat, sold as monthly subscriptions.'],
+CSCO:['Cisco Systems','Sells the networking gear and security software that connect company and data center networks.'],
+ACN:['Accenture','A global consulting firm that helps companies with technology, cloud and AI projects.'],
+QCOM:['Qualcomm','Designs the chips inside most Android phones and earns royalties on wireless patents.'],
+TXN:['Texas Instruments','Makes analog chips used in cars, factories and electronics, in its own plants.'],
+INTU:['Intuit','Makes TurboTax, QuickBooks, Credit Karma and Mailchimp for consumers and small businesses.'],
+IBM:['IBM','Sells hybrid cloud software, Red Hat, consulting and mainframes to large companies.'],
+NOW:['ServiceNow','Sells cloud software that automates IT, HR and customer service workflows.'],
+AMAT:['Applied Materials','Makes the machines that chip factories use to build semiconductors.'],
+MU:['Micron Technology','Makes memory chips (DRAM and NAND), including high-bandwidth memory for AI.'],
+INTC:['Intel','Designs and manufactures PC and server processors, and is building a chip foundry business.'],
+PANW:['Palo Alto Networks','Sells cybersecurity: firewalls, cloud security and security operations software.'],
+LRCX:['Lam Research','Makes etching and deposition machines used to manufacture chips.'],
+NFLX:['Netflix','Runs the largest paid streaming service, with a growing ad-supported plan.'],
+TMUS:['T-Mobile US','A US wireless carrier selling phone plans and home internet over its 5G network.'],
+DIS:['Walt Disney','Owns theme parks, ESPN, Disney+, Hulu and film studios such as Marvel and Pixar.'],
+VZ:['Verizon','A US wireless and broadband carrier known for a steady, high dividend.'],
+T:['AT&T','A US wireless and fiber internet carrier with a high dividend.'],
+CMCSA:['Comcast','Owns Xfinity cable and internet, NBCUniversal, Peacock and Universal theme parks.'],
+HD:['Home Depot','The largest home improvement retailer, selling to both homeowners and contractors.'],
+MCD:["McDonald's",'The largest fast-food chain. Most restaurants are franchised, so it collects rent and royalties.'],
+BKNG:['Booking Holdings','Runs Booking.com, Priceline, Kayak and OpenTable, earning fees on travel bookings.'],
+LOW:["Lowe's",'The second largest home improvement retailer in the US.'],
+TJX:['TJX Companies','Runs off-price stores such as TJ Maxx, Marshalls and HomeGoods.'],
+SBUX:['Starbucks','The largest coffee chain in the world, with most sales in the US and China.'],
+NKE:['Nike','The largest sportswear brand, selling shoes and apparel through stores and its own apps.'],
+'BRK.B':['Berkshire Hathaway','Warren Buffett\'s company: owns GEICO, BNSF railroad and utilities, plus a huge stock portfolio.'],
+JPM:['JPMorgan Chase','The largest US bank, with consumer banking, investment banking and asset management.'],
+V:['Visa','Runs the largest card payment network and earns a small fee on every transaction.'],
+MA:['Mastercard','Runs the second largest card payment network and earns fees on every swipe.'],
+BAC:['Bank of America','A large US bank with consumer banking, wealth management (Merrill) and trading.'],
+WFC:['Wells Fargo','A large US bank focused on consumer and commercial lending.'],
+GS:['Goldman Sachs','An investment bank that advises on deals, trades markets and manages wealth.'],
+MS:['Morgan Stanley','An investment bank with one of the largest wealth management businesses.'],
+AXP:['American Express','Issues premium credit cards and runs its own payment network.'],
+SPGI:['S&P Global','Runs credit ratings, market data and the S&P 500 and Dow Jones indexes.'],
+BLK:['BlackRock','The largest asset manager, including the iShares ETF family.'],
+C:['Citigroup','A global bank with large operations in trading, treasury services and cards.'],
+LLY:['Eli Lilly','A drug maker best known for the weight-loss and diabetes drugs Zepbound and Mounjaro.'],
+UNH:['UnitedHealth Group','The largest US health insurer, plus Optum health services and pharmacy benefits.'],
+JNJ:['Johnson & Johnson','Makes prescription drugs and medical devices.'],
+ABBV:['AbbVie','A drug maker known for Humira, Skyrizi, Rinvoq and Botox.'],
+MRK:['Merck','A drug maker whose top product is the cancer drug Keytruda, plus vaccines.'],
+TMO:['Thermo Fisher Scientific','Sells lab equipment, chemicals and services to drug makers and researchers.'],
+ABT:['Abbott Laboratories','Makes medical devices such as glucose monitors, diagnostics and nutrition products.'],
+ISRG:['Intuitive Surgical','Makes the da Vinci robotic surgery systems and earns recurring revenue on instruments.'],
+AMGN:['Amgen','A large biotech company making drugs for bone, heart and inflammatory diseases.'],
+PFE:['Pfizer','A large drug maker with vaccines, cancer drugs and heart medicines.'],
+DHR:['Danaher','Sells life science tools and diagnostic equipment.'],
+GE:['GE Aerospace','Makes jet engines for airlines and the military and earns a lot from servicing them.'],
+CAT:['Caterpillar','Makes construction and mining machines, engines and power generators.'],
+RTX:['RTX','Makes Pratt & Whitney jet engines, Collins aircraft parts and Raytheon missiles.'],
+UBER:['Uber Technologies','Runs ride-hailing and Uber Eats food delivery in over 70 countries.'],
+HON:['Honeywell','Makes aerospace parts, building automation and industrial control systems.'],
+UNP:['Union Pacific','Runs one of the largest freight railroads in the western US.'],
+BA:['Boeing','Makes commercial airplanes, defense aircraft and space systems.'],
+LMT:['Lockheed Martin','The largest defense contractor, maker of the F-35 fighter jet.'],
+DE:['Deere & Company','Makes John Deere tractors, combines and construction equipment.'],
+UPS:['United Parcel Service','Delivers packages around the world with its brown trucks and planes.'],
+WMT:['Walmart','The largest retailer in the world, with a fast-growing online and advertising business.'],
+COST:['Costco Wholesale','Runs membership warehouse stores. Membership fees bring most of its profit.'],
+PG:['Procter & Gamble','Makes household brands such as Tide, Pampers, Gillette and Crest.'],
+KO:['Coca-Cola','Sells Coca-Cola and hundreds of other drink brands around the world.'],
+PEP:['PepsiCo','Sells Pepsi drinks and Frito-Lay snacks such as Doritos and Lay\'s.'],
+PM:['Philip Morris International','Sells Marlboro outside the US and smoke-free products such as IQOS and Zyn.'],
+MDLZ:['Mondelez International','Makes snacks such as Oreo, Cadbury, Ritz and Toblerone.'],
+XOM:['Exxon Mobil','The largest US oil and gas company, from drilling to refining and chemicals.'],
+CVX:['Chevron','A large oil and gas company that produces, refines and sells fuel.'],
+COP:['ConocoPhillips','The largest US oil and gas producer that only explores and drills.'],
+EOG:['EOG Resources','An oil and gas producer focused on US shale fields.'],
+SLB:['SLB (Schlumberger)','The largest oilfield services company, helping producers find and drill oil and gas.'],
+NEE:['NextEra Energy','Owns Florida Power & Light and is the largest builder of wind and solar power.'],
+SO:['Southern Company','A regulated electric and gas utility in the southeastern US.'],
+DUK:['Duke Energy','A regulated electric utility serving the Carolinas, Florida and the Midwest.'],
+CEG:['Constellation Energy','The largest US nuclear power producer, selling clean power to data centers.'],
+PLD:['Prologis','Owns warehouses and logistics buildings around the world (a REIT).'],
+AMT:['American Tower','Owns cell towers and rents space on them to wireless carriers (a REIT).'],
+EQIX:['Equinix','Owns data centers where companies connect their networks and clouds (a REIT).'],
+WELL:['Welltower','Owns senior housing and medical office buildings (a REIT).'],
+LIN:['Linde','The largest industrial gas company, selling oxygen, nitrogen and hydrogen.'],
+SHW:['Sherwin-Williams','The largest paint and coatings company, with its own stores.'],
+APD:['Air Products','Sells industrial gases and is building clean hydrogen projects.'],
+FCX:['Freeport-McMoRan','One of the largest copper miners, also producing gold.']};
+const RSEC={'Technology':{pe:[22,45],om:[18,40],gm:[45,75],v:.00014,tp:'AI demand and cloud spending',bull:['Riding long-term AI and cloud spending','High margins and recurring revenue','Strong cash flow pays for buybacks'],bear:['Valuation leaves little room for misses','Tech budgets get cut fast in a slowdown','Fierce competition and fast-changing products']},
+'Comm. services':{pe:[14,30],om:[15,30],gm:[40,65],v:.00012,tp:'subscribers and advertising',bull:['Large, loyal customer base','Pricing power on subscriptions','Steady cash flow'],bear:['Competition for users and ad dollars','Heavy spending on content or networks','Regulation risk']},
+'Consumer disc.':{pe:[18,34],om:[8,22],gm:[30,50],v:.00013,tp:'consumer demand and pricing',bull:['Strong brand that people choose','Benefits when consumers feel richer','Room to grow margins'],bear:['Sales drop when consumers pull back','Tariffs and costs squeeze margins','Competition from cheaper rivals']},
+'Financials':{pe:[10,20],om:[25,45],gm:[55,80],v:.0001,tp:'interest rates, loan growth and deal activity',bull:['Benefits from a strong economy','Large dividends and buybacks','Cheap compared with the market'],bear:['Loan losses rise in a recession','Falling rates can squeeze lending profits','Heavy regulation']},
+'Health care':{pe:[14,34],om:[12,35],gm:[50,75],v:.0001,tp:'the drug pipeline, pricing and trials',bull:['Steady demand in good and bad times','New drugs and products in the pipeline','An aging population drives growth'],bear:['Drug pricing pressure from Washington','Patents expire and generics take over','Trial failures can sink the stock']},
+'Industrials':{pe:[16,28],om:[10,22],gm:[25,40],v:.00011,tp:'orders, backlog and supply chains',bull:['Large order backlog','Benefits from infrastructure and defense spending','Pricing power on equipment and services'],bear:['Cyclical: orders drop in a slowdown','Supply chain and labor costs','Tariff risk']},
+'Staples':{pe:[18,30],om:[8,25],gm:[25,60],v:.00007,tp:'volumes, pricing and input costs',bull:['People buy these products in any economy','Reliable, rising dividend','Strong brands with pricing power'],bear:['Slow growth','Shoppers trading down to store brands','Ingredient and packaging costs']},
+'Energy':{pe:[9,15],om:[12,25],gm:[30,45],v:.00012,tp:'oil prices, production and buybacks',bull:['Big cash returns through dividends and buybacks','Benefits when oil prices rise','Low valuation'],bear:['Profits swing with oil prices','Long-term shift away from fossil fuels','Big projects cost a lot up front']},
+'Utilities':{pe:[15,22],om:[20,32],gm:[40,55],v:.00007,tp:'power demand, rates and data centers',bull:['Steady regulated profits','Power demand rising from data centers','Reliable dividend'],bear:['Sensitive to interest rates','Heavy debt to fund new plants','Regulators cap returns']},
+'Real estate':{pe:[25,45],om:[25,45],gm:[60,75],v:.00009,tp:'occupancy, rents and interest rates',bull:['Long leases bring steady rent','Must pay out most profit as dividends (REIT)','Rents rising faster than inflation'],bear:['Higher rates make borrowing costlier','Property values can fall','Slow growth']},
+'Materials':{pe:[15,28],om:[12,28],gm:[30,48],v:.00012,tp:'commodity prices, demand and costs',bull:['Benefits when the economy and building pick up','Pricing power in its niche','Long-term supply contracts'],bear:['Profits swing with commodity prices','China demand risk','Energy and input costs']}};
+const MAG7=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA'],NASDAQ=new Set(MAG7.concat('AVGO AMD ADBE CSCO QCOM TXN INTU AMAT MU INTC PANW LRCX NFLX TMUS CMCSA BKNG SBUX ISRG AMGN HON COST PEP MDLZ CEG EQIX LIN'.split(' ')));
+const RU={};HMS.forEach(([sec,si,L])=>L.forEach(([t,n,c])=>{RU[t]={t,n,c,sec,si,full:RD[t]?RD[t][0]:A[t]?A[t].n:n}}));
+const rsSec=x=>({'Comm. services':'Communication services','Consumer disc.':'Consumer discretionary','Staples':'Consumer staples'})[x]||x;
+const RUL=Object.values(RU).sort((x,y)=>y.c-x.c);
+/* Fake fundamentals for any stock outside the Mag 7, built from the same seeded numbers the Earnings page uses */
+function rsFun(t){if(FUN[t])return FUN[t];const u=RU[t],S=RSEC[u.sec],R=mb32(hsh(t)*29+11),rg=([x,y])=>x+R()*(y-x),e=erBuild().find(x=>x.t===t),Q=['Q4 24','Q1 25','Q2 25','Q3 25','Q4 25','Q1 26','Q2 26','Q3 26'];
+ let L=e.q.map(x=>({rv:x.ract,eps:x.act,est:x.est}));if(e.act!=null)L=L.slice(1).concat({rv:e.ract,eps:e.act,est:e.est});
+ const q=L.map((x,i)=>({q:Q[i],rv:x.rv,eps:x.eps,est:x.est,beat:x.eps>=x.est})),ttm=q.slice(-4).reduce((s,x)=>s+x.eps,0),p0=+(ttm*rg(S.pe)).toFixed(2);
+ return FUN[t]={sh:u.c*1e9/p0,g:q[7].rv/q[3].rv-1,om:Math.round(rg(S.om)),gm:+rg(S.gm).toFixed(1),desc:RD[t]?RD[t][1]:'',bull:S.bull,bear:S.bear,q,ttm,p0,
+  an:[Math.round(8+R()*25),Math.round(4+R()*14),Math.round(R()*4)],pt:[.82+R()*.1,1.06+R()*.12,1.25+R()*.2]}}
+/* Create a live simulated stock on demand. Its history follows Apple's market moves plus its own noise,
+   and today's change matches what the S&P heatmap showed for it. */
+function rsMk(t){if(A[t])return A[t];const u=RU[t],f=rsFun(t),S=RSEC[u.sec],R=mb32(hsh(t)*13+5),T=A.AAPL,p0=f.p0,
+  a={s:t,n:u.full,c:'stk',g:'eq',p0,px:p0,last:p0,t:.01,d:2,v:S.v*(.8+R()*.5),rho:.45+R()*.3,b:Math.round(60+R()*160),drift:0,K:[],prints:[]};
+ const k=a.v/T.v,rh=a.rho,ri=Math.sqrt(1-rh*rh),bs=a.b/T.b,rt=x=>Math.max(.01,Math.round(x*100)/100),sd=A=>{const m=A.reduce((s,x)=>s+x,0)/A.length;return Math.sqrt(A.reduce((s,x)=>s+(x-m)*(x-m),0)/A.length)||1e-4};
+ const TK=T.K,N=TK.length,rK=TK.map((b,i)=>Math.log(b.c/(i?TK[i-1].c:b.o))),sK=sd(rK),r=rK.map(x=>k*(rh*x+ri*sK*randn())),c=new Array(N);
+ c[N-1]=p0;for(let i=N-1;i>0;i--)c[i-1]=c[i]*Math.exp(-r[i]);let o0=c[0]*Math.exp(-r[0]);
+ const F=p0/(1+hmPct(t,u.si)/100)/o0;for(let i=0;i<N;i++)c[i]*=Math.pow(F,(N-1-i)/N);o0*=F;
+ const sdA=sK*k;
+ a.K=TK.map((b,i)=>{const o=i?c[i-1]:o0,cc=c[i],h=Math.max(o,cc)*(1+Math.abs(randn())*sdA*.35),l=Math.min(o,cc)*(1-Math.abs(randn())*sdA*.35),v=b.v*bs*(.6+rn()*.8),O=rt(o),C=rt(cc),Hh=rt(h),Ll=rt(l),dp=v*clamp((C-O)/((Hh-Ll)||1),-1,1)*.4;return{t:b.t,o:O,h:Math.max(Hh,O,C),l:Math.min(Ll,O,C),c:C,v,dp,ds:dp*(.8+rn()*.4)}});
+ a.px=a.last=a.K[N-1].c;
+ const TH=T.H||[],rH=TH.map(b=>Math.log(b.c/b.o)),sH=sd(rH.length?rH:[0,.001]),H=new Array(TH.length);let cl=a.K[0].o;
+ for(let j=TH.length-1;j>=0;j--){const b=TH[j],rr=k*(rh*rH[j]+ri*sH*randn())-Math.log(cl/p0)*.0004,op=cl*Math.exp(-rr),hw=Math.log(b.h/Math.max(b.o,b.c))*k,lw=Math.log(Math.min(b.o,b.c)/b.l)*k,O=rt(op),C=rt(cl);
+  const v=b.v*bs*(.6+rn()*.8);H[j]={t:b.t,o:O,h:Math.max(O,C,rt(Math.max(op,cl)*Math.exp(Math.abs(hw)))),l:Math.min(O,C,rt(Math.min(op,cl)*Math.exp(-Math.abs(lw)))),c:C,v,dp:0,ds:0};H[j].dp=v*clamp((C-O)/((H[j].h-H[j].l)||1),-1,1)*.4;cl=op}
+ a.H=H;A[t]=a;AL.push(a);levelsInit(a);return a}
+let RS=RU[P.rs]?P.rs:'NVDA',rsPrice=0,RSH=0;const RSAN={};
+const rsCh=t=>A[t]?dayStats(A[t]).ch:hmPct(t,RU[t].si);
+const rsNorm=s=>s.toUpperCase().replace(/[^A-Z0-9&]/g,'');
+function rsList(q){q=q.trim();if(!q)return null;const Q=rsNorm(q),ql=q.toLowerCase();
+ return RUL.map(u=>{const tk=rsNorm(u.t),nm=(u.full+' '+u.n).toLowerCase();const s=tk===Q?0:tk.startsWith(Q)?1:u.full.toLowerCase().startsWith(ql)||u.n.toLowerCase().startsWith(ql)?2:new RegExp('\\b'+ql.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(nm)?3:nm.includes(ql)?4:9;return{u,s}}).filter(x=>x.s<9).sort((x,y)=>x.s-y.s||y.u.c-x.u.c).slice(0,40).map(x=>x.u.t)}
+const rsFind=q=>{const L=rsList(q);return L&&L.length?L[0]:null};
+function rsGroups(){const L=rsList($('#rsQ').value);if(L)return[['Matches',L]];return[['Biggest companies',RUL.filter(u=>!MAG7.includes(u.t)).slice(0,15).map(u=>u.t)]]}
+function rsDd(){const G=rsGroups();let n=0,h='';G.forEach(([lab,L])=>{if(!L.length)return;h+=`<h5>${lab}</h5>`+L.map(t=>{const u=RU[t],ch=rsCh(t);return`<div class="rsr ${n++===RSH?'hi':''} ${t===RS?'cur':''}" data-s="${t}"><b>${t}</b><span class="nm">${esc(u.full)}</span><span class="sec">${esc(rsSec(u.sec))}</span><span class="mc">${erB(u.c)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`}).join('')});
+ $('#rsDd').innerHTML=h||`<p class="m" style="padding:10px 12px;margin:0">No stock matches “${esc($('#rsQ').value.trim())}”. Try a ticker like AMD or a name like Costco.</p>`;RSH=Math.min(RSH,Math.max(0,n-1));$('#rsDd').hidden=false;const hi=$('#rsDd .rsr.hi');if(hi)hi.scrollIntoView({block:'nearest'})}
+const rsOrd=()=>rsGroups().flatMap(g=>g[1]);
+function rsPick(t){if(!RU[t])return;RS=t;P.rs=t;saveP();$('#rsQ').value='';$('#rsDd').hidden=true;$('#rsQ').blur();buildRs()}
+$('#rsQ').oninput=()=>{RSH=0;rsDd()};$('#rsQ').onfocus=()=>{RSH=0;rsDd()};
+$('#rsQ').onkeydown=e=>{const L=rsOrd();if(e.key==='ArrowDown'){RSH=Math.min(L.length-1,RSH+1);rsDd();e.preventDefault()}else if(e.key==='ArrowUp'){RSH=Math.max(0,RSH-1);rsDd();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(L[RSH])rsPick(L[RSH])}else if(e.key==='Escape'){$('#rsDd').hidden=true;$('#rsQ').blur()}};
+$('#rsDd').onmousedown=e=>e.preventDefault();
+$('#rsDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)rsPick(r.dataset.s)};
+$('#rsQ').onblur=()=>setTimeout(()=>{$('#rsDd').hidden=true},120);
+function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
+function buildRs(){if(!RU[RS])RS='NVDA';const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
+ $('#rsTabs').innerHTML=MAG7.map(s=>`<button type="button" class="${s===RS?'on':''}" data-s="${s}">${s}</button>`).join('');
+ $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
+ $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
+ rsPeerList().forEach(rsMk);
  const mx=Math.max(...f.q.map(q=>q.rv)),me=Math.max(...f.q.map(q=>q.eps));
  $('#rsRev').innerHTML=f.q.map(q=>`<div><span>$${q.rv.toFixed(1)}B</span><i style="height:${q.rv/mx*80}%"></i>${q.q}</div>`).join('');
  $('#rsEps').innerHTML=f.q.map(q=>`<div><span class="${q.beat?'u':'d'}">${q.beat?'✓':'✗'} $${q.eps.toFixed(2)}</span><i class="e" style="height:${q.eps/me*70}%"></i></div>`).join('');
@@ -1687,16 +1834,17 @@ function buildRs(){if(!FUN[RS])RS='NVDA';$('#rsTabs').innerHTML=Object.keys(FUN)
  $('#rsAn').innerHTML=`<div style="display:flex;justify-content:space-between"><span><b class="u">${f.an[0]}</b> buy</span><span><b>${f.an[1]}</b> hold</span><span><b class="d">${f.an[2]}</b> sell</span></div><div class="ratings"><i style="width:${f.an[0]/tot*100}%;background:var(--up)"></i><i style="width:${f.an[1]/tot*100}%;background:var(--mut)"></i><i style="width:${f.an[2]/tot*100}%;background:var(--dn)"></i></div>
  <div class="kv" style="margin-top:8px"><span>Price target low</span><span>$${fN(p*f.pt[0],2)}</span><span class="${cls(f.pt[0]-1)}">${pct((f.pt[0]-1)*100)}</span><span>Average target</span><span>$${fN(p*f.pt[1],2)}</span><span class="u">${pct((f.pt[1]-1)*100)}</span><span>High target</span><span>$${fN(p*f.pt[2],2)}</span><span class="u">${pct((f.pt[2]-1)*100)}</span></div><div class="bx m" style="margin-top:6px">Analysts are often too optimistic. Treat targets as a mood check, not a promise.</div>`;
  const g=f.q[7].rv/f.q[3].rv-1,beats=f.q.filter(q=>q.beat).length;
- $('#rsCall').innerHTML=`<ul style="margin:0;padding-left:18px"><li>Tone: ${g>.15?'confident, demand ahead of supply':g>.05?'steady, focused on margins':'cautious, guiding conservatively'}</li><li>Guidance: ${beats>=6?'raised for next quarter':'kept roughly unchanged'}</li><li>Most repeated topics: AI, ${RS==='TSLA'?'autonomy and energy':RS==='AAPL'?'services and buybacks':'capacity and spending'}, margins</li><li>Analyst questions focused on ${pick(['spending plans','China','pricing','competition'])}</li></ul>`;
+ $('#rsCall').innerHTML=`<ul style="margin:0;padding-left:18px"><li>Tone: ${g>.15?'confident, demand ahead of supply':g>.05?'steady, focused on margins':'cautious, guiding conservatively'}</li><li>Guidance: ${beats>=6?'raised for next quarter':'kept roughly unchanged'}</li><li>Most repeated topics: ${RS==='TSLA'?'AI, autonomy and energy':RS==='AAPL'?'AI, services and buybacks':MAG7.includes(RS)?'AI, capacity and spending':RSEC[u.sec].tp}, margins</li><li>Analyst questions focused on ${pick(['spending plans','China','pricing','competition'])}</li></ul>`;
  rsPrice=0;dirty=1}
 function renderRs(){const f=FUN[RS],a=A[RS],p=a.last,mc=p*f.sh,pe=p/f.ttm,d=dayStats(a),r=SIG[RS+2]?SIG[RS+2].r:analyze(a,2),fpe=pe/(1+f.g),peg=pe/(f.g*100);
  $('#rsStat').innerHTML=[['Price',`<span class="${cls(d.ch)}">$${fN(p,2)}</span>`],['Today',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Market cap',usd(mc)],['P/E (trailing)',pe.toFixed(1)],['Forward P/E',fpe.toFixed(1)],['Next earnings',(()=>{const e=erBuild().filter(x=>x.t===RS&&x.act==null).sort((m,n)=>m.at-n.at)[0];return e?new Date(e.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(e.amc?' after close':' pre-market'):'Not in the next 2 weeks'})()]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  $('#rsVal').innerHTML=`<div class="kv"><span>PEG ratio</span><span>${peg.toFixed(2)}</span><span class="m">${peg<1.2?'cheap for its growth':peg>2.5?'pricey for its growth':'fair'}</span><span>Revenue growth (yr)</span><span class="${cls(f.g)}">${(f.g*100).toFixed(0)}%</span><span></span><span>Gross margin</span><span>${f.gm}%</span><span></span><span>Operating margin</span><span>${f.om}%</span><span></span><span>EPS (last 4 quarters)</span><span>$${f.ttm.toFixed(2)}</span><span></span><span>Beat estimates</span><span>${f.q.filter(q=>q.beat).length} of 8</span><span></span></div><div class="bx m" style="margin-top:6px">P/E is the price you pay for $1 of yearly profit. PEG divides that by growth: under 1 can mean cheap.</div>`;
  $('#rsAi').innerHTML=`<div class="bias"><span class="tag ${r.bias}">${BN[r.bias]}</span><span>Swing view, quant score <b>${r.q}</b>/100 · ${r.conv} conviction</span></div><div class="case"><div><b class="u">Bull case</b><ul>${f.bull.map(x=>`<li>${x}</li>`).join('')}<li>Sales growing ${(f.g*100).toFixed(0)}% a year</li></ul></div><div><b class="d">Bear case</b><ul>${f.bear.map(x=>`<li>${x}</li>`).join('')}<li>P/E of ${pe.toFixed(0)} ${pe>35?'leaves little room for misses':'is not demanding'}</li></ul></div></div><p class="m" style="margin:6px 0 0">Chart: ${esc(r.f[0].txt)}; ${esc(r.f[1].txt)}. ${esc(r.flip)}</p>`;
- $('#rsPeers').innerHTML=Object.entries(FUN).map(([s,q])=>{const b=A[s],dd=dayStats(b),o=SIG[s+P.hz];return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o?o.bias==='L'?'u':o.bias==='S'?'d':'m':'m'}">${o?BN[o.bias]:'–'}</td></tr>`}).join('');
+ const now=Date.now();$('#rsPeers').innerHTML=rsPeerList().map(s=>{const q=rsFun(s),b=rsMk(s),dd=dayStats(b);let o=SIG[s+P.hz];if(!o){const c=RSAN[s];if(!c||now-c.t>5000||c.h!==P.hz)RSAN[s]={t:now,h:P.hz,o:analyze(b,P.hz)};o=RSAN[s].o}return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</td></tr>`}).join('');
+ document.querySelectorAll('#rsTabs .ch').forEach(el=>{const t=el.parentNode.dataset.s,c=rsCh(t);el.textContent=pct(c);el.className='ch '+cls(c)});
  drawCandles($('#cRs'),a,12,{vwap:0,ema:1,ma:1,lv:0,vol:1,cw:6})}
-$('#rsTabs').onclick=e=>{const b=e.target.closest('button');if(b){RS=b.dataset.s;buildRs()}};
-$('#rsPeers').onclick=e=>{const r=e.target.closest('[data-s]');if(r){RS=r.dataset.s;buildRs()}};
+$('#rsTabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)rsPick(b.dataset.s)};
+$('#rsPeers').onclick=e=>{const r=e.target.closest('[data-s]');if(r)rsPick(r.dataset.s)};
 $('#rsOpen').onclick=e=>{e.preventDefault();select(RS,'#workstation')};
 
 /* ---------- buddy chat ---------- */
