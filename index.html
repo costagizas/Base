@@ -38,7 +38,7 @@ textarea{resize:vertical;width:100%}
 #top{height:50px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--ln);background:var(--p1);position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:16px;flex:none}
 .logo span{color:var(--mut);font-weight:500;font-size:13px}
-#sf{flex:1;max-width:340px}#q{width:100%}
+#sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
 .sim{font-size:12px;color:var(--wa);border:1px solid rgba(229,182,74,.4);border-radius:99px;padding:2px 8px;white-space:nowrap}
 #clock{margin-left:auto;text-align:right;line-height:1.2;white-space:nowrap}#clock small{display:block;color:var(--mut);font-size:12px}
 #tape{height:30px;overflow:hidden;border-bottom:1px solid var(--ln);background:var(--bg);position:relative}
@@ -575,7 +575,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- RESEARCH -->
 <section class="page" id="pg-research">
  <h1 id="rsTitle"></h1>
- <div class="rsrow"><div class="tabs" id="rsTabs" style="border:0;padding:0"></div><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD or Costco"><div class="crdd rsdd" id="rsDd" hidden></div></div></div>
+ <div class="rsrow"><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="rsQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any stock, e.g. AMD or Costco"><div class="crdd rsdd" id="rsDd" hidden></div></div></div>
  <div class="grid rs">
   <div class="grid">
    <div class="pn"><div class="stat" id="rsStat"></div></div>
@@ -979,7 +979,7 @@ function toast(h,fn){const d=document.createElement('div');d.className='toast';d
 
 /* ---------- routing / mode ---------- */
 const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','profile','prefs'];let PG='workstation';
-function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
+function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
  if(PG==='feed')renderFeed();if(PG==='buddy'){renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='profile')renderProf();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
@@ -997,7 +997,7 @@ function select(s,pg){if(!A[s])return;P.sel=s;saveP();buildQuote();markWl();$('#
 /* ---------- search ---------- */
 const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:null};
 $('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
-addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
 /* ---------- tape & clock ---------- */
 function buildTape(){const syms=['ES','NQ','YM','RTY','VIX','US10Y','US02Y','DXY','GC','SI','CL','HG','BTC','ETH','SOL','XRP','DOGE','MOVE','DVOL'];const h=syms.map(s=>`<span data-s="${s}"><b>${s}</b><span class="tp"></span> <span class="tc"></span></span>`).join('');$('#tapeIn').innerHTML=h+h}
@@ -1823,7 +1823,7 @@ $('#rsDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)rsPick(r.dataset.s)
 $('#rsQ').onblur=()=>setTimeout(()=>{$('#rsDd').hidden=true},120);
 function rsPeerList(){if(MAG7.includes(RS))return MAG7;const L=RUL.filter(u=>u.sec===RU[RS].sec).slice(0,7).map(u=>u.t);if(!L.includes(RS))L[L.length-1]=RS;return L}
 function buildRs(){if(!RU[RS])RS='NVDA';const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
- $('#rsTabs').innerHTML=MAG7.map(s=>`<button type="button" class="${s===RS?'on':''}" data-s="${s}">${s}</button>`).join('');
+
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;$('#rsDesc').textContent=f.desc;
  $('#rsPeerH').textContent=MAG7.includes(RS)?'Mag 7 compared':rsSec(u.sec)+' peers compared';
  rsPeerList().forEach(rsMk);
@@ -1841,9 +1841,8 @@ function renderRs(){const f=FUN[RS],a=A[RS],p=a.last,mc=p*f.sh,pe=p/f.ttm,d=dayS
  $('#rsVal').innerHTML=`<div class="kv"><span>PEG ratio</span><span>${peg.toFixed(2)}</span><span class="m">${peg<1.2?'cheap for its growth':peg>2.5?'pricey for its growth':'fair'}</span><span>Revenue growth (yr)</span><span class="${cls(f.g)}">${(f.g*100).toFixed(0)}%</span><span></span><span>Gross margin</span><span>${f.gm}%</span><span></span><span>Operating margin</span><span>${f.om}%</span><span></span><span>EPS (last 4 quarters)</span><span>$${f.ttm.toFixed(2)}</span><span></span><span>Beat estimates</span><span>${f.q.filter(q=>q.beat).length} of 8</span><span></span></div><div class="bx m" style="margin-top:6px">P/E is the price you pay for $1 of yearly profit. PEG divides that by growth: under 1 can mean cheap.</div>`;
  $('#rsAi').innerHTML=`<div class="bias"><span class="tag ${r.bias}">${BN[r.bias]}</span><span>Swing view, quant score <b>${r.q}</b>/100 · ${r.conv} conviction</span></div><div class="case"><div><b class="u">Bull case</b><ul>${f.bull.map(x=>`<li>${x}</li>`).join('')}<li>Sales growing ${(f.g*100).toFixed(0)}% a year</li></ul></div><div><b class="d">Bear case</b><ul>${f.bear.map(x=>`<li>${x}</li>`).join('')}<li>P/E of ${pe.toFixed(0)} ${pe>35?'leaves little room for misses':'is not demanding'}</li></ul></div></div><p class="m" style="margin:6px 0 0">Chart: ${esc(r.f[0].txt)}; ${esc(r.f[1].txt)}. ${esc(r.flip)}</p>`;
  const now=Date.now();$('#rsPeers').innerHTML=rsPeerList().map(s=>{const q=rsFun(s),b=rsMk(s),dd=dayStats(b);let o=SIG[s+P.hz];if(!o){const c=RSAN[s];if(!c||now-c.t>5000||c.h!==P.hz)RSAN[s]={t:now,h:P.hz,o:analyze(b,P.hz)};o=RSAN[s].o}return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</td></tr>`}).join('');
- document.querySelectorAll('#rsTabs .ch').forEach(el=>{const t=el.parentNode.dataset.s,c=rsCh(t);el.textContent=pct(c);el.className='ch '+cls(c)});
+
  drawCandles($('#cRs'),a,12,{vwap:0,ema:1,ma:1,lv:0,vol:1,cw:6})}
-$('#rsTabs').onclick=e=>{const b=e.target.closest('[data-s]');if(b)rsPick(b.dataset.s)};
 $('#rsPeers').onclick=e=>{const r=e.target.closest('[data-s]');if(r)rsPick(r.dataset.s)};
 $('#rsOpen').onclick=e=>{e.preventDefault();select(RS,'#workstation')};
 
