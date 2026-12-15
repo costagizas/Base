@@ -192,7 +192,7 @@ main{padding:8px;min-width:0}
 .cvp{display:flex;flex-direction:column}.cvp .ph{gap:6px}.cvlg{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--mut);margin-right:6px}.cvlg i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-left:6px}
 .cvs{display:flex;align-items:center;gap:6px;padding:4px 10px;border-bottom:1px solid var(--ln);font-size:12px;white-space:nowrap;overflow:hidden}.cvs .k{color:var(--mut)}.cvs .v{font-weight:600;font-variant-numeric:tabular-nums;margin-right:8px}.cvs b.ch{border-radius:5px;padding:1px 8px;font-size:11.5px;font-weight:700;margin-left:auto}
 .cvp .cv.cvcv{flex:1;min-height:0}
-.msg{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-weight:400}.msg .tr{position:relative;width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,#f7931a,#5b6476 50%,#2fe39a)}.msg .tr i{position:absolute;top:-3px;width:4px;height:12px;border-radius:2px;background:#fff;margin-left:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.5)}.msg b{color:var(--ink);font-weight:600}
+.msg:not(#chat .msg){display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--mut);font-weight:400}.msg .tr{position:relative;width:96px;height:6px;border-radius:3px;background:linear-gradient(90deg,#f7931a,#5b6476 50%,#2fe39a)}.msg .tr i{position:absolute;top:-3px;width:4px;height:12px;border-radius:2px;background:#fff;margin-left:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.5)}.msg b{color:var(--ink);font-weight:600}
 .msr{display:grid;grid-template-columns:minmax(0,1fr) 54px 62px 70px 132px;gap:8px;align-items:center;height:21px;white-space:nowrap;font-size:12.5px;border-bottom:1px solid rgba(255,255,255,.04)}
 .msr .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.msr .nm small{color:var(--dim);font-size:11px;margin-left:4px}.msr .sk svg{width:54px;height:16px;display:block}
 .msr .n{text-align:right;font-variant-numeric:tabular-nums}.msr .tg{font-size:11px;font-weight:600;border-radius:4px;padding:1px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-self:start;max-width:100%}
@@ -478,7 +478,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 /* buddy */
 .bd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 110px);min-height:560px}
 #chat{display:flex;flex-direction:column;gap:12px}
-.msg{max-width:92%;line-height:1.5}
+#chat .msg{display:block;max-width:92%;line-height:1.5;font-size:inherit}
 .msg.me{align-self:flex-end;background:var(--ac);color:#fff;padding:8px 12px;border-radius:12px 12px 2px 12px}
 .msg.ai{background:var(--p2);border:1px solid var(--ln);padding:10px 13px;border-radius:2px 12px 12px 12px}
 .msg h4{margin:0 0 6px;font-size:15px}
@@ -487,6 +487,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .think{color:var(--mut);font-style:italic}
 .fine{color:var(--dim);font-size:12px;margin:6px 0 0}
 .qp{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--ln)}
+.bdsrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 10px;border-bottom:1px solid var(--ln)}
+.bdfoc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap}.bdfoc b.tk{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px}.bdfoc .nm{color:var(--ink)}.bdfoc .px{font-variant-numeric:tabular-nums;color:var(--ink)}
+.bdfoc .src{font-size:11px;border:1px solid var(--ln2);border-radius:99px;padding:1px 7px}
 #askF{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--ln)}#askIn{flex:1}
 .hzt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 .hzt div{background:var(--p1);border:1px solid var(--ln);border-radius:6px;padding:6px;text-align:center}
@@ -701,6 +704,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="grid bd">
   <div class="pn">
    <div class="ph">Oracle<span class="sp"></span><span class="m" style="font-weight:400">shows every step of its reasoning</span></div>
+   <div class="bdsrow"><div class="crsrch rssrch"><span class="crsi">⌕</span><input id="bdQ" type="text" autocomplete="off" spellcheck="false" placeholder="Ask about any stock, e.g. AMD or Costco"><div class="crdd rsdd" id="bdDd" hidden></div></div><div class="bdfoc" id="bdFoc"></div></div>
    <div class="pb" id="chat"></div>
    <div class="qp" id="qp"></div>
    <form id="askF"><input id="askIn" placeholder="Ask anything: should I buy NVDA? explain VWAP, where are BTC's levels?" autocomplete="off"><button class="btn pri">Ask</button></form>
@@ -1107,7 +1111,7 @@ function select(s,pg){if(!A[s])return;P.sel=s;saveP();buildQuote();markWl();$('#
 /* ---------- search ---------- */
 const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:null};
 $('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
-addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):PG==='buddy'?$('#bdQ'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
 /* ---------- tape & clock ---------- */
 function buildTape(){const syms=['ES','NQ','YM','RTY','VIX','US10Y','US02Y','DXY','GC','SI','CL','HG','BTC','ETH','SOL','XRP','DOGE','MOVE','DVOL'];const h=syms.map(s=>`<span data-s="${s}"><b>${s}</b><span class="tp"></span> <span class="tc"></span></span>`).join('');$('#tapeIn').innerHTML=h+h}
@@ -1192,7 +1196,7 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
  <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
 $('#bdView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.bdv=b.dataset.v;saveP();renderBuddyCard()};
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
-$('#bdAsk').onclick=()=>{setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
+$('#bdAsk').onclick=()=>{BDS=P.sel;P.bds=BDS;saveP();setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 const LVORD=['PDH','PDL','VWAP','ONH','ONL','ORH','ORL','PDC','WO','MO','P','R1','S1','AU','AD'];
 function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.PC};if(lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
  const nm=k=>k==='VWAP'?'VWAP':k==='PDC'?'Prior day close':LVN[k];
@@ -2340,10 +2344,29 @@ const GLO={vwap:'VWAP (volume-weighted average price) is the average price every
 const GK={'order flow':'delta','value area':'profile','market profile':'profile','relative volume':'volume','rvol':'volume','open interest':'interest','opening range':'opening','prior day':'pivot','bb':'bollinger','moving average':'ema','dvol':'vix','quant score':'quant'};
 let chatBusy=false;
 function addMsg(h,me){const d=document.createElement('div');d.className='msg '+(me?'me':'ai');d.innerHTML=h;$('#chat').append(d);$('#chat').scrollTop=1e9;return d}
-function symsIn(t){const u=t.toUpperCase(),out=[];const NM={BITCOIN:'BTC',ETHER:'ETH',ETHEREUM:'ETH',SOLANA:'SOL',DOGECOIN:'DOGE',APPLE:'AAPL',MICROSOFT:'MSFT',NVIDIA:'NVDA',GOOGLE:'GOOGL',ALPHABET:'GOOGL',AMAZON:'AMZN',META:'META',FACEBOOK:'META',TESLA:'TSLA',GOLD:'GC',OIL:'CL',SILVER:'SI',COPPER:'HG',NASDAQ:'NQ',SPX:'ES','S&P':'ES',DOW:'YM',RUSSELL:'RTY'};
- u.split(/[^A-Z0-9&]+/).forEach(w=>{const s=A[w]&&w.length>1?w:NM[w];if(s&&!out.includes(s))out.push(s)});return out}
-function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#buddy')location.hash='#buddy';addMsg(esc(q),1);chatBusy=true;
- const syms=symsIn(q),s=syms[0]||P.sel,lq=q.toLowerCase(),hz=/swing|week|days|long.?term/.test(lq)?2:/scalp|minute|quick/.test(lq)?0:P.hz;
+/* Oracle understands every symbol on the site: the watchlist plus any stock in the search universe (RU), by ticker or company name */
+const BD_NOTK=new Set('MA PM AM ET DE SO ALL'.split(' ')),BD_LOWOK=t=>t.length>=3&&!['NOW','LOW','CAT','COST','WELL','UPS','DIS'].includes(t),BD_NMSKIP=new Set(['oracle','southern','duke','booking','constellation','freeport','ups']);
+const bdNm=x=>x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9&]+/g,' ').trim();
+let BDNAMES=null;function bdNames(){if(BDNAMES)return BDNAMES;const M=[];Object.values(RU).forEach(u=>{[u.n,u.full].forEach(n=>{const k=bdNm(n);if(k.length>2&&!BD_NMSKIP.has(k)&&!M.some(m=>m[0]===k))M.push([k,u.t])})});return BDNAMES=M.sort((a,b)=>b[0].length-a[0].length)}
+function symsIn(t){const u=t.toUpperCase(),out=[],add=s=>{if(s&&!out.includes(s))out.push(s)};const NM={BITCOIN:'BTC',ETHER:'ETH',ETHEREUM:'ETH',SOLANA:'SOL',DOGECOIN:'DOGE',APPLE:'AAPL',MICROSOFT:'MSFT',NVIDIA:'NVDA',GOOGLE:'GOOGL',ALPHABET:'GOOGL',AMAZON:'AMZN',META:'META',FACEBOOK:'META',TESLA:'TSLA',GOLD:'GC',OIL:'CL',SILVER:'SI',COPPER:'HG',NASDAQ:'NQ',SPX:'ES','S&P':'ES',DOW:'YM',RUSSELL:'RTY'};
+ const hits=[];
+ /* tickers: watchlist symbols any case; other stocks when typed in capitals or with a $ (so "now" or "low" never count) */
+ t.replace(/(\$?)([A-Za-z][A-Za-z0-9.&]*[A-Za-z0-9]|[A-Za-z])/g,(m,d,w,i)=>{const W=w.toUpperCase(),cap=w===W;let s=null;
+  if(A[W]&&W.length>1&&!RU[W])s=W;else if(RU[W]&&(d||(cap&&W.length>1&&!BD_NOTK.has(W))||(!cap&&BD_LOWOK(W))))s=W;else if(NM[W])s=NM[W];
+  if(s)hits.push([i,s]);return m});
+ /* company names, e.g. "Costco", "Home Depot", "Bank of America" */
+ const low=' '+bdNm(t)+' ';bdNames().forEach(([k,tk])=>{const i=low.indexOf(' '+k+' ');if(i>=0)hits.push([i/Math.max(1,low.length)*t.length,tk])});
+ hits.sort((a,b)=>a[0]-b[0]).forEach(h=>add(h[1]));
+ out.forEach(s=>{if(!A[s]&&RU[s])rsMk(s)});return out}
+/* A ticker-looking word we have no data for, e.g. $PLTR */
+const BD_WORDS=new Set('I A OK US USA USD AI ETF ETFS CEO CFO EPS PE IPO FOMC CPI PPI GDP NFP ATH ATL YOLO TA OI DCA BB RVOL DVOL OR VS MA PM AM ET EST SMA EMA FED YTD TP SL RR R LONG SHORT BUY SELL HOLD VWAP RSI MACD ATR ADX TSI CVD POC ACD MOVE TICK DXY VIX QQQ SPY SPX NYSE SEC EV EVS IT IS THE TO IN ON MY ME DO OF AT AN BE NO SO UP IF HOW WHAT WHY WHO WHEN WHERE SHOULD CAN DAY SWING SCALP OTC'.split(' '));
+function bdUnknown(t){const d=t.match(/\$([A-Za-z]{1,5})\b/);if(d){const W=d[1].toUpperCase();return A[W]||RU[W]?null:W}
+ return (t.match(/\b[A-Z]{2,5}\b/g)||[]).find(w=>!BD_WORDS.has(w)&&!A[w]&&!RU[w])||null}
+function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#buddy')location.hash='#buddy';addMsg(esc(q),1);
+ const syms=symsIn(q),unk=!syms.length&&bdUnknown(q);
+ if(unk){addMsg(`<h4>I don't have ${esc(unk)} yet</h4><p style="margin:0">In this prototype I can read your watchlist plus the 100 biggest US stocks. Search for a stock in the box above to see everything I cover, or ask about a company by name, like Costco or Home Depot.</p>`);return}
+ chatBusy=true;if(syms[0]&&syms[0]!==BDS){BDS=syms[0];P.bds=BDS;saveP();buildQP()}
+ const s=syms[0]||BDS,lq=q.toLowerCase(),hz=/swing|week|days|long.?term/.test(lq)?2:/scalp|minute|quick/.test(lq)?0:P.hz;
  const steps=['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels',A[s].c==='cr'?'Checking funding and positioning':'Checking market internals','Weighing it all up'];
  const th=addMsg('<span class="think">Thinking…</span>');let i=0;const iv=setInterval(()=>{th.innerHTML=`<span class="think">${steps.slice(0,i+1).map(x=>'✓ '+x).join('<br>')}</span>`;$('#chat').scrollTop=1e9;if(++i>=steps.length){clearInterval(iv);setTimeout(()=>{th.innerHTML=answer(q,lq,syms,s,hz);$('#chat').scrollTop=1e9;chatBusy=false},250)}},170)}
 function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated data in this prototype. Not financial advice: you make the call.</p>';
@@ -2364,14 +2387,38 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
  <details open><summary>How I got here: ${r.f.length} checks</summary><ol>${sorted.map(z=>`<li><b>${z.k}:</b> ${esc(beg?z.easy:z.txt)}${beg?` <span class="m">(${esc(z.txt)})</span>`:''} <b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts||'±0'}</b></li>`).join('')}</ol><p class="m" style="margin:4px 0">Points add up to a score from −100 to +100 (shown as 0 to 100). Above +28 I lean long, below −28 short, in between I wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
  ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr!=null?r.rr.toFixed(1):'–'} to 1.</p>`:''}
  <p style="margin:6px 0"><b>What would change my mind:</b> ${esc(r.flip)}</p>${fine}`}
-const QPS=()=>[`Should I buy ${P.sel}?`,`Where are ${P.sel}'s key levels?`,'What is the market mood?','Compare NVDA vs TSLA','Explain VWAP','What is funding?',`Position size for ${P.sel} with $25,000`,`Swing view on BTC`];
-function buildQP(){$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I watch every chart on your watchlist and score it for three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Ask about any symbol, indicator or the market as a whole.</p>`)}
+/* The stock Oracle is focused on: set by the search box, by asking about a symbol, or by the Workstation selection */
+let BDS=A[P.bds]||RU[P.bds]?P.bds:P.sel;
+const bdA=()=>{if(!A[BDS]){if(RU[BDS])rsMk(BDS);else BDS=P.sel}return A[BDS]};
+const bdVerb=t=>A[t]&&A[t].c!=='stk'?'trade':'buy';
+function bdPeer(t){const u=RU[t];if(!u)return t==='NVDA'?'TSLA':'NVDA';const L=RUL.filter(x=>x.sec===u.sec&&x.t!==t);return L.length?L[0].t:'NVDA'}
+const QPS=()=>{const t=(bdA(),BDS);return[`Should I ${bdVerb(t)} ${t}?`,`Where are ${t}'s key levels?`,`Compare ${t} vs ${bdPeer(t)}`,`Swing view on ${t}`,'What is the market mood?','Explain VWAP','What is funding?',`Position size for ${t} with $25,000`]};
+function buildQP(){bdA();bdFocR();$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I score every chart on your watchlist, and any stock you search for, on three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Search a stock above, or ask about any symbol, indicator or the market as a whole.</p>`)}
+const BDG={stk:'Stock',cr:'Crypto',fut:'Futures',mac:'Macro'};
+function bdFocR(){const a=bdA();if(!a)return;const ch=dayStats(a).ch,inW=P.wl.includes(a.s);$('#bdFoc').innerHTML=`<span>Talking about</span><b class="tk">${esc(a.s)}</b><span class="nm">${esc(RU[a.s]?RU[a.s].full:a.n)}</span><span class="px">${a.c==='stk'||RU[a.s]?'$':''}${fN(a.last,a.d)}</span><span class="${cls(ch)}">${pct(ch)}</span><span class="src">${inW?'on your watchlist':'searched'}</span>`}
+/* Search box: watchlist symbols plus every stock in the universe */
+let BDH=0;
+function bdGroups(){const q=$('#bdQ').value.trim();if(!q)return[['Your watchlist',P.wl.slice()],['Biggest companies',RUL.filter(u=>!P.wl.includes(u.t)).slice(0,15).map(u=>u.t)]];
+ const Q=rsNorm(q),ql=q.toLowerCase(),W=P.wl.filter(t=>{const a=A[t];return a&&(rsNorm(t).startsWith(Q)||a.n.toLowerCase().includes(ql))}),R=(rsList(q)||[]).filter(t=>!W.includes(t));
+ return[['Your watchlist',W],['Stocks',R]]}
+const bdOrd=()=>bdGroups().flatMap(g=>g[1]);
+function bdDd(){const G=bdGroups();let n=0,h='';G.forEach(([lab,L])=>{if(!L.length)return;h+=`<h5>${lab}</h5>`+L.map(t=>{const u=RU[t],a=A[t],ch=a?dayStats(a).ch:rsCh(t);return`<div class="rsr ${n++===BDH?'hi':''} ${t===BDS?'cur':''}" data-s="${t}"><b>${t}</b><span class="nm">${esc(u?u.full:a.n)}</span><span class="sec">${esc(u?rsSec(u.sec):BDG[a.c]||'')}</span><span class="mc">${u?erB(u.c):''}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`}).join('')});
+ $('#bdDd').innerHTML=h||`<p class="m" style="padding:10px 12px;margin:0">No match for “${esc($('#bdQ').value.trim())}”. Try a ticker like AMD or a name like Costco.</p>`;BDH=Math.min(BDH,Math.max(0,n-1));$('#bdDd').hidden=false;const hi=$('#bdDd .rsr.hi');if(hi)hi.scrollIntoView({block:'nearest'})}
+function bdPick(t){if(!A[t]&&!RU[t])return;$('#bdQ').value='';$('#bdDd').hidden=true;$('#bdQ').blur();BDS=t;bdA();P.bds=t;saveP();buildQP();renderSB();ask(`Should I ${bdVerb(t)} ${t}?`)}
+$('#bdQ').oninput=()=>{BDH=0;bdDd()};$('#bdQ').onfocus=()=>{BDH=0;bdDd()};
+$('#bdQ').onkeydown=e=>{const L=bdOrd();if(e.key==='ArrowDown'){BDH=Math.min(L.length-1,BDH+1);bdDd();e.preventDefault()}else if(e.key==='ArrowUp'){BDH=Math.max(0,BDH-1);bdDd();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(L[BDH])bdPick(L[BDH])}else if(e.key==='Escape'){$('#bdDd').hidden=true;$('#bdQ').blur()}};
+$('#bdDd').onmousedown=e=>e.preventDefault();
+$('#bdDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)bdPick(r.dataset.s)};
+$('#bdQ').onblur=()=>setTimeout(()=>{$('#bdDd').hidden=true},120);
 $('#qp').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
 $('#askF').onsubmit=e=>{e.preventDefault();ask($('#askIn').value);$('#askIn').value=''};
 let SBH=P.hz;
-function renderSB(){$$('#sbHz button').forEach(b=>b.classList.toggle('on',+b.dataset.h===SBH));$('#sbBody').innerHTML=P.wl.map(s=>{const o=SIG[s+SBH];if(!o)return'';return`<tr class="click" data-s="${s}"><td><b>${s}</b></td><td><span class="tag ${o.bias}" style="font-size:12px;padding:2px 7px;border-radius:4px">${BN[o.bias]}</span></td><td class="n">${o.r.q}</td><td>${o.r.conv}</td></tr>`}).join('')}
+const BDAN={};
+function renderSB(){$$('#sbHz button').forEach(b=>b.classList.toggle('on',+b.dataset.h===SBH));let ex='';const t=BDS;
+ if(A[t]&&!P.wl.includes(t)){const now=Date.now(),c=BDAN[t];if(!c||now-c.t>5000||c.h!==SBH)BDAN[t]={t:now,h:SBH,r:analyze(A[t],SBH)};const r=BDAN[t].r;ex=`<tr class="click" data-s="${t}" style="background:var(--p3)"><td><b>${t}</b> <span class="m" style="font-size:11px">searched</span></td><td><span class="tag ${r.bias}" style="font-size:12px;padding:2px 7px;border-radius:4px">${BN[r.bias]}</span></td><td class="n">${r.q}</td><td>${r.conv}</td></tr>`}
+ $('#sbBody').innerHTML=ex+P.wl.map(s=>{const o=SIG[s+SBH];if(!o)return'';return`<tr class="click" data-s="${s}" style="${s===BDS?'background:var(--p3)':''}"><td><b>${s}</b></td><td><span class="tag ${o.bias}" style="font-size:12px;padding:2px 7px;border-radius:4px">${BN[o.bias]}</span></td><td class="n">${o.r.q}</td><td>${o.r.conv}</td></tr>`}).join('')}
 $('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h;renderSB()}};
-$('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){P.sel=r.dataset.s;saveP();buildQuote();buildQP();ask(`Should I trade ${r.dataset.s} (${HZ[SBH].n.toLowerCase()})?`.replace('(scalp)','scalp').replace('(day)','today').replace('(swing)','swing'))}};
+$('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){if(P.wl.includes(r.dataset.s)){P.sel=r.dataset.s;saveP();buildQuote()}BDS=r.dataset.s;P.bds=BDS;saveP();buildQP();ask(`Should I trade ${r.dataset.s} (${HZ[SBH].n.toLowerCase()})?`.replace('(scalp)','scalp').replace('(day)','today').replace('(swing)','swing'))}};
 let logN=-1;function renderLog(){if(LOG.length===logN)return;logN=LOG.length;$('#logBody').innerHTML=LOG.slice(0,60).map(e=>`<div class="nw" data-s="${e.s}"><div class="t"><span>${hms(e.ts)}</span><b>${e.s}</b><span>${HZ[e.h].n}</span><span>@ ${fN(e.p,A[e.s].d)}</span></div>${BN[e.from]} → <b class="${e.to==='L'?'u':e.to==='S'?'d':''}">${BN[e.to]}</b> <span class="m">· ${esc(e.why)}</span></div>`).join('')||'<p class="m">Signals change as the market moves. Each change appears here with its reason.</p>'}
 $('#logBody').onclick=e=>{const n=e.target.closest('[data-s]');if(n)select(n.dataset.s,'#workstation')};
 
@@ -2499,7 +2546,7 @@ function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
 function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
  if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
   if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}
-  if(PG==='buddy'){renderSB();renderLog()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();if(PG==='research')renderRs();
+  if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='research')rsDraw();
  if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));drawSub($('#cSub'),a,m,P.sub);
