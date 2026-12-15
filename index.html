@@ -488,6 +488,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .fine{color:var(--dim);font-size:12px;margin:6px 0 0}
 .qp{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--ln)}
 #askF{position:relative}.bdac{top:auto;bottom:calc(100% + 4px);left:10px}.bdac .bdt b{color:var(--wa)}
+.bdttl{padding:10px 14px;gap:10px}.bdlogo{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--ac),#b07cff);box-shadow:0 0 14px rgba(76,141,255,.35)}.bdtt{display:flex;flex-direction:column;line-height:1.15}.bdtt b{font-size:21px;color:var(--ink);letter-spacing:.01em}.bdtt small{font-size:12px;color:var(--mut);font-weight:400}.bdttl .bdfoc{margin-left:auto}
 .bdfoc>*{flex:none}.bdfoc{margin-left:12px;font-weight:400;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap}.bdfoc b.tk{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px}.bdfoc .nm{color:var(--ink)}.bdfoc .px{font-variant-numeric:tabular-nums;color:var(--ink)}
 .bdfoc .src{font-size:11px;border:1px solid var(--ln2);border-radius:99px;padding:1px 7px}
 #askF{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--ln)}#askIn{flex:1}
@@ -703,7 +704,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <section class="page" id="pg-buddy">
  <div class="grid bd">
   <div class="pn">
-   <div class="ph">Oracle<div class="bdfoc" id="bdFoc"></div></div>
+   <div class="ph bdttl"><span class="bdlogo">✦</span><div class="bdtt"><b>Oracle</b><small>Your AI trading partner</small></div><div class="bdfoc" id="bdFoc"></div></div>
    <div class="pb" id="chat"></div>
    <div class="qp" id="qp"></div>
    <form id="askF"><input id="askIn" placeholder="Ask about any stock or indicator: should I buy Costco? explain RSI, where are NVDA's levels?" autocomplete="off" spellcheck="false"><button class="btn pri">Ask</button><div class="crdd rsdd bdac" id="bdDd" hidden></div></form>
