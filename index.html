@@ -412,6 +412,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .fdfl .ff.r{color:#9fc1ff;border-color:rgba(76,141,255,.45)}.fdfl .ff.i{color:var(--wa);border-color:rgba(229,182,74,.45)}.fdfl .fx{flex:1;min-width:0}.fdfl .fx small{display:block;color:var(--mut);font-size:12px;margin-top:2px}.fdfl .fdd{color:var(--mut);font-size:12.5px;white-space:nowrap}.fdfl a{white-space:nowrap;font-size:12.5px}
 .fdog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .fdhold{display:grid;grid-template-columns:1fr auto auto;gap:6px 18px;font-size:13px}.fdhold span:nth-child(3n+1){color:var(--ink)}.fdhold span:not(:nth-child(3n+1)){text-align:right;color:var(--mut)}
+#nem{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#nem[hidden]{display:none}
+.nebtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;min-height:0}
+.nebtn:hover{color:#cfe0ff}.neq{font-style:normal;font-size:11px;font-weight:600;color:#cfe0ff;background:rgba(76,141,255,.14);border:1px solid rgba(76,141,255,.45);border-radius:4px;padding:0 6px;margin-left:6px;cursor:pointer;white-space:nowrap}.neq:hover{background:rgba(76,141,255,.3)}
+.newt{margin:0;padding:0;list-style:none;display:grid;gap:8px}.newt li{display:flex;gap:10px;align-items:flex-start;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;line-height:1.5}.newt li>b{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(76,141,255,.18);color:#9fc1ff;display:grid;place-items:center;font-size:12px}.newt li span b{color:var(--ink)}
 #ecm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#ecm[hidden]{display:none}
 .ecbtn{font-size:12px;padding:3px 10px;min-height:0;font-weight:500;background:rgba(76,141,255,.14);border-color:rgba(76,141,255,.45);color:#cfe0ff}
 .ecchips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:9px}.ecchips span{font-size:12px;padding:2px 9px;border-radius:10px;border:1px solid var(--ln2);color:var(--mut);white-space:nowrap}.ecchips b{font-weight:600;margin-left:4px}
@@ -639,6 +643,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <div id="erTip" hidden></div>
 <div id="erm" hidden><div class="evbox" id="erBox" style="width:min(860px,100%)"></div></div>
 <div id="fdm" hidden><div class="evbox" id="fdBox" style="width:min(940px,100%);height:min(820px,calc(100vh - 40px))"></div></div>
+<div id="nem" hidden><div class="evbox" id="neBox" style="width:min(860px,100%)"></div></div>
 <div id="ecm" hidden><div class="evbox" id="ecBox" style="width:min(860px,100%);height:min(860px,calc(100vh - 40px))"></div></div>
 <!-- CRYPTO -->
 <section class="page" id="pg-crypto">
@@ -2143,6 +2148,34 @@ const fdClose=()=>{$('#fdm').hidden=true};
 $('#fdm').onclick=e=>{if(e.target.id==='fdm')fdClose()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#fdm').hidden)fdClose()});
 $('#rsFundO').onclick=()=>{FDT='st';fdOpen()};
+function neBuild(t){const f=rsFun(t),u=RU[t],e=erBuild().find(x=>x.t===t),L=f.q[7],Y=f.q[4],gq=Math.max(-.04,Math.min(.15,f.g/4));
+ let at,amc,conf;if(e&&e.act==null){at=e.at;amc=e.amc;conf=e.conf}else{const c=ecBuild(t);const d=new Date(c.date);d.setDate(d.getDate()+91);while(d.getDay()===0||d.getDay()===6)d.setDate(d.getDate()+1);at=d.getTime();amc=e?e.amc:true;conf=false}
+ const est=L.eps*(1+gq),rest=L.rv*(1+gq),em=e?e.em:5,moves=e?e.q.map(q=>q.re):[],avgM=moves.length?moves.reduce((a,b)=>a+Math.abs(b),0)/moves.length:em,beats=f.q.filter(q=>q.beat).length;
+ return{t,f,u,at,amc,conf,est,rest,em,avgM,beats,L,Y}}
+function neOpen(){const n=neBuild(RS),t=RS,f=n.f,c=ecBuild(t),nm=c.nm,days=Math.max(0,Math.ceil((n.at-Date.now())/864e5)),P1=v=>(v>=0?'+':'')+v.toFixed(1)+'%';
+ const when=new Date(n.at).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})+(n.conf?(n.amc?', after the close':', before the open'):' (estimated date)');
+ const tp=t==='TSLA'?'AI, autonomy and energy':t==='AAPL'?'AI, services and buybacks':MAG7.includes(t)?'AI, capacity and spending':RSEC[n.u.sec].tp,bear=RSEC[n.u.sec].bear;
+ const egy=(n.est/n.Y.eps-1)*100,rgy=(n.rest/n.Y.rv-1)*100;
+ const watch=[`<b>Guidance for next quarter.</b> The stock often reacts more to the outlook than to the results. Last time management ${c.guid[0]==='Raised'?'raised':c.guid[0]==='Kept'?'kept':'lowered'} it.`,
+  `<b>${esc(tp.charAt(0).toUpperCase()+tp.slice(1))}.</b> This was the main topic last call. Listen for whether it is speeding up or slowing down.`,
+  `<b>Margins.</b> Operating margin is ${f.om}%. ${f.om>=30?'Any drop would worry investors.':'Signs of improvement would be a big plus.'}`,
+  `<b>The main risk:</b> ${esc(bear[0].charAt(0).toLowerCase()+bear[0].slice(1))}. Watch for analyst questions on it.`,
+  `<b>The bar to clear.</b> It beat estimates ${n.beats} of the last 8 times${n.beats>=6?', so a beat is mostly expected. The size of the beat and the guidance will matter more.':'. A clean beat could surprise the market.'}`];
+ const card=(l,v,sub,cl='')=>`<div class="erk"><span>${l}</span><b class="${cl}">${v}</b>${sub?`<small>${sub}</small>`:''}</div>`;
+ $('#neBox').innerHTML=`<div class="evh"><span class="erlogo" style="background:${erCol(t)};width:52px;height:52px;font-size:14px">${t.slice(0,4)}</span><div style="flex:1"><h2 style="font-size:21px">${esc(nm)} next earnings preview</h2><div class="m" style="margin-top:4px;font-size:14px">${when} · ${days===0?'today':days===1?'tomorrow':'in '+days+' days'}</div></div><button class="btn" type="button" id="neHist">Past reports</button><button class="btn" type="button" id="neX">✕ Close</button></div>
+ <div class="evb erd">
+  <section><h3>What analysts expect</h3><div class="erks four">${card('Expected EPS','$'+n.est.toFixed(2),'Last year $'+n.Y.eps.toFixed(2)+' ('+P1(egy)+')')}${card('Expected revenue',erB(n.rest),'Last year '+erB(n.Y.rv)+' ('+P1(rgy)+')')}${card('Expected move','±'+n.em.toFixed(1)+'%','Priced in by options')}${card('Usual move after','±'+n.avgM.toFixed(1)+'%','Average of last 8 reports')}</div></section>
+  <section><h3>Numbers to beat</h3><table class="fdt2"><thead><tr><th>Metric</th><th>Estimate</th><th>Last quarter</th><th>Same quarter last year</th><th>Growth vs last year</th></tr></thead><tbody>
+   <tr class="k"><td>EPS</td><td>$${n.est.toFixed(2)}</td><td>$${n.L.eps.toFixed(2)}</td><td>$${n.Y.eps.toFixed(2)}</td><td class="${cls(egy)}">${P1(egy)}</td></tr>
+   <tr class="k"><td>Revenue</td><td>${erB(n.rest)}</td><td>${erB(n.L.rv)}</td><td>${erB(n.Y.rv)}</td><td class="${cls(rgy)}">${P1(rgy)}</td></tr></tbody></table></section>
+  <section><h3>What to watch on the call</h3><ol class="newt">${watch.map((w,i)=>`<li><b>${i+1}</b><span>${w}</span></li>`).join('')}</ol></section>
+  <div class="fdt"><b>What it means:</b> options are pricing a ${n.em.toFixed(1)}% move either way, ${n.em>n.avgM?'more than':'less than or close to'} its usual ±${n.avgM.toFixed(1)}%. ${n.em>n.avgM?'Traders expect a bigger reaction than normal this time.':'Traders expect a fairly normal reaction.'}</div>
+  <p class="m" style="font-size:12px">Sample estimates for the prototype${n.conf?'':'. The date is estimated until the company confirms it'}. Not financial advice.</p></div>`;
+ $('#neX').onclick=neClose;$('#neHist').onclick=()=>{neClose();erOpen(t)};$('#nem').hidden=false}
+const neClose=()=>{$('#nem').hidden=true};
+$('#nem').onclick=e=>{if(e.target.id==='nem')neClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#nem').hidden)neClose()});
+$('#rsStat').addEventListener('pointerdown',e=>{if(e.button===0&&e.target.closest('.rsne'))neOpen()});
 const ECC={};
 function ecBuild(t){if(ECC[t])return ECC[t];const f=rsFun(t),u=RU[t],R=mb32(hsh(t)*17+9),pk=a=>a[Math.floor(R()*a.length)],Q=f.q,L=Q[7],Y=Q[3],nm=(A[t]&&A[t].n)||u.n||t,ceo=(PROF[t]&&PROF[t][1])||'the CEO';
  const g=(L.rv/Y.rv-1)*100,eg=(L.eps/Y.eps-1)*100,sp=(L.eps/L.est-1)*100,beats=Q.filter(q=>q.beat).length,tp=t==='TSLA'?'AI, autonomy and energy':t==='AAPL'?'AI, services and buybacks':MAG7.includes(t)?'AI, capacity and spending':RSEC[u.sec].tp;
@@ -2244,7 +2277,7 @@ function rsValR(f,pe,peg,mc){const u=RU[RS],S=vlSec(u.sec),L=f.q,ep=L.slice(-4).
  $('#rsValH').innerHTML=`<span>Price<b class="${vw[1]==='w'?'':vw[1]}" ${vw[1]==='w'?'style="color:var(--wa)"':''}>${vw[0]}</b></span><span>Health<b class="${hw[1]}">${hw[0]}</b></span>`;
  return`<div class="vlg">${tiles.map(([k,v,t,sub])=>`<div class="vlt"><small>${k}</small><div class="vr"><b>${v}</b>${t}</div><em>${sub}</em></div>`).join('')}</div>`}
 function renderRs(){const f=FUN[RS],a=A[RS],p=a.last,mc=p*f.sh,pe=p/f.ttm,d=dayStats(a),r=SIG[RS+2]?SIG[RS+2].r:analyze(a,2),fpe=pe/(1+f.g),peg=pe/(f.g*100);
- $('#rsStat').innerHTML=[['Price',`<span class="${cls(d.ch)}">$${fN(p,2)}</span>`],['Today',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Market cap',usd(mc)],['P/E (trailing)',pe.toFixed(1)],['Forward P/E',fpe.toFixed(1)],['Next earnings',(()=>{const e=erBuild().filter(x=>x.t===RS&&x.act==null).sort((m,n)=>m.at-n.at)[0];return e?new Date(e.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})+(e.amc?' after close':' pre-market'):'Not in the next 2 weeks'})()]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+ $('#rsStat').innerHTML=[['Price',`<span class="${cls(d.ch)}">$${fN(p,2)}</span>`],['Today',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Market cap',usd(mc)],['P/E (trailing)',pe.toFixed(1)],['Forward P/E',fpe.toFixed(1)],['Next earnings <i class="neq rsne">Preview ›</i>',(()=>{const n=neBuild(RS);return`<button type="button" class="nebtn rsne" id="rsNe">${new Date(n.at).toLocaleDateString('en-US',{month:'short',day:'numeric'})}${n.conf?(n.amc?' after close':' pre-market'):' (estimated)'}</button>`})()]].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  $('#rsVal').innerHTML=rsValR(f,pe,peg,mc);
  $('#rsAi').innerHTML=`<div class="bias"><span class="tag ${r.bias}">${BN[r.bias]}</span><span>Swing view, quant score <b>${r.q}</b>/100 · ${r.conv} conviction</span></div><div class="case"><div><b class="u">Bull case</b><ul>${f.bull.map(x=>`<li>${x}</li>`).join('')}<li>Sales growing ${(f.g*100).toFixed(0)}% a year</li></ul></div><div><b class="d">Bear case</b><ul>${f.bear.map(x=>`<li>${x}</li>`).join('')}<li>P/E of ${pe.toFixed(0)} ${pe>35?'leaves little room for misses':'is not demanding'}</li></ul></div></div>`;
  const now=Date.now();$('#rsPeers').innerHTML=rsPeerList().map(s=>{const q=rsFun(s),b=rsMk(s),dd=dayStats(b);let o=SIG[s+P.hz];if(!o){const c=RSAN[s];if(!c||now-c.t>5000||c.h!==P.hz)RSAN[s]={t:now,h:P.hz,o:analyze(b,P.hz)};o=RSAN[s].o}return`<tr class="click" data-s="${s}" style="${s===RS?'background:var(--p3)':''}"><td><b>${s}</b> <span class="m">${esc(b.n)}</span></td><td class="n">$${fN(b.last,2)}</td><td class="n ${cls(dd.ch)}">${pct(dd.ch)}</td><td class="n">${usd(b.last*q.sh)}</td><td class="n">${(b.last/q.ttm).toFixed(1)}</td><td class="n">${(q.g*100).toFixed(0)}%</td><td class="n">${q.om}%</td><td class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</td></tr>`}).join('');
