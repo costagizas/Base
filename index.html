@@ -476,7 +476,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .ratings{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0}
 .case{display:grid;grid-template-columns:1fr 1fr;gap:8px}.case ul{margin:4px 0;padding-left:18px;line-height:1.55}
 /* buddy */
-.bd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 110px);min-height:560px}
+.bd{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);height:calc(100vh - 96px);min-height:560px}
 #chat{display:flex;flex-direction:column;gap:12px}
 #chat .msg{display:block;max-width:92%;line-height:1.5;font-size:inherit}
 .msg.me{align-self:flex-end;background:var(--ac);color:#fff;padding:8px 12px;border-radius:12px 12px 2px 12px}
@@ -578,7 +578,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 @media(max-width:1500px){.ws{grid-template-columns:233px minmax(0,1fr) 290px 290px}}
 /* Signal board (Oracle page) */
 .bd{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-.sbcol{grid-template-rows:minmax(0,1fr) 210px;min-height:0}
+.sbcol{grid-template-rows:minmax(0,1fr) 224px;min-height:0}
 .sbp{display:flex;flex-direction:column;min-height:0}
 .sbp .ph{gap:6px}.sbtl{color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.2px}
 .sbhz button{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 12px;line-height:1.15;min-height:34px}
@@ -1199,7 +1199,7 @@ function toast(h,fn){const d=document.createElement('div');d.className='toast';d
 /* ---------- routing / mode ---------- */
 const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','profile','prefs'];let PG='workstation';
 function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
- if(PG==='feed')renderFeed();if(PG==='buddy'){renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='profile')renderProf();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
+ if(PG==='feed')renderFeed();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='profile')renderProf();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
 function sidePeek(on){const s=$('#side');if(on){const t=Math.max(0,$('#app').getBoundingClientRect().top);s.style.top=t+'px';s.style.height=(innerHeight-t)+'px'}s.classList.toggle('peek',on)}
@@ -2594,12 +2594,15 @@ $('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h
 $('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.dataset.s;if(P.wl.includes(s)){P.sel=s;saveP();buildQuote()}BDS=s;P.bds=BDS;saveP();buildQP();ask(`Should I ${bdVerb(s)} ${s} ${['','today','for a swing','for the long term'][SBH]}?`)}};
 const agoS=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return s<60?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
 const LGW={L:'Long',S:'Short',W:'Wait'};
+/* Trim the Signal board and Signal log lists to whole rows so no row is ever cut in half at the bottom */
+function bdSnap(){if(PG!=='buddy')return;[['#logBody','.lgr'],['#pg-buddy .sbl','.sbr:not(.sbhd)']].forEach(([sel,rs])=>{const el=$(sel);if(!el)return;el.style.maxHeight='';const H=el.clientHeight,top=el.getBoundingClientRect().top-el.scrollTop;let fit=0;for(const r of el.querySelectorAll(rs)){const b=r.getBoundingClientRect().bottom-top;if(b<=H+1)fit=b;else break}if(fit>0&&fit<H-1)el.style.maxHeight=Math.ceil(fit)+'px'})}
+addEventListener('resize',()=>{clearTimeout(bdSnap.t);bdSnap.t=setTimeout(bdSnap,80)});
 let logN='';function renderLog(){const all=(P.sblg||'hz')==='all',now=Date.now(),key=LOG.length+'|'+SBH+'|'+all+'|'+Math.floor(now/20000);
  $$('#logF button').forEach(b=>b.classList.toggle('on',b.dataset.v===(all?'all':'hz')));
  if(key===logN)return;logN=key;const L=LOG.filter(e=>e.h>=1&&(all||e.h===SBH)).slice(0,60);
  $('#logN').textContent=L.length?`${L.length} recent`:'';
  $('#logBody').innerHTML=L.length?`<div class="lgl">${L.map(e=>`<div class="lgr ${e.to}" data-s="${e.s}"><i class="lgd"></i><div class="lgm"><div class="lg1"><b>${e.s}</b><span class="lgto">${e.to==='L'?'turned Long':e.to==='S'?'turned Short':'went to Wait'}</span>${all?`<span class="lgh">${HZ[e.h].n}</span>`:''}<span class="sp"></span><span class="lgt" title="${hms(e.ts)}">${agoS(now-e.ts)}</span></div><div class="lg2">from ${LGW[e.from]} at ${fN(e.p,A[e.s].d)}${e.why?` · ${esc(e.why.replace(/ \(gap [^)]*\)/,''))}`:''}</div></div></div>`).join('')}</div>`
-  :`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.</div>`}
+  :`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.</div>`;bdSnap()}
 $('#logF').onclick=e=>{const b=e.target.closest('button');if(b){P.sblg=b.dataset.v;saveP();renderLog()}};
 $('#logBody').onclick=e=>{const n=e.target.closest('[data-s]');if(n)select(n.dataset.s,'#workstation')};
 
