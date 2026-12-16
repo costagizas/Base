@@ -612,10 +612,14 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .sbcv.c1 i:nth-child(-n+1),.sbcv.c2 i:nth-child(-n+2),.sbcv.c3 i:nth-child(-n+3){background:var(--ac)}.sbcv.c3{color:var(--ink)}
 .sbemp{padding:18px 12px;color:var(--mut);font-size:12px}
 .sblg{display:flex;flex-direction:column;min-height:0}.sblg .pb{overflow-y:auto;padding:0}.sblgn{font-weight:400;font-size:11.5px;margin-left:4px}
-.lgr{display:grid;grid-template-columns:62px 52px 74px auto 1fr;column-gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--ln);cursor:pointer;font-size:12px}
-.lgr:hover{background:var(--p2)}.lgr .lgt{color:var(--dim);font-size:11.5px}.lgr .lgh{font-size:10.5px;color:var(--mut);border:1px solid var(--ln2);border-radius:3px;padding:0 5px;justify-self:start}
-.lgr .lgx{display:flex;align-items:center;gap:5px;color:var(--dim)}.lgr .lgp{text-align:right;color:var(--mut)}
-.lgr .lgw{grid-column:2/-1;color:var(--mut);font-size:11.5px;margin-top:2px}
+.lgl{position:relative;padding:4px 0}.lgl::before{content:'';position:absolute;left:17px;top:16px;bottom:16px;width:1px;background:var(--dim);opacity:.6}.lg1 .sp{flex:1}
+.lgr{position:relative;display:flex;gap:12px;padding:7px 12px 7px 12px;cursor:pointer}.lgr:hover{background:var(--p2)}
+.lgd{flex:none;width:11px;height:11px;border-radius:50%;margin-top:3px;background:var(--p1);border:2px solid var(--dim);position:relative;z-index:1}
+.lgr.L .lgd{border-color:var(--up);background:var(--upbg)}.lgr.S .lgd{border-color:var(--dn);background:var(--dnbg)}
+.lgm{flex:1;min-width:0}.lg1{display:flex;align-items:center;gap:8px}.lg1 b{font-size:13px}
+.lgto{font-size:12px;font-weight:600;color:var(--mut)}.lgr.L .lgto{color:var(--up)}.lgr.S .lgto{color:var(--dn)}
+.lgh{font-size:10.5px;color:var(--mut);border:1px solid var(--ln2);border-radius:3px;padding:0 5px}
+.lgt{font-size:11.5px;color:var(--dim);white-space:nowrap}.lg2{font-size:11.5px;color:var(--mut);margin-top:1px}
 @media(max-width:1300px){.bd{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}.sbsp svg{width:48px}.sbr{grid-template-columns:90px 96px 48px 80px minmax(80px,1fr) 84px;column-gap:8px}.sbcv{font-size:11.5px}}
 @media(max-width:1150px){.ws{grid-template-columns:228px minmax(0,1fr);grid-template-rows:280px 420px auto auto 480px;grid-template-areas:"ix ix" "wl nw" "rc rc" "st st" "fd fd"}.ws.bigc{grid-template-rows:560px auto 320px auto 480px;grid-template-areas:"wl ch" "rc rc" "nw nw" "st st" "fd fd"}.rcol{display:grid;grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .pn{height:300px}.mac,.cr,.rs,.bd,.fd{grid-template-columns:minmax(0,1fr)}.bd{height:auto}}
 @media(max-width:820px){#app{grid-template-columns:minmax(0,1fr)}#side{flex-direction:row;overflow-x:auto;position:sticky;top:50px;z-index:15;border-right:0;border-bottom:1px solid var(--ln);padding:6px}#side a{flex:none}#side .foot{display:none}
@@ -1096,16 +1100,19 @@ function analyze(a,hz){
 }
 const BN={L:'Long bias',S:'Short bias',W:'Wait'};
 const SIG={},LOG=[];
+function pxAt(a,ts){const L=a.K&&a.K.length&&ts>=a.K[0].t?a.K:a.H||a.K;let k=L[0];for(const b of L){if(b.t>ts)break;k=b}return k?k.c:a.last}
 function evalSignals(){
- const now=Date.now();
+ const now=Date.now();let seedL=0;
  P.wl.forEach(s=>{const a=A[s];[0,1,2,3].forEach(h=>{const r=analyze(a,h),k=s+h,o=SIG[k];
-  if(!o){SIG[k]={r,bias:r.bias,since:now-(h===0?rn()*6e5:h===1?(5+rn()*115)*6e4:h===2?(2+rn()*38)*36e5:(3+rn()*37)*864e5),pend:null,cnt:0};return}
+  if(!o){const since=now-(h===0?rn()*6e5:h===1?(5+rn()*115)*6e4:h===2?(2+rn()*38)*36e5:(3+rn()*37)*864e5);SIG[k]={r,bias:r.bias,since,pend:null,cnt:0};
+   if(h>=1&&r.bias!=='W'){const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===Math.sign(r.score)).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];LOG.push({ts:since,s,h,from:'W',to:r.bias,p:pxAt(a,since),why:top?top.txt:'',score:r.score});seedL=1}return}
   o.r=r;if(r.bias!==o.bias){if(o.pend===r.bias)o.cnt++;else{o.pend=r.bias;o.cnt=1}
    if(o.cnt>=3){const top=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];
     const e={ts:now,s,h,from:o.bias,to:r.bias,p:a.last,why:top?top.txt:'',score:r.score};LOG.unshift(e);if(LOG.length>120)LOG.pop();
     o.bias=r.bias;o.since=now;o.pend=null;
     if(P.sig&&s===P.sel&&h===P.hz)toast(`<b>${s}</b> ${HZ[h].n}: ${BN[e.from]} → <b class="${r.bias==='L'?'u':r.bias==='S'?'d':''}">${BN[r.bias]}</b><br><span class="m">${esc(e.why)}</span>`)}}
   else o.pend=null})});
+ if(seedL){LOG.sort((x,y)=>y.ts-x.ts);if(LOG.length>120)LOG.length=120}
 }
 
 /* ---------- news ---------- */
@@ -2579,12 +2586,14 @@ function renderSB(){const Z=HZ[SBH],now=Date.now();
  $('#sbMean').innerHTML=`<b>What it means:</b> the ${Z.n.toLowerCase()} picture is ${lean==='L'?'<b class="u">bullish</b>':lean==='S'?'<b class="d">bearish</b>':'<b>mixed</b>'}. ${best?`Best setup: <b>${best.s}</b> (${best.b==='L'?'long':'short'}). `:''}Click any row and Oracle explains why, with entry, stop and target.`}
 $('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h;P.sbh=SBH;saveP();renderSB();renderLog()}};
 $('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.dataset.s;if(P.wl.includes(s)){P.sel=s;saveP();buildQuote()}BDS=s;P.bds=BDS;saveP();buildQP();ask(`Should I ${bdVerb(s)} ${s} ${['','today','for a swing','for the long term'][SBH]}?`)}};
-let logN='';function renderLog(){const all=(P.sblg||'hz')==='all',key=LOG.length+'|'+SBH+'|'+all;
+const agoS=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return s<60?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
+const LGW={L:'Long',S:'Short',W:'Wait'};
+let logN='';function renderLog(){const all=(P.sblg||'hz')==='all',now=Date.now(),key=LOG.length+'|'+SBH+'|'+all+'|'+Math.floor(now/20000);
  $$('#logF button').forEach(b=>b.classList.toggle('on',b.dataset.v===(all?'all':'hz')));
  if(key===logN)return;logN=key;const L=LOG.filter(e=>e.h>=1&&(all||e.h===SBH)).slice(0,60);
- $('#logN').textContent=L.length?`${L.length} change${L.length>1?'s':''}, newest first`:'';
- $('#logBody').innerHTML=L.map(e=>`<div class="lgr" data-s="${e.s}"><span class="lgt">${hms(e.ts)}</span><b>${e.s}</b><span class="lgh">${HZ[e.h].n}</span><span class="lgx"><span class="sbpill sm ${e.from}">${sbLbl(e.from)}</span>→<span class="sbpill sm ${e.to}">${sbLbl(e.to)}</span></span><span class="lgp">@ ${fN(e.p,A[e.s].d)}</span><div class="lgw">${esc(e.why)}</div></div>`).join('')
-  ||`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.${SBH===3&&!all?' Long-term signals rarely flip, so when one does, it matters.':''}</div>`}
+ $('#logN').textContent=L.length?`${L.length} recent`:'';
+ $('#logBody').innerHTML=L.length?`<div class="lgl">${L.map(e=>`<div class="lgr ${e.to}" data-s="${e.s}"><i class="lgd"></i><div class="lgm"><div class="lg1"><b>${e.s}</b><span class="lgto">${e.to==='L'?'turned Long':e.to==='S'?'turned Short':'went to Wait'}</span>${all?`<span class="lgh">${HZ[e.h].n}</span>`:''}<span class="sp"></span><span class="lgt" title="${hms(e.ts)}">${agoS(now-e.ts)}</span></div><div class="lg2">from ${LGW[e.from]} at ${fN(e.p,A[e.s].d)}${e.why?` · ${esc(e.why.replace(/ \(gap [^)]*\)/,''))}`:''}</div></div></div>`).join('')}</div>`
+  :`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.</div>`}
 $('#logF').onclick=e=>{const b=e.target.closest('button');if(b){P.sblg=b.dataset.v;saveP();renderLog()}};
 $('#logBody').onclick=e=>{const n=e.target.closest('[data-s]');if(n)select(n.dataset.s,'#workstation')};
 
