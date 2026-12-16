@@ -370,6 +370,24 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .evfx{width:100%;border-collapse:collapse;font-size:13px}.evfx td{padding:6px 8px;border-bottom:1px solid var(--ln)}.evfx td:first-child{color:var(--mut);width:90px}
 .evmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}.evmeta div span{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 @media(max-width:700px){.evgb,.evnums,.evmeta{grid-template-columns:1fr}}
+#mxm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#mxm[hidden]{display:none}
+.mxtag{font-size:11px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:1px 6px}
+.mxtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}.mxbig{font-size:26px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.mxchg{font-size:14px;font-weight:600}
+.mxvz{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid}.mxvz.u{color:var(--up);border-color:var(--up)}.mxvz.d{color:var(--dn);border-color:var(--dn)}.mxvz.w{color:var(--wa);border-color:var(--wa)}.mxvz.m{color:var(--mut);border-color:var(--ln2)}
+.mxnav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.mxrng{display:flex;gap:6px;margin-bottom:8px}.mxch{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:6px 4px 2px;cursor:crosshair}.mxsvg{display:block;width:100%;height:auto}.mxax{font-size:11px;fill:var(--mut);font-variant-numeric:tabular-nums}
+.mxst{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mxst div{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:9px 12px}.mxst span{display:block;font-size:12px;color:var(--mut)}.mxst b{display:block;font-size:18px;margin-top:2px}.mxst small{display:block;font-size:11px;color:var(--dim);margin-top:3px}
+.mxzb{position:relative;display:flex;height:30px;border-radius:6px;overflow:visible;margin-top:26px}.mxz{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;min-width:0;text-align:center;line-height:1.1;padding:0 2px}.mxz:first-child{border-radius:6px 0 0 6px}.mxz:last-child{border-radius:0 6px 6px 0}
+.mxz.u{background:rgba(31,199,126,.18);color:var(--up)}.mxz.m{background:rgba(var(--fgr),.08);color:var(--mut)}.mxz.w{background:rgba(240,185,60,.16);color:var(--wa)}.mxz.d{background:rgba(240,70,90,.18);color:var(--dn)}
+.mxnow{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:2px;font-style:normal}.mxnow b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;color:var(--ink);white-space:nowrap}
+.mxyr{position:absolute;bottom:-9px;height:3px;background:var(--ink);opacity:.55;border-radius:2px;font-style:normal}
+.mxtk{position:relative;height:16px;margin-top:12px}.mxtk span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--dim)}
+.mxrg{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}.mxrg span{font-weight:600;color:var(--ink);font-size:13px}.mxrg small{display:block;font-weight:400;color:var(--mut);font-size:11px}
+.mxrb{position:relative;height:8px;border-radius:99px;background:rgba(var(--fgr),.08)}.mxrb i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,rgba(76,141,255,.15),var(--ac))}.mxrb b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--ink);border:2px solid var(--ac)}
+.mxmean{border:1px solid var(--ln);border-radius:8px;padding:9px 12px;margin:0;font-size:13px}
+.mxud{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mxud>div{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;background:var(--p2)}
+#macTiles .tile{transition:box-shadow .12s}#macTiles .tile:hover{box-shadow:inset 0 0 0 1px var(--ac)}
+@media(max-width:700px){.mxst,.mxud{grid-template-columns:1fr 1fr}.mxnav .btn[data-mx]{display:none}}
 .mac{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
 .gauge{display:flex;flex-direction:column;align-items:center}
 .cr{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
@@ -941,12 +959,13 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
   </div>
   <div class="grid">
-   <div class="pn"><div class="ph">Rates, dollar and volatility</div><div class="tiles" id="macTiles" style="border:0;flex:1;grid-auto-rows:1fr"></div></div>
+   <div class="pn"><div class="ph">Rates, dollar and volatility<span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px">Click any box for the deep dive</span></div><div class="tiles" id="macTiles" style="border:0;flex:1;grid-auto-rows:1fr"></div></div>
   </div>
  </div>
 </section>
 <div id="hm" hidden><div class="hmbox"><div class="hmh"><b style="font-size:16px;color:var(--ink)">S&amp;P 500 heatmap</b><span class="m" style="font-size:12px">Size = market cap · Color = % change today</span><span class="sp" style="flex:1"></span><span class="hmleg" id="hmLeg"></span><button class="btn" type="button" id="hmClose" title="Close (Esc)">✕ Close</button></div><div id="hmMap"></div></div><div id="hmTip" hidden></div></div>
 <div id="evm" hidden><div class="evbox" id="evBox"></div></div>
+<div id="mxm" hidden><div class="evbox" id="mxBox" style="width:min(840px,100%)"></div></div>
 <!-- EARNINGS -->
 <section class="page" id="pg-earnings">
  <h1>Earnings <small>who reports when, what's expected, and how the stock usually reacts</small></h1>
@@ -1654,8 +1673,8 @@ $('#newsBody').onclick=e=>{const n=e.target.closest('.nw');if(n&&n.dataset.s)sel
 
 /* ---------- macro ---------- */
 const MAC=[['US10Y','%','Rising 10-year yields usually pressure tech and growth stocks.'],['US02Y','%','Tracks where traders think the Fed is heading.'],['SPREAD','bp','2s10s curve. Negative (inverted) has preceded past recessions.'],['DXY','','A strong dollar weighs on stocks, gold and crypto.'],['VIX','','Fear gauge for stocks. Above 20 means nervous markets.'],['MOVE','','Fear gauge for bonds.'],['DVOL','','Fear gauge for bitcoin options.'],['GC','','Gold: safety trade and inflation hedge.'],['SI','','Silver: part metal, part industrial demand.'],['CL','','Oil: drives inflation and energy stocks.'],['HG','','Copper: "Dr. Copper", a read on global growth.']];
-function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD'){const v=(A.US10Y.last-A.US02Y.last)*100,K1=closes(A.US10Y,60),K2=closes(A.US02Y,60),sp=K1.map((x,i)=>(x-K2[i])*100);return`<div class="tile"><div class="r"><b>2s10s spread</b><span class="m">bp</span></div><div class="v ${cls(v)}">${v.toFixed(1)}</div>${spark(sp,C.ac,200,34)}<div class="bx">${e}</div></div>`}
- const a=A[s],ch=(a.last/a.PC-1)*100,c=s==='VIX'||s==='MOVE'||s==='DVOL'?-ch:ch;return`<div class="tile" data-s="${s}"><div class="r"><b>${s}</b><span class="m">${esc(a.n)}</span></div><div class="v">${fN(a.last,a.d)}${u}</div><div class="r"><span class="${cls(ch)}">${pct(ch)}</span></div>${spark(closes(a,60),c>=0?C.up:C.dn,200,34)}<div class="bx">${e}</div></div>`}).join('');
+function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD'){const v=(A.US10Y.last-A.US02Y.last)*100,K1=closes(A.US10Y,60),K2=closes(A.US02Y,60),sp=K1.map((x,i)=>(x-K2[i])*100);return`<div class="tile" data-s="SPREAD" title="Click for the deep dive"><div class="r"><b>2s10s spread</b><span class="m">bp</span></div><div class="v ${cls(v)}">${v.toFixed(1)}</div>${spark(sp,C.ac,200,34)}<div class="bx">${e}</div></div>`}
+ const a=A[s],ch=(a.last/a.PC-1)*100,c=s==='VIX'||s==='MOVE'||s==='DVOL'?-ch:ch;return`<div class="tile" data-s="${s}" title="Click for the deep dive"><div class="r"><b>${s}</b><span class="m">${esc(a.n)}</span></div><div class="v">${fN(a.last,a.d)}${u}</div><div class="r"><span class="${cls(ch)}">${pct(ch)}</span></div>${spark(closes(a,60),c>=0?C.up:C.dn,200,34)}<div class="bx">${e}</div></div>`}).join('');
  const fg=fearGreed(),ang=Math.PI*(1-fg/100),lab=fg<25?'Extreme fear':fg<45?'Fear':fg<55?'Neutral':fg<75?'Greed':'Extreme greed';
  $('#fg').innerHTML=`<svg viewBox="0 0 220 125" style="width:100%;max-width:280px">${[0,1,2,3,4].map(i=>{const a0=Math.PI*(1-i/5),a1=Math.PI*(1-(i+1)/5)+.03,cs=[C.dn,'#f08a4b',C.mut,'#7fd18a',C.up];return`<path d="M${110+90*Math.cos(a0)} ${115-90*Math.sin(a0)} A90 90 0 0 1 ${110+90*Math.cos(a1)} ${115-90*Math.sin(a1)}" stroke="${cs[i]}" stroke-width="16" fill="none"/>`}).join('')}<line x1="110" y1="115" x2="${110+72*Math.cos(ang)}" y2="${115-72*Math.sin(ang)}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="115" r="6" fill="${C.ink}"/></svg><div class="big2">${fg} · ${lab}</div><div class="bx m" style="text-align:center;margin-top:4px">Built from the VIX, stock momentum and how many stocks are rising. Extreme fear has often been a better time to buy than extreme greed.</div>`;
  const secs=[['Technology',1.2],['Comm. services',1.1],['Consumer disc.',1.05],['Financials',.9],['Industrials',.85],['Materials',.8],['Energy',.5],['Health care',.6],['Real estate',.7],['Staples',.4],['Utilities',.3],['Semis (SMH)',1.6],['Reg. banks (KRE)',1.15],['Biotech (XBI)',1.3]],es=dayStats(A.ES).ch;
@@ -1822,7 +1841,7 @@ $('#hmMap').onmousemove=e=>{const d=e.target.closest('.hmt'),tp=$('#hmTip');if(!
 $('#hmMap').onmouseleave=()=>{$('#hmTip').hidden=true};
 $('#hmMap').onclick=e=>{const d=e.target.closest('.hmt');if(d&&A[d.dataset.t]&&A[d.dataset.t].c==='stk'){hmClose();select(d.dataset.t,'#workstation')}};
 function fearGreed(){const es=A.ES,K=es.K,mo=(es.last/K[Math.max(0,K.length-60)].c-1)*100;return Math.round(clamp(50-(A.VIX.last-15)*3.2+mo*40+INT.add/60,2,98))}
-$('#macTiles').onclick=e=>{const t=e.target.closest('[data-s]');if(t)select(t.dataset.s,'#workstation')};
+$('#macTiles').addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target.closest('[data-s]');if(t)mxOpen(t.dataset.s)});
 const EVI={
 'Initial jobless claims':{w:'How many people filed for unemployment benefits for the first time last week.',why:'It is the most up-to-date read on the job market. A rising trend can be an early warning of layoffs and a slowing economy.',g:'Fewer claims than expected: the job market is holding up. That supports the dollar and yields.',b:'More claims than expected: layoffs may be picking up. That raises the odds of Fed rate cuts.',fx:['Mixed. Strong jobs help earnings, but can delay rate cuts','Stronger','Higher','Lower','Lower'],fq:'Weekly, Thursday 8:30 AM ET',src:'US Department of Labor',typ:'NQ ±0.3% · 10Y ±4bp'},
 'ISM services PMI':{w:'A survey of purchasing managers at service companies. Above 50 means services are growing, below 50 means they are shrinking.',why:'Services are about 70% of the US economy, so this is one of the best early reads on overall growth.',g:'Higher than expected: the economy is stronger than thought.',b:'Lower than expected, especially under 50: growth is slowing. Recession worries rise.',fx:['Up if growth worries ease','Stronger','Higher','Lower','Mixed'],fq:'Monthly, 3rd business day, 10:00 AM ET',src:'Institute for Supply Management',typ:'ES ±0.4% · DXY ±0.2%'},
@@ -1863,6 +1882,141 @@ const evClose=()=>{$('#evm').hidden=true;EVO=null};
 $('#calBody').onclick=e=>{const t=e.target.closest('tr[data-i]');if(t)evOpen(+t.dataset.i)};
 $('#evm').onclick=e=>{if(e.target.id==='evm')evClose()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#evm').hidden)evClose()});
+/* ---------- macro deep-dive pop-up (Rates, dollar and volatility boxes) ---------- */
+const MXI={
+ US10Y:{n:'US 10-year Treasury yield',u:'y',src:'US Treasury market',hrs:'Nearly 24h on weekdays',sc:[2.5,5.5],
+  z:[[3.5,'Low','u','Low long-term rates are a tailwind for stocks, housing and gold.'],[4.5,'Normal','m','This is a normal level, so on its own it is not a big driver.'],[5,'Pressure on stocks','w','Above 4.5% the 10-year starts to weigh on tech and growth stocks.'],[1e9,'High stress','d','Above 5% borrowing gets expensive across the economy and stocks usually struggle.']],
+  th:.04,hi:'Yields jumped today, which usually pressures the Nasdaq.',lo:'Yields dropped today, which usually helps tech and gold.',
+  w:'The interest rate the US government pays to borrow money for 10 years. It is the base rate behind mortgages, company loans and how much future profits are worth today.',
+  why:'When the 10-year rises, profits far in the future are worth less today, so fast-growing tech stocks are hit hardest. It also raises borrowing costs for homes and businesses.',
+  up:'Money gets tighter. Growth stocks, real estate and gold often struggle, and the dollar tends to firm.',dn:'Borrowing gets cheaper. Tech, small caps and gold usually get a lift. A very fast drop can also mean investors fear a slowdown.',
+  fx:['Down, tech hit hardest','Usually up','Usually down','Usually down'],typ:'5 to 10 bp a day; 15 bp+ is a big day'},
+ US02Y:{n:'US 2-year Treasury yield',u:'y',src:'US Treasury market',hrs:'Nearly 24h on weekdays',sc:[2,5.75],
+  z:[[3,'Cuts expected','u','Traders are betting the Fed will cut rates, which is easy money for markets.'],[4.25,'Neutral','m','Traders expect the Fed to stay close to where it is.'],[5,'Tight','w','Traders expect rates to stay high for longer, a headwind for stocks.'],[1e9,'Very tight','d','Traders are bracing for more hikes. Risk assets usually struggle.']],
+  th:.04,hi:'It jumped today: traders are pricing fewer Fed cuts.',lo:'It fell today: traders are pricing more Fed cuts.',
+  w:'The rate the US government pays to borrow for 2 years. Because it is so short, it moves almost entirely on what traders think the Federal Reserve will do next.',
+  why:'It is the cleanest live read on Fed expectations. A big move after jobs or inflation data tells you instantly how the market changed its mind about rate cuts.',
+  up:'The market expects a tougher Fed. Stocks, gold and crypto often dip, and the dollar rises.',dn:'The market expects rate cuts. Usually good for stocks and crypto, and the dollar softens.',
+  fx:['Usually down','Usually up','Usually down','Usually down'],typ:'3 to 8 bp a day; 15 bp+ on big data days'},
+ SPREAD:{n:'2s10s yield curve',u:'bp',src:'10-year minus 2-year Treasury yield',hrs:'Follows both yields',sc:[-100,150],
+  z:[[-50,'Deeply inverted','d','Short rates are far above long rates. This has shown up before most past US recessions.'],[0,'Inverted','w','The curve is upside down. Historically a recession warning, though timing is very loose.'],[50,'Flat','m','The curve is nearly flat: the bond market sees neither a boom nor a bust.'],[1e9,'Normal (steep)','u','A healthy upward curve: banks earn more lending, and growth looks okay.']],
+  th:3,hi:'The curve steepened today.',lo:'The curve flattened today.',
+  w:'The 10-year yield minus the 2-year yield, in basis points (100 bp = 1%). Normally longer loans pay more, so the number is positive.',
+  why:'When it goes negative (inverted), the bond market expects the Fed to cut because of a slowdown ahead. Inversions came before most US recessions since the 1970s. The moment it turns positive again is often watched even more closely.',
+  up:'Steepening. Good for banks (KRE). If it comes from the 2-year falling, the market is betting on Fed cuts.',dn:'Flattening or inverting. Growth worries rise and bank stocks usually lag.',
+  fx:['Mixed, banks usually up','Mixed','Often up if the 2-year is falling','Often up if the 2-year is falling'],typ:'2 to 5 bp a day'},
+ DXY:{n:'US dollar index',u:'',src:'ICE (vs euro, yen, pound, CAD, SEK, CHF)',hrs:'24h on weekdays',sc:[90,112],
+  z:[[96,'Weak','u','A weak dollar is a tailwind for stocks, gold, crypto and US exporters.'],[100,'Soft','m','The dollar is soft, which is mildly helpful for risk assets.'],[105,'Firm','w','A firm dollar is a mild headwind for gold, crypto and big US multinationals.'],[1e9,'Strong','d','A strong dollar tightens money around the world and weighs on gold, crypto and emerging markets.']],
+  th:.3,hi:'The dollar is up firmly today, a headwind for gold and crypto.',lo:'The dollar is down firmly today, usually good for gold and crypto.',
+  w:'The value of the US dollar against a basket of six major currencies, led by the euro. 100 is the 1973 starting level.',
+  why:'Most of the world trades and borrows in dollars. When the dollar rises, money gets tighter globally, commodities priced in dollars get more expensive, and US companies earn less from abroad.',
+  up:'Gold, oil, crypto and emerging markets usually fall. US multinationals feel it in earnings.',dn:'Gold, crypto, commodities and emerging markets usually rise.',
+  fx:['Usually down','—','Usually down','Usually down'],typ:'0.3% to 0.5% a day; 1% is a big day'},
+ VIX:{n:'CBOE Volatility Index',u:'',inv:1,src:'CBOE, from S&P 500 options',hrs:'Nearly 24h on weekdays',sc:[10,40],
+  z:[[15,'Calm','u','Options traders expect a quiet market. Good for buying dips, but complacency can build.'],[20,'Normal','m','A normal amount of worry. Nothing unusual is priced in.'],[30,'Nervous','w','Traders are paying up for protection. Expect bigger swings both ways.'],[1e9,'Fear','d','Panic levels. Moves are wild, but spikes this high have often come near short-term bottoms.']],
+  th:6,hi:'Fear is rising fast today. Expect bigger swings in stocks.',lo:'Fear is fading today, which usually supports stocks.',
+  w:'The "fear gauge". It shows how much the S&P 500 is expected to swing over the next 30 days, worked out from options prices. A VIX of 20 means roughly a 1.25% daily move is expected.',
+  why:'It tells you the mood under the surface. A rising VIX while stocks are flat is a warning. It also sets your stop sizes: when the VIX is high, normal moves are bigger.',
+  up:'Stocks usually fall. Traders buy protection and the dollar and Treasuries often catch a safety bid.',dn:'Stocks usually rise and dips get bought faster.',
+  fx:['Down (moves opposite)','Usually up','Mixed','Usually down'],typ:'3% to 6% a day; 15%+ is a shock'},
+ MOVE:{n:'ICE BofA MOVE Index',u:'',inv:1,src:'ICE, from Treasury options',hrs:'Updates daily',sc:[50,170],
+  z:[[80,'Calm','u','The bond market is calm, which helps stocks stay steady.'],[110,'Normal','m','Normal bond swings. Not a worry on its own.'],[140,'Stressed','w','Bond traders expect big rate swings. Stocks usually get choppier.'],[1e9,'Crisis','d','Crisis-level bond swings, like 2008, 2020 and the 2023 bank failures.']],
+  th:3,hi:'Bond fear is rising today. Watch for stock volatility to follow.',lo:'Bond fear is easing today.',
+  w:'The VIX of the bond market. It shows how much Treasury yields are expected to swing over the next month, from options prices.',
+  why:'Rate swings drive everything else. The MOVE often rises before the VIX does, so it works as an early warning for stocks.',
+  up:'Stocks usually get more volatile soon after. Banks and real estate feel it first.',dn:'Calmer rates usually let stocks grind higher.',
+  fx:['Usually down','Usually up','Mixed','Usually down'],typ:'2% to 4% a day'},
+ DVOL:{n:'Deribit Bitcoin Volatility Index',u:'',inv:1,src:'Deribit, from bitcoin options',hrs:'24/7',sc:[30,110],
+  z:[[45,'Calm','u','Bitcoin options are cheap and quiet. Calm periods often end with a big move.'],[65,'Normal','m','A normal amount of expected movement for bitcoin.'],[85,'Elevated','w','Traders expect big bitcoin swings. Use smaller size and wider stops.'],[1e9,'Extreme','d','Panic or euphoria. Liquidations get large and moves get violent.']],
+  th:4,hi:'Expected bitcoin swings are rising fast today.',lo:'Expected bitcoin swings are cooling today.',
+  w:'The VIX for bitcoin. It shows how much bitcoin is expected to swing over the next 30 days, from Deribit options prices. A DVOL of 55 means roughly a 2.9% daily move is expected.',
+  why:'It tells crypto traders how wild the next weeks could be. Low DVOL often comes before a breakout. High DVOL means stops get hit more often.',
+  up:'Bitcoin is usually falling or about to make a big move. Liquidations rise.',dn:'Crypto calms down and ranges get tighter.',
+  fx:['Usually down','Mixed','Mixed','Bigger swings'],typ:'2% to 5% a day'},
+ GC:{n:'Gold futures',u:'',src:'CME COMEX',hrs:'Nearly 24h on weekdays',
+  w:'The price of one ounce of gold, traded as a futures contract. Central banks, funds and everyday investors use it to protect wealth.',
+  why:'Gold is the classic safety trade. It rises when people fear inflation, war or a weak dollar, and it tends to fall when real interest rates climb.',
+  up:'Usually a sign of fear, falling real yields or a weaker dollar. Miners and silver often follow.',dn:'Usually rising yields or a stronger dollar. Risk-on mood.',
+  fx:['Mixed','Usually down','—','Often up together'],typ:'0.5% to 1% a day',
+  r:['Gold is near its 1-year high: strong demand for safety.','Gold is in the middle of its 1-year range.','Gold is near its 1-year low: little demand for safety.'],th:.8},
+ SI:{n:'Silver futures',u:'',src:'CME COMEX',hrs:'Nearly 24h on weekdays',
+  w:'The price of one ounce of silver. About half of demand comes from industry (solar panels, electronics) and half from investors.',
+  why:'Silver moves like gold, only about twice as hard. Because of the industrial side, it also does well when the economy is strong.',
+  up:'Precious metals and growth are both in demand. Often follows gold higher, with bigger moves.',dn:'Usually a stronger dollar, higher yields or weaker industry.',
+  fx:['Mixed','Usually down','Moves with gold','Mixed'],typ:'1% to 2% a day',
+  r:['Silver is near its 1-year high.','Silver is in the middle of its 1-year range.','Silver is near its 1-year low.'],th:1.5},
+ CL:{n:'WTI crude oil futures',u:'',src:'CME NYMEX',hrs:'Nearly 24h on weekdays',
+  w:'The price of one barrel of US crude oil (West Texas Intermediate). It is the main benchmark for US energy prices.',
+  why:'Oil feeds straight into inflation through gas and shipping costs. A big rise can keep the Fed tight. It drives energy stocks (XLE) and airline stocks the other way.',
+  up:'Energy stocks rise, airlines and consumers suffer, inflation fears grow and yields can climb.',dn:'Inflation cools and consumers get relief. Energy stocks fall. A very sharp drop can mean slowdown fears.',
+  fx:['Mixed, energy up','Mixed','Mixed','Mixed'],typ:'1.5% to 2.5% a day',
+  r:['Oil is near its 1-year high, which adds to inflation pressure.','Oil is in the middle of its 1-year range.','Oil is near its 1-year low, which helps inflation cool.'],th:1.5},
+ HG:{n:'Copper futures',u:'',src:'CME COMEX',hrs:'Nearly 24h on weekdays',
+  w:'The price of one pound of copper. It is used in almost everything that gets built: homes, cars, power grids and data centers.',
+  why:'Copper is called "Dr. Copper" because its price is a live read on global growth, especially China. Rising copper usually means factories and builders are busy.',
+  up:'A sign of global growth. Industrials, miners and cyclical stocks usually do well.',dn:'A warning about global growth, especially in China.',
+  fx:['Usually up','Usually down','Often up together','Mixed'],typ:'1% to 1.5% a day',
+  r:['Copper is near its 1-year high: global growth looks strong.','Copper is in the middle of its 1-year range.','Copper is near its 1-year low: global growth looks weak.'],th:1}
+};
+const MXR=[['1D','1 day'],['1W','1 week'],['1M','1 month'],['3M','3 months'],['1Y','1 year']];
+let MXO=null,MXH=null;if(!MXR.some(r=>r[0]===P.mxr))P.mxr='1M';
+function mxBars(s,r){if(s==='SPREAD'){const b1=mxBars('US10Y',r),b2=mxBars('US02Y',r),n=Math.min(b1.length,b2.length),o=[];for(let i=0;i<n;i++){const x=b1[b1.length-n+i],y=b2[b2.length-n+i],c=(x.c-y.c)*100;o.push({t:x.t,c,h:c,l:c})}return o}
+ const a=A[s];if(r==='1D')return a.K.filter(k=>k.t>=SESS);const z={'1W':[3600000,168],'1M':[3600000,720],'3M':[14400000,540],'1Y':[86400000,365]}[r];return barsFor(a,z[0]).slice(-z[1])}
+const mxNow=s=>s==='SPREAD'?(A.US10Y.last-A.US02Y.last)*100:A[s].last,mxPC=s=>s==='SPREAD'?(A.US10Y.PC-A.US02Y.PC)*100:A[s].PC;
+const mxV=(s,v)=>{const I=MXI[s];return I.u==='y'?v.toFixed(3)+'%':I.u==='bp'?v.toFixed(1)+' bp':fN(v,A[s].d)};
+/* change since x: bp for yields and the spread, % for everything else */
+const mxCh=(s,from)=>{const I=MXI[s],v=mxNow(s);if(I.u==='y')return{x:(v-from)*100,t:((v-from)*100>=0?'+':'')+((v-from)*100).toFixed(1)+' bp'};if(I.u==='bp')return{x:v-from,t:(v-from>=0?'+':'')+(v-from).toFixed(1)+' bp'};const p=(v/from-1)*100;return{x:p,t:pct(p)}};
+const mxT=(s,v)=>{const u=MXI[s].u;return(+v.toFixed(2))+(u==='y'?'%':u==='bp'?' bp':'')};
+const mxCls=(s,x)=>cls(MXI[s].inv?-x:x);
+const mxZone=(s,v)=>{const Z=MXI[s].z;return Z?Z.find(z=>v<z[0]):null};
+function mxStats(s){const v=mxNow(s),Y=mxBars(s,'1Y'),lo=Math.min(...Y.map(k=>k.l),v),hi=Math.max(...Y.map(k=>k.h),v),W=mxBars(s,'1W'),M=mxBars(s,'1M'),D=mxBars(s,'1D');
+ const dl=Math.min(...D.map(k=>k.l),v),dh=Math.max(...D.map(k=>k.h),v);return{v,lo,hi,pos:(v-lo)/((hi-lo)||1),d:mxCh(s,mxPC(s)),w:mxCh(s,W[0]?W[0].c:v),m:mxCh(s,M[0]?M[0].c:v),y:mxCh(s,Y[0]?Y[0].c:v),dl,dh}}
+function mxMean(s,S){const I=MXI[s],z=mxZone(s,S.v);let t;
+ if(z)t=`${s==='SPREAD'?'The curve':I.n.replace(/ futures$/,'')} is at <b>${mxV(s,S.v)}</b>, in the <b>${z[1]}</b> zone. ${z[3]}`;
+ else t=S.pos>.85?I.r[0]:S.pos<.15?I.r[2]:I.r[1];
+ const dx=I.u==='y'?S.d.x/100:S.d.x;t+=' '+(dx>=I.th?I.hi||`It is up ${S.d.t} today, a big move for ${s}.`:dx<=-I.th?I.lo||`It is down ${S.d.t} today, a big move for ${s}.`:'Not much change today.');
+ return t.replace(/<b>([^<]*)<\/b>/,'<b>$1</b>')}
+function mxChart(s){const B=mxBars(s,P.mxr);if(B.length<2)return'<div class="m" style="padding:30px;text-align:center">Not enough history yet.</div>';
+ const st=Math.max(1,Math.ceil(B.length/320)),pts=[];for(let i=0;i<B.length;i+=st)pts.push(B[i]);if(pts[pts.length-1]!==B[B.length-1])pts.push(B[B.length-1]);pts[pts.length-1]={...pts[pts.length-1],c:mxNow(s)};
+ const W=760,H=230,pl=6,pr=62,pt=12,pb=24,cs=pts.map(k=>k.c);let mn=Math.min(...cs),mx=Math.max(...cs);const pad=(mx-mn)*.12||Math.abs(mx)*.01||1;mn-=pad;mx+=pad;
+ const X=i=>pl+i/(pts.length-1)*(W-pl-pr),Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb),up=cs[cs.length-1]>=cs[0],col=MXI[s].inv?(up?C.dn:C.up):(up?C.up:C.dn);
+ const line=pts.map((k,i)=>X(i).toFixed(1)+','+Y(k.c).toFixed(1)).join(' ');let g='';
+ const lyy=Y(cs[cs.length-1]);for(let j=0;j<=3;j++){const v=mn+(mx-mn)*(j+.5)/4,y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(${C.fgr},.08)"/>`;if(Math.abs(y-lyy)>16)g+=`<text x="${W-pr+6}" y="${y+4}" class="mxax">${MXI[s].u==='y'?v.toFixed(2)+'%':mxV(s,v)}</text>`}
+ (MXI[s].z||[]).forEach((z,j,Z)=>{if(Z[j+1]&&z[0]>mn&&z[0]<mx){const y=Y(z[0]);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${C.wa}" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${pl+4}" y="${y-4}" class="mxax" style="fill:${C.wa}">${mxT(s,z[0])}: ${Z[j+1][1]} above</text>`}});
+ const tf=t=>{const d=new Date(t);return P.mxr==='1D'?hm(t):d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+ [0,.5,1].forEach(f=>{const i=Math.round(f*(pts.length-1));g+=`<text x="${X(i)}" y="${H-6}" class="mxax" text-anchor="${f?f===1?'end':'middle':'start'}">${tf(pts[i].t)}</text>`});
+ let hv='';if(MXH!=null){const i=Math.round(MXH*(pts.length-1)),k=pts[i],x=X(i),y=Y(k.c),lab=`${mxV(s,k.c)} · ${tf(k.t)}${P.mxr==='1D'||P.mxr==='1Y'?'':' '+hm(k.t)}`,tw=lab.length*6.6+14,tx=Math.min(Math.max(x-tw/2,pl),W-pr-tw);hv=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="rgba(${C.fgr},.35)"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><rect x="${tx}" y="${pt}" width="${tw}" height="20" rx="4" fill="${C.p3}" stroke="${C.ln2}"/><text x="${tx+7}" y="${pt+14}" class="mxax" style="fill:${C.ink}">${lab}</text>`}
+ const ly=Y(cs[cs.length-1]);
+ return`<svg viewBox="0 0 ${W} ${H}" class="mxsvg"><defs><linearGradient id="mxGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".22"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>${g}<polygon points="${X(0)},${H-pb} ${line} ${X(pts.length-1)},${H-pb}" fill="url(#mxGr)"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="1.8"/><circle cx="${X(pts.length-1)}" cy="${ly}" r="3.5" fill="${col}"/><rect x="${W-pr+2}" y="${ly-10}" width="${pr-4}" height="20" rx="4" fill="${col}"/><text x="${W-pr+6}" y="${ly+4}" class="mxax" style="fill:#fff;font-weight:700">${mxV(s,cs[cs.length-1])}</text>${hv}</svg>`}
+function mxScale(s,S){const I=MXI[s];
+ if(I.z){const[a,b]=I.sc,f=v=>clamp((v-a)/(b-a),0,1)*100;let p0=0;const seg=I.z.map(z=>{const e=f(Math.min(z[0],b)),w=e-p0,h=`<div class="mxz ${z[2]}" style="width:${w}%"><span>${z[1]}</span></div>`;p0=e;return h}).join('');
+  const tk=I.z.slice(0,-1).map(z=>`<span style="left:${f(z[0])}%">${mxT(s,z[0])}</span>`).join('');
+  return`<h3>Where it stands</h3><div class="mxzb">${seg}<i class="mxnow" style="left:${f(S.v)}%"><b>${mxV(s,S.v)}</b></i><i class="mxyr" style="left:${f(S.lo)}%;width:${Math.max(.5,f(S.hi)-f(S.lo))}%" title="1-year range"></i></div><div class="mxtk">${tk}</div><div class="m" style="font-size:12px;margin-top:6px">The thin white bar under the zones is the 1-year range: ${mxV(s,S.lo)} to ${mxV(s,S.hi)}.</div>`}
+ return`<h3>Where it stands in its 1-year range</h3><div class="mxrg"><span>${mxV(s,S.lo)}<small>1-year low</small></span><div class="mxrb"><i style="width:${S.pos*100}%"></i><b style="left:${S.pos*100}%"></b></div><span style="text-align:right">${mxV(s,S.hi)}<small>1-year high</small></span></div>`}
+function mxLive(){if(!MXO)return;const s=MXO,I=MXI[s],S=mxStats(s),z=mxZone(s,S.v);
+ $('#mxTop').innerHTML=`<span class="mxbig">${mxV(s,S.v)}</span><span class="${mxCls(s,S.d.x)} mxchg">${S.d.t} today</span>${z?`<span class="mxvz ${z[2]}">${z[1]}</span>`:`<span class="mxvz m">${S.pos>.85?'Near 1-year high':S.pos<.15?'Near 1-year low':'Mid-range'}</span>`}`;
+ $('#mxCh').innerHTML=mxChart(s);
+ $('#mxSt').innerHTML=[['Today',S.d,`Range ${mxV(s,S.dl)} – ${mxV(s,S.dh)}`],['1 week',S.w,''],['1 month',S.m,''],['1 year',S.y,`Low ${mxV(s,S.lo)} · High ${mxV(s,S.hi)}`]].map(([l,c,sub])=>`<div><span>${l}</span><b class="${mxCls(s,c.x)}">${c.t}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('');
+ $('#mxZn').innerHTML=mxScale(s,S);$('#mxMean').innerHTML='<b>What it means:</b> '+mxMean(s,S)}
+function mxOpen(s){if(!MXI[s])return;MXO=s;MXH=null;const I=MXI[s],i=MAC.findIndex(m=>m[0]===s),pv=MAC[(i+MAC.length-1)%MAC.length][0],nx=MAC[(i+1)%MAC.length][0],nm=k=>k==='SPREAD'?'2s10s':k;
+ $('#mxBox').innerHTML=`<div class="evh"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap"><span class="mxtag">${s==='SPREAD'?'2s10s':s}</span><span class="m" style="font-size:12px">${esc(I.src)}</span></div><h2>${esc(I.n)}</h2><div id="mxTop" class="mxtop"></div></div><div class="mxnav"><button class="btn" type="button" data-mx="${pv}" title="Previous box (←)">‹ ${nm(pv)}</button><button class="btn" type="button" data-mx="${nx}" title="Next box (→)">${nm(nx)} ›</button><button class="btn" type="button" id="mxX" title="Close (Esc)">✕ Close</button></div></div>
+ <div class="evb">
+  <div><div class="mxrng">${MXR.map(([k,l])=>`<button type="button" class="chip ${P.mxr===k?'on':''}" data-r="${k}" title="${l}">${k}</button>`).join('')}</div><div id="mxCh" class="mxch"></div></div>
+  <div id="mxSt" class="mxst"></div>
+  <div id="mxZn"></div>
+  <div class="fdt mxmean" id="mxMean"></div>
+  <div><h3>What it is</h3><p>${I.w}</p></div>
+  <div><h3>Why traders care</h3><p>${I.why}</p></div>
+  <div class="mxud"><div><h3>▲ When it rises</h3><p>${I.up}</p></div><div><h3>▼ When it falls</h3><p>${I.dn}</p></div></div>
+  <div><h3>What usually happens when it rises</h3><table class="evfx">${['Stocks','US dollar','Gold','Crypto'].map((k,j)=>`<tr><td>${k}</td><td>${s==='DXY'&&j===1?'This is the dollar':I.fx[j]}</td></tr>`).join('')}</table></div>
+  <div class="evmeta"><div><span>Typical move</span>${I.typ}</div><div><span>Trades</span>${I.hrs}</div><div><span>Source</span>${esc(I.src)}</div></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${s==='SPREAD'?'':`<button class="btn" type="button" id="mxWs">Open ${s} on the Workstation ›</button>`}<span class="m" style="font-size:12px">Sample data for the prototype. Not financial advice.</span></div>
+ </div>`;
+ mxLive();$('#mxm').hidden=false;$('#mxBox').scrollTop=0}
+const mxClose=()=>{$('#mxm').hidden=true;MXO=null};
+$('#mxm').onclick=e=>{if(e.target.id==='mxm'||e.target.id==='mxX')return mxClose();const n=e.target.closest('[data-mx]');if(n)return mxOpen(n.dataset.mx);const r=e.target.closest('[data-r]');if(r){P.mxr=r.dataset.r;saveP();$$('#mxm .mxrng .chip').forEach(c=>c.classList.toggle('on',c.dataset.r===P.mxr));MXH=null;mxLive();return}if(e.target.id==='mxWs'){const s=MXO;mxClose();select(s,'#workstation')}};
+$('#mxm').addEventListener('mousemove',e=>{const sv=e.target.closest('.mxsvg');if(!sv){if(MXH!=null){MXH=null;$('#mxCh').innerHTML=mxChart(MXO)}return}const r=sv.getBoundingClientRect(),f=clamp((e.clientX-r.left)/r.width/((760-62)/760),0,1);MXH=f;$('#mxCh').innerHTML=mxChart(MXO)});
+addEventListener('keydown',e=>{if(!MXO||$('#mxm').hidden)return;if(e.key==='Escape')mxClose();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=MAC.findIndex(m=>m[0]===MXO);mxOpen(MAC[(i+(e.key==='ArrowRight'?1:MAC.length-1))%MAC.length][0])}});
 const fmtCd=ms=>{const s=Math.max(0,ms/1000|0);return s>=3600?(s/3600|0)+'h '+((s%3600)/60|0)+'m':(s/60|0)+'m '+String(s%60).padStart(2,'0')+'s'};
 
 /* ---------- crypto ---------- */
@@ -3350,7 +3504,7 @@ function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
 function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
  if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
   if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}if(now>nextXP){xNewPost();nextXP=now+30000+rn()*40000}
-  if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}renderIdeasLive();xLive();if(PG==='research')renderRs();
+  if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}if(MXO)mxLive();renderIdeasLive();xLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='research')rsDraw();
  if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));drawSub($('#cSub'),a,m,P.sub);
