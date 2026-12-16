@@ -663,11 +663,16 @@ body[data-pg=feed]{height:auto}
 .xdd div{display:flex;gap:10px;align-items:center;padding:9px 14px;cursor:pointer}.xdd div:hover,.xdd div.on{background:var(--p3)}.xdd div span{color:var(--mut);flex:1}
 .xbox{background:var(--p1);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
 .xbox h3{margin:0;padding:12px 16px 6px;font-size:17px;font-weight:700;display:flex;align-items:center}
-.xmood{padding:2px 16px 8px;color:var(--mut);font-size:13px}.xmood b{color:var(--ink)}
-.xtr{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 16px;cursor:pointer;transition:background .15s}.xtr:hover{background:var(--p2)}
-.xtr .k{color:var(--dim);font-size:12px}.xtr .s b{color:var(--ink)}.xtr .s span{color:var(--mut);font-size:12px;margin-left:6px}
-.xtr .c{text-align:right;font-variant-numeric:tabular-nums;font-size:13px}
-.xtr .sb{grid-column:2/4;display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--dim)}.xtr .sb i{flex:1;height:4px;border-radius:2px;background:var(--dnbg);position:relative;overflow:hidden}.xtr .sb i em{position:absolute;inset:0 auto 0 0;background:var(--up)}
+.xmd{padding:4px 16px 10px}.xmdh{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut);margin-bottom:6px}.xmdh small{color:var(--dim);font-size:11px;margin-left:4px}.xmdh b{font-size:12.5px}
+.xsplit{display:flex;height:6px;border-radius:3px;overflow:hidden;gap:2px}.xsplit i{background:var(--up);border-radius:3px 0 0 3px}.xsplit em{flex:1;background:var(--dn);border-radius:0 3px 3px 0}.xsplit.sm{height:4px;flex:1}
+.xtr{display:grid;grid-template-columns:12px 32px minmax(0,1fr) 56px 82px;gap:4px 10px;align-items:center;padding:10px 16px;cursor:pointer;transition:background .15s;border-top:1px solid var(--ln)}.xtr:hover{background:var(--p2)}
+.xtr .k{color:var(--dim);font-size:11.5px;font-weight:600;text-align:center}
+.xtr .xlg{width:32px;height:32px;border-radius:9px;font-size:9.5px;letter-spacing:.02em}
+.xtr .s{line-height:1.25;min-width:0}.xtr .s b{display:block;color:var(--ink);font-size:14px}.xtr .s span{display:block;color:var(--dim);font-size:12px;white-space:nowrap}
+.xtr .spk svg{display:block;width:56px;height:24px}
+.xtr .px{text-align:right;line-height:1.25;font-variant-numeric:tabular-nums}.xtr .px b{display:block;font-size:13px;color:var(--ink);font-weight:600}
+.xchg{display:inline-block;font-size:11.5px;font-weight:600;padding:0 5px;border-radius:4px;margin-top:2px}.xchg.u{background:var(--upbg)}.xchg.d{background:var(--dnbg)}.xchg.m{background:var(--p3)}
+.xtr .sb{grid-column:3/6;display:flex;align-items:center;gap:8px;font-size:11.5px;white-space:nowrap}.xtr .sb .u,.xtr .sb .d{font-weight:600}
 .xwho{display:flex;gap:10px;align-items:center;padding:9px 16px}.xwho div{flex:1;min-width:0;line-height:1.3}.xwho small{display:block;color:var(--dim)}
 .xwho button{border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:6px 14px;font-weight:700;cursor:pointer}.xwho button.on{background:none;color:var(--ink);border:1px solid var(--ln2)}
 .xrules{margin:0;padding:2px 16px 14px;color:var(--mut);line-height:1.5;font-size:13px}
@@ -3049,8 +3054,8 @@ function xNewPost(){const now=Date.now();if(rn()<.5){const p=xMkWl(now);FEED.wl.
 /* live prices */
 let xLT=0,xCT=0;
 function xLive(force){if(PG!=='feed')return;const now=Date.now();if(!force&&now-xLT<900)return;xLT=now;
- $$('#pg-feed [data-cc]').forEach(el=>{const c=dayStats(A[el.dataset.cc]).ch;el.textContent=pct(c);el.className=cls(c)});
- const sp=$('[data-xsp]');if(sp&&FS)sp.textContent=fN(A[FS].last,A[FS].d);
+ $$('#pg-feed [data-cc]').forEach(el=>{const c=dayStats(A[el.dataset.cc]).ch;el.textContent=pct(c);el.className=(el.classList.contains('xchg')?'xchg ':'')+cls(c)});
+ $$('[data-xtp]').forEach(el=>{const a=A[el.dataset.xtp];el.textContent=fN(a.last,a.d)});const sp=$('[data-xsp]');if(sp&&FS)sp.textContent=fN(A[FS].last,A[FS].d);
  const redraw=force||now-xCT>3000;if(redraw)xCT=now;
  FEED.ideas.forEach(p=>{const nw=$(`[data-xnow="${p.id}"]`);if(!nw)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1);
   if(!p.status){if(p.dir==='L'?a.last>=p.target:a.last<=p.target)p.status='Target hit';else if(p.dir==='L'?a.last<=p.stop:a.last>=p.stop)p.status='Stopped out'}
@@ -3062,8 +3067,11 @@ function xLive(force){if(PG!=='feed')return;const now=Date.now();if(!force&&now-
 /* right rail */
 function xRail(){const cut=Date.now()-24*3600000,L=xAll().filter(x=>x.p.ts>cut&&A[x.p.sym]),M={};L.forEach(({p})=>{const m=M[p.sym]=M[p.sym]||{n:0,bu:0,be:0};m.n++;if(p.sent==='bull')m.bu++;if(p.sent==='bear')m.be++});
  const rec=xAll().filter(x=>x.p.ts>Date.now()-2*3600000&&x.p.sent),mb=rec.filter(x=>x.p.sent==='bull').length,mp=rec.length?Math.round(mb/rec.length*100):50;
- $('#xMood').innerHTML=`<div class="xmood">Feed mood, last 2 hours: <b class="${mp>=55?'u':mp<=45?'d':''}">${mp}% bullish</b></div>`;
- $('#xTrend').innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([s,m],i)=>{const a=A[s],c=dayStats(a).ch,t=m.bu+m.be,bp=t?Math.round(m.bu/t*100):50;return`<div class="xtr" data-ts2="${s}"><span class="k">${i+1}</span><div class="s"><b>$${s}</b><span>${esc(xnm(a))}</span></div><span class="c ${cls(c)}" data-cc="${s}">${pct(c)}</span><div class="sb"><i><em style="width:${bp}%"></em></i>${bp}% bullish · ${m.n} posts</div></div>`}).join('');
+ const mood=Math.round(mp*.6+50*.4),mt=mood>=55?'Bullish':mood<=45?'Bearish':'Mixed';
+ $('#xMood').innerHTML=`<div class="xmd"><div class="xmdh"><span>Feed mood <small>last 2h</small></span><b class="${mood>=55?'u':mood<=45?'d':''}">${mt} · ${mood}%</b></div><div class="xsplit"><i style="width:${mood}%"></i><em></em></div></div>`;
+ $('#xTrend').innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([s,m],i)=>{const a=A[s],c=dayStats(a).ch,base=50+(Math.abs(hsh(s+'snt'))%30-15)+c*6,bp=Math.round(clamp((m.bu*100+base*4)/(m.bu+m.be+4),5,95)),vol=m.n*137+Math.abs(hsh(s))%120,col=erCol(s);
+  return`<div class="xtr" data-ts2="${s}"><span class="k">${i+1}</span><span class="erlogo xlg" style="background:linear-gradient(135deg,${col},${col}88)">${s.slice(0,4)}</span><div class="s"><b>$${s}</b><span>${esc(xnm(a))}</span></div><span class="spk">${spark(closes(a,60),c>=0?'#1fc77e':'#f0465a',56,24)}</span><div class="px"><b data-xtp="${s}">${fN(a.last,a.d)}</b><span class="xchg ${cls(c)}" data-cc="${s}">${pct(c)}</span></div>
+  <div class="sb"><div class="xsplit sm"><i style="width:${bp}%"></i><em></em></div><span class="${bp>=55?'u':bp<=45?'d':'m'}">${bp>=50?bp+'% bullish':100-bp+'% bearish'}</span><span class="m">${xK(vol)} posts</span></div></div>`}).join('');
  xProfBtn();const who=XU.filter(u=>!PR.following.includes(u)).sort((a,b)=>xrec(b)-xrec(a)).slice(0,3);
  $('#xWho').innerHTML=who.length?who.map(u=>`<div class="xwho">${xAv({u})}<div><b>${esc(XDN[u])}</b><small>@${esc(u)} · ${xrec(u)}% hit rate</small></div><button type="button" data-fw="${u}">Follow</button></div>`).join('')+'<button type="button" class="xmore2" data-opm="suggest">See more people to follow</button>':'<p class="xrules">You follow everyone on the feed so far.</p>'}
 function xProfBtn(){const h=xme();$('#xProf').innerHTML=`${xAv({u:h,mine:1})}<div><b>${esc(PR.name||h)}</b><small>@${esc(h)}</small></div><em>My profile ›</em>`}
