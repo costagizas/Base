@@ -649,6 +649,22 @@ body[data-pg=feed]{height:auto}
 .xrin{display:flex;gap:8px;margin:4px 0 6px}.xrin input{flex:1;border-radius:99px;padding:7px 14px}.xrin button{border-radius:99px}
 /* oracle post in the feed */
 .xp.orp .xpt{font-size:14.5px}.xp.orp .ln{color:var(--mut);font-size:13.5px;margin-top:3px}
+.xfc.pv>:not(#xPost){display:none!important}.xfc.pv>#xPost{display:block}
+.xpvh{position:sticky;top:50px;z-index:7;display:flex;align-items:center;gap:18px;padding:8px 16px;min-height:53px;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.xpvh b{font-size:19px;color:var(--ink)}.xpvh .m{margin-left:auto;font-size:12.5px}
+.xbk{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}.xbk:hover{background:var(--p3)}
+.xpm{padding:14px 16px 0;border-bottom:1px solid var(--ln);animation:xin .25s ease}
+.xpmh{display:flex;align-items:center;gap:12px}.xpmh>div{flex:1;min-width:0;line-height:1.35}.xpmh .nm{color:var(--ink);font-weight:700;font-size:15.5px}.xpmh .h{color:var(--dim)}
+.xfw{border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:7px 16px;font-weight:700;cursor:pointer}.xfw.on{background:none;color:var(--ink);border:1px solid var(--ln2)}
+.xpmt{font-size:18px;line-height:1.5;color:var(--ink);margin:12px 0 2px;white-space:pre-wrap;overflow-wrap:anywhere}
+.xpmd{color:var(--dim);font-size:14px;padding:14px 0 12px;border-bottom:1px solid var(--ln)}.xpmd b{color:var(--ink)}
+.xpms{display:flex;gap:22px;padding:12px 0;border-bottom:1px solid var(--ln);color:var(--dim);font-size:14px}.xpms b{color:var(--ink);margin-right:4px}
+.xpm .xact{max-width:none;margin:4px -8px 4px}
+.xrc{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--ln);align-items:flex-start}.xrc textarea{flex:1;background:none;border:0;resize:none;color:var(--ink);font-size:17px;line-height:1.4;padding:8px 0;outline:none;min-height:40px;overflow:hidden}.xrc textarea::placeholder{color:var(--dim)}.xrc .xpost{margin-top:2px}
+.xrh{padding:10px 16px;color:var(--mut);font-size:13px;font-weight:600;border-bottom:1px solid var(--ln)}
+.xrr{display:flex;gap:12px;padding:12px 16px 6px;border-bottom:1px solid var(--ln);animation:xin .3s ease}.xrr .xrt{color:var(--dim);font-size:13px;margin-top:1px}.xrr .xrt a{color:var(--ac)}
+.xract{display:flex;gap:26px;margin:4px 0 2px -8px}.xract button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;color:var(--dim);font-size:13px;cursor:pointer;padding:5px 8px;border-radius:99px}.xract svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.xract .rp:hover{color:var(--ac);background:rgba(76,141,255,.1)}.xract .lk:hover,.xract .lk.on{color:#f6467f;background:rgba(246,70,127,.1)}.xract .lk.on svg{fill:currentColor}
 .xmore{padding:22px 16px 40px;text-align:center;color:var(--dim)}
 .xsk{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--ln)}.xsk i{display:block;border-radius:6px;background:linear-gradient(90deg,var(--p2),var(--p3),var(--p2));background-size:200% 100%;animation:xsh 1.1s linear infinite}
 @keyframes xsh{to{background-position:-200% 0}}
@@ -957,6 +973,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <form class="xcomp" id="xComp" autocomplete="off"></form>
    <div id="xList"></div>
    <div class="xmore" id="xMore"></div>
+   <div id="xPost" hidden></div>
   </div>
   <aside class="xfr">
    <button type="button" class="xprof" id="xProf"></button>
@@ -1342,8 +1359,8 @@ function toast(h,fn){const d=document.createElement('div');d.className='toast';d
 
 /* ---------- routing / mode ---------- */
 const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','prefs'];let PG='workstation';
-function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
- if(PG==='feed')renderFeed();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
+function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const hp=location.hash.slice(1).split('/'),h=hp[0],was=PG;PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
+ if(PG==='feed'){if(was!=='feed'||!$('#xList').children.length)renderFeed();xRoute(hp)}else xPvOff();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
 function sidePeek(on){const s=$('#side');if(on){const t=Math.max(0,$('#app').getBoundingClientRect().top);s.style.top=t+'px';s.style.height=(innerHeight-t)+'px'}s.classList.toggle('peek',on)}
@@ -2930,7 +2947,7 @@ const XWL=[
  ['loss','Held $S through earnings with no plan. It gapped against me.','Decide before the event: hold with size you can stomach, or be flat.']];
 const XID={L:[['Higher lows above VWAP and MACD curling up. Buying the pullback to the EMA 21.',['VWAP','MACD','EMA']],['Bull flag on the 5m after a strong open. Long over the flag high with volume.',['Flag','Volume']],['Reclaimed the prior day high and held it on the retest. Looking for continuation.',['Levels']],['Squeeze firing with ADX rising. Long while it holds the opening range high.',['Squeeze','ADX']],['RSI reset to 45 in an uptrend, sitting on the 50 MA. Classic dip buy.',['RSI','50 MA']]],
  S:[['Lower highs under the EMA 21, RSI under 45 and a failed push at the prior day high.',['EMA','RSI','Levels']],['Lost VWAP and the opening range low on rising volume. Shorting the retest.',['VWAP','Volume']],['Rejected at the weekly open twice. Bearish engulfing on the 15m.',['Levels']],['Bear flag under the 50 MA. Target the overnight low.',['Flag','50 MA']],['MACD rolled over at resistance with sellers on the tape. Fading the bounce.',['MACD','Order flow']]]};
-const XRP={g:['Good read. Watching the same level.','What timeframe are you on?','Agreed, the tape looks the same to me.','I see it differently: still under the 50 MA for me.','Thanks, saving this one.','Where would you take profit?'],
+const XRP={g:['Good read. Watching the same level.','Volume confirms it for me.','Careful, there is a lot of supply just above.','Same setup on my screen, nice call.','What made you pick that stop?','I am flat here, waiting for the open to settle.','Funding and the tape both agree with you.','What timeframe are you on?','Agreed, the tape looks the same to me.','I see it differently: still under the 50 MA for me.','Thanks, saving this one.','Where would you take profit?'],
  win:['Clean execution.','Patience paid. Nice trade.','How did you size it?'],loss:['We have all been there. Good lesson.','Respect for posting the loss.','Same thing happened to me last week.'],
  idea:['Where would you add?','Stop looks tight for this volatility.','Tailing this with half size.','Risk to reward is solid.']};
 const xEng=(b)=>{const l=Math.round(b*(.4+rn()*1.6));return{likes:l,rp:Math.round(l*(.05+rn()*.2)),rt:Math.round(l*(.04+rn()*.18)),vw:Math.round(l*(25+rn()*60)+40)}};
@@ -2981,9 +2998,10 @@ function xPost(x,anim){const{p,k}=x;
  const hd=`<div class="xph"><span class="nm">${esc(xdn(p))}</span>${p.mod?'<span class="xbdg mod">Moderator</span>':''}<span class="h">@${esc(p.u)}</span><span class="dt">· <span data-ts="${p.ts}">${ago(p.ts)}</span></span>${!p.mine&&!p.mod?`<span class="xbdg rec" title="Share of this trader's tracked trade ideas that reached target before the stop">${xrec(p.u)}% hit rate</span>`:''}${p.sent?`<span class="xbdg ${p.sent==='bull'?'bu':'be'}">${p.sent==='bull'?'Bullish':'Bearish'}</span>`:''}${XT==='fy'||XT==='fo'?`<span class="ty">${XTY[k]}</span>`:''}</div>`;
  if(p.removed)return`<article class="xp" data-id="${p.id}" data-k="${k}">${xAv(p)}<div class="xpb">${hd}<div class="xrm">This post was removed by moderators: ${esc(p.removed)}.</div></div></article>`;
  let body=`<p class="xpt">${xTx(p.text,p.sym)}</p>`;
- if(k==='wl'){const w=p.res==='win';body+=`<div class="xwl"><span class="t ${w?'u':'d'}">${w?'Win':'Loss'}</span><span class="r ${w?'u':'d'}">${esc(p.pnl||'')}</span>${A[p.sym]?`<span class="s">$${esc(p.sym)}</span>`:''}</div><div class="xles"><b>💡 Lesson:</b> ${esc(p.lesson)}</div>`}
- if(k==='ideas')body+=xIdea(p);
- return`<article class="xp${anim?' in':''}" data-id="${p.id}" data-k="${k}">${xAv(p)}<div class="xpb">${hd}${body}${XORO[p.id]?xOrc(p,k):''}${xActs(p)}${XOPEN[p.id]?xReps(p,k):''}</div></article>`}
+ body+=xExtra(p,k);
+ return`<article class="xp${anim?' in':''}" data-id="${p.id}" data-k="${k}">${xAv(p)}<div class="xpb">${hd}${body}${XORO[p.id]?xOrc(p,k):''}${xActs(p)}</div></article>`}
+function xExtra(p,k){let body='';if(k==='wl'){const w=p.res==='win';body+=`<div class="xwl"><span class="t ${w?'u':'d'}">${w?'Win':'Loss'}</span><span class="r ${w?'u':'d'}">${esc(p.pnl||'')}</span>${A[p.sym]?`<span class="s">$${esc(p.sym)}</span>`:''}</div><div class="xles"><b>💡 Lesson:</b> ${esc(p.lesson)}</div>`}
+ if(k==='ideas')body+=xIdea(p);return body}
 function xFind(id,k){if(k==='or'){const x=xItems().find(z=>z.p.id===id);return x&&x.p}return(FEED[k]||[]).find(p=>p.id===id)}
 function xOrc(p,k){const s=p.sym||(p.e&&p.e.s),a=A[s];if(!a)return'';const o=SIG[s+'1'],r=o?o.r:analyze(a,1),b=r.bias,st=k==='ideas'?(p.dir==='L'?'L':'S'):p.sent==='bull'?'L':p.sent==='bear'?'S':null;
  const why=r.f.filter(z=>z.pts&&(b==='W'||Math.sign(z.pts)===(b==='L'?1:-1))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,2);
@@ -3033,23 +3051,62 @@ function xSymHd(){const h=$('#xSym'),ch=$('#xChip');ch.hidden=!(FS&&scrollY>180)
  h.innerHTML=`<div class="xsym"><button type="button" class="xsx" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button><div class="r1"><span class="t">$${FS}</span><span class="n">${esc(xnm(a))}</span><span class="p"><span data-xsp>${fN(a.last,a.d)}</span> ${xCc(FS)}</span></div><div class="bar"><i style="width:${bp}%"></i><em style="width:${100-bp}%"></em></div><div class="lg"><span class="u">${bp}% bullish</span><span>${xK(vol)} posts</span><span class="d">${100-bp}% bearish</span></div><div class="fdt"><b>What it means:</b> ${esc(mean)}</div><div class="bt"><button type="button" class="btn" data-xs="chart">Open chart</button><button type="button" class="btn" data-xs="or">✦ Ask Oracle</button><button type="button" class="btn" data-xs="clr">✕ Show all posts</button></div></div>`}
 $('#xChip').onclick=e=>{if(e.target.closest('[data-xs]')){FS=null;renderFeed()}};
 $('#xSym').onclick=e=>{const b=e.target.closest('[data-xs]');if(!b)return;const v=b.dataset.xs;if(v==='clr'){FS=null;renderFeed()}else if(v==='chart')select(FS,'#workstation');else{P.sel=FS;ask(`Should I trade ${FS}?`)}};
-function xFilter(s){FS=s;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();window.scrollTo({top:0,behavior:'smooth'})}
+function xFilter(s){FS=s;XSY=0;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();window.scrollTo({top:0,behavior:'smooth'})}
 $('#xfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;XT=b.dataset.t;renderFeed();window.scrollTo({top:0})};
 $('#xList').addEventListener('click',e=>{const ct=e.target.closest('.ctag[data-cs]');if(ct){e.stopPropagation();xFilter(ct.dataset.cs);return}
  const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
  const ar=e.target.closest('article.xp');if(!ar)return;const id=ar.dataset.id,k=ar.dataset.k,p=xFind(id,k);if(!p)return;const b=e.target.closest('[data-x]');
  if(e.target.closest('.xrin input'))return;
- if(!b){if(e.target.closest('.xorc,.xrep,a,input'))return;if(k!=='or'&&!getSelection().toString())xTog(ar,p,k,'rp');return}
+ if(!b){if(e.target.closest('.xorc,.xrep,a,input'))return;if(k!=='or'&&!getSelection().toString())xGoPost(p.id);return}
  const x=b.dataset.x;
  if(x==='lk'){if(k==='or')return;p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);b.classList.toggle('on',p.liked);b.classList.remove('pop');void b.offsetWidth;if(p.liked)b.classList.add('pop');b.querySelector('span').textContent=p.likes?xK(p.likes):'';saveFeed()}
  else if(x==='rt'){if(k==='or')return;p.rted=!p.rted;p.rt=(p.rt||0)+(p.rted?1:-1);b.classList.toggle('on',p.rted);b.querySelector('span').textContent=p.rt?xK(p.rt):'';saveFeed();if(p.rted)toast('Reposted to your followers.')}
  else if(x==='bm'){p.bm=!p.bm;b.classList.toggle('on',!!p.bm);saveFeed();toast(p.bm?'Saved to your bookmarks.':'Removed from bookmarks.')}
  else if(x==='or')xTog(ar,p,k,'or');
- else if(x==='rp'){if(k!=='or')xTog(ar,p,k,'rp')}
+ else if(x==='rp'){if(k!=='or')xGoPost(p.id,1)}
  else if(x==='send')xReply(ar,p);});
 $('#xList').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('.xrin input')){e.preventDefault();const ar=e.target.closest('article.xp');xReply(ar,xFind(ar.dataset.id,ar.dataset.k))}});
 function xTog(ar,p,k,w){const M=w==='or'?XORO:XOPEN;M[p.id]=!M[p.id];const n=document.createElement('div');n.innerHTML=xPost({p,k});ar.replaceWith(n.firstChild);xLive(1);if(w==='rp'&&M[p.id]){const i=$(`[data-rin="${p.id}"]`);i&&i.focus({preventScroll:true})}}
 function xReply(ar,p){const i=ar.querySelector('.xrin input'),t=i.value.trim();if(!t)return;if(BAD.test(t)){toast('<b>Reply blocked by moderation</b><br>No guaranteed-profit claims, signal selling or "DM me".');return}(p.rep=p.rep||[]).push({u:xme(),mine:1,text:t,ts:Date.now()});p.rp=(p.rp||0)+1;saveFeed();XOPEN[p.id]=1;const n=document.createElement('div');n.innerHTML=xPost({p,k:ar.dataset.k});ar.replaceWith(n.firstChild);xLive(1)}
+/* ---------- single post page (#feed/p/<id>) ---------- */
+let XPV=null,XSY=0,XPBK=0;
+function xGoPost(id,focus){XPBK=1;XSY=scrollY;XPF=!!focus;location.hash='#feed/p/'+id}
+let XPF=false;
+function xFindAny(id){for(const k of['wl','chat','ideas']){const p=FEED[k].find(x=>x.id===id);if(p)return{p,k}}return null}
+function xRoute(hp){if(hp[1]==='p'&&hp[2]){const x=xFindAny(hp[2]);if(x){xPvOn(x);return}history.replaceState(null,'','#feed')}xPvOff()}
+function xPvOn(x){const first=!XPV||XPV.p.id!==x.p.id;XPV=x;$('.xfc').classList.add('pv');$('#xPost').hidden=false;xRepFill(x.p,x.k);xPvRender();if(first)window.scrollTo(0,0);xLive(1);if(XPF){XPF=false;setTimeout(()=>{const t=$('#xpvT');t&&t.focus()},50)}}
+function xPvOff(){if(!XPV)return;const o=XPV;XPV=null;const ar=$(`#xList article[data-id="${o.p.id}"]`);if(ar){const d=document.createElement('div');d.innerHTML=xPost(o);ar.replaceWith(d.firstChild)}$('.xfc').classList.remove('pv');$('#xPost').hidden=true;$('#xPost').innerHTML='';const y=XSY;requestAnimationFrame(()=>window.scrollTo(0,y));xLive(1)}
+function xPvBack(){if(XPBK){XPBK=0;history.back()}else location.hash='#feed'}
+function xRepFill(p,k){p.rep=p.rep||[];if(p.mine||p.repFull)return;const n=Math.min(p.rp||0,15),pool=XRP[k==='ideas'?'idea':k==='wl'?p.res:'g'].concat(XRP.g),others=XU.filter(u=>u!==p.u);
+ const span=Math.max(60000,Math.min(Date.now()-p.ts,6*3600000));while(p.rep.length<n){const u=pick(others),t=pick(pool.filter(z=>!p.rep.some(r=>r.text===z)))||pick(pool);p.rep.push({u,text:t,ts:p.ts+(.08+.9*rn())*span,likes:Math.round(rn()*rn()*(p.likes||10)*.4)})}p.rp=Math.max(p.rep.length,p.rep.filter(r=>r.mine).length);
+ p.rep.forEach(r=>{if(r.likes==null)r.likes=Math.round(rn()*6)});p.repFull=1;saveFeed()}
+const xFull=t=>{const d=new Date(t);return d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+' · '+d.toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'})};
+function xPvRender(){if(!XPV)return;const{p,k}=XPV,me={u:xme(),mine:1},fol=PR.following.includes(p.u),hasA=!!A[p.sym];
+ const reps=(p.rep||[]).map((r,i)=>({r,i})).sort((a,b)=>(b.r.mine?1:0)-(a.r.mine?1:0)||(b.r.mine?b.r.ts-a.r.ts:(b.r.likes||0)-(a.r.likes||0)));
+ $('#xPost').innerHTML=`<div class="xpvh"><button type="button" class="xbk" data-pv="back" title="Back to the feed" aria-label="Back to the feed">←</button><b>Post</b><span class="m">${XTY[k]}</span></div>
+ <article class="xpm" data-id="${p.id}" data-k="${k}"><div class="xpmh">${xAv(p)}<div><span class="nm">${esc(xdn(p))}</span> ${p.mod?'<span class="xbdg mod">Moderator</span>':''}${!p.mine&&!p.mod?`<span class="xbdg rec">${xrec(p.u)}% hit rate</span>`:''} ${p.sent?`<span class="xbdg ${p.sent==='bull'?'bu':'be'}">${p.sent==='bull'?'Bullish':'Bearish'}</span>`:''}<br><span class="h">@${esc(p.u)}</span></div>${!p.mine&&!p.mod?`<button type="button" class="xfw ${fol?'on':''}" data-pv="fw">${fol?'Following':'Follow'}</button>`:''}</div>
+ ${p.removed?`<div class="xrm">This post was removed by moderators: ${esc(p.removed)}.</div>`:`<div class="xpmt">${xTx(p.text,p.sym)}</div>${xExtra(p,k)}`}${XORO[p.id]&&hasA?xOrc(p,k):''}
+ <div class="xpmd">${xFull(p.ts)} · <b>${xK(p.vw||1)}</b> Views</div>
+ <div class="xpms"><span><b>${xK(p.rp||0)}</b>Replies</span><span><b>${xK(p.rt||0)}</b>Reposts</span><span><b>${xK(p.likes||0)}</b>Likes</span>${hasA?`<span style="margin-left:auto"><a class="ctag" data-cs="${esc(p.sym)}">See all $${esc(p.sym)} posts</a></span>`:''}</div>
+ ${xActs(p)}</article>
+ <div class="xrc">${xAv(me)}<textarea id="xpvT" rows="1" maxlength="280" placeholder="Post your reply"></textarea><button type="button" class="xpost" data-pv="send" id="xpvGo" disabled>Reply</button></div>
+ ${reps.length?`<div class="xrh">${reps.length} ${reps.length===1?'reply':'replies'}${reps.length>1?' · most liked first':''}</div>`:'<div class="xmore">No replies yet. Start the conversation.</div>'}
+ ${reps.map(({r,i})=>`<div class="xrr" data-ri="${i}">${xAv(r)}<div class="xpb"><div class="xph"><span class="nm">${esc(xdn(r))}</span><span class="h">@${esc(r.u)}</span><span class="dt">· <span data-ts="${r.ts}">${ago(r.ts)}</span></span></div><div class="xrt">Replying to <a>@${esc(p.u)}</a></div><p class="xpt">${xTx(r.text)}</p><div class="xract"><button type="button" class="rp" data-rr="rp" title="Reply">${xic('rp')}</button><button type="button" class="lk ${r.liked?'on':''}" data-rr="lk" title="Like">${xic('lk')}<span>${r.likes?xK(r.likes):''}</span></button></div></div></div>`).join('')}<div style="height:40vh"></div>`}
+function xPvSend(){const t=$('#xpvT'),v=t.value.trim();if(!v||!XPV)return;if(BAD.test(v)){toast('<b>Reply blocked by moderation</b><br>No guaranteed-profit claims, signal selling or "DM me".');return}const p=XPV.p;(p.rep=p.rep||[]).push({u:xme(),mine:1,text:v,ts:Date.now(),likes:0});p.rp=(p.rp||0)+1;saveFeed();xPvRender();xLive(1);toast('<b>Reply posted.</b>')}
+$('#xPost').addEventListener('input',e=>{if(e.target.id==='xpvT'){const t=e.target;t.style.height='auto';t.style.height=t.scrollHeight+'px';$('#xpvGo').disabled=!t.value.trim()}});
+$('#xPost').addEventListener('keydown',e=>{if(e.target.id==='xpvT'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();xPvSend()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&XPV&&PG==='feed'&&$('#prM').hidden&&!e.target.closest('input,textarea'))xPvBack()});
+$('#xPost').addEventListener('click',e=>{if(!XPV)return;const{p,k}=XPV;
+ const ct=e.target.closest('.ctag[data-cs]');if(ct){const s=ct.dataset.cs;XPBK=0;history.replaceState(null,'','#feed');xPvOff();xFilter(s);return}
+ const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
+ const pv=e.target.closest('[data-pv]');if(pv){const v=pv.dataset.pv;if(v==='back')xPvBack();else if(v==='send')xPvSend();else if(v==='fw'){const i=PR.following.indexOf(p.u);if(i>=0)PR.following.splice(i,1);else PR.following.push(p.u);saveProf();toast(i>=0?`Unfollowed <b>${esc(xdn(p))}</b>.`:`Following <b>${esc(xdn(p))}</b>.`);xPvRender();xRail()}return}
+ const rr=e.target.closest('[data-rr]');if(rr){const r=p.rep[+rr.closest('[data-ri]').dataset.ri];if(rr.dataset.rr==='lk'){r.liked=!r.liked;r.likes=(r.likes||0)+(r.liked?1:-1);rr.classList.toggle('on',r.liked);rr.querySelector('span').textContent=r.likes?xK(r.likes):'';saveFeed()}else{const t=$('#xpvT');t.value='@'+r.u+' ';t.focus();$('#xpvGo').disabled=false;window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-140),behavior:'smooth'})}return}
+ const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
+ if(x==='lk'){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);saveFeed();xPvRender()}
+ else if(x==='rt'){p.rted=!p.rted;p.rt=(p.rt||0)+(p.rted?1:-1);saveFeed();xPvRender();if(p.rted)toast('Reposted to your followers.')}
+ else if(x==='bm'){p.bm=!p.bm;saveFeed();xPvRender();toast(p.bm?'Saved to your bookmarks.':'Removed from bookmarks.')}
+ else if(x==='or'){XORO[p.id]=!XORO[p.id];xPvRender();xLive(1)}
+ else if(x==='rp'){$('#xpvT').focus()}});
 /* new posts arriving */
 function xMatch(p,k){if(FS&&p.sym!==FS)return false;return XT==='fy'||XT===k||(XT==='fo'&&PR.following.includes(p.u))}
 function xIncoming(p,k){if(PG!=='feed'||!xMatch(p,k))return;if(window.scrollY<140&&!XPEND.length){$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++;xLive(1)}else{XPEND.push(p);xPill()}}
@@ -3063,13 +3120,13 @@ function xLive(force){if(PG!=='feed')return;const now=Date.now();if(!force&&now-
  $$('#pg-feed [data-cc]').forEach(el=>{const c=dayStats(A[el.dataset.cc]).ch;el.textContent=pct(c);el.className=(el.classList.contains('xchg')?'xchg ':'')+cls(c)});
  $$('[data-xtp]').forEach(el=>{const a=A[el.dataset.xtp];el.textContent=fN(a.last,a.d)});const sp=$('[data-xsp]');if(sp&&FS)sp.textContent=fN(A[FS].last,A[FS].d);
  const redraw=force||now-xCT>3000;if(redraw)xCT=now;
- FEED.ideas.forEach(p=>{const nw=$(`[data-xnow="${p.id}"]`);if(!nw)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1);
+ FEED.ideas.forEach(p=>{const nws=$$(`[data-xnow="${p.id}"]`);if(!nws.length)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1);
   if(!p.status){if(p.dir==='L'?a.last>=p.target:a.last<=p.target)p.status='Target hit';else if(p.dir==='L'?a.last<=p.stop:a.last>=p.stop)p.status='Stopped out'}
-  nw.innerHTML=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>`;
-  const st=$(`[data-xst="${p.id}"]`);if(st)st.innerHTML=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">● Live</span>';
-  const lo=p.stop,hi=p.target;let f=(a.last-lo)/(hi-lo);const g=$(`[data-xpg="${p.id}"]`);if(g)g.style.left=clamp(f,0,1)*100+'%';
-  if(redraw){const sv=$(`[data-ch="${p.id}"]`);if(sv){const d=document.createElement('div');d.innerHTML=xChart(p);sv.replaceWith(d.firstChild)}}});
- if(now%10000<1000||force)$$('#xList [data-ts]').forEach(el=>el.textContent=ago(+el.dataset.ts))}
+  nws.forEach(nw=>nw.innerHTML=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>`);
+  const sth=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">● Live</span>';$$(`[data-xst="${p.id}"]`).forEach(st=>st.innerHTML=sth);
+  const lo=p.stop,hi=p.target;let f=(a.last-lo)/(hi-lo);$$(`[data-xpg="${p.id}"]`).forEach(g=>g.style.left=clamp(f,0,1)*100+'%');
+  if(redraw){$$(`[data-ch="${p.id}"]`).forEach(sv=>{const d=document.createElement('div');d.innerHTML=xChart(p);sv.replaceWith(d.firstChild)})}});
+ if(now%10000<1000||force)$$('#xList [data-ts],#xPost [data-ts]').forEach(el=>el.textContent=ago(+el.dataset.ts))}
 /* right rail */
 function xRail(){const cut=Date.now()-24*3600000,L=xAll().filter(x=>x.p.ts>cut&&A[x.p.sym]),M={};L.forEach(({p})=>{const m=M[p.sym]=M[p.sym]||{n:0,bu:0,be:0};m.n++;if(p.sent==='bull')m.bu++;if(p.sent==='bear')m.be++});
  const rec=xAll().filter(x=>x.p.ts>Date.now()-2*3600000&&x.p.sent),mb=rec.filter(x=>x.p.sent==='bull').length,mp=rec.length?Math.round(mb/rec.length*100):50;
