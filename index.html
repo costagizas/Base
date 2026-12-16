@@ -486,6 +486,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .msg details summary{cursor:pointer;color:var(--ac);font-weight:500}
 .think{color:var(--mut);font-style:italic}
 .fine{color:var(--dim);font-size:12px;margin:6px 0 0}
+.qpc{border-style:dashed}.qpc:hover{border-color:var(--ac);color:var(--ink);border-style:solid}
 .qp{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;border-top:1px solid var(--ln)}
 #askF{position:relative}.bdac{top:auto;bottom:calc(100% + 4px);left:10px}.bdac .bdt b{color:var(--wa)}
 .bdttl{padding:10px 14px;gap:10px}.bdlogo{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--ac),#b07cff);box-shadow:0 0 14px rgba(76,141,255,.35)}.bdtt{display:flex;flex-direction:column;line-height:1.15}.bdtt b{font-size:21px;color:var(--ink);letter-spacing:.01em}.bdtt small{font-size:12px;color:var(--mut);font-weight:400}.bdttl .bdfoc{margin-left:auto}
@@ -2394,15 +2395,18 @@ let BDS=null;
 const bdA=()=>{if(!BDS)return null;if(!A[BDS]){if(RU[BDS])rsMk(BDS);else{BDS=null;return null}}return A[BDS]};
 const bdVerb=t=>A[t]&&A[t].c!=='stk'?'trade':'buy';
 function bdPeer(t){const u=RU[t];if(!u)return t==='NVDA'?'TSLA':'NVDA';const L=RUL.filter(x=>x.sec===u.sec&&x.t!==t);return L.length?L[0].t:'NVDA'}
-const QPS=()=>{const t=(bdA(),BDS);if(!t)return['What is the market mood?','Should I buy NVDA?','Compare AAPL vs MSFT','Explain VWAP','Explain RSI','What is funding?','What is a squeeze?'];return[`Should I ${bdVerb(t)} ${t}?`,`Where are ${t}'s key levels?`,`Compare ${t} vs ${bdPeer(t)}`,`Swing view on ${t}`,'What is the market mood?','Explain VWAP','What is funding?',`Position size for ${t} with $25,000`]};
-function buildQP(){bdA();bdFocR();$('#qp').innerHTML=QPS().map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I score every chart on your watchlist, and any stock you search for, on three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Type a stock or an indicator in the box below and I'll suggest matches, or ask about the market as a whole.</p>`)}
+/* Open-ended starters: each fills the ask box and lets you pick any stock or technical */
+const QPS=[{l:'Should I buy …?',pre:'Should I buy ',suf:'?',k:'s'},{l:'Key levels for …',pre:'Where are the key levels for ',suf:'?',k:'s'},{l:'Compare … vs …',pre:'Compare ',suf:'',k:'s',then:' vs '},{l:'Swing view on …',pre:'Swing view on ',suf:'',k:'s'},{l:'Day trade view on …',pre:'Day view on ',suf:'',k:'s'},{l:'Position size for …',pre:'Position size for ',suf:' with $10,000',k:'s'},{l:'Explain …',pre:'Explain ',suf:'',k:'t'},{l:'Market mood',go:'What is the market mood?'}];
+function buildQP(){bdA();bdFocR();$('#qp').innerHTML=QPS.map((q,i)=>`<button class="chip qpc" type="button" data-i="${i}">${esc(q.l)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I score every chart on your watchlist, and any stock you search for, on three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Type a stock or an indicator in the box below and I'll suggest matches, or ask about the market as a whole.</p>`)}
 const BDG={stk:'Stock',cr:'Crypto',fut:'Futures',mac:'Macro'};
 function bdFocR(){const a=bdA();if(!a){$('#bdFoc').innerHTML='';return}const ch=dayStats(a).ch,inW=P.wl.includes(a.s);$('#bdFoc').innerHTML=`<span>Talking about</span><b class="tk">${esc(a.s)}</b>${(RU[a.s]?RU[a.s].n:a.n)===a.s?'':`<span class="nm">${esc(RU[a.s]?RU[a.s].n:a.n)}</span>`}<span class="px">${a.c==='stk'||RU[a.s]?'$':''}${fN(a.last,a.d)}</span><span class="${cls(ch)}">${pct(ch)}</span><span class="src">${inW?'on your watchlist':'not on your watchlist'}</span>`}
 /* Ask box autocomplete: as you type, suggest stocks (watchlist + every stock we cover) and technicals */
 const TECH=[['VWAP','Average price paid today, weighted by volume'],['RSI','Momentum from 0 to 100; over 70 stretched, under 30 washed out'],['MACD','Trend momentum from two moving averages'],['EMA','Moving averages that weight recent prices more (9 / 21)'],['Moving average','50 and 200-day trend lines'],['ATR','Typical candle size, used to set stops'],['ADX','Trend strength: over 25 is a real trend'],['TSI','Smoothed momentum with a signal line'],['Bollinger Bands','Volatility bands around a 20-period average'],['Keltner Channels','ATR bands, used with Bollinger for squeezes'],['Squeeze','Low volatility that often comes before a big move'],['Relative volume','Volume today vs normal'],['Order flow','Aggressive buying vs selling (delta)'],['CVD','Cumulative buy minus sell volume'],['Volume profile','How much traded at each price'],['POC','The busiest price of the day'],['$TICK','NYSE stocks ticking up minus down'],['VIX','Expected S&P 500 volatility'],['Funding','Fee perp longs and shorts pay each other'],['Open interest','Total open futures positions'],['Liquidations','Forced closes of leveraged positions'],['Basis','Futures premium over spot'],['Pivots','Levels from yesterday’s high, low and close'],['Opening range','High and low of the first part of the session'],['ACD','Mark Fisher’s opening range method'],['BTC dominance','Bitcoin’s share of the crypto market'],['DXY','US dollar index'],['Quant score','Oracle’s 0 to 100 score'],['Conviction','How much Oracle’s signals agree']];
 const BD_STOP=new Set('is it in on to do be my me of at an as or if so up we us the and for are can how now low all any but did get has had her him his its let may new not now off old one our out own see she too two use was way who why yes you buy sell long short should would could what when where which with will this that than then them they from have been into just like make more most much only over some such very well also good time today price stock stocks trade level levels look looks looking about think there their right still above below give tell show help please'.split(' '));
-let BDH=0,BDNAV=0,BDAC=null;
-function bdSuggest(){const el=$('#askIn'),v=el.value,cur=el.selectionStart==null?v.length:el.selectionStart,pre=v.slice(0,cur),m=pre.match(/((?:\S+\s+){0,2}\S+)$/);if(!m)return null;
+let BDH=0,BDNAV=0,BDAC=null,BDTPL=null;
+function bdSuggest(){const el=$('#askIn'),v=el.value,cur=el.selectionStart==null?v.length:el.selectionStart,pre=v.slice(0,cur),m=pre.match(/((?:\S+\s+){0,2}\S+)$/);
+ if(BDTPL&&cur===BDTPL.pos)return BDTPL.k==='t'?{start:cur,end:cur,whole:false,S:[],T:TECH.map(x=>x[0]),tpl:1}:{start:cur,end:cur,whole:false,S:P.wl.concat(RUL.filter(u=>!P.wl.includes(u.t)).slice(0,20).map(u=>u.t)),T:[],tpl:1};
+ if(!m)return null;
  const words=m[1].split(/\s+/);
  for(let n=words.length;n>=1;n--){const tok=words.slice(-n).join(' ').replace(/^[\$("'“]+|[?.,!)"'”]+$/g,''),tl=tok.toLowerCase(),dol=/^\$/.test(words[words.length-n]);
   if(tok.length<2||(n===1&&!dol&&BD_STOP.has(tl)))continue;if(n>1&&BD_STOP.has(words[words.length-n].toLowerCase()))continue;
@@ -2414,19 +2418,22 @@ function bdSuggest(){const el=$('#askIn'),v=el.value,cur=el.selectionStart==null
  return null}
 const bdOrd=()=>BDAC?BDAC.S.map(t=>['s',t]).concat(BDAC.T.map(t=>['t',t])):[];
 function bdDd(){BDAC=bdSuggest();if(!BDAC){$('#bdDd').hidden=true;return}const L=bdOrd();BDH=Math.min(BDH,L.length-1);let n=0,h='';
- if(BDAC.S.length)h+='<h5>Stocks</h5>'+BDAC.S.map(t=>{const u=RU[t],a=A[t],ch=a?dayStats(a).ch:rsCh(t);return`<div class="rsr ${n++===BDH?'hi':''}" data-i="${n-1}"><b>${t}</b><span class="nm">${esc(u?u.full:a.n)}</span><span class="sec">${esc(u?rsSec(u.sec):BDG[a.c]||'')}</span><span class="mc">${u?erB(u.c):''}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`}).join('');
- if(BDAC.T.length)h+='<h5>Technicals</h5>'+BDAC.T.map(k=>`<div class="rsr bdt ${n++===BDH?'hi':''}" data-i="${n-1}" style="grid-template-columns:150px minmax(0,1fr)"><b>${esc(k)}</b><span class="nm m">${esc(TECH.find(x=>x[0]===k)[1])}</span></div>`).join('');
+ if(BDAC.S.length)h+=(BDAC.tpl?'<h5>Pick a stock, or type any name or ticker</h5>':'<h5>Stocks</h5>')+BDAC.S.map(t=>{const u=RU[t],a=A[t],ch=a?dayStats(a).ch:rsCh(t);return`<div class="rsr ${n++===BDH?'hi':''}" data-i="${n-1}"><b>${t}</b><span class="nm">${esc(u?u.full:a.n)}</span><span class="sec">${esc(u?rsSec(u.sec):BDG[a.c]||'')}</span><span class="mc">${u?erB(u.c):''}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`}).join('');
+ if(BDAC.T.length)h+=(BDAC.tpl?'<h5>Pick a technical, or type one</h5>':'<h5>Technicals</h5>')+BDAC.T.map(k=>`<div class="rsr bdt ${n++===BDH?'hi':''}" data-i="${n-1}" style="grid-template-columns:150px minmax(0,1fr)"><b>${esc(k)}</b><span class="nm m">${esc(TECH.find(x=>x[0]===k)[1])}</span></div>`).join('');
  $('#bdDd').innerHTML=h;$('#bdDd').hidden=false;const hi=$('#bdDd .rsr.hi');if(hi)hi.scrollIntoView({block:'nearest'})}
 function bdPick(i){const it=bdOrd()[i];if(!it||!BDAC)return;const el=$('#askIn'),v=el.value,{start,end,whole}=BDAC;let ins;
  if(it[0]==='s'){const t=it[1];if(!A[t]&&RU[t])rsMk(t);ins=whole?`Should I ${bdVerb(t)} ${t}?`:t}else ins=whole?`Explain ${it[1]}`:it[1];
- const after=v.slice(end);el.value=v.slice(0,start)+ins+(after.startsWith(' ')||whole?'':' ')+after;const c=start+ins.length+(whole?0:1);el.focus();el.setSelectionRange(c,c);$('#bdDd').hidden=true;BDAC=null;BDNAV=0}
+ let after=v.slice(end);const tp=BDTPL;
+ if(tp&&tp.then&&it[0]==='s'){after=tp.then+after.replace(/^\s+/,'');const c=start+ins.length+tp.then.length;el.value=v.slice(0,start)+ins+after;el.focus();el.setSelectionRange(c,c);BDTPL={k:'s',pos:c,then:''};BDAC=null;BDH=0;BDNAV=0;bdDd();return}
+ const sp=whole||/^[\s?.,!]/.test(after)?'':' ';el.value=v.slice(0,start)+ins+sp+after;const c=tp?el.value.length:start+ins.length+sp.length;el.focus();el.setSelectionRange(c,c);$('#bdDd').hidden=true;BDAC=null;BDNAV=0;BDTPL=null}
 $('#askIn').oninput=()=>{BDH=0;BDNAV=0;bdDd()};
 $('#askIn').onkeydown=e=>{if($('#bdDd').hidden)return;const L=bdOrd();if(e.key==='ArrowDown'){BDH=Math.min(L.length-1,BDH+1);BDNAV=1;bdDd();e.preventDefault()}else if(e.key==='ArrowUp'){BDH=Math.max(0,BDH-1);BDNAV=1;bdDd();e.preventDefault()}else if(e.key==='Tab'||(e.key==='Enter'&&BDNAV)){e.preventDefault();bdPick(BDH)}else if(e.key==='Escape'){$('#bdDd').hidden=true}};
 $('#bdDd').onmousedown=e=>e.preventDefault();
 $('#bdDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)bdPick(+r.dataset.i)};
-$('#askIn').onblur=()=>setTimeout(()=>{$('#bdDd').hidden=true},120);
-$('#qp').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.textContent)};
-$('#askF').onsubmit=e=>{e.preventDefault();$('#bdDd').hidden=true;ask($('#askIn').value);$('#askIn').value=''};
+$('#askIn').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('#askIn'))$('#bdDd').hidden=true},120);
+$('#qp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=QPS[+b.dataset.i];if(q.go){BDTPL=null;ask(q.go);return}
+ const el=$('#askIn');el.value=q.pre+q.suf;const c=q.pre.length;el.focus();el.setSelectionRange(c,c);BDTPL={k:q.k,pos:c,then:q.then||''};BDH=0;BDNAV=0;bdDd()};
+$('#askF').onsubmit=e=>{e.preventDefault();$('#bdDd').hidden=true;BDTPL=null;ask($('#askIn').value);$('#askIn').value=''};
 let SBH=P.hz;
 const BDAN={};
 function renderSB(){$$('#sbHz button').forEach(b=>b.classList.toggle('on',+b.dataset.h===SBH));let ex='';const t=BDS;
