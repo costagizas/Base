@@ -520,6 +520,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .orr .bar{position:relative;height:6px;background:var(--p3);border-radius:3px}.orr .bar::after{content:'';position:absolute;left:50%;top:-2px;width:1px;height:10px;background:var(--ln2)}.orr .bar i{position:absolute;top:0;height:6px;border-radius:3px}.orr.pos .bar i{background:var(--up)}.orr.neg .bar i{background:var(--dn)}
 .ornote{margin:6px 12px 10px;font-size:12px;color:var(--dim);line-height:1.45}
 .orflip{margin-top:10px;border-left:3px solid var(--wa);background:var(--p1);border-radius:0 8px 8px 0;padding:8px 12px;display:flex;flex-direction:column;gap:3px}.orflip b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--wa)}
+.orrs{margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;background:linear-gradient(90deg,rgba(76,141,255,.16),rgba(176,124,255,.10));border:1px solid rgba(76,141,255,.45);border-radius:8px;padding:10px 14px;color:var(--ink);font:inherit}
+.orrs:hover{border-color:var(--ac);background:linear-gradient(90deg,rgba(76,141,255,.26),rgba(176,124,255,.16))}.orrs>span:first-child{font-size:20px}.orrs>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1}.orrs small{color:var(--mut);font-size:12px;text-transform:none;letter-spacing:0;font-weight:400}.orrs em{font-style:normal;color:var(--ac);font-weight:700;white-space:nowrap}
 .orlvs{display:flex;flex-direction:column}.orlv{display:grid;grid-template-columns:16px 90px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 2px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
 .orlv.up>span:first-child{color:var(--up)}.orlv.dn>span:first-child{color:var(--dn)}.orlv .nm{color:var(--mut)}.orlv em{font-style:normal}
 .orpx{margin:10px 0 0;padding:5px 10px;border-radius:6px;background:rgba(76,141,255,.14);color:var(--ac);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
@@ -2473,6 +2475,9 @@ function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#
  const s=syms[0]||BDS,lq=q.toLowerCase(),hz=/long.?term|invest|months?|years?|hold(ing)? for/.test(lq)?3:/swing|weeks?|days/.test(lq)?2:/\bday\b|today|intraday|scalp|minute|quick/.test(lq)?1:SBH;
  const steps=!s?['Reading your question','Checking the market']:['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels',s&&A[s].c==='cr'?'Checking funding and positioning':'Checking market internals','Weighing it all up'];
  const th=addMsg('<span class="think">Thinking…</span>');let i=0;const iv=setInterval(()=>{th.innerHTML=`<span class="think">${steps.slice(0,i+1).map(x=>'✓ '+x).join('<br>')}</span>`;$('#chat').scrollTop=1e9;if(++i>=steps.length){clearInterval(iv);setTimeout(()=>{th.innerHTML=answer(q,lq,syms,s,hz);$('#chat').scrollTop=1e9;chatBusy=false},250)}},170)}
+/* "More on this stock" button: opens the Research page with the stock loaded (stocks only) */
+const orRs=t=>RU[t]?`<button type="button" class="orrs" data-rs="${t}"><span>📊</span><span><b>Research ${t} in depth</b><small>Financials, earnings, valuation, analysts and news</small></span><em>Open ›</em></button>`:'';
+$('#chat').addEventListener('click',e=>{const b=e.target.closest('[data-rs]');if(!b)return;const t=b.dataset.rs;if(!RU[t])return;RS=t;P.rs=t;saveP();if(location.hash==='#research')buildRs();else location.hash='#research'});
 function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated data in this prototype. Not financial advice: you make the call.</p>';
  const gk=Object.keys(GK).find(k=>lq.includes(k)),gl=gk?GK[gk]:Object.keys(GLO).find(k=>new RegExp('\\b'+k).test(lq));
  if(gl&&/what|explain|mean|how does|define|\?/.test(lq)&&!/should|buy|sell|long|short/.test(lq)){const a=s?A[s]:null,I=a?calc(agg(a.K,HZ[hz].m)).last:{};let live='';
@@ -2488,7 +2493,7 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
   <div class="orst"><div><small>Nearest ceiling</small><b class="d">${ce?fN(ce[1],a.d):'none'}</b><span class="m">${ce?LVN[ce[0]]:''}</span></div><div><small>Price now</small><b>${fN(p,a.d)}</b></div><div><small>Nearest floor</small><b class="u">${fl?fN(fl[1],a.d):'none'}</b><span class="m">${fl?LVN[fl[0]]:''}</span></div></div>
   <div class="orsec">Above price</div><div class="orlvs">${up.map(lr).join('')||'<p class="m">None</p>'}</div>
   <div class="orpx">Price ${fN(p,a.d)}</div>
-  <div class="orsec">Below price</div><div class="orlvs">${dn.map(lr).join('')||'<p class="m">None</p>'}</div>${fine}</div>`}
+  <div class="orsec">Below price</div><div class="orlvs">${dn.map(lr).join('')||'<p class="m">None</p>'}</div>${orRs(s)}${fine}</div>`}
  if(/size|how many|risk|position/.test(lq)&&!/should/.test(lq)){const r=analyze(a,hz),acct=+(lq.match(/\$?([\d,]{3,})/)||[,'10000'])[1].replace(/,/g,'')||10000,risk=acct*.01,stopD=Math.abs(a.last-(r.stop||a.last-r.atr*1.6)),pv=PTV[s]||1,units=risk/(stopD*pv);return`<h4>Position size for ${s}</h4><ol><li>Account: $${fN(acct,0)}. Risk 1% per trade = <b>$${fN(risk,0)}</b>.</li><li>Stop distance: ${fN(stopD,a.d)} (about 1.6 ATR).</li><li>${PTV[s]?`Each point on ${s} is worth $${PTV[s]} per contract.`:'Each unit moves $1 per point.'}</li><li>Size = $${fN(risk,0)} ÷ ($${fN(stopD*pv,2)} risk per ${PTV[s]?'contract':'unit'}) = <b>${units>=1?fN(Math.floor(units),0):units.toFixed(3)} ${PTV[s]?'contracts':a.c==='cr'?s:'shares'}</b>.</li></ol>${PTV[s]&&units<1?'<p style="margin:0">That is under one contract: consider the micro contract (one-tenth the size).</p>':''}${fine}`}
  const r=analyze(a,hz),D=v=>v==null?'–':fN(v,a.d),sorted=r.f.slice().sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)),beg=P.mode==='beg';
  const bc=x=>x==='L'?'u':x==='S'?'d':'m',ch=dayStats(a).ch,nm=RU[s]?RU[s].n:a.n,cur=a.c==='stk'||RU[s]?'$':'';
@@ -2509,7 +2514,7 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
   <div class="orrows">${grp('Bullish signals',pos,'u')}${grp('Bearish signals',neg,'d')}${grp('Neutral',neu,'m')}</div>
   <p class="ornote">Each check adds or takes away points. Total above +28 means long, below −28 means short, in between means wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
  <div class="orflip"><b>What would change my mind</b><span>${esc(r.flip)}</span></div>
- ${fine}</div>`}
+ ${orRs(s)}${fine}</div>`}
 /* The stock Oracle is focused on: set by the search box, by asking about a symbol, or by the Workstation selection */
 /* Starts on nothing every visit: Oracle only focuses on a stock once you ask about one */
 let BDS=null;
