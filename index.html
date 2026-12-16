@@ -683,6 +683,9 @@ body[data-pg=feed]{height:auto}
 .prmft{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--ln);background:var(--p1)}.prmft small{margin-right:auto}.prmft .btn{padding:9px 20px;font-size:14px;border-radius:99px}
 .xprof{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;background:var(--p1);border:1px solid var(--ln);border-radius:14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}.xprof:hover{background:var(--p2);border-color:var(--ln2)}
 .xprof div{flex:1;min-width:0;line-height:1.3}.xprof b{color:var(--ink);font-size:15px}.xprof small{display:block;color:var(--dim)}.xprof em{font-style:normal;color:var(--ac);font-weight:600;white-space:nowrap}
+.pban{background-size:cover!important;background-position:center!important}.pban.img::after{display:none}
+.pbanb{position:absolute;right:14px;top:12px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:600;cursor:pointer;opacity:0;transition:opacity .15s}.pban:hover .pbanb{opacity:1}
+.pbpick{display:flex;flex-wrap:wrap;gap:8px}.pbpick button{width:54px;height:30px;border-radius:7px;border:2px solid transparent;cursor:pointer;padding:0}.pbpick button.on{border-color:#fff;box-shadow:0 0 0 2px var(--ac)}
 .pban{height:150px;background:linear-gradient(120deg,#16305e 0%,#1d1840 45%,#0f3b3a 100%);position:relative}.pban::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.03) 38px 39px)}
 .phero{display:flex;gap:24px;align-items:flex-start;padding:0 28px 22px;margin-top:-62px;position:relative;z-index:1}
 .pav{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background-size:cover;background-position:center;position:relative;overflow:hidden;border:4px solid var(--p1)}
@@ -957,7 +960,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- PROFILE: pop-up opened from the Feed page -->
 <div id="prM" hidden role="dialog" aria-modal="true" aria-label="Your profile"><div class="prmb"><div class="prmsc">
  <div class="prof">
- <div class="pn"><div class="pban"></div><div class="phero">
+ <div class="pn"><div class="pban" id="prBan"><label for="prBanF" class="pbanb">📷 Change banner</label></div><div class="phero">
   <div class="pav" id="prAv"><span id="prIni"></span><label for="prPic">Change photo</label></div>
   <div style="min-width:0;flex:1;padding-top:74px"><div class="pname" id="prName"></div><div class="phandle" id="prHandle"></div>
    <div class="pstats"><button type="button" data-l="followers"><b id="prFrs"></b> followers</button><button type="button" data-l="following"><b id="prFng"></b> following</button><span class="m"><b style="color:var(--ink);font-size:18px" id="prPosts"></b> posts</span></div></div>
@@ -967,6 +970,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <label class="f" for="prNameIn">Display name</label><input type="text" id="prNameIn" maxlength="30" placeholder="Your name">
    <label class="f" for="prHandleIn">Username (shown on your posts)</label><input type="text" id="prHandleIn" maxlength="20" placeholder="your_handle">
    <label class="f">Profile picture</label><div style="display:flex;gap:8px;align-items:center"><label class="btn" for="prPic" style="cursor:pointer">Upload photo</label><button class="btn" type="button" id="prPicRm">Remove</button><input type="file" id="prPic" accept="image/*" hidden><small class="m">Stays on this device</small></div>
+   <label class="f">Banner</label><div class="pbpick" id="prBanP"></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><label class="btn" for="prBanF" style="cursor:pointer">Upload image</label><button class="btn" type="button" id="prBanRm">Remove image</button><input type="file" id="prBanF" accept="image/*" hidden><small class="m">Wide images look best</small></div>
    <label class="f" for="prBioIn">Bio</label><textarea id="prBioIn" maxlength="280" placeholder="What do you trade, and how? e.g. NQ scalper, swing crypto on the weekly."></textarea><small class="m" id="prBioN"></small>
    <label class="f">What I trade</label><div class="tagpick" id="prAssets"></div>
    <label class="f">My style</label><div class="tagpick" id="prStyles"></div>
@@ -3088,11 +3092,13 @@ segH('sCandle',v=>{P.candle=+v;seed();initCal();buildToolbar();Object.keys(SIG).
 segH('sCol',v=>P.cb=+v);segH('sDen',v=>P.roomy=+v);segH('sMode',v=>P.mode=v);segH('sTape',v=>P.tape=+v);segH('sFlash',v=>P.flash=+v);segH('sSig',v=>P.sig=+v);
 $('#sHandle').onchange=e=>{P.handle=e.target.value.trim().replace(/\s+/g,'_')||'you';saveP()};
 /* ---------- profile ---------- */
+const PRBN=['linear-gradient(120deg,#16305e 0%,#1d1840 45%,#0f3b3a 100%)','linear-gradient(120deg,#0b3d2e,#0f5f45 50%,#123a52)','linear-gradient(120deg,#3b0d1c,#6a1630 50%,#2a1240)','linear-gradient(120deg,#3a2a06,#6b4a0c 50%,#3b1e08)','linear-gradient(120deg,#2b1157,#4c1d95 50%,#1e3a8a)','linear-gradient(120deg,#0f172a,#1e293b 50%,#334155)','linear-gradient(120deg,#062c3d,#0e7490 50%,#134e4a)','linear-gradient(120deg,#111,#000)'];
+const prBanCss=b=>b&&b.img?`url(${b.img})`:PRBN[(b&&b.c)||0];
 const PRA=['Stocks','Futures','Crypto','Options','Forex','Commodities','Indexes','ETFs'],PRS=['Scalping','Day trading','Swing trading','Investing','Order flow','Technical analysis','Fundamentals','Macro'];
 const PRBIO={deltaneutral:'NQ and ES day trader. Order flow and VWAP.',mag7maxi:'Mega cap tech swing trader.',tapereader_mo:'Reading the tape on ES since 2014.',wickhunter:'Crypto scalper. Liquidation wicks.',orb_queen:'Opening range breakouts, futures.',scalpgod_not:'Learning to scalp, posting every loss.',vwap_vince:'Everything is VWAP.',fundingfarmer:'Crypto funding and basis trades.',ticktock_trader:'$TICK and breadth for index futures.',pivotpete:'Floor pivots and key levels.',slowandsteady:'Long-term investor, dividend growth.',chartwizard:'Patterns and momentum on stocks.',swingsmith:'Swing crypto on the daily and weekly.',bearcave:'Short sellers welcome.',futures_fred:'ES/NQ futures, squeeze setups.',nightowl_fx:'Overnight session and FX.'};
 let PRT='following',PRD=null;
 const saveProf=()=>LS.set('profile',PR);
-function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice(),pic:PR.pic};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio;$('#prSaved').textContent=''}const pic=PRD.pic;
+function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice(),pic:PR.pic};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio;$('#prSaved').textContent=''}if(!PRD.ban)PRD.ban=Object.assign({c:0,img:''},PR.ban);const pic=PRD.pic,bn=$('#prBan');bn.style.background=prBanCss(PRD.ban);bn.classList.toggle('img',!!PRD.ban.img);$('#prBanP').innerHTML=PRBN.map((g,i)=>`<button type="button" data-b="${i}" title="Banner color ${i+1}" style="background:${g}" class="${!PRD.ban.img&&PRD.ban.c===i?'on':''}"></button>`).join('');$('#prBanRm').hidden=!PRD.ban.img;
  av.style.backgroundImage=pic?`url(${pic})`:'';av.style.backgroundColor=pic?'':avc(h);$('#prIni').textContent=pic?'':nm.slice(0,2).toUpperCase();
  $('#prName').textContent=nm;$('#prHandle').textContent='@'+h;$('#prFrs').textContent=fN(PR.followers.length+117,0);$('#prFng').textContent=PR.following.length;
  $('#prPosts').textContent=FEED?['wl','chat','ideas'].reduce((n,k)=>n+(FEED[k]||[]).filter(p=>p.mine).length,0):0;
@@ -3113,12 +3119,15 @@ $('#prList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const
 $('#prAssets').onclick=$('#prStyles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=e.currentTarget.id==='prAssets'?'assets':'styles',t=b.dataset.t,L=PRD[k],i=L.indexOf(t);i>=0?L.splice(i,1):L.push(t);b.classList.toggle('on',i<0);$('#prSaved').textContent='Unsaved changes'};
 $('#prBioIn').oninput=()=>{$('#prBioN').textContent=$('#prBioIn').value.length+' / 280';$('#prSaved').textContent='Unsaved changes'};
 $('#prNameIn').oninput=$('#prHandleIn').oninput=()=>{$('#prSaved').textContent='Unsaved changes'};
-$('#prSave').onclick=()=>{PR.name=$('#prNameIn').value.trim();PR.bio=$('#prBioIn').value.trim();PR.assets=PRD.assets.slice();PR.styles=PRD.styles.slice();PR.pic=PRD.pic;const hd=$('#prHandleIn').value.trim().replace(/\s+/g,'_').replace(/[^\w]/g,'');P.handle=hd||'you';saveP();saveProf();PRD=null;prClose(1);toast('<b>Profile saved.</b>');if(PG==='feed')renderFeed();renderMF()};
+$('#prSave').onclick=()=>{PR.name=$('#prNameIn').value.trim();PR.bio=$('#prBioIn').value.trim();PR.assets=PRD.assets.slice();PR.styles=PRD.styles.slice();PR.pic=PRD.pic;PR.ban=PRD.ban;const hd=$('#prHandleIn').value.trim().replace(/\s+/g,'_').replace(/[^\w]/g,'');P.handle=hd||'you';saveP();saveProf();PRD=null;prClose(1);toast('<b>Profile saved.</b>');if(PG==='feed')renderFeed();renderMF()};
 function prOpen(){PRD=null;renderProf();$('#prM').hidden=false;document.body.style.overflow='hidden';$('.prmsc').scrollTop=0}
 function prClose(){PRD=null;$('#prM').hidden=true;document.body.style.overflow=''}
 $('#prX').onclick=()=>prClose();
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#prM').hidden)prClose()});
 $('#prPic').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Pick an image file.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=160;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);PRD.pic=c.toDataURL('image/jpeg',.85);renderProf();$('#prSaved').textContent='Unsaved changes'};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+$('#prBanP').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;PRD.ban={c:+b.dataset.b,img:''};renderProf();$('#prSaved').textContent='Unsaved changes'};
+$('#prBanRm').onclick=()=>{PRD.ban.img='';renderProf();$('#prSaved').textContent='Unsaved changes'};
+$('#prBanF').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Pick an image file.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const W=1500,H=300,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d'),r=Math.max(W/im.width,H/im.height),w=im.width*r,h=im.height*r;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);PRD.ban={c:PRD.ban.c,img:c.toDataURL('image/jpeg',.82)};renderProf();$('#prSaved').textContent='Unsaved changes'};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
 $('#prPicRm').onclick=()=>{PRD.pic='';renderProf();$('#prSaved').textContent='Unsaved changes'};
 $('#sWlReset').onclick=()=>{P.wl=DEFWL.slice();saveP();buildWl();toast('Watchlist reset.')};
 $('#sReset').onclick=()=>{$('#sResetY').hidden=false};
