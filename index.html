@@ -567,6 +567,8 @@ body[data-pg=feed]{height:auto}
 .xfhd button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
 .xfhd button.on{color:var(--ink)}
 .xfhd button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:var(--ac)}
+.xfchip{position:sticky;top:101px;z-index:6;display:flex;justify-content:center;height:0}.xfchip[hidden]{display:none}.xfchip span{display:inline-flex;align-items:center;gap:8px;height:30px;margin-top:6px;padding:0 6px 0 12px;border-radius:99px;background:var(--p3);border:1px solid var(--ln2);color:var(--ink);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45)}.xfchip button{width:22px;height:22px;border-radius:50%;border:0;background:var(--p2);color:var(--ink);cursor:pointer}.xfchip button:hover{background:var(--dn);color:#fff}
+.xtr.on{background:rgba(76,141,255,.1);box-shadow:inset 3px 0 0 var(--ac)}.xtr .xx{grid-row:1;width:20px;height:20px;margin-left:-4px;border-radius:50%;border:0;background:var(--p3);color:var(--ink);font-size:11px;cursor:pointer;padding:0}.xtr .xx:hover{background:var(--dn);color:#fff}
 .xnw{position:sticky;top:112px;height:0;z-index:6;display:flex;justify-content:center}
 #xNew{display:flex;align-items:center;gap:8px;height:38px;margin-top:4px;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:0 16px 0 10px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:xpop .25s ease}#xNew[hidden]{display:none}
 #xNew .xav{width:24px;height:24px;font-size:10px;border:2px solid var(--ac);margin-left:-8px}#xNew .xav:first-child{margin-left:0}
@@ -650,7 +652,7 @@ body[data-pg=feed]{height:auto}
 @keyframes xsh{to{background-position:-200% 0}}
 /* symbol stream header */
 .xsym{padding:14px 16px 12px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,rgba(76,141,255,.07),transparent)}
-.xsym .r1{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.xsym .r1 .t{font-size:22px;font-weight:700}.xsym .r1 .n{color:var(--mut)}.xsym .r1 .p{margin-left:auto;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
+.xsym{position:relative}.xsx{position:absolute;right:12px;top:10px;width:30px;height:30px;border-radius:50%;border:1px solid var(--ln2);background:var(--p2);color:var(--ink);font-size:14px;cursor:pointer;display:grid;place-items:center}.xsx:hover{background:var(--p3);border-color:var(--ac)}.xsym .r1{padding-right:40px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.xsym .r1 .t{font-size:22px;font-weight:700}.xsym .r1 .n{color:var(--mut)}.xsym .r1 .p{margin-left:auto;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}
 .xsym .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:10px 0 5px;background:var(--p3)}.xsym .bar i{background:var(--up)}.xsym .bar em{background:var(--dn)}
 .xsym .lg{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}
 .xsym .fdt{margin-top:8px;padding:8px 0 0;font-size:13px}
@@ -947,7 +949,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="xf">
   <div class="xfc">
    <div class="xfhd" id="xfTabs"><button type="button" data-t="fy">For you</button><button type="button" data-t="fo">Following</button><button type="button" data-t="wl">Wins &amp; lessons</button><button type="button" data-t="chat">Market chat</button><button type="button" data-t="ideas">Trade ideas</button></div>
-   <div class="xnw"><button type="button" id="xNew" hidden></button></div>
+   <div class="xfchip" id="xChip" hidden></div><div class="xnw"><button type="button" id="xNew" hidden></button></div>
    <div id="xSym"></div>
    <form class="xcomp" id="xComp" autocomplete="off"></form>
    <div id="xList"></div>
@@ -2908,6 +2910,7 @@ function renderIdeasLive(){FEED.ideas.forEach(p=>{const els=$$(`[data-live="${p.
 const XDN={tapereader_mo:'Mo Reyes',nightowl_fx:'Night Owl',satsstacker:'Sats Stacker',gapandgo:'Gap & Go',cl_scalper:'Crude Carl',deltaneutral:'Delta Neutral',mag7maxi:'Mag 7 Max',wickhunter:'Wick Hunter',orb_queen:'ORB Queen',scalpgod_not:'Not a Scalp God',vwap_vince:'VWAP Vince',fundingfarmer:'Funding Farmer',ticktock_trader:'TickTock',pivotpete:'Pivot Pete',slowandsteady:'Slow & Steady',chartwizard:'Chart Wizard',swingsmith:'Swing Smith',bearcave:'The Bear Cave',futures_fred:'Futures Fred',mod_team:'ZentraMarkets Mods'};
 const XU=Object.keys(XDN).filter(u=>u!=='mod_team');
 const xrec=u=>48+Math.abs(hsh(u+'r'))%25;
+const xSnt=(s,bu,be,n)=>{const c=dayStats(A[s]).ch,base=50+(Math.abs(hsh(s+'snt'))%30-15)+c*6;return{bp:Math.round(clamp((bu*100+base*4)/(bu+be+4),5,95)),vol:n*137+Math.abs(hsh(s))%120}};
 const xme=()=>P.handle||'you',xnm=a=>a.n.replace(' E-mini','').replace('Meta Platforms','Meta');
 const xdn=p=>p.mine?(PR.name||xme()):(XDN[p.u]||p.u);
 const XWL=[
@@ -3022,10 +3025,11 @@ $('#xComp').onsubmit=e=>{e.preventDefault();const T=$('#xcT').value.trim();if(!T
   if(d==='L'?!(S<E&&G>E):!(S>E&&G<E)){toast(d==='L'?'For a long, the stop goes below entry and the target above.':'For a short, the stop goes above entry and the target below.');return}
   FEED.ideas.unshift({...base,dir:d,entry:E,stop:S,target:G,sent:d==='L'?'bull':'bear',tags:XC.tags||[]});XC.tags=null}
  XC.sent=null;saveFeed();if(XT!=='fy'&&XT!=='fo'&&XT!==k)XT=k;renderFeed();renderMF();window.scrollTo({top:0,behavior:'smooth'});const f=$('#xList .xp');if(f)f.classList.add('in');toast(`<b>Posted</b> to ${XTY[k]}.`)};
-function xSymHd(){const h=$('#xSym');if(!FS){h.innerHTML='';return}const a=A[FS],L=xAll().filter(x=>x.p.sym===FS),bu=L.filter(x=>x.p.sent==='bull').length,be=L.filter(x=>x.p.sent==='bear').length,tot=bu+be||1,bp=Math.round(bu/tot*100),o=SIG[FS+'1'],r=o?o.r:analyze(a,1);
+function xSymHd(){const h=$('#xSym'),ch=$('#xChip');ch.hidden=!(FS&&scrollY>180);ch.innerHTML=FS?`<span>Showing only <b>$${FS}</b><button type="button" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button></span>`:'';if(!FS){h.innerHTML='';return}const a=A[FS],L=xAll().filter(x=>x.p.sym===FS),bu=L.filter(x=>x.p.sent==='bull').length,be=L.filter(x=>x.p.sent==='bear').length,{bp,vol}=xSnt(FS,bu,be,L.length),o=SIG[FS+'1'],r=o?o.r:analyze(a,1);
  const crowd=bp>=60?'bullish':bp<=40?'bearish':'split',orw=r.bias==='L'?'long':r.bias==='S'?'short':'wait';
  const mean=crowd==='split'?`Traders are split on $${FS}. Oracle says ${orw==='wait'?'wait':'it leans '+orw} on the Day view.`:(crowd==='bullish')===(r.bias==='L')&&r.bias!=='W'?`The crowd is ${crowd} and Oracle agrees (${orw} on the Day view). Both point the same way.`:`The crowd is ${crowd}, but Oracle ${orw==='wait'?'says wait':'leans '+orw} on the Day view. When they disagree, size down or wait.`;
- h.innerHTML=`<div class="xsym"><div class="r1"><span class="t">$${FS}</span><span class="n">${esc(xnm(a))}</span><span class="p"><span data-xsp>${fN(a.last,a.d)}</span> ${xCc(FS)}</span></div><div class="bar"><i style="width:${bp}%"></i><em style="width:${100-bp}%"></em></div><div class="lg"><span class="u">${bp}% bullish</span><span>${L.length} posts</span><span class="d">${100-bp}% bearish</span></div><div class="fdt"><b>What it means:</b> ${esc(mean)}</div><div class="bt"><button type="button" class="btn" data-xs="chart">Open chart</button><button type="button" class="btn" data-xs="or">✦ Ask Oracle</button><button type="button" class="btn" data-xs="clr">✕ Show all posts</button></div></div>`}
+ h.innerHTML=`<div class="xsym"><button type="button" class="xsx" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button><div class="r1"><span class="t">$${FS}</span><span class="n">${esc(xnm(a))}</span><span class="p"><span data-xsp>${fN(a.last,a.d)}</span> ${xCc(FS)}</span></div><div class="bar"><i style="width:${bp}%"></i><em style="width:${100-bp}%"></em></div><div class="lg"><span class="u">${bp}% bullish</span><span>${xK(vol)} posts</span><span class="d">${100-bp}% bearish</span></div><div class="fdt"><b>What it means:</b> ${esc(mean)}</div><div class="bt"><button type="button" class="btn" data-xs="chart">Open chart</button><button type="button" class="btn" data-xs="or">✦ Ask Oracle</button><button type="button" class="btn" data-xs="clr">✕ Show all posts</button></div></div>`}
+$('#xChip').onclick=e=>{if(e.target.closest('[data-xs]')){FS=null;renderFeed()}};
 $('#xSym').onclick=e=>{const b=e.target.closest('[data-xs]');if(!b)return;const v=b.dataset.xs;if(v==='clr'){FS=null;renderFeed()}else if(v==='chart')select(FS,'#workstation');else{P.sel=FS;ask(`Should I trade ${FS}?`)}};
 function xFilter(s){FS=s;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();window.scrollTo({top:0,behavior:'smooth'})}
 $('#xfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;XT=b.dataset.t;renderFeed();window.scrollTo({top:0})};
@@ -3049,7 +3053,7 @@ function xMatch(p,k){if(FS&&p.sym!==FS)return false;return XT==='fy'||XT===k||(X
 function xIncoming(p,k){if(PG!=='feed'||!xMatch(p,k))return;if(window.scrollY<140&&!XPEND.length){$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++;xLive(1)}else{XPEND.push(p);xPill()}}
 function xPill(){const b=$('#xNew');if(!XPEND.length){b.hidden=true;return}const us=[...new Set(XPEND.map(p=>p.u))].slice(0,3);b.innerHTML=`<span style="display:flex">${us.map(u=>xAv({u})).join('')}</span>↑ ${XPEND.length} new post${XPEND.length>1?'s':''}`;b.hidden=false}
 $('#xNew').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});renderFeed();$$('#xList .xp').slice(0,4).forEach(n=>n.classList.add('in'))};
-addEventListener('scroll',()=>{if(PG==='feed'&&window.scrollY<60&&XPEND.length&&XPEND.length<4){const L=XPEND.splice(0);L.reverse().forEach(p=>{const k=FEED.wl.includes(p)?'wl':FEED.ideas.includes(p)?'ideas':'chat';$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++});xPill();xLive(1)}},{passive:true});
+addEventListener('scroll',()=>{if(PG==='feed'){const ch=$('#xChip');ch.hidden=!(FS&&scrollY>180)}if(PG==='feed'&&window.scrollY<60&&XPEND.length&&XPEND.length<4){const L=XPEND.splice(0);L.reverse().forEach(p=>{const k=FEED.wl.includes(p)?'wl':FEED.ideas.includes(p)?'ideas':'chat';$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++});xPill();xLive(1)}},{passive:true});
 function xNewPost(){const now=Date.now();if(rn()<.5){const p=xMkWl(now);FEED.wl.unshift(p);xIncoming(p,'wl')}else{const p=xMkIdea(now);if(!p)return;FEED.ideas.unshift(p);xIncoming(p,'ideas')}saveFeed()}
 /* live prices */
 let xLT=0,xCT=0;
@@ -3069,15 +3073,15 @@ function xRail(){const cut=Date.now()-24*3600000,L=xAll().filter(x=>x.p.ts>cut&&
  const rec=xAll().filter(x=>x.p.ts>Date.now()-2*3600000&&x.p.sent),mb=rec.filter(x=>x.p.sent==='bull').length,mp=rec.length?Math.round(mb/rec.length*100):50;
  const mood=Math.round(mp*.6+50*.4),mt=mood>=55?'Bullish':mood<=45?'Bearish':'Mixed';
  $('#xMood').innerHTML=`<div class="xmd"><div class="xmdh"><span>Feed mood <small>last 2h</small></span><b class="${mood>=55?'u':mood<=45?'d':''}">${mt} · ${mood}%</b></div><div class="xsplit"><i style="width:${mood}%"></i><em></em></div></div>`;
- $('#xTrend').innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([s,m],i)=>{const a=A[s],c=dayStats(a).ch,base=50+(Math.abs(hsh(s+'snt'))%30-15)+c*6,bp=Math.round(clamp((m.bu*100+base*4)/(m.bu+m.be+4),5,95)),vol=m.n*137+Math.abs(hsh(s))%120,col=erCol(s);
-  return`<div class="xtr" data-ts2="${s}"><span class="k">${i+1}</span><span class="erlogo xlg" style="background:linear-gradient(135deg,${col},${col}88)">${s.slice(0,4)}</span><div class="s"><b>$${s}</b><span>${esc(xnm(a))}</span></div><span class="spk">${spark(closes(a,60),c>=0?'#1fc77e':'#f0465a',56,24)}</span><div class="px"><b data-xtp="${s}">${fN(a.last,a.d)}</b><span class="xchg ${cls(c)}" data-cc="${s}">${pct(c)}</span></div>
+ $('#xTrend').innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([s,m],i)=>{const a=A[s],c=dayStats(a).ch,{bp,vol}=xSnt(s,m.bu,m.be,m.n),col=erCol(s),on=FS===s;
+  return`<div class="xtr${on?' on':''}" data-ts2="${s}">${on?`<button type="button" class="xx" title="Stop showing only $${s}" aria-label="Show all posts">✕</button>`:`<span class="k">${i+1}</span>`}<span class="erlogo xlg" style="background:linear-gradient(135deg,${col},${col}88)">${s.slice(0,4)}</span><div class="s"><b>$${s}</b><span>${esc(xnm(a))}</span></div><span class="spk">${spark(closes(a,60),c>=0?'#1fc77e':'#f0465a',56,24)}</span><div class="px"><b data-xtp="${s}">${fN(a.last,a.d)}</b><span class="xchg ${cls(c)}" data-cc="${s}">${pct(c)}</span></div>
   <div class="sb"><div class="xsplit sm"><i style="width:${bp}%"></i><em></em></div><span class="${bp>=55?'u':bp<=45?'d':'m'}">${bp>=50?bp+'% bullish':100-bp+'% bearish'}</span><span class="m">${xK(vol)} posts</span></div></div>`}).join('');
  xProfBtn();const who=XU.filter(u=>!PR.following.includes(u)).sort((a,b)=>xrec(b)-xrec(a)).slice(0,3);
  $('#xWho').innerHTML=who.length?who.map(u=>`<div class="xwho">${xAv({u})}<div><b>${esc(XDN[u])}</b><small>@${esc(u)} · ${xrec(u)}% hit rate</small></div><button type="button" data-fw="${u}">Follow</button></div>`).join('')+'<button type="button" class="xmore2" data-opm="suggest">See more people to follow</button>':'<p class="xrules">You follow everyone on the feed so far.</p>'}
 function xProfBtn(){const h=xme();$('#xProf').innerHTML=`${xAv({u:h,mine:1})}<div><b>${esc(PR.name||h)}</b><small>@${esc(h)}</small></div><em>My profile ›</em>`}
 $('#xProf').onclick=()=>prOpen();
 $('#xWho').addEventListener('click',e=>{const b=e.target.closest('[data-opm]');if(b){PRT=b.dataset.opm;prOpen()}});
-$('#xTrend').onclick=e=>{const r=e.target.closest('[data-ts2]');if(r)xFilter(r.dataset.ts2)};
+$('#xTrend').onclick=e=>{const r=e.target.closest('[data-ts2]');if(!r)return;if(e.target.closest('.xx')||FS===r.dataset.ts2){FS=null;renderFeed();return}xFilter(r.dataset.ts2)};
 $('#xWho').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const u=b.dataset.fw;if(!PR.following.includes(u))PR.following.push(u);saveProf();toast(`Following <b>${esc(XDN[u]||u)}</b>. Their posts now show under Following.`);b.textContent='Following';b.classList.add('on');setTimeout(xRail,900)};
 let XQI=0;
 function xDd(){const q=$('#xQ').value.trim().replace(/^\$/,'').toUpperCase(),d=$('#xDd');if(!q){d.hidden=true;return}const M=AL.filter(a=>a.s.startsWith(q)||a.n.toUpperCase().includes(q)).sort((a,b)=>(b.s.startsWith(q)-a.s.startsWith(q))).slice(0,6);XQI=0;
