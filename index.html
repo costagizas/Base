@@ -560,7 +560,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .ftabs button.on{border-color:var(--ac);background:rgba(76,141,255,.1)}
 /* feed page: X-style timeline + Stocktwits-style tickers and sentiment */
 body[data-pg=feed]{height:auto}
-.xf{display:grid;grid-template-columns:minmax(0,660px) 340px;gap:24px;justify-content:center;align-items:start;margin:-8px 0}
+.xf{display:grid;grid-template-columns:minmax(0,660px) 340px;gap:0 24px;justify-content:center;align-items:start;margin:-8px 0}
+.xhr{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 10px;padding:8px 14px;border:1px solid rgba(229,182,74,.3);background:linear-gradient(90deg,rgba(229,182,74,.05),rgba(229,182,74,.11),rgba(229,182,74,.05));border-radius:12px;font-size:12.5px;color:var(--ink)}
+.xhr b{color:var(--wa);font-weight:700;margin-right:4px}.xhr i{width:4px;height:4px;border-radius:50%;background:rgba(229,182,74,.55)}.xhr span{white-space:nowrap}
 .xfc{border-left:1px solid var(--ln);border-right:1px solid var(--ln);min-height:calc(100vh - 80px);position:relative}
 .xfhd{position:sticky;top:50px;z-index:7;display:flex;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 .xfhd button{flex:1 1 auto;background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;padding:15px 6px;cursor:pointer;position:relative;white-space:nowrap;transition:background .15s,color .15s}
@@ -947,6 +949,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- FEED -->
 <section class="page" id="pg-feed">
  <div class="xf">
+  <div class="xhr" role="note"><b>📌 House rules</b><span>No guaranteed-profit claims</span><i></i><span>No paid signals or "DM me"</span><i></i><span>Ideas need an entry, stop and target</span><i></i><span>Losses welcome, they teach the most</span></div>
   <div class="xfc">
    <div class="xfhd" id="xfTabs"><button type="button" data-t="fy">For you</button><button type="button" data-t="fo">Following</button><button type="button" data-t="wl">Wins &amp; lessons</button><button type="button" data-t="chat">Market chat</button><button type="button" data-t="ideas">Trade ideas</button></div>
    <div class="xfchip" id="xChip" hidden></div><div class="xnw"><button type="button" id="xNew" hidden></button></div>
@@ -960,7 +963,6 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="xsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="xQ" placeholder="Search a $ticker" autocomplete="off" spellcheck="false"><div class="xdd" id="xDd" hidden></div></div>
    <div class="xbox"><h3>Trending now<button type="button" class="fdq" data-q="xtrend" aria-label="What is this?">?</button></h3><div id="xMood"></div><div id="xTrend"></div></div>
    <div class="xbox"><h3>Who to follow</h3><div id="xWho"></div></div>
-   <div class="xbox"><h3>House rules</h3><p class="xrules">No guaranteed-profit claims, no paid signal pitches, no "DM me". Trade ideas need an entry, a stop and a target. Losses are welcome: they teach the most.</p></div>
   </aside>
  </div>
 </section>
