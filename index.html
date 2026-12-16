@@ -543,6 +543,52 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .toast{background:var(--p3);border:1px solid var(--ln2);border-left:3px solid var(--ac);padding:9px 12px;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:ti .25s;cursor:pointer}
 @keyframes ti{from{transform:translateY(10px);opacity:0}}
 @media(max-width:1500px){.ws{grid-template-columns:233px minmax(0,1fr) 290px 290px}}
+/* Signal board (Oracle page) */
+.bd{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr)}
+.sbcol{grid-template-rows:minmax(0,1fr) 210px;min-height:0}
+.sbp{display:flex;flex-direction:column;min-height:0}
+.sbp .ph{gap:6px}.sbtl{color:var(--ink);font-size:14px;font-weight:700;letter-spacing:.2px}
+.sbhz button{display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:4px 12px;line-height:1.15;min-height:34px}
+.sbhz button b{font-size:12.5px;color:inherit}.sbhz button small{font-size:10.5px;opacity:.75;font-weight:400}
+.sbsg button{padding:3px 9px;font-size:11.5px;min-height:24px}
+.sbsum{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;padding:8px 10px;border-bottom:1px solid var(--ln);background:linear-gradient(180deg,var(--p2),var(--p1))}
+.sbin{font-size:12px;color:var(--mut);flex:1 1 100%}.sbin b{color:var(--ink)}
+.sbctl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.sbbr{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.sbbar{display:flex;width:110px;height:8px;border-radius:4px;overflow:hidden;background:var(--p3);flex:none;gap:2px}
+.sbbar i{display:block;height:100%}.sbbar .L{background:var(--up)}.sbbar .W{background:var(--ln2)}.sbbar .S{background:var(--dn)}
+.sbvd{font-size:11px;font-weight:700;padding:2px 8px;border-radius:10px;letter-spacing:.3px;text-transform:uppercase}
+.sbvd.L{background:var(--upbg);color:var(--up)}.sbvd.S{background:var(--dnbg);color:var(--dn)}.sbvd.W{background:var(--p3);color:var(--mut)}
+.sbr{display:grid;grid-template-columns:minmax(78px,1.1fr) 104px 70px 84px minmax(120px,1.5fr) 96px;column-gap:10px;align-items:center;padding:6px 10px 6px 12px;border-bottom:1px solid var(--ln);position:relative;cursor:pointer}
+.sbr:not(.sbhd):hover{background:var(--p2)}.sbr.on{background:var(--p3)}
+.sbr:not(.sbhd)::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;border-radius:0 2px 2px 0;background:var(--ln2)}
+.sbr.L::before{background:var(--up)}.sbr.S::before{background:var(--dn)}
+.sbhd{white-space:nowrap;cursor:default;padding-top:5px;padding-bottom:5px;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);font-weight:600;background:var(--p1)}
+.sbl{padding:0;overflow-y:auto;flex:1 1 auto;min-height:0}
+.sbsy b{font-size:13.5px;letter-spacing:.2px}.sbsy small,.sbpx small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+.sbsy .ask{display:inline-block;font-size:9.5px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:2px;text-transform:uppercase}
+.sbpx{text-align:right}.sbpx b{font-weight:600}.sbpx small.u{color:var(--up)}.sbpx small.d{color:var(--dn)}
+.sbsp svg{width:70px;height:26px;display:block}
+.sbpill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:4px;white-space:nowrap;letter-spacing:.2px}
+.sbpill.L{background:var(--upbg);color:var(--up)}.sbpill.S{background:var(--dnbg);color:var(--dn)}.sbpill.W{background:var(--p3);color:var(--mut)}
+.sbpill.sm{font-size:10.5px;padding:1px 6px}
+.sbsc{display:flex;align-items:center;gap:8px}.sbsc b{font-size:14px;min-width:22px;text-align:right}
+.sbm{position:relative;flex:1;height:7px;border-radius:4px;background:var(--p3)}
+.sbm i{position:absolute;top:0;bottom:0;border-radius:4px}.sbm u{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--dim);left:50%}
+.sbm s{position:absolute;top:-1px;bottom:-1px;width:1px;background:var(--ln2)}
+.sbcv{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.sbcv span{display:flex;gap:2px;align-items:flex-end}
+.sbcv i{display:block;width:4px;border-radius:1px;background:var(--ln2)}.sbcv i:nth-child(1){height:6px}.sbcv i:nth-child(2){height:9px}.sbcv i:nth-child(3){height:12px}
+.sbcv.c1 i:nth-child(-n+1),.sbcv.c2 i:nth-child(-n+2),.sbcv.c3 i:nth-child(-n+3){background:var(--ac)}.sbcv.c3{color:var(--ink)}
+.sbwhy{grid-column:1/-1;display:flex;gap:4px 14px;flex-wrap:wrap;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:2px}
+.sbwhy .rs{flex:1 1 220px}.sbwhy .rs b{color:var(--ink);font-weight:600}
+.sbplan{display:flex;gap:10px;white-space:nowrap;flex-wrap:wrap}.sbplan em{font-style:normal;color:var(--dim)}.sbplan b{font-weight:600;color:var(--ink)}.sbplan b.u{color:var(--up)}.sbplan b.d{color:var(--dn)}
+.sbemp{padding:18px 12px;color:var(--mut);font-size:12px}
+.sblg{display:flex;flex-direction:column;min-height:0}.sblg .pb{overflow-y:auto;padding:0}.sblgn{font-weight:400;font-size:11.5px;margin-left:4px}
+.lgr{display:grid;grid-template-columns:62px 52px 74px auto 1fr;column-gap:8px;align-items:center;padding:6px 10px;border-bottom:1px solid var(--ln);cursor:pointer;font-size:12px}
+.lgr:hover{background:var(--p2)}.lgr .lgt{color:var(--dim);font-size:11.5px}.lgr .lgh{font-size:10.5px;color:var(--mut);border:1px solid var(--ln2);border-radius:3px;padding:0 5px;justify-self:start}
+.lgr .lgx{display:flex;align-items:center;gap:5px;color:var(--dim)}.lgr .lgp{text-align:right;color:var(--mut)}
+.lgr .lgw{grid-column:2/-1;color:var(--mut);font-size:11.5px;margin-top:2px}
+@media(max-width:1300px){.bd{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.sbsp svg{width:48px}.sbr{grid-template-columns:minmax(60px,1fr) 92px 48px 76px minmax(90px,1.3fr) 84px;column-gap:8px}.sbcv{font-size:11.5px}}
 @media(max-width:1150px){.ws{grid-template-columns:228px minmax(0,1fr);grid-template-rows:280px 420px auto auto 480px;grid-template-areas:"ix ix" "wl nw" "rc rc" "st st" "fd fd"}.ws.bigc{grid-template-rows:560px auto 320px auto 480px;grid-template-areas:"wl ch" "rc rc" "nw nw" "st st" "fd fd"}.rcol{display:grid;grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .pn{height:300px}.mac,.cr,.rs,.bd,.fd{grid-template-columns:minmax(0,1fr)}.bd{height:auto}}
 @media(max-width:820px){#app{grid-template-columns:minmax(0,1fr)}#side{flex-direction:row;overflow-x:auto;position:sticky;top:50px;z-index:15;border-right:0;border-bottom:1px solid var(--ln);padding:6px}#side a{flex:none}#side .foot{display:none}
 .ws{grid-template-columns:minmax(0,1fr);grid-template-rows:280px auto 420px 320px auto 480px;grid-template-areas:"ix" "rc" "wl" "nw" "st" "fd"}.ws.bigc{grid-template-rows:560px auto 420px 320px auto 480px;grid-template-areas:"ch" "rc" "wl" "nw" "st" "fd"}.rcol{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr)}.logo span,.sim{display:none}.case{grid-template-columns:1fr}}
@@ -710,9 +756,15 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="qp" id="qp"></div>
    <form id="askF"><input id="askIn" placeholder="Ask about any stock or indicator: should I buy Costco? explain RSI, where are NVDA's levels?" autocomplete="off" spellcheck="false"><button class="btn pri">Ask</button><div class="crdd rsdd bdac" id="bdDd" hidden></div></form>
   </div>
-  <div class="grid" style="grid-template-rows:auto minmax(0,1fr);min-height:0">
-   <div class="pn"><div class="ph">Signal board<span class="sp"></span><div class="seg" id="sbHz"><button data-h="0">Scalp</button><button data-h="1">Day</button><button data-h="2">Swing</button></div></div><div class="pb" style="padding:0;max-height:330px"><table><thead><tr><th>Symbol</th><th>Bias</th><th class="n">Quant score</th><th>Conviction</th></tr></thead><tbody id="sbBody"></tbody></table></div></div>
-   <div class="pn"><div class="ph">Signal log<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">every change, with the reason</span></div><div class="pb" id="logBody"></div></div>
+  <div class="grid sbcol">
+   <div class="pn sbp">
+    <div class="ph"><span class="sbtl">Signal board</span><button type="button" class="fdq" data-q="sigb" aria-label="What is this?">?</button><span class="sp"></span><div class="seg sbhz" id="sbHz"><button data-h="1"><b>Day</b><small>All session</small></button><button data-h="2"><b>Swing</b><small>Days to weeks</small></button><button data-h="3"><b>Long-term</b><small>Months</small></button></div></div>
+    <div class="sbsum"><div class="sbin" id="sbIn"></div><div class="sbbr" id="sbBr"></div><div class="sbctl"><div class="seg sbsg" id="sbF"><button data-v="all">All</button><button data-v="L">Long</button><button data-v="S">Short</button><button data-v="W">Wait</button></div><div class="seg sbsg" id="sbS"><button data-v="str">Strongest</button><button data-v="wl">Watchlist</button></div></div></div>
+    <div class="sbr sbhd"><span>Symbol</span><span id="sbCw">Price</span><span>Trend</span><span>Signal</span><span>Quant score</span><span>Conviction</span></div>
+    <div class="pb sbl" id="sbBody"></div>
+    <div class="fdt" id="sbMean"></div>
+   </div>
+   <div class="pn sblg"><div class="ph">Signal log<button type="button" class="fdq" data-q="siglog" aria-label="What is this?">?</button><span class="m sblgn" id="logN"></span><span class="sp"></span><div class="seg sbsg" id="logF"><button data-v="hz">This view</button><button data-v="all">All views</button></div></div><div class="pb" id="logBody"></div></div>
   </div>
  </div>
 </section>
@@ -966,26 +1018,38 @@ function calc(K){
 function dayStats(a){let h=-Infinity,l=Infinity,v=0;for(const k of a.K)if(k.t>=SESS){if(k.h>h)h=k.h;if(k.l<l)l=k.l;v+=k.v}return{h,l,v,ch:(a.last/a.PC-1)*100}}
 
 /* ---------- AI analysis ---------- */
-const HZ=[{n:'Scalp',m:1,d:'next few minutes'},{n:'Day',m:3,d:'rest of the session'},{n:'Swing',m:12,d:'next few days'}];
+const HZ=[{n:'Scalp',m:1,d:'next few minutes'},
+ {n:'Day',ms:300000,d:'rest of the session',sub:'All session',bar:'5-minute candles',who:'trades opened and closed the same day',cw:'Today'},
+ {n:'Swing',ms:14400000,d:'next few days to weeks',sub:'Days to weeks',bar:'4-hour candles',who:'trades held a few days to a few weeks',cw:'5 days'},
+ {n:'Long-term',ms:86400000,d:'next few months',sub:'Months',bar:'daily candles',who:'investments held for months',cw:'3 mo'}];
+/* Bars for a horizon. Swing and long-term come from the hourly history, cached for a few seconds because they are long */
+const HZC={};
+function hzBars(a,h){const z=HZ[h];if(!z.ms)return agg(a.K,z.m);if(z.ms<3600000)return barsFor(a,z.ms);const k=a.s+'|'+h,c=HZC[k],now=Date.now();if(c&&now-c.t<3000)return c.K;const K=barsFor(a,z.ms);HZC[k]={t:now,K};return K}
 function analyze(a,hz){
- const K=agg(a.K,HZ[hz].m),I=calc(K),x=I.last,p=a.last,f=[],add=(k,pts,txt,easy)=>f.push({k,pts:Math.round(pts),txt,easy});
- const D=v=>fN(v,a.d);
- if(x.vwap!=null)add('VWAP',p>x.vwap?14:-14,`Price ${D(p)} is ${p>x.vwap?'above':'below'} VWAP ${D(x.vwap)}`,p>x.vwap?'Buyers have paid up today: the average buyer is in profit.':'The average buyer today is losing money, so rallies get sold.');
- add('EMA 9/21',x.e9>x.e21?14:-14,`EMA 9 ${x.e9>x.e21?'above':'below'} EMA 21 (gap ${D(Math.abs(x.e9-x.e21))})`,x.e9>x.e21?'The short-term trend points up.':'The short-term trend points down.');
- if(x.m50!=null)add('50 MA',p>x.m50?9:-9,`Price ${p>x.m50?'above':'below'} the 50-period average ${D(x.m50)}`,p>x.m50?'The bigger trend is up too.':'The bigger trend is down.');
+ const K=hzBars(a,hz),I=calc(K),x=I.last,p=a.last,f=[],add=(k,pts,txt,easy)=>f.push({k,pts:Math.round(pts),txt,easy});
+ const D=v=>fN(v,a.d),intra=hz<=1,lt=hz===3,zi=I.c.length-1,per=lt?'day':hz===2?'bar (4h)':'period',tf=lt?'daily':'4-hour';
+ const s200=intra?null:sma(I.c,200)[zi];
+ if(intra&&x.vwap!=null)add('VWAP',p>x.vwap?14:-14,`Price ${D(p)} is ${p>x.vwap?'above':'below'} VWAP ${D(x.vwap)}`,p>x.vwap?'Buyers have paid up today: the average buyer is in profit.':'The average buyer today is losing money, so rallies get sold.');
+ if(lt){const e=I.e20[zi];if(e!=null&&x.m50!=null)add('Trend 20/50',e>x.m50?14:-14,`20-day EMA ${e>x.m50?'above':'below'} the 50-day MA (gap ${D(Math.abs(e-x.m50))})`,e>x.m50?'The medium-term trend points up.':'The medium-term trend points down.')}
+ else add('EMA 9/21',x.e9>x.e21?14:-14,`EMA 9 ${x.e9>x.e21?'above':'below'} EMA 21 (gap ${D(Math.abs(x.e9-x.e21))})`,x.e9>x.e21?'The short-term trend points up.':'The short-term trend points down.');
+ if(x.m50!=null)add('50 MA',p>x.m50?9:-9,`Price ${p>x.m50?'above':'below'} the 50-${per} average ${D(x.m50)}`,p>x.m50?'The bigger trend is up too.':'The bigger trend is down.');
+ if(s200!=null){const w=lt?14:10;add('200 MA',p>s200?w:-w,`Price ${p>s200?'above':'below'} the 200-${per} average ${D(s200)}`,p>s200?'The long-run trend is up: dips above this line tend to get bought.':'The long-run trend is down: rallies below this line tend to get sold.');
+  if(lt&&x.m50!=null)add('Golden cross',x.m50>s200?8:-8,x.m50>s200?'50-day MA above the 200-day (golden cross)':'50-day MA below the 200-day (death cross)',x.m50>s200?'The classic long-term uptrend signal is on.':'The classic long-term downtrend signal is on.')}
  const r=x.rsi;add('RSI',r>75?-6:r<25?6:r>55?9:r<45?-9:0,`RSI ${r.toFixed(1)}${r>75?' (overbought, stretched)':r<25?' (oversold, stretched)':r>55?' (bullish zone)':r<45?' (bearish zone)':' (neutral)'}`,r>75?'It has run too far too fast; a pause is likely.':r<25?'It has dropped too fast; a bounce is likely.':r>55?'Momentum favours buyers.':r<45?'Momentum favours sellers.':'Momentum is balanced.');
  add('MACD',x.hist>0?(x.hist>x.histP?10:5):(x.hist<x.histP?-10:-5),`MACD histogram ${x.hist>0?'positive':'negative'} and ${Math.abs(x.hist)>Math.abs(x.histP)?'growing':'shrinking'}`,x.hist>0?'Upward momentum is '+(x.hist>x.histP?'building.':'fading a little.'):'Downward momentum is '+(x.hist<x.histP?'building.':'fading a little.'));
  add('TSI',x.tsi>x.tsis?6:-6,`TSI ${x.tsi.toFixed(1)} ${x.tsi>x.tsis?'above':'below'} its signal ${x.tsis.toFixed(1)}`,'A smoother momentum check that agrees '+(x.tsi>x.tsis?'with buyers.':'with sellers.'));
- if(a.b){const rv=x.rvol;add('Rel volume',rv>1.4?(x.mom>0?7:-7):rv<.75?0:0,`Relative volume ${rv.toFixed(2)}x ${rv>1.4?'(heavy, confirms the move)':rv<.75?'(thin, moves are less reliable)':'(normal)'}`,rv>1.4?'Lots of traders are involved, so the move is more believable.':'Normal or quiet trading.');
-  add('Order flow',x.cvdCh>0?8:-8,`Cumulative delta ${x.cvdCh>0?'rising':'falling'} over the last 12 bars`,x.cvdCh>0?'More aggressive buyers than sellers lately.':'More aggressive sellers than buyers lately.')}
- const lv=Object.entries(a.L).map(([k,v])=>({k,v})),atr=x.atr||a.t;
+ if(a.b&&!lt){const rv=x.rvol;add('Rel volume',rv>1.4?(x.mom>0?7:-7):0,`Relative volume ${rv.toFixed(2)}x ${rv>1.4?'(heavy, confirms the move)':rv<.75?'(thin, moves are less reliable)':'(normal)'}`,rv>1.4?'Lots of traders are involved, so the move is more believable.':'Normal or quiet trading.')}
+ if(a.b&&intra)add('Order flow',x.cvdCh>0?8:-8,`Cumulative delta ${x.cvdCh>0?'rising':'falling'} over the last 12 bars`,x.cvdCh>0?'More aggressive buyers than sellers lately.':'More aggressive sellers than buyers lately.');
+ let lv;const atr=x.atr||a.t;
+ if(intra)lv=Object.entries(a.L).map(([k,v])=>({k,v,n:LVN[k]}));
+ else{const N=lt?365:60,seg=K.slice(Math.max(0,K.length-1-N),K.length-1),lab=lt?'52-week':'10-day';lv=[{k:'hi',v:Math.max(...seg.map(k=>k.h)),n:lab+' high'},{k:'lo',v:Math.min(...seg.map(k=>k.l)),n:lab+' low'}];if(x.m50!=null)lv.push({k:'m50',v:x.m50,n:'50 MA'});if(s200!=null)lv.push({k:'m200',v:s200,n:'200 MA'})}
  const ab=lv.filter(o=>o.v>p).sort((q,w)=>q.v-w.v)[0],be=lv.filter(o=>o.v<p).sort((q,w)=>w.v-q.v)[0];
- if(ab&&(ab.v-p)<atr*1.2)add('Levels',-7,`Close under resistance: ${LVN[ab.k]} ${D(ab.v)}`,'Price is about to hit a ceiling where sellers showed up before.');
- else if(be&&(p-be.v)<atr*1.2)add('Levels',7,`Sitting just above support: ${LVN[be.k]} ${D(be.v)}`,'Price is resting on a floor where buyers showed up before.');
- else add('Levels',0,`Between levels: ${be?LVN[be.k]+' '+D(be.v):'none'} below, ${ab?LVN[ab.k]+' '+D(ab.v):'none'} above`,'Open space between floors and ceilings.');
- if(a.g==='eq'&&a.c!=='mac'){const ta=INT.th.slice(-30).reduce((s,v)=>s+v,0)/Math.max(1,Math.min(30,INT.th.length));add('Internals',ta>250?8:ta<-250?-8:0,`$TICK averaging ${ta.toFixed(0)}, VIX ${A.VIX.last.toFixed(2)} (${pct((A.VIX.last/A.VIX.PC-1)*100)})`,ta>250?'Most stocks are being bought right now.':ta<-250?'Most stocks are being sold right now.':'The broad market is mixed.')}
- if(a.c==='cr'){const c=CRY[a.s];add('Funding',c.fund>.03?-8:c.fund<0?8:2,`Funding ${c.fund.toFixed(4)}% per 8h, long/short ${c.lsr.toFixed(2)}`,c.fund>.03?'Too many traders are long with leverage; a flush is possible.':c.fund<0?'Shorts are paying: fuel for a squeeze up.':'Positioning is not stretched.');
-  add('Spot vs perp',x.cvdsCh>0&&x.cvdCh>0?6:x.cvdsCh<0&&x.cvdCh<0?-6:0,`Spot CVD ${x.cvdsCh>0?'rising':'falling'}, perp CVD ${x.cvdCh>0?'rising':'falling'}`,x.cvdsCh>0?'Real (spot) buyers are stepping in.':'Spot buyers are absent.')}
+ if(ab&&(ab.v-p)<atr*1.2)add('Levels',-7,`Close under resistance: ${ab.n} ${D(ab.v)}`,'Price is about to hit a ceiling where sellers showed up before.');
+ else if(be&&(p-be.v)<atr*1.2)add('Levels',7,`Sitting just above support: ${be.n} ${D(be.v)}`,'Price is resting on a floor where buyers showed up before.');
+ else add('Levels',0,`Between levels: ${be?be.n+' '+D(be.v):'none'} below, ${ab?ab.n+' '+D(ab.v):'nothing'} above`,'Open space between floors and ceilings.');
+ if(intra&&a.g==='eq'&&a.c!=='mac'){const ta=INT.th.slice(-30).reduce((s,v)=>s+v,0)/Math.max(1,Math.min(30,INT.th.length));add('Internals',ta>250?8:ta<-250?-8:0,`$TICK averaging ${ta.toFixed(0)}, VIX ${A.VIX.last.toFixed(2)} (${pct((A.VIX.last/A.VIX.PC-1)*100)})`,ta>250?'Most stocks are being bought right now.':ta<-250?'Most stocks are being sold right now.':'The broad market is mixed.')}
+ if(a.c==='cr'&&!lt){const c=CRY[a.s];if(c&&!c.idx){add('Funding',c.fund>.03?-8:c.fund<0?8:2,`Funding ${c.fund.toFixed(4)}% per 8h, long/short ${c.lsr.toFixed(2)}`,c.fund>.03?'Too many traders are long with leverage; a flush is possible.':c.fund<0?'Shorts are paying: fuel for a squeeze up.':'Positioning is not stretched.');
+  if(intra)add('Spot vs perp',x.cvdsCh>0&&x.cvdCh>0?6:x.cvdsCh<0&&x.cvdCh<0?-6:0,`Spot CVD ${x.cvdsCh>0?'rising':'falling'}, perp CVD ${x.cvdCh>0?'rising':'falling'}`,x.cvdsCh>0?'Real (spot) buyers are stepping in.':'Spot buyers are absent.')}}
  let sum=f.reduce((s,o)=>s+o.pts,0);const trending=x.adx>25,chop=x.adx<17;
  f.push({k:'ADX',pts:0,txt:`ADX ${x.adx.toFixed(1)}: ${trending?'strong trend, scores weighted up 25%':chop?'choppy, scores weighted down 35%':'normal trend strength'}`,easy:trending?'The market is trending, so trend signals count more.':chop?'The market is choppy, so signals are less reliable.':'Normal conditions.'});
  if(trending)sum*=1.25;if(chop)sum*=.65;
@@ -997,15 +1061,17 @@ function analyze(a,hz){
  const st=bias==='S'?1:-1,stop=bias==='W'?null:p+st*Math.max(atr*1.6,a.t*4);
  const nlv=bias==='L'?lv.filter(o=>o.v>p+atr).sort((q,w)=>q.v-w.v)[0]:bias==='S'?lv.filter(o=>o.v<p-atr).sort((q,w)=>w.v-q.v)[0]:null;
  const t1=bias==='W'?null:p-st*atr*2.2,t2=bias==='W'?null:nlv&&Math.abs(nlv.v-p)>atr*2.4?nlv.v:p-st*atr*3.8;
- const flip=bias==='L'?`A close back below VWAP ${x.vwap!=null?D(x.vwap):''} or EMA 9 crossing under EMA 21 would cancel this.`:bias==='S'?`A close back above VWAP ${x.vwap!=null?D(x.vwap):''} or EMA 9 crossing over EMA 21 would cancel this.`:`I'd go long above ${ab?D(ab.v):'resistance'} with volume, or short below ${be?D(be.v):'support'}.`;
- return{a,hz,f,score,q,bias,conv,agree,tot,entry:p,stop,t1,t2,rr:stop?Math.abs(t2-p)/Math.abs(p-stop):null,flip,x,ab,be,atr};
+ const flip=intra?(bias==='L'?`A close back below VWAP ${x.vwap!=null?D(x.vwap):''} or EMA 9 crossing under EMA 21 would cancel this.`:bias==='S'?`A close back above VWAP ${x.vwap!=null?D(x.vwap):''} or EMA 9 crossing over EMA 21 would cancel this.`:`I'd go long above ${ab?D(ab.v):'resistance'} with volume, or short below ${be?D(be.v):'support'}.`)
+  :(bias==='L'?`A ${tf} close back below the 50 MA ${D(x.m50)} with MACD turning negative would cancel this.`:bias==='S'?`A ${tf} close back above the 50 MA ${D(x.m50)} with MACD turning positive would cancel this.`:`I'd ${lt?'buy':'go long'} on a ${tf} close above ${ab?ab.n+' '+D(ab.v):'resistance'}, or ${lt?'step aside':'short'} below ${be?be.n+' '+D(be.v):'support'}.`);
+ const back=hz===2?30:lt?90:0,cw=back&&zi-back>=0?(p/I.c[zi-back]-1)*100:(p/a.PC-1)*100;
+ return{a,hz,f,score,q,bias,conv,agree,tot,entry:p,stop,t1,t2,rr:stop?Math.abs(t2-p)/Math.abs(p-stop):null,flip,x,ab,be,atr,cw,sp:I.c.slice(-40).concat([p])};
 }
 const BN={L:'Long bias',S:'Short bias',W:'Wait'};
 const SIG={},LOG=[];
 function evalSignals(){
  const now=Date.now();
- P.wl.forEach(s=>{const a=A[s];[0,1,2].forEach(h=>{const r=analyze(a,h),k=s+h,o=SIG[k];
-  if(!o){SIG[k]={r,bias:r.bias,since:now,pend:null,cnt:0};return}
+ P.wl.forEach(s=>{const a=A[s];[0,1,2,3].forEach(h=>{const r=analyze(a,h),k=s+h,o=SIG[k];
+  if(!o){SIG[k]={r,bias:r.bias,since:now-(h===0?rn()*6e5:h===1?(5+rn()*115)*6e4:h===2?(2+rn()*38)*36e5:(3+rn()*37)*864e5),pend:null,cnt:0};return}
   o.r=r;if(r.bias!==o.bias){if(o.pend===r.bias)o.cnt++;else{o.pend=r.bias;o.cnt=1}
    if(o.cnt>=3){const top=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];
     const e={ts:now,s,h,from:o.bias,to:r.bias,p:a.last,why:top?top.txt:'',score:r.score};LOG.unshift(e);if(LOG.length>120)LOG.pop();
@@ -1771,6 +1837,8 @@ function drawCvd(){const cv=$('#cCvd'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=
 function cvUI(){$$('#cvW button').forEach(b=>b.classList.toggle('on',b.dataset.w===(P.cvw||'4h')))}
 
 const QH={
+ sigb:['Signal board','Oracle scores every symbol on your watchlist (plus any stock you just asked about) on three time frames: Day, Swing and Long-term. Each one runs the same checks (trend, moving averages, momentum, volume, key levels) on candles that fit how long you plan to hold.','It saves you opening every chart. In a few seconds you see which names have the strongest setups, which way they lean, and the exact entry, stop and target Oracle would use.',['Pick the view that matches how long you hold: Day for same-day trades, Swing for days to weeks, Long-term for months.','The quant score runs 0 to 100: above 64 leans long, below 36 leans short, in between means wait.','Conviction is high when most checks agree. Low conviction means the signals are split, so size down or skip it.','Click a row to see every check, its points and what would change Oracle’s mind.']],
+ siglog:['Signal log','Every time a signal flips (for example from Wait to Long), it is logged here with the time, the price and the main reason.','A flip is often the moment worth acting on. The log also shows how stable a signal has been: names that flip back and forth are choppy and less reliable.',['Use "This view" to follow only the time frame you trade.','A flip on the Long-term view is rare and worth a closer look.','Click a row to open that symbol on the Workstation.']],
  lqmap:['Liquidation heatmap','A map of price levels where leveraged traders would be forced out of their trades, over time. Green bands above price are shorts, red bands below are longs, and brighter means more money. A ◆ marks where price ran through a band.','Forced buying or selling at those levels can make price move fast. Big clusters act like magnets: price often runs into them, sweeps them, then turns.',['Treat the biggest clusters as targets for the next move, and as places price may reverse after.','Avoid putting your stop right inside a big cluster, because that is where the crowd gets wiped out.','Use the 12h to 7d buttons: short look-backs show intraday targets, long ones show bigger swing levels. The leverage buttons show only high, mid or low leverage traders.','Read Oracle on the right: it explains which side has more fuel and what would change its mind.']],
  cvd:['Spot vs perp CVD','CVD adds up market buys minus market sells over time. Spot is people buying the actual coin. Perps are leveraged futures traders.','It tells you who is really moving price. Rallies driven by spot buyers tend to last. Rallies driven by perps (borrowed money) often fade or get flushed.',['Price up with spot rising too: healthier move, easier to hold.','Price up with only perps rising: be careful chasing, it may be a squeeze.','Price falling while spot keeps buying: often an early sign of a bottom.']],
  fund:['Funding by exchange','Perpetual futures charge a small fee every 8 hours between traders. When it is positive, longs pay shorts. When it is negative, shorts pay longs.','It shows which side is crowded. When too many traders are long with leverage and paying a lot to stay in, a flush down becomes more likely. The same goes for crowded shorts and squeezes up.',['Around 0.01% is normal. Well above it means longs are crowded.','Negative funding while price holds up is fuel for a short squeeze.','One exchange far from the rest shows where the crowded traders are.']],
@@ -2367,7 +2435,7 @@ function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#
  const syms=symsIn(q),unk=!syms.length&&bdUnknown(q);
  if(unk){addMsg(`<h4>I don't have ${esc(unk)} yet</h4><p style="margin:0">In this prototype I can read your watchlist plus the 100 biggest US stocks. Start typing a name or ticker in the box below to see everything I cover, like Costco or Home Depot.</p>`);return}
  chatBusy=true;if(syms[0]&&syms[0]!==BDS){BDS=syms[0];P.bds=BDS;saveP();buildQP()}
- const s=syms[0]||BDS,lq=q.toLowerCase(),hz=/swing|week|days|long.?term/.test(lq)?2:/scalp|minute|quick/.test(lq)?0:P.hz;
+ const s=syms[0]||BDS,lq=q.toLowerCase(),hz=/long.?term|invest|months?|years?|hold(ing)? for/.test(lq)?3:/swing|weeks?|days/.test(lq)?2:/\bday\b|today|intraday|scalp|minute|quick/.test(lq)?1:SBH;
  const steps=!s?['Reading your question','Checking the market']:['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels',s&&A[s].c==='cr'?'Checking funding and positioning':'Checking market internals','Weighing it all up'];
  const th=addMsg('<span class="think">Thinking…</span>');let i=0;const iv=setInterval(()=>{th.innerHTML=`<span class="think">${steps.slice(0,i+1).map(x=>'✓ '+x).join('<br>')}</span>`;$('#chat').scrollTop=1e9;if(++i>=steps.length){clearInterval(iv);setTimeout(()=>{th.innerHTML=answer(q,lq,syms,s,hz);$('#chat').scrollTop=1e9;chatBusy=false},250)}},170)}
 function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated data in this prototype. Not financial advice: you make the call.</p>';
@@ -2384,7 +2452,7 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
  if(/size|how many|risk|position/.test(lq)&&!/should/.test(lq)){const r=analyze(a,hz),acct=+(lq.match(/\$?([\d,]{3,})/)||[,'10000'])[1].replace(/,/g,'')||10000,risk=acct*.01,stopD=Math.abs(a.last-(r.stop||a.last-r.atr*1.6)),pv=PTV[s]||1,units=risk/(stopD*pv);return`<h4>Position size for ${s}</h4><ol><li>Account: $${fN(acct,0)}. Risk 1% per trade = <b>$${fN(risk,0)}</b>.</li><li>Stop distance: ${fN(stopD,a.d)} (about 1.6 ATR).</li><li>${PTV[s]?`Each point on ${s} is worth $${PTV[s]} per contract.`:'Each unit moves $1 per point.'}</li><li>Size = $${fN(risk,0)} ÷ ($${fN(stopD*pv,2)} risk per ${PTV[s]?'contract':'unit'}) = <b>${units>=1?fN(Math.floor(units),0):units.toFixed(3)} ${PTV[s]?'contracts':a.c==='cr'?s:'shares'}</b>.</li></ol>${PTV[s]&&units<1?'<p style="margin:0">That is under one contract: consider the micro contract (one-tenth the size).</p>':''}${fine}`}
  const r=analyze(a,hz),D=v=>v==null?'–':fN(v,a.d),sorted=r.f.slice().sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)),beg=P.mode==='beg';
  const verdict=r.bias==='L'?`I lean <b class="u">long</b> on ${s} for the ${HZ[hz].d}.`:r.bias==='S'?`I lean <b class="d">short</b> on ${s} for the ${HZ[hz].d}.`:`No trade on ${s} for the ${HZ[hz].d}. The signals don't agree enough.`;
- const hzs=[0,1,2].map(h=>{const o=h===hz?r:analyze(a,h);return`<div><small class="m">${HZ[h].n}</small><br><b class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</b><br><small class="m">${o.q}/100</small></div>`}).join('');
+ const hzs=[1,2,3].map(h=>{const o=h===hz?r:analyze(a,h);return`<div><small class="m">${HZ[h].n}</small><br><b class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</b><br><small class="m">${o.q}/100</small></div>`}).join('');
  return`<h4>${s}: ${BN[r.bias]} · quant score ${r.q}/100 · ${r.conv} conviction</h4><p style="margin:0 0 4px">${verdict} ${r.agree} of ${r.tot} signals point the same way.</p><div class="hzt">${hzs}</div>
  <details open><summary>How I got here: ${r.f.length} checks</summary><ol>${sorted.map(z=>`<li><b>${z.k}:</b> ${esc(beg?z.easy:z.txt)}${beg?` <span class="m">(${esc(z.txt)})</span>`:''} <b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts||'±0'}</b></li>`).join('')}</ol><p class="m" style="margin:4px 0">Points add up to a score from −100 to +100 (shown as 0 to 100). Above +28 I lean long, below −28 short, in between I wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
  ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr!=null?r.rr.toFixed(1):'–'} to 1.</p>`:''}
@@ -2396,8 +2464,8 @@ const bdA=()=>{if(!BDS)return null;if(!A[BDS]){if(RU[BDS])rsMk(BDS);else{BDS=nul
 const bdVerb=t=>A[t]&&A[t].c!=='stk'?'trade':'buy';
 function bdPeer(t){const u=RU[t];if(!u)return t==='NVDA'?'TSLA':'NVDA';const L=RUL.filter(x=>x.sec===u.sec&&x.t!==t);return L.length?L[0].t:'NVDA'}
 /* Open-ended starters: each fills the ask box and lets you pick any stock or technical */
-const QPS=[{l:'Should I buy …?',pre:'Should I buy ',suf:'?',k:'s'},{l:'Key levels for …',pre:'Where are the key levels for ',suf:'?',k:'s'},{l:'Compare … vs …',pre:'Compare ',suf:'',k:'s',then:' vs '},{l:'Swing view on …',pre:'Swing view on ',suf:'',k:'s'},{l:'Day trade view on …',pre:'Day view on ',suf:'',k:'s'},{l:'Position size for …',pre:'Position size for ',suf:' with $10,000',k:'s'},{l:'Explain …',pre:'Explain ',suf:'',k:'t'},{l:'Market mood',go:'What is the market mood?'}];
-function buildQP(){bdA();bdFocR();$('#qp').innerHTML=QPS.map((q,i)=>`<button class="chip qpc" type="button" data-i="${i}">${esc(q.l)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I score every chart on your watchlist, and any stock you search for, on three horizons: scalp, day and swing. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Type a stock or an indicator in the box below and I'll suggest matches, or ask about the market as a whole.</p>`)}
+const QPS=[{l:'Should I buy …?',pre:'Should I buy ',suf:'?',k:'s'},{l:'Key levels for …',pre:'Where are the key levels for ',suf:'?',k:'s'},{l:'Compare … vs …',pre:'Compare ',suf:'',k:'s',then:' vs '},{l:'Swing view on …',pre:'Swing view on ',suf:'',k:'s'},{l:'Day trade view on …',pre:'Day view on ',suf:'',k:'s'},{l:'Long-term view on …',pre:'Long-term view on ',suf:'',k:'s'},{l:'Position size for …',pre:'Position size for ',suf:' with $10,000',k:'s'},{l:'Explain …',pre:'Explain ',suf:'',k:'t'},{l:'Market mood',go:'What is the market mood?'}];
+function buildQP(){bdA();bdFocR();$('#qp').innerHTML=QPS.map((q,i)=>`<button class="chip qpc" type="button" data-i="${i}">${esc(q.l)}</button>`).join('');if(!$('#chat').children.length)addMsg(`<h4>Hi, I'm Oracle, your trading partner.</h4><p style="margin:0">I score every chart on your watchlist, and any stock you search for, on three horizons: day, swing and long-term. I never just say "trust me": every answer shows each signal I checked, its points, and what would change my mind. Type a stock or an indicator in the box below and I'll suggest matches, or ask about the market as a whole.</p>`)}
 const BDG={stk:'Stock',cr:'Crypto',fut:'Futures',mac:'Macro'};
 function bdFocR(){const a=bdA();if(!a){$('#bdFoc').innerHTML='';return}const ch=dayStats(a).ch,inW=P.wl.includes(a.s);$('#bdFoc').innerHTML=`<span>Talking about</span><b class="tk">${esc(a.s)}</b>${(RU[a.s]?RU[a.s].n:a.n)===a.s?'':`<span class="nm">${esc(RU[a.s]?RU[a.s].n:a.n)}</span>`}<span class="px">${a.c==='stk'||RU[a.s]?'$':''}${fN(a.last,a.d)}</span><span class="${cls(ch)}">${pct(ch)}</span><span class="src">${inW?'on your watchlist':'not on your watchlist'}</span>`}
 /* Ask box autocomplete: as you type, suggest stocks (watchlist + every stock we cover) and technicals */
@@ -2434,14 +2502,54 @@ $('#askIn').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('#askIn'))$
 $('#qp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=QPS[+b.dataset.i];if(q.go){BDTPL=null;ask(q.go);return}
  const el=$('#askIn');el.value=q.pre+q.suf;const c=q.pre.length;el.focus();el.setSelectionRange(c,c);BDTPL={k:q.k,pos:c,then:q.then||''};BDH=0;BDNAV=0;bdDd()};
 $('#askF').onsubmit=e=>{e.preventDefault();$('#bdDd').hidden=true;BDTPL=null;ask($('#askIn').value);$('#askIn').value=''};
-let SBH=P.hz;
+/* Signal board: day, swing and long-term views of every watchlist symbol (no scalp view here: scalpers live on the Workstation) */
+let SBH=[1,2,3].includes(P.sbh)?P.sbh:P.hz>=1?P.hz:2;
 const BDAN={};
-function renderSB(){$$('#sbHz button').forEach(b=>b.classList.toggle('on',+b.dataset.h===SBH));let ex='';const t=BDS;
- if(t&&A[t]&&!P.wl.includes(t)){const now=Date.now(),c=BDAN[t];if(!c||now-c.t>5000||c.h!==SBH)BDAN[t]={t:now,h:SBH,r:analyze(A[t],SBH)};const r=BDAN[t].r;ex=`<tr class="click" data-s="${t}" style="background:var(--p3)"><td><b>${t}</b> <span class="m" style="font-size:11px">asked about</span></td><td><span class="tag ${r.bias}" style="font-size:12px;padding:2px 7px;border-radius:4px">${BN[r.bias]}</span></td><td class="n">${r.q}</td><td>${r.conv}</td></tr>`}
- $('#sbBody').innerHTML=ex+P.wl.map(s=>{const o=SIG[s+SBH];if(!o)return'';return`<tr class="click" data-s="${s}" style="${s===BDS?'background:var(--p3)':''}"><td><b>${s}</b></td><td><span class="tag ${o.bias}" style="font-size:12px;padding:2px 7px;border-radius:4px">${BN[o.bias]}</span></td><td class="n">${o.r.q}</td><td>${o.r.conv}</td></tr>`}).join('')}
-$('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h;renderSB()}};
-$('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){if(P.wl.includes(r.dataset.s)){P.sel=r.dataset.s;saveP();buildQuote()}BDS=r.dataset.s;P.bds=BDS;saveP();buildQP();ask(`Should I trade ${r.dataset.s} (${HZ[SBH].n.toLowerCase()})?`.replace('(scalp)','scalp').replace('(day)','today').replace('(swing)','swing'))}};
-let logN=-1;function renderLog(){if(LOG.length===logN)return;logN=LOG.length;$('#logBody').innerHTML=LOG.slice(0,60).map(e=>`<div class="nw" data-s="${e.s}"><div class="t"><span>${hms(e.ts)}</span><b>${e.s}</b><span>${HZ[e.h].n}</span><span>@ ${fN(e.p,A[e.s].d)}</span></div>${BN[e.from]} → <b class="${e.to==='L'?'u':e.to==='S'?'d':''}">${BN[e.to]}</b> <span class="m">· ${esc(e.why)}</span></div>`).join('')||'<p class="m">Signals change as the market moves. Each change appears here with its reason.</p>'}
+const SBNM=s=>(A[s].n||'').replace(' E-mini','').replace('Meta Platforms','Meta');
+const sbAge=ms=>{const m=Math.floor(ms/60000);return m<1?'under 1m':m<60?m+'m':m<1440?Math.floor(m/60)+'h '+(m%60)+'m':Math.floor(m/1440)+'d'};
+const sbLbl=b=>b==='L'?'▲ Long':b==='S'?'▼ Short':'● Wait';
+function sbTop(r){const z=r.f.filter(o=>o.pts&&(r.score===0||Math.sign(o.pts)===Math.sign(r.score))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];return z?{k:z.k,t:P.mode==='beg'?z.easy:z.txt.replace(/ \(gap [^)]*\)/,'')}:null}
+function sbList(){const L=[],t=BDS,now=Date.now();
+ if(t&&A[t]&&!P.wl.includes(t)){const c=BDAN[t];if(!c||now-c.t>5000||c.h!==SBH)BDAN[t]={t:now,h:SBH,r:analyze(A[t],SBH)};const r=BDAN[t].r;L.push({s:t,r,b:r.bias,since:null,ask:1})}
+ P.wl.forEach(s=>{const o=SIG[s+SBH];if(o)L.push({s,r:o.r,b:o.bias,since:o.since})});return L}
+function sbRow(o,now){const a=A[o.s],r=o.r,b=o.b,D=v=>v==null?'–':fN(v,a.d),q=r.q,w=Math.abs(q-50),col=q>=50?'var(--up)':'var(--dn)',cv=r.conv==='High'?3:r.conv==='Medium'?2:1,tp=sbTop(r);
+ const plan=b!=='W'?`<span class="sbplan"><span><em>Entry</em> <b>${D(r.entry)}</b></span><span><em>Stop</em> <b class="d">${D(r.stop)}</b></span><span><em>Target</em> <b class="u">${D(r.t2)}</b></span><span><em>R:R</em> <b>${r.rr!=null?r.rr.toFixed(1):'–'}</b></span></span>`
+  :`<span class="sbplan"><span><em>Long above</em> <b class="u">${r.ab?D(r.ab.v):'–'}</b></span><span><em>Short below</em> <b class="d">${r.be?D(r.be.v):'–'}</b></span></span>`;
+ return`<div class="sbr ${b}${o.s===BDS?' on':''}" data-s="${o.s}">
+  <div class="sbsy"><b>${o.s}</b>${o.ask?'<span class="ask">asked</span>':''}<small>${esc(SBNM(o.s))}</small></div>
+  <div class="sbpx"><b>${fN(a.last,a.d)}</b><small class="${cls(r.cw)}">${pct(r.cw)}</small></div>
+  <div class="sbsp">${spark(r.sp,r.sp[r.sp.length-1]>=r.sp[0]?C.up:C.dn,70,26)}</div>
+  <div><span class="sbpill ${b}">${sbLbl(b)}</span></div>
+  <div class="sbsc" title="Quant score ${q}/100. Above 64 leans long, below 36 leans short."><div class="sbm"><s style="left:36%"></s><s style="left:64%"></s><u></u><i style="left:${q>=50?50:q}%;width:${w}%;background:${col}"></i></div><b class="${q>=64?'u':q<=36?'d':''}">${q}</b></div>
+  <div class="sbcv c${cv}"><span><i></i><i></i><i></i></span>${r.conv}</div>
+  <div class="sbwhy"><span class="rs">${tp?`<b>${esc(tp.k)}:</b> ${esc(tp.t)}`:'No single signal stands out.'}</span>${plan.replace('<span class="sbplan">',`<span class="sbplan">${o.since?`<span><em>${b==='W'?'Waiting':'Held'}</em> ${sbAge(now-o.since)}</span>`:''}`)}</div>
+ </div>`}
+function renderSB(){const Z=HZ[SBH],now=Date.now();
+ $$('#sbHz button').forEach(b=>b.classList.toggle('on',+b.dataset.h===SBH));
+ $$('#sbF button').forEach(b=>b.classList.toggle('on',b.dataset.v===(P.sbf||'all')));
+ $$('#sbS button').forEach(b=>b.classList.toggle('on',b.dataset.v===(P.sbs||'str')));
+ $('#sbCw').textContent='Price · '+Z.cw;
+ let L=sbList();const W=L.filter(o=>!o.ask),n=W.length,cL=W.filter(o=>o.b==='L').length,cS=W.filter(o=>o.b==='S').length,cW=n-cL-cS,avg=n?W.reduce((s,o)=>s+o.r.score,0)/n:0;
+ const lean=cL-cS>=Math.max(2,n*.2)&&avg>8?'L':cS-cL>=Math.max(2,n*.2)&&avg<-8?'S':'W';
+ $('#sbIn').innerHTML=`<b>${Z.n} view</b> · ${Z.bar} · for ${Z.who}`;
+ $('#sbBr').innerHTML=`<div class="sbbar">${cL?`<i class="L" style="flex:${cL}"></i>`:''}${cW?`<i class="W" style="flex:${cW}"></i>`:''}${cS?`<i class="S" style="flex:${cS}"></i>`:''}</div><span><b class="u">${cL} long</b> · ${cW} wait · <b class="d">${cS} short</b></span><span class="sbvd ${lean}">${lean==='L'?'Bullish tilt':lean==='S'?'Bearish tilt':'Mixed'}</span>`;
+ const f=P.sbf||'all';if(f!=='all')L=L.filter(o=>o.ask||o.b===f);
+ if((P.sbs||'str')==='str')L.sort((x,y)=>(y.ask||0)-(x.ask||0)||Math.abs(y.r.score)-Math.abs(x.r.score));
+ $('#sbBody').innerHTML=L.map(o=>sbRow(o,now)).join('')||`<div class="sbemp">Nothing is ${f==='L'?'leaning long':f==='S'?'leaning short':'on wait'} on the ${Z.n.toLowerCase()} view right now.</div>`;
+ const srt=W.filter(o=>o.b!=='W').sort((x,y)=>Math.abs(y.r.score)-Math.abs(x.r.score)),best=srt[0],hi=W.filter(o=>o.r.conv==='High'&&o.b!=='W').length;
+ const tip=SBH===1?'Day signals can flip within the session, so act only when price confirms at VWAP or a key level.':SBH===2?'Swing signals move slowly: the better entries usually come on pullbacks toward support, not by chasing.':'Long-term signals rarely change. Use them to pick which names to build over weeks, not when to click buy today.';
+ $('#sbMean').innerHTML=`<b>What it means:</b> ${cL} of ${n} lean long and ${cS} lean short on the ${Z.n.toLowerCase()} view, so the backdrop is ${lean==='L'?'<b class="u">bullish</b>':lean==='S'?'<b class="d">bearish</b>':'<b>mixed</b>: pick names, not the market'}. ${best?`The strongest setup is <b>${best.s}</b> (${best.b==='L'?'long':'short'}, score ${best.r.q}, ${best.r.conv.toLowerCase()} conviction)${hi>1?`, one of ${hi} with high conviction`:''}. `:'No symbol has a clear edge right now. '}${tip}`}
+$('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h;P.sbh=SBH;saveP();renderSB();renderLog()}};
+$('#sbF').onclick=e=>{const b=e.target.closest('button');if(b){P.sbf=b.dataset.v;saveP();renderSB()}};
+$('#sbS').onclick=e=>{const b=e.target.closest('button');if(b){P.sbs=b.dataset.v;saveP();renderSB()}};
+$('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.dataset.s;if(P.wl.includes(s)){P.sel=s;saveP();buildQuote()}BDS=s;P.bds=BDS;saveP();buildQP();ask(`Should I ${bdVerb(s)} ${s} ${['','today','for a swing','for the long term'][SBH]}?`)}};
+let logN='';function renderLog(){const all=(P.sblg||'hz')==='all',key=LOG.length+'|'+SBH+'|'+all;
+ $$('#logF button').forEach(b=>b.classList.toggle('on',b.dataset.v===(all?'all':'hz')));
+ if(key===logN)return;logN=key;const L=LOG.filter(e=>e.h>=1&&(all||e.h===SBH)).slice(0,60);
+ $('#logN').textContent=L.length?`${L.length} change${L.length>1?'s':''}, newest first`:'';
+ $('#logBody').innerHTML=L.map(e=>`<div class="lgr" data-s="${e.s}"><span class="lgt">${hms(e.ts)}</span><b>${e.s}</b><span class="lgh">${HZ[e.h].n}</span><span class="lgx"><span class="sbpill sm ${e.from}">${sbLbl(e.from)}</span>→<span class="sbpill sm ${e.to}">${sbLbl(e.to)}</span></span><span class="lgp">@ ${fN(e.p,A[e.s].d)}</span><div class="lgw">${esc(e.why)}</div></div>`).join('')
+  ||`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.${SBH===3&&!all?' Long-term signals rarely flip, so when one does, it matters.':''}</div>`}
+$('#logF').onclick=e=>{const b=e.target.closest('button');if(b){P.sblg=b.dataset.v;saveP();renderLog()}};
 $('#logBody').onclick=e=>{const n=e.target.closest('[data-s]');if(n)select(n.dataset.s,'#workstation')};
 
 /* ---------- feed ---------- */
