@@ -563,15 +563,15 @@ body[data-pg=feed]{height:auto}
 .xf{display:grid;grid-template-columns:minmax(0,660px) 340px;gap:0 24px;justify-content:center;align-items:start;margin:-8px 0}
 .xhr{grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 10px;margin:8px 0 10px;padding:8px 14px;border:1px solid rgba(229,182,74,.3);background:linear-gradient(90deg,rgba(229,182,74,.05),rgba(229,182,74,.11),rgba(229,182,74,.05));border-radius:12px;font-size:12.5px;color:var(--ink)}
 .xhr b{color:var(--wa);font-weight:700;margin-right:4px}.xhr i{width:4px;height:4px;border-radius:50%;background:rgba(229,182,74,.55)}.xhr span{white-space:nowrap}
-.xfc{border-left:1px solid var(--ln);border-right:1px solid var(--ln);min-height:calc(100vh - 80px);position:relative}
-.xfhd{position:sticky;top:50px;z-index:7;display:flex;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.xfc{border-left:1px solid var(--ln);border-right:1px solid var(--ln);position:sticky;top:58px;height:calc(100vh - 66px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
+.xfhd{position:sticky;top:0;z-index:7;display:flex;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 .xfhd button{flex:1 1 auto;background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;padding:15px 6px;cursor:pointer;position:relative;white-space:nowrap;transition:background .15s,color .15s}
 .xfhd button:hover{background:rgba(255,255,255,.04);color:var(--ink)}
 .xfhd button.on{color:var(--ink)}
 .xfhd button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:var(--ac)}
-.xfchip{position:sticky;top:101px;z-index:6;display:flex;justify-content:center;height:0}.xfchip[hidden]{display:none}.xfchip span{display:inline-flex;align-items:center;gap:8px;height:30px;margin-top:6px;padding:0 6px 0 12px;border-radius:99px;background:var(--p3);border:1px solid var(--ln2);color:var(--ink);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45)}.xfchip button{width:22px;height:22px;border-radius:50%;border:0;background:var(--p2);color:var(--ink);cursor:pointer}.xfchip button:hover{background:var(--dn);color:#fff}
+.xfchip{position:sticky;top:51px;z-index:6;display:flex;justify-content:center;height:0}.xfchip[hidden]{display:none}.xfchip span{display:inline-flex;align-items:center;gap:8px;height:30px;margin-top:6px;padding:0 6px 0 12px;border-radius:99px;background:var(--p3);border:1px solid var(--ln2);color:var(--ink);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45)}.xfchip button{width:22px;height:22px;border-radius:50%;border:0;background:var(--p2);color:var(--ink);cursor:pointer}.xfchip button:hover{background:var(--dn);color:#fff}
 .xtr.on{background:rgba(76,141,255,.1);box-shadow:inset 3px 0 0 var(--ac)}.xtr .xx{grid-row:1;width:20px;height:20px;margin-left:-4px;border-radius:50%;border:0;background:var(--p3);color:var(--ink);font-size:11px;cursor:pointer;padding:0}.xtr .xx:hover{background:var(--dn);color:#fff}
-.xnw{position:sticky;top:112px;height:0;z-index:6;display:flex;justify-content:center}
+.xnw{position:sticky;top:62px;height:0;z-index:6;display:flex;justify-content:center}
 #xNew{display:flex;align-items:center;gap:8px;height:38px;margin-top:4px;background:var(--ac);color:#fff;border:0;border-radius:99px;padding:0 16px 0 10px;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.5);animation:xpop .25s ease}#xNew[hidden]{display:none}
 #xNew .xav{width:24px;height:24px;font-size:10px;border:2px solid var(--ac);margin-left:-8px}#xNew .xav:first-child{margin-left:0}
 @keyframes xpop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
@@ -650,7 +650,7 @@ body[data-pg=feed]{height:auto}
 /* oracle post in the feed */
 .xp.orp .xpt{font-size:14.5px}.xp.orp .ln{color:var(--mut);font-size:13.5px;margin-top:3px}
 .xfc.pv>:not(#xPost){display:none!important}.xfc.pv>#xPost{display:block}
-.xpvh{position:sticky;top:50px;z-index:7;display:flex;align-items:center;gap:18px;padding:8px 16px;min-height:53px;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.xpvh{position:sticky;top:0;z-index:7;display:flex;align-items:center;gap:18px;padding:8px 16px;min-height:53px;background:rgba(9,12,17,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 .xpvh b{font-size:19px;color:var(--ink)}.xpvh .m{margin-left:auto;font-size:12.5px}
 .xbk{width:36px;height:36px;border-radius:50%;border:0;background:none;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}.xbk:hover{background:var(--p3)}
 .xpm{padding:14px 16px 0;border-bottom:1px solid var(--ln);animation:xin .25s ease}
@@ -2935,7 +2935,12 @@ $('#mfComp').onsubmit=e=>{e.preventDefault();const T=$('#mfT').value.trim();if(!
 function renderIdeasLive(){FEED.ideas.forEach(p=>{const els=$$(`[data-live="${p.id}"]`);if(!els.length)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1),hitT=p.dir==='L'?a.last>=p.target:a.last<=p.target,hitS=p.dir==='L'?a.last<=p.stop:a.last>=p.stop;
  if(hitT&&!p.status)p.status='Target hit';if(hitS&&!p.status)p.status='Stopped out';const h=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>${p.status?` <span class="pill ${p.status==='Target hit'?'u':'d'}">${p.status}</span>`:''}`;els.forEach(el=>el.innerHTML=h);
  const lo=Math.min(p.stop,p.target),hi=Math.max(p.stop,p.target);let f=(a.last-lo)/(hi-lo);if(p.dir==='S')f=1-f;$$(`[data-prog="${p.id}"]`).forEach(pr=>pr.style.left=clamp(f,0,1)*100+'%')})}
-/* ---------- feed page: X-style timeline + Stocktwits-style tickers ---------- */
+/* ---------- feed page: X-style timeline + Stocktwits-style tickers ----
+   The feed column scrolls on its own (XSC); the rest of the page scrolls normally. */
+const XSC=document.querySelector('.xfc');
+function xFit(){if(PG!=='feed')return;const t=Math.max(58,XSC.parentElement.getBoundingClientRect().top+(XSC.offsetTop-XSC.parentElement.offsetTop));XSC.style.height=Math.max(300,innerHeight-t-8)+'px'}
+addEventListener('scroll',xFit,{passive:true});addEventListener('resize',xFit);
+/*------ */
 const XDN={tapereader_mo:'Mo Reyes',nightowl_fx:'Night Owl',satsstacker:'Sats Stacker',gapandgo:'Gap & Go',cl_scalper:'Crude Carl',deltaneutral:'Delta Neutral',mag7maxi:'Mag 7 Max',wickhunter:'Wick Hunter',orb_queen:'ORB Queen',scalpgod_not:'Not a Scalp God',vwap_vince:'VWAP Vince',fundingfarmer:'Funding Farmer',ticktock_trader:'TickTock',pivotpete:'Pivot Pete',slowandsteady:'Slow & Steady',chartwizard:'Chart Wizard',swingsmith:'Swing Smith',bearcave:'The Bear Cave',futures_fred:'Futures Fred',mod_team:'ZentraMarkets Mods'};
 const XU=Object.keys(XDN).filter(u=>u!=='mod_team');
 const xrec=u=>48+Math.abs(hsh(u+'r'))%25;
@@ -3022,7 +3027,7 @@ function xReps(p,k){if(!p.rep){p.rep=[];const n=p.mine?0:Math.min(p.rp||0,3),poo
 function xSkel(){return Array.from({length:3},()=>`<div class="xsk"><i style="width:40px;height:40px;border-radius:50%"></i><div style="flex:1;display:grid;gap:8px"><i style="width:40%;height:12px"></i><i style="width:92%;height:12px"></i><i style="width:70%;height:12px"></i></div></div>`).join('')}
 function renderFeed(){XN=0;XPEND=[];xPill();$$('#xfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===XT));
  XC.ty=XT==='wl'||XT==='ideas'?XT:'chat';
- xComp();xSymHd();$('#xList').innerHTML='';xMoreLoad(20);xRail();xRailPos()}
+ xComp();xSymHd();$('#xList').innerHTML='';xMoreLoad(20);xRail();xRailPos();xFit()}
 function xRailPos(){const r=$('.xfr');if(r&&PG==='feed')r.style.top=Math.min(58,innerHeight-r.offsetHeight-8)+'px'}
 addEventListener('resize',xRailPos);
 function xMoreLoad(n){const L=xItems(),add=L.slice(XN,XN+n);if(add.length){$('#xList').insertAdjacentHTML('beforeend',add.map(x=>xPost(x)).join(''));XN+=add.length;xLive(1)}
@@ -3054,15 +3059,15 @@ $('#xComp').onsubmit=e=>{e.preventDefault();const T=$('#xcT').value.trim();if(!T
   if(![E,S,G].every(isFinite)){toast('Ideas need an entry, a stop and a target. Try "Fill from Oracle".');return}
   if(d==='L'?!(S<E&&G>E):!(S>E&&G<E)){toast(d==='L'?'For a long, the stop goes below entry and the target above.':'For a short, the stop goes above entry and the target below.');return}
   FEED.ideas.unshift({...base,dir:d,entry:E,stop:S,target:G,sent:d==='L'?'bull':'bear',tags:XC.tags||[]});XC.tags=null}
- XC.sent=null;saveFeed();if(XT!=='fy'&&XT!=='fo'&&XT!==k)XT=k;renderFeed();renderMF();window.scrollTo({top:0,behavior:'smooth'});const f=$('#xList .xp');if(f)f.classList.add('in');toast(`<b>Posted</b> to ${XTY[k]}.`)};
-function xSymHd(){const h=$('#xSym'),ch=$('#xChip');ch.hidden=!(FS&&scrollY>180);ch.innerHTML=FS?`<span>Showing only <b>$${FS}</b><button type="button" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button></span>`:'';if(!FS){h.innerHTML='';return}const a=A[FS],L=xAll().filter(x=>x.p.sym===FS),bu=L.filter(x=>x.p.sent==='bull').length,be=L.filter(x=>x.p.sent==='bear').length,{bp,vol}=xSnt(FS,bu,be,L.length),o=SIG[FS+'1'],r=o?o.r:analyze(a,1);
+ XC.sent=null;saveFeed();if(XT!=='fy'&&XT!=='fo'&&XT!==k)XT=k;renderFeed();renderMF();XSC.scrollTo({top:0,behavior:'smooth'});const f=$('#xList .xp');if(f)f.classList.add('in');toast(`<b>Posted</b> to ${XTY[k]}.`)};
+function xSymHd(){const h=$('#xSym'),ch=$('#xChip');ch.hidden=!(FS&&XSC.scrollTop>180);ch.innerHTML=FS?`<span>Showing only <b>$${FS}</b><button type="button" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button></span>`:'';if(!FS){h.innerHTML='';return}const a=A[FS],L=xAll().filter(x=>x.p.sym===FS),bu=L.filter(x=>x.p.sent==='bull').length,be=L.filter(x=>x.p.sent==='bear').length,{bp,vol}=xSnt(FS,bu,be,L.length),o=SIG[FS+'1'],r=o?o.r:analyze(a,1);
  const crowd=bp>=60?'bullish':bp<=40?'bearish':'split',orw=r.bias==='L'?'long':r.bias==='S'?'short':'wait';
  const mean=crowd==='split'?`Traders are split on $${FS}. Oracle says ${orw==='wait'?'wait':'it leans '+orw} on the Day view.`:(crowd==='bullish')===(r.bias==='L')&&r.bias!=='W'?`The crowd is ${crowd} and Oracle agrees (${orw} on the Day view). Both point the same way.`:`The crowd is ${crowd}, but Oracle ${orw==='wait'?'says wait':'leans '+orw} on the Day view. When they disagree, size down or wait.`;
  h.innerHTML=`<div class="xsym"><button type="button" class="xsx" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button><div class="r1"><span class="t">$${FS}</span><span class="n">${esc(xnm(a))}</span><span class="p"><span data-xsp>${fN(a.last,a.d)}</span> ${xCc(FS)}</span></div><div class="bar"><i style="width:${bp}%"></i><em style="width:${100-bp}%"></em></div><div class="lg"><span class="u">${bp}% bullish</span><span>${xK(vol)} posts</span><span class="d">${100-bp}% bearish</span></div><div class="fdt"><b>What it means:</b> ${esc(mean)}</div><div class="bt"><button type="button" class="btn" data-xs="chart">Open chart</button><button type="button" class="btn" data-xs="or">✦ Ask Oracle</button><button type="button" class="btn" data-xs="clr">✕ Show all posts</button></div></div>`}
 $('#xChip').onclick=e=>{if(e.target.closest('[data-xs]')){FS=null;renderFeed()}};
 $('#xSym').onclick=e=>{const b=e.target.closest('[data-xs]');if(!b)return;const v=b.dataset.xs;if(v==='clr'){FS=null;renderFeed()}else if(v==='chart')select(FS,'#workstation');else{P.sel=FS;ask(`Should I trade ${FS}?`)}};
-function xFilter(s){if(XPV||XUV){XPBK=0;history.replaceState(null,'','#feed');xSubOff()}FS=s;XSY=0;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();window.scrollTo({top:0,behavior:'smooth'})}
-$('#xfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;XT=b.dataset.t;renderFeed();window.scrollTo({top:0})};
+function xFilter(s){if(XPV||XUV){XPBK=0;history.replaceState(null,'','#feed');xSubOff()}FS=s;XSY=0;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();XSC.scrollTo({top:0,behavior:'smooth'})}
+$('#xfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;XT=b.dataset.t;renderFeed();XSC.scrollTo({top:0})};
 function xListClick(e){const un=e.target.closest('[data-u]');if(un&&!un.closest('#xComp')){e.stopPropagation();xGoUser(un.dataset.u);return}const ct=e.target.closest('.ctag[data-cs]');if(ct){e.stopPropagation();xFilter(ct.dataset.cs);return}
  const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
  const ar=e.target.closest('article.xp');if(!ar)return;const id=ar.dataset.id,k=ar.dataset.k,p=xFind(id,k);if(!p)return;const b=e.target.closest('[data-x]');
@@ -3081,13 +3086,13 @@ function xTog(ar,p,k,w){const M=w==='or'?XORO:XOPEN;M[p.id]=!M[p.id];const n=doc
 function xReply(ar,p){const i=ar.querySelector('.xrin input'),t=i.value.trim();if(!t)return;if(BAD.test(t)){toast('<b>Reply blocked by moderation</b><br>No guaranteed-profit claims, signal selling or "DM me".');return}(p.rep=p.rep||[]).push({u:xme(),mine:1,text:t,ts:Date.now()});p.rp=(p.rp||0)+1;saveFeed();XOPEN[p.id]=1;const n=document.createElement('div');n.innerHTML=xPost({p,k:ar.dataset.k});ar.replaceWith(n.firstChild);xLive(1)}
 /* ---------- single post page (#feed/p/<id>) ---------- */
 let XPV=null,XSY=0,XPBK=0;
-function xGoPost(id,focus){XPBK++;if(!XPV&&!XUV)XSY=scrollY;XPF=!!focus;location.hash='#feed/p/'+id}
+function xGoPost(id,focus){XPBK++;if(!XPV&&!XUV)XSY=XSC.scrollTop;XPF=!!focus;location.hash='#feed/p/'+id}
 let XPF=false;
 function xFindAny(id){for(const k of['wl','chat','ideas']){const p=FEED[k].find(x=>x.id===id);if(p)return{p,k}}return null}
 function xRoute(hp){if(hp[1]==='p'&&hp[2]){const x=xFindAny(hp[2]);if(x){xPvOn(x);return}history.replaceState(null,'','#feed')}if(hp[1]==='u'&&hp[2]&&XDN[hp[2]]&&hp[2]!=='mod_team'){xUvOn(hp[2]);return}if(hp[1]==='u')history.replaceState(null,'','#feed');xSubOff()}
-function xSubOff(){if(XUV){XUV=null;if(!XPV){$('.xfc').classList.remove('pv');$('#xPost').hidden=true;$('#xPost').innerHTML='';const y=XSY;requestAnimationFrame(()=>window.scrollTo(0,y));xLive(1)}}xPvOff()}
-function xPvOn(x){const first=!XPV||XPV.p.id!==x.p.id;XPV=x;XUV=null;$('.xfc').classList.add('pv');$('#xPost').hidden=false;xRepFill(x.p,x.k);xPvRender();if(first)window.scrollTo(0,0);xLive(1);if(XPF){XPF=false;setTimeout(()=>{const t=$('#xpvT');t&&t.focus()},50)}}
-function xPvOff(){if(!XPV)return;const o=XPV;XPV=null;const ar=$(`#xList article[data-id="${o.p.id}"]`);if(ar){const d=document.createElement('div');d.innerHTML=xPost(o);ar.replaceWith(d.firstChild)}$('.xfc').classList.remove('pv');$('#xPost').hidden=true;$('#xPost').innerHTML='';const y=XSY;requestAnimationFrame(()=>window.scrollTo(0,y));xLive(1)}
+function xSubOff(){if(XUV){XUV=null;if(!XPV){$('.xfc').classList.remove('pv');$('#xPost').hidden=true;$('#xPost').innerHTML='';const y=XSY;requestAnimationFrame(()=>XSC.scrollTo(0,y));xLive(1)}}xPvOff()}
+function xPvOn(x){const first=!XPV||XPV.p.id!==x.p.id;XPV=x;XUV=null;$('.xfc').classList.add('pv');$('#xPost').hidden=false;xRepFill(x.p,x.k);xPvRender();if(first)XSC.scrollTo(0,0);xLive(1);if(XPF){XPF=false;setTimeout(()=>{const t=$('#xpvT');t&&t.focus()},50)}}
+function xPvOff(){if(!XPV)return;const o=XPV;XPV=null;const ar=$(`#xList article[data-id="${o.p.id}"]`);if(ar){const d=document.createElement('div');d.innerHTML=xPost(o);ar.replaceWith(d.firstChild)}$('.xfc').classList.remove('pv');$('#xPost').hidden=true;$('#xPost').innerHTML='';const y=XSY;requestAnimationFrame(()=>XSC.scrollTo(0,y));xLive(1)}
 function xPvBack(){if(XPBK>0){XPBK--;history.back()}else location.hash='#feed'}
 function xRepFill(p,k){p.rep=p.rep||[];if(p.mine||p.repFull)return;const n=Math.min(p.rp||0,15),pool=XRP[k==='ideas'?'idea':k==='wl'?p.res:'g'].concat(XRP.g),others=XU.filter(u=>u!==p.u);
  const span=Math.max(60000,Math.min(Date.now()-p.ts,6*3600000));while(p.rep.length<n){const u=pick(others),t=pick(pool.filter(z=>!p.rep.some(r=>r.text===z)))||pick(pool);p.rep.push({u,text:t,ts:p.ts+(.08+.9*rn())*span,likes:Math.round(rn()*rn()*(p.likes||10)*.4)})}p.rp=Math.max(p.rep.length,p.rep.filter(r=>r.mine).length);
@@ -3112,7 +3117,7 @@ $('#xPost').addEventListener('click',e=>{if(XUV){xUvClick(e);return}if(!XPV)retu
  const ct=e.target.closest('.ctag[data-cs]');if(ct){const s=ct.dataset.cs;XPBK=0;history.replaceState(null,'','#feed');xPvOff();xFilter(s);return}
  const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
  const pv=e.target.closest('[data-pv]');if(pv){const v=pv.dataset.pv;if(v==='back')xPvBack();else if(v==='send')xPvSend();else if(v==='fw'){const i=PR.following.indexOf(p.u);if(i>=0)PR.following.splice(i,1);else PR.following.push(p.u);saveProf();toast(i>=0?`Unfollowed <b>${esc(xdn(p))}</b>.`:`Following <b>${esc(xdn(p))}</b>.`);xPvRender();xRail()}return}
- const rr=e.target.closest('[data-rr]');if(rr){const r=p.rep[+rr.closest('[data-ri]').dataset.ri];if(rr.dataset.rr==='lk'){r.liked=!r.liked;r.likes=(r.likes||0)+(r.liked?1:-1);rr.classList.toggle('on',r.liked);rr.querySelector('span').textContent=r.likes?xK(r.likes):'';saveFeed()}else{const t=$('#xpvT');t.value='@'+r.u+' ';t.focus();$('#xpvGo').disabled=false;window.scrollTo({top:Math.max(0,t.getBoundingClientRect().top+scrollY-140),behavior:'smooth'})}return}
+ const rr=e.target.closest('[data-rr]');if(rr){const r=p.rep[+rr.closest('[data-ri]').dataset.ri];if(rr.dataset.rr==='lk'){r.liked=!r.liked;r.likes=(r.likes||0)+(r.liked?1:-1);rr.classList.toggle('on',r.liked);rr.querySelector('span').textContent=r.likes?xK(r.likes):'';saveFeed()}else{const t=$('#xpvT');t.value='@'+r.u+' ';t.focus();$('#xpvGo').disabled=false;XSC.scrollTo({top:Math.max(0,t.getBoundingClientRect().top-XSC.getBoundingClientRect().top+XSC.scrollTop-90),behavior:'smooth'})}return}
  const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
  if(x==='lk'){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);saveFeed();xPvRender()}
  else if(x==='rt'){p.rted=!p.rted;p.rt=(p.rt||0)+(p.rted?1:-1);saveFeed();xPvRender();if(p.rted)toast('Reposted to your followers.')}
@@ -3121,14 +3126,14 @@ $('#xPost').addEventListener('click',e=>{if(XUV){xUvClick(e);return}if(!XPV)retu
  else if(x==='rp'){$('#xpvT').focus()}});
 /* ---------- trader profile page (#feed/u/<handle>) ---------- */
 let XUV=null,XUT='posts';
-function xGoUser(u){if(!u)return;if(u===xme()){prOpen();return}if(!XDN[u]||u==='mod_team')return;if(XUV===u&&!XPV)return;XPBK++;if(!XPV&&!XUV)XSY=scrollY;XUT='posts';location.hash='#feed/u/'+u}
+function xGoUser(u){if(!u)return;if(u===xme()){prOpen();return}if(!XDN[u]||u==='mod_team')return;if(XUV===u&&!XPV)return;XPBK++;if(!XPV&&!XUV)XSY=XSC.scrollTop;XUT='posts';location.hash='#feed/u/'+u}
 function xSeed(u){let h=Math.abs(hsh(u+'seed'))||1;return()=>{h=(h*16807)%2147483647;return h/2147483647}}
 function xUInfo(u){const r=xSeed(u),pool=[...new Set(XU.concat(CU))].filter(x=>x!==u&&XDN[x]),sh=pool.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  const fing=sh.slice(0,5+Math.floor(r()*7)),fers=sh.slice(3,9+Math.floor(r()*6)),nFers=fers.length+Math.round(400+r()*9000),bio=PRBIO[u]||'Trader. Posting setups, wins and lessons.';
  const tags=[pick2(r,PRA),pick2(r,PRS),pick2(r,PRS)].filter((x,i,a)=>a.indexOf(x)===i);const joined=Date.now()-(60+r()*1100)*864e5,ban=PRBN[Math.floor(r()*(PRBN.length-1))];return{fing,fers,nFers,bio,tags,joined,ban}}
 const pick2=(r,a)=>a[Math.floor(r()*a.length)];
 function xUPosts(u){let L=xAll().filter(x=>x.p.u===u);if(L.length<5){let t=L.length?Math.min(...L.map(x=>x.p.ts)):Date.now()-20*60000;for(let i=L.length;i<6;i++){t-=(30+rn()*240)*60000;const kk=['wl','ideas','chat'][i%3];let p=kk==='wl'?xMkWl(t,u):kk==='ideas'?xMkIdea(t,u):xMkChat(t,u);if(!p){p=xMkWl(t,u);FEED.wl.push(p)}else FEED[kk].push(p)}['wl','chat','ideas'].forEach(k=>FEED[k].sort((a,b)=>b.ts-a.ts));saveFeed();L=xAll().filter(x=>x.p.u===u)}return L.sort((a,b)=>b.p.ts-a.p.ts)}
-function xUvOn(u){const first=XUV!==u||!!XPV;XUV=u;XPV=null;$('.xfc').classList.add('pv');$('#xPost').hidden=false;xUvRender();if(first)window.scrollTo(0,0);xLive(1)}
+function xUvOn(u){const first=XUV!==u||!!XPV;XUV=u;XPV=null;$('.xfc').classList.add('pv');$('#xPost').hidden=false;xUvRender();if(first)XSC.scrollTo(0,0);xLive(1)}
 function xUWho(v,extra){const me=v==='__me',f=!me&&PR.following.includes(v);return`<div class="xwho">${me?xAv({u:xme(),mine:1}):xAv({u:v})}<div><b ${me?'':`data-u="${v}"`}>${esc(me?(PR.name||xme()):XDN[v])}</b><small>@${esc(me?xme():v)}${me?' · You':` · ${xrec(v)}% hit rate`}</small><small class="bio">${esc(me?(PR.bio||''):PRBIO[v]||'Trader')}</small></div>${me?'':`<button type="button" class="${f?'on':''}" data-fw2="${v}">${f?'Following':'Follow'}</button>`}</div>`}
 function xUvRender(){const u=XUV;if(!u)return;const I=xUInfo(u),L=xUPosts(u),fol=PR.following.includes(u),ideas=L.filter(x=>x.k==='ideas'),hit=ideas.filter(x=>x.p.status==='Target hit').length,wl=L.filter(x=>x.k==='wl'),wins=wl.filter(x=>x.p.res==='win').length;
  const fers=(fol?['__me']:[]).concat(I.fers),body=XUT==='posts'?`<div id="xUList">${L.map(x=>xPost(x)).join('')}</div>`:`<div class="xul">${(XUT==='following'?I.fing:fers).map(v=>xUWho(v)).join('')}${XUT==='followers'?`<div class="xmore">and ${fN(I.nFers-I.fers.length,0)} more</div>`:''}</div>`;
@@ -3150,8 +3155,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&XUV&&!XPV&&PG==='feed'&&$('#
 function xMatch(p,k){if(FS&&p.sym!==FS)return false;return XT==='fy'||XT===k||(XT==='fo'&&PR.following.includes(p.u))}
 function xIncoming(p,k){if(PG!=='feed'||!xMatch(p,k))return;if(window.scrollY<140&&!XPEND.length){$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++;xLive(1)}else{XPEND.push(p);xPill()}}
 function xPill(){const b=$('#xNew');if(!XPEND.length){b.hidden=true;return}const us=[...new Set(XPEND.map(p=>p.u))].slice(0,3);b.innerHTML=`<span style="display:flex">${us.map(u=>xAv({u})).join('')}</span>↑ ${XPEND.length} new post${XPEND.length>1?'s':''}`;b.hidden=false}
-$('#xNew').onclick=()=>{window.scrollTo({top:0,behavior:'smooth'});renderFeed();$$('#xList .xp').slice(0,4).forEach(n=>n.classList.add('in'))};
-addEventListener('scroll',()=>{if(PG==='feed'){const ch=$('#xChip');ch.hidden=!(FS&&scrollY>180)}if(PG==='feed'&&window.scrollY<60&&XPEND.length&&XPEND.length<4){const L=XPEND.splice(0);L.reverse().forEach(p=>{const k=FEED.wl.includes(p)?'wl':FEED.ideas.includes(p)?'ideas':'chat';$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++});xPill();xLive(1)}},{passive:true});
+$('#xNew').onclick=()=>{XSC.scrollTo({top:0,behavior:'smooth'});renderFeed();$$('#xList .xp').slice(0,4).forEach(n=>n.classList.add('in'))};
+XSC.addEventListener('scroll',()=>{if(PG==='feed'){const ch=$('#xChip');ch.hidden=!(FS&&XSC.scrollTop>180)}if(PG==='feed'&&window.scrollY<60&&XPEND.length&&XPEND.length<4){const L=XPEND.splice(0);L.reverse().forEach(p=>{const k=FEED.wl.includes(p)?'wl':FEED.ideas.includes(p)?'ideas':'chat';$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++});xPill();xLive(1)}},{passive:true});
 function xNewPost(){const now=Date.now();if(rn()<.5){const p=xMkWl(now);FEED.wl.unshift(p);xIncoming(p,'wl')}else{const p=xMkIdea(now);if(!p)return;FEED.ideas.unshift(p);xIncoming(p,'ideas')}saveFeed()}
 /* live prices */
 let xLT=0,xCT=0;
