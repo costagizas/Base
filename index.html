@@ -671,12 +671,18 @@ body[data-pg=feed]{height:auto}
 .xwho{display:flex;gap:10px;align-items:center;padding:9px 16px}.xwho div{flex:1;min-width:0;line-height:1.3}.xwho small{display:block;color:var(--dim)}
 .xwho button{border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:6px 14px;font-weight:700;cursor:pointer}.xwho button.on{background:none;color:var(--ink);border:1px solid var(--ln2)}
 .xrules{margin:0;padding:2px 16px 14px;color:var(--mut);line-height:1.5;font-size:13px}
-.xmore2{display:block;padding:10px 16px 12px;color:var(--ac);font-size:13px}
+.xmore2{display:block;padding:10px 16px 12px;color:var(--ac);font-size:13px;background:none;border:0;cursor:pointer}.xmore2:hover{text-decoration:underline}
 @media(max-width:1100px){.xf{grid-template-columns:minmax(0,660px)}.xfr{display:none}}
 @media(max-width:620px){.xfhd button{font-size:12.5px;padding:13px 3px}.xidl{grid-template-columns:repeat(3,minmax(0,1fr))}.xidl div:nth-child(n+4){display:none}}
 /* settings */
 .set{max-width:760px}
 .prof{max-width:none}.prof h1{display:none}
+#prM{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.74);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;animation:xpop .18s ease}#prM[hidden]{display:none}
+.prmb{width:min(1280px,100%);height:min(94vh,980px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln2);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.prmsc{flex:1;overflow:auto;padding:0 12px 12px}.prmsc .prof>.pn:first-child{margin:0 -12px;border:0;border-radius:0}
+.prmft{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:12px 18px;border-top:1px solid var(--ln);background:var(--p1)}.prmft small{margin-right:auto}.prmft .btn{padding:9px 20px;font-size:14px;border-radius:99px}
+.xprof{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;background:var(--p1);border:1px solid var(--ln);border-radius:14px;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}.xprof:hover{background:var(--p2);border-color:var(--ln2)}
+.xprof div{flex:1;min-width:0;line-height:1.3}.xprof b{color:var(--ink);font-size:15px}.xprof small{display:block;color:var(--dim)}.xprof em{font-style:normal;color:var(--ac);font-weight:600;white-space:nowrap}
 .pban{height:150px;background:linear-gradient(120deg,#16305e 0%,#1d1840 45%,#0f3b3a 100%);position:relative}.pban::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.03) 38px 39px)}
 .phero{display:flex;gap:24px;align-items:flex-start;padding:0 28px 22px;margin-top:-62px;position:relative;z-index:1}
 .pav{width:132px;height:132px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:44px;font-weight:700;color:#fff;background-size:cover;background-position:center;position:relative;overflow:hidden;border:4px solid var(--p1)}
@@ -774,7 +780,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <a href="#research" data-p="research"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Research</a>
  <a href="#buddy" data-p="buddy"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>Oracle</a>
  <a href="#feed" data-p="feed"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Feed</a>
- <a href="#profile" data-p="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Profile</a>
+ 
  <a href="#prefs" data-p="prefs"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
  <div class="foot"><img src="assets/logo-full.png" alt="ZentraMarkets · Trade smarter" style="width:110px;display:block;margin:0 auto 10px;opacity:.9"><div id="sideFoot"></div></div>
 </nav>
@@ -940,6 +946,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <div class="xmore" id="xMore"></div>
   </div>
   <aside class="xfr">
+   <button type="button" class="xprof" id="xProf"></button>
    <div class="xsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="xQ" placeholder="Search a $ticker" autocomplete="off" spellcheck="false"><div class="xdd" id="xDd" hidden></div></div>
    <div class="xbox"><h3>Trending now<button type="button" class="fdq" data-q="xtrend" aria-label="What is this?">?</button></h3><div id="xMood"></div><div id="xTrend"></div></div>
    <div class="xbox"><h3>Who to follow</h3><div id="xWho"></div></div>
@@ -947,10 +954,9 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   </aside>
  </div>
 </section>
-<!-- PROFILE -->
-<section class="page" id="pg-profile">
+<!-- PROFILE: pop-up opened from the Feed page -->
+<div id="prM" hidden role="dialog" aria-modal="true" aria-label="Your profile"><div class="prmb"><div class="prmsc">
  <div class="prof">
- <h1>Profile</h1>
  <div class="pn"><div class="pban"></div><div class="phero">
   <div class="pav" id="prAv"><span id="prIni"></span><label for="prPic">Change photo</label></div>
   <div style="min-width:0;flex:1;padding-top:74px"><div class="pname" id="prName"></div><div class="phandle" id="prHandle"></div>
@@ -964,7 +970,6 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
    <label class="f" for="prBioIn">Bio</label><textarea id="prBioIn" maxlength="280" placeholder="What do you trade, and how? e.g. NQ scalper, swing crypto on the weekly."></textarea><small class="m" id="prBioN"></small>
    <label class="f">What I trade</label><div class="tagpick" id="prAssets"></div>
    <label class="f">My style</label><div class="tagpick" id="prStyles"></div>
-   <div style="margin-top:18px;display:flex;gap:10px;align-items:center"><button class="btn pri" type="button" id="prSave" style="padding:8px 18px">Save profile</button><small class="m" id="prSaved"></small></div>
   </div></div>
   <div class="pn"><div class="ph">About</div><div class="pb">
    <div class="pbio" id="prBio"></div>
@@ -974,7 +979,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   <div class="pn"><div class="ph"><div class="seg" id="prTab"><button data-l="following">Following</button><button data-l="followers">Followers</button><button data-l="suggest">Who to follow</button></div></div><div class="pb plist" id="prList"></div></div>
  </div>
  </div>
-</section>
+</div><div class="prmft"><small class="m" id="prSaved"></small><button class="btn" type="button" id="prX">✕ Close</button><button class="btn pri" type="button" id="prSave">Save changes</button></div></div></div>
 <!-- SETTINGS -->
 <section class="page" id="pg-prefs">
  <div class="set">
@@ -1323,9 +1328,9 @@ function drawSub(cv,a,m,kind,cw0){
 function toast(h,fn){const d=document.createElement('div');d.className='toast';d.innerHTML=h;d.onclick=()=>{fn&&fn();d.remove()};$('#toasts').prepend(d);setTimeout(()=>d.remove(),6500);while($('#toasts').children.length>4)$('#toasts').lastChild.remove()}
 
 /* ---------- routing / mode ---------- */
-const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','profile','prefs'];let PG='workstation';
-function go(){const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
- if(PG==='feed')renderFeed();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='profile')renderProf();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
+const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','prefs'];let PG='workstation';
+function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const h=location.hash.slice(1);PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
+ if(PG==='feed')renderFeed();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
 function sidePeek(on){const s=$('#side');if(on){const t=Math.max(0,$('#app').getBoundingClientRect().top);s.style.top=t+'px';s.style.height=(innerHeight-t)+'px'}s.classList.toggle('peek',on)}
@@ -3055,8 +3060,11 @@ function xRail(){const cut=Date.now()-24*3600000,L=xAll().filter(x=>x.p.ts>cut&&
  const rec=xAll().filter(x=>x.p.ts>Date.now()-2*3600000&&x.p.sent),mb=rec.filter(x=>x.p.sent==='bull').length,mp=rec.length?Math.round(mb/rec.length*100):50;
  $('#xMood').innerHTML=`<div class="xmood">Feed mood, last 2 hours: <b class="${mp>=55?'u':mp<=45?'d':''}">${mp}% bullish</b></div>`;
  $('#xTrend').innerHTML=Object.entries(M).sort((a,b)=>b[1].n-a[1].n).slice(0,6).map(([s,m],i)=>{const a=A[s],c=dayStats(a).ch,t=m.bu+m.be,bp=t?Math.round(m.bu/t*100):50;return`<div class="xtr" data-ts2="${s}"><span class="k">${i+1}</span><div class="s"><b>$${s}</b><span>${esc(xnm(a))}</span></div><span class="c ${cls(c)}" data-cc="${s}">${pct(c)}</span><div class="sb"><i><em style="width:${bp}%"></em></i>${bp}% bullish · ${m.n} posts</div></div>`}).join('');
- const who=XU.filter(u=>!PR.following.includes(u)).sort((a,b)=>xrec(b)-xrec(a)).slice(0,3);
- $('#xWho').innerHTML=who.length?who.map(u=>`<div class="xwho">${xAv({u})}<div><b>${esc(XDN[u])}</b><small>@${esc(u)} · ${xrec(u)}% hit rate</small></div><button type="button" data-fw="${u}">Follow</button></div>`).join('')+'<a class="xmore2" href="#profile">See more on your profile</a>':'<p class="xrules">You follow everyone on the feed so far.</p>'}
+ xProfBtn();const who=XU.filter(u=>!PR.following.includes(u)).sort((a,b)=>xrec(b)-xrec(a)).slice(0,3);
+ $('#xWho').innerHTML=who.length?who.map(u=>`<div class="xwho">${xAv({u})}<div><b>${esc(XDN[u])}</b><small>@${esc(u)} · ${xrec(u)}% hit rate</small></div><button type="button" data-fw="${u}">Follow</button></div>`).join('')+'<button type="button" class="xmore2" data-opm="suggest">See more people to follow</button>':'<p class="xrules">You follow everyone on the feed so far.</p>'}
+function xProfBtn(){const h=xme();$('#xProf').innerHTML=`${xAv({u:h,mine:1})}<div><b>${esc(PR.name||h)}</b><small>@${esc(h)}</small></div><em>My profile ›</em>`}
+$('#xProf').onclick=()=>prOpen();
+$('#xWho').addEventListener('click',e=>{const b=e.target.closest('[data-opm]');if(b){PRT=b.dataset.opm;prOpen()}});
 $('#xTrend').onclick=e=>{const r=e.target.closest('[data-ts2]');if(r)xFilter(r.dataset.ts2)};
 $('#xWho').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const u=b.dataset.fw;if(!PR.following.includes(u))PR.following.push(u);saveProf();toast(`Following <b>${esc(XDN[u]||u)}</b>. Their posts now show under Following.`);b.textContent='Following';b.classList.add('on');setTimeout(xRail,900)};
 let XQI=0;
@@ -3084,14 +3092,13 @@ const PRA=['Stocks','Futures','Crypto','Options','Forex','Commodities','Indexes'
 const PRBIO={deltaneutral:'NQ and ES day trader. Order flow and VWAP.',mag7maxi:'Mega cap tech swing trader.',tapereader_mo:'Reading the tape on ES since 2014.',wickhunter:'Crypto scalper. Liquidation wicks.',orb_queen:'Opening range breakouts, futures.',scalpgod_not:'Learning to scalp, posting every loss.',vwap_vince:'Everything is VWAP.',fundingfarmer:'Crypto funding and basis trades.',ticktock_trader:'$TICK and breadth for index futures.',pivotpete:'Floor pivots and key levels.',slowandsteady:'Long-term investor, dividend growth.',chartwizard:'Patterns and momentum on stocks.',swingsmith:'Swing crypto on the daily and weekly.',bearcave:'Short sellers welcome.',futures_fred:'ES/NQ futures, squeeze setups.',nightowl_fx:'Overnight session and FX.'};
 let PRT='following',PRD=null;
 const saveProf=()=>LS.set('profile',PR);
-function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');
- av.style.backgroundImage=PR.pic?`url(${PR.pic})`:'';av.style.backgroundColor=PR.pic?'':avc(h);$('#prIni').textContent=PR.pic?'':nm.slice(0,2).toUpperCase();
+function renderProf(){const h=P.handle||'you',nm=PR.name||h,av=$('#prAv');if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice(),pic:PR.pic};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio;$('#prSaved').textContent=''}const pic=PRD.pic;
+ av.style.backgroundImage=pic?`url(${pic})`:'';av.style.backgroundColor=pic?'':avc(h);$('#prIni').textContent=pic?'':nm.slice(0,2).toUpperCase();
  $('#prName').textContent=nm;$('#prHandle').textContent='@'+h;$('#prFrs').textContent=fN(PR.followers.length+117,0);$('#prFng').textContent=PR.following.length;
  $('#prPosts').textContent=FEED?['wl','chat','ideas'].reduce((n,k)=>n+(FEED[k]||[]).filter(p=>p.mine).length,0):0;
  const tg=PR.assets.concat(PR.styles);$('#prTags').innerHTML=tg.length?tg.map(t=>`<span class="ptag">${esc(t)}</span>`).join(''):'<span class="m" style="font-size:12px">Pick what you trade below so others know your specialty.</span>';
  $('#prBio').innerHTML=PR.bio?esc(PR.bio):'<span class="m">No bio yet. Tell traders what you trade and how.</span>';
  if(!PR.since){PR.since=Date.now();saveProf()}const myp=FEED?['wl','chat','ideas'].map(k=>(FEED[k]||[]).filter(p=>p.mine)):[[],[],[]];$('#prTiles').innerHTML=[[myp[0].length,'Wins / losses shared'],[myp[2].length,'Trade ideas'],[myp[1].length,'Chat messages'],[new Date(PR.since).toLocaleDateString(undefined,{month:'short',year:'numeric'}),'Member since']].map(([v,l])=>`<div class="ptile"><b>${v}</b><span>${l}</span></div>`).join('');
- if(!PRD){PRD={assets:PR.assets.slice(),styles:PR.styles.slice()};$('#prNameIn').value=PR.name;$('#prHandleIn').value=h==='you'?'':h;$('#prBioIn').value=PR.bio}
  $('#prBioN').textContent=$('#prBioIn').value.length+' / 280';
  $('#prAssets').innerHTML=PRA.map(t=>`<button type="button" class="${PRD.assets.includes(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
  $('#prStyles').innerHTML=PRS.map(t=>`<button type="button" class="${PRD.styles.includes(t)?'on':''}" data-t="${t}">${t}</button>`).join('');
@@ -3102,13 +3109,17 @@ function renderProfList(){$$('#prTab button').forEach(b=>b.classList.toggle('on'
  $('#prList').innerHTML=(L.length?L.map(u=>{const f=PR.following.includes(u);return`<div class="pu"><span class="av" style="background:${avc(u)}">${esc(u.slice(0,2).toUpperCase())}</span><div style="flex:1;min-width:0"><b>${esc(u)}</b><small>${esc(PRBIO[u]||'Trader')}</small></div><button class="btn ${f?'':'pri'}" type="button" data-f="${u}">${f?'Following':'Follow'}</button></div>`}).join(''):'<p class="m">No one here yet.</p>')+extra}
 $('#prTab').onclick=e=>{const b=e.target.closest('button');if(b){PRT=b.dataset.l;renderProfList()}};
 $$('.pstats button').forEach(b=>b.onclick=()=>{PRT=b.dataset.l;renderProfList()});
-$('#prList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const u=b.dataset.f,i=PR.following.indexOf(u);if(i>=0){PR.following.splice(i,1);toast(`Unfollowed <b>${esc(u)}</b>.`)}else{PR.following.push(u);toast(`Following <b>${esc(u)}</b>.`)}saveProf();renderProf()};
+$('#prList').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const u=b.dataset.f,i=PR.following.indexOf(u);if(i>=0){PR.following.splice(i,1);toast(`Unfollowed <b>${esc(u)}</b>.`)}else{PR.following.push(u);toast(`Following <b>${esc(u)}</b>.`)}saveProf();renderProf();if(PG==='feed')xRail()};
 $('#prAssets').onclick=$('#prStyles').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=e.currentTarget.id==='prAssets'?'assets':'styles',t=b.dataset.t,L=PRD[k],i=L.indexOf(t);i>=0?L.splice(i,1):L.push(t);b.classList.toggle('on',i<0);$('#prSaved').textContent='Unsaved changes'};
 $('#prBioIn').oninput=()=>{$('#prBioN').textContent=$('#prBioIn').value.length+' / 280';$('#prSaved').textContent='Unsaved changes'};
 $('#prNameIn').oninput=$('#prHandleIn').oninput=()=>{$('#prSaved').textContent='Unsaved changes'};
-$('#prSave').onclick=()=>{PR.name=$('#prNameIn').value.trim();PR.bio=$('#prBioIn').value.trim();PR.assets=PRD.assets.slice();PR.styles=PRD.styles.slice();const hd=$('#prHandleIn').value.trim().replace(/\s+/g,'_').replace(/[^\w]/g,'');P.handle=hd||'you';saveP();saveProf();PRD=null;renderProf();$('#prSaved').textContent='Saved';toast('Profile saved.')};
-$('#prPic').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Pick an image file.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=160;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);PR.pic=c.toDataURL('image/jpeg',.85);saveProf();renderProf();toast('Photo updated.')};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
-$('#prPicRm').onclick=()=>{PR.pic='';saveProf();renderProf()};
+$('#prSave').onclick=()=>{PR.name=$('#prNameIn').value.trim();PR.bio=$('#prBioIn').value.trim();PR.assets=PRD.assets.slice();PR.styles=PRD.styles.slice();PR.pic=PRD.pic;const hd=$('#prHandleIn').value.trim().replace(/\s+/g,'_').replace(/[^\w]/g,'');P.handle=hd||'you';saveP();saveProf();PRD=null;prClose(1);toast('<b>Profile saved.</b>');if(PG==='feed')renderFeed();renderMF()};
+function prOpen(){PRD=null;renderProf();$('#prM').hidden=false;document.body.style.overflow='hidden';$('.prmsc').scrollTop=0}
+function prClose(){PRD=null;$('#prM').hidden=true;document.body.style.overflow=''}
+$('#prX').onclick=()=>prClose();
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#prM').hidden)prClose()});
+$('#prPic').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.test(f.type)){toast('Pick an image file.');return}const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=160;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);PRD.pic=c.toDataURL('image/jpeg',.85);renderProf();$('#prSaved').textContent='Unsaved changes'};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+$('#prPicRm').onclick=()=>{PRD.pic='';renderProf();$('#prSaved').textContent='Unsaved changes'};
 $('#sWlReset').onclick=()=>{P.wl=DEFWL.slice();saveP();buildWl();toast('Watchlist reset.')};
 $('#sReset').onclick=()=>{$('#sResetY').hidden=false};
 $('#sResetY').onclick=()=>{try{['prefs','alerts','feed'].forEach(k=>localStorage.removeItem('base_'+k))}catch(e){}location.hash='#workstation';location.reload()};
