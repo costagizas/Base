@@ -493,6 +493,37 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .bdfoc>*{flex:none}.bdfoc{margin-left:12px;font-weight:400;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);white-space:nowrap}.bdfoc b.tk{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px}.bdfoc .nm{color:var(--ink)}.bdfoc .px{font-variant-numeric:tabular-nums;color:var(--ink)}
 .bdfoc .src{font-size:11px;border:1px solid var(--ln2);border-radius:99px;padding:1px 7px}
 #askF{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--ln)}#askIn{flex:1}
+#chat .msg.ai:has(.orc){width:min(760px,96%);max-width:none;padding:14px 16px}
+.orc small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.orhd{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.ortk{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ortk>b{font-size:20px;color:var(--ink)}.ortk .nm{color:var(--mut)}.ortk .px{font-variant-numeric:tabular-nums;color:var(--ink)}.ortk em{font-style:normal;margin-left:4px}
+.orv{font-size:14px;font-weight:700;padding:5px 12px;border-radius:6px;white-space:nowrap}
+.orsum{margin:8px 0 12px;font-size:14.5px}
+.orst{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.orst>div{background:var(--p1);padding:9px 12px;display:flex;flex-direction:column;gap:3px}.orst>div>b{font-size:16px;color:var(--ink)}.orst>div>b.u{color:var(--up)}.orst>div>b.d{color:var(--dn)}.orst .m{font-size:12px}
+.orqv b{font-size:22px}.orqv span{color:var(--mut);margin-left:2px}
+.orqb{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--dn),var(--p3) 36%,var(--p3) 64%,var(--up));margin-top:3px}.orqb i{position:absolute;top:-4px;width:4px;height:14px;border-radius:2px;background:#fff;margin-left:-2px;box-shadow:0 0 0 2px rgba(0,0,0,.45)}.orqb u{position:absolute;top:0;width:1px;height:6px;background:rgba(0,0,0,.5)}
+.orql{display:flex;justify-content:space-between;font-size:10.5px;color:var(--dim)}
+.orhz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
+.orhz div{border:1px solid var(--ln);border-radius:8px;padding:7px 10px;display:grid;grid-template-columns:1fr auto;align-items:center;row-gap:2px;background:var(--p1)}.orhz div.on{border-color:var(--ac);box-shadow:inset 0 0 0 1px var(--ac)}
+.orhz small{grid-column:1/-1}.orhz b{font-size:13.5px}.orhz span{font-size:12px;color:var(--mut);font-variant-numeric:tabular-nums}
+.orsec{margin:14px 0 6px;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.orpl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden}.orpl div{background:var(--p1);padding:8px 10px}.orpl b{font-size:14.5px;font-variant-numeric:tabular-nums}
+.orhow{margin-top:14px;border:1px solid var(--ln);border-radius:8px;background:var(--p1)}
+.orhow summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:9px 12px;color:var(--ink);font-weight:600}.orhow summary::-webkit-details-marker{display:none}
+.orhow summary::before{content:'▸';color:var(--ac);transition:transform .15s}.orhow[open] summary::before{transform:rotate(90deg)}.orhow summary small{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+.orrows{padding:0 12px 4px}
+.orgh{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:8px 0 2px;display:flex;gap:6px;align-items:center}.orgh span{color:var(--mut);font-weight:500}
+.orr{display:grid;grid-template-columns:96px minmax(0,1fr) 90px 34px;gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--ln);font-size:13px}
+.orr>b{color:var(--ink)}.orr .tx{color:var(--mut)}.orr .pt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.orr.pos .pt{color:var(--up)}.orr.neg .pt{color:var(--dn)}.orr.neu .pt,.orr.neu>b{color:var(--dim)}
+.orr .bar{position:relative;height:6px;background:var(--p3);border-radius:3px}.orr .bar::after{content:'';position:absolute;left:50%;top:-2px;width:1px;height:10px;background:var(--ln2)}.orr .bar i{position:absolute;top:0;height:6px;border-radius:3px}.orr.pos .bar i{background:var(--up)}.orr.neg .bar i{background:var(--dn)}
+.ornote{margin:6px 12px 10px;font-size:12px;color:var(--dim);line-height:1.45}
+.orflip{margin-top:10px;border-left:3px solid var(--wa);background:var(--p1);border-radius:0 8px 8px 0;padding:8px 12px;display:flex;flex-direction:column;gap:3px}.orflip b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--wa)}
+.orlvs{display:flex;flex-direction:column}.orlv{display:grid;grid-template-columns:16px 90px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 2px;border-top:1px solid var(--ln);font-variant-numeric:tabular-nums}
+.orlv.up>span:first-child{color:var(--up)}.orlv.dn>span:first-child{color:var(--dn)}.orlv .nm{color:var(--mut)}.orlv em{font-style:normal}
+.orpx{margin:10px 0 0;padding:5px 10px;border-radius:6px;background:rgba(76,141,255,.14);color:var(--ac);font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+@media(max-width:900px){.orpl{grid-template-columns:repeat(3,1fr)}.orr{grid-template-columns:80px minmax(0,1fr) 34px}.orr .bar{display:none}}
 .hzt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0}
 .hzt div{background:var(--p1);border:1px solid var(--ln);border-radius:6px;padding:6px;text-align:center}
 /* feed */
@@ -2445,15 +2476,33 @@ function answer(q,lq,syms,s,hz){const fine='<p class="fine">Built from simulated
  if(syms.length>=2&&/compare|vs|versus|or|better/.test(lq)){const r=syms.slice(0,2).map(x=>analyze(A[x],hz));return`<h4>${syms[0]} vs ${syms[1]} (${HZ[hz].n.toLowerCase()} view)</h4><table><tr><th></th><th>${syms[0]}</th><th>${syms[1]}</th></tr><tr><td>Bias</td>${r.map(o=>`<td class="${o.bias==='L'?'u':o.bias==='S'?'d':''}">${BN[o.bias]}</td>`).join('')}</tr><tr><td>Quant score</td>${r.map(o=>`<td>${o.q}</td>`).join('')}</tr><tr><td>Conviction</td>${r.map(o=>`<td>${o.conv}</td>`).join('')}</tr><tr><td>RSI</td>${r.map(o=>`<td>${o.x.rsi.toFixed(1)}</td>`).join('')}</tr><tr><td>vs VWAP</td>${r.map(o=>`<td>${o.x.vwap!=null?(o.entry>o.x.vwap?'Above':'Below'):'–'}</td>`).join('')}</tr><tr><td>ADX</td>${r.map(o=>`<td>${o.x.adx.toFixed(0)}</td>`).join('')}</tr></table><p style="margin:6px 0 0">${Math.abs(r[0].score)===Math.abs(r[1].score)?'They score about the same.':`<b>${Math.abs(r[0].score)>Math.abs(r[1].score)?syms[0]:syms[1]}</b> has the cleaner setup right now, because more of its signals agree.`}</p>${fine}`}
  if(!s)return`<h4>Which stock?</h4><p style="margin:0">Tell me which one you mean. Start typing a ticker or company name in the box below (like NVDA or Costco) and pick it from the list.</p>`;
  const a=A[s];
- if(/level|support|resistance|pivot/.test(lq)){const p=a.last,it=Object.entries(a.L).sort((q,w)=>w[1]-q[1]);return`<h4>${s} key levels</h4><ol style="list-style:none;padding:0">${it.map(([k,v])=>`<li>${v>p?'▲':'▼'} <b>${fN(v,a.d)}</b> ${LVN[k]} <span class="${cls(v-p)}">${pct((v/p-1)*100)}</span></li>`).join('')}</ol><p style="margin:0">Price is ${fN(p,a.d)}. Nearest ceiling: <b>${(()=>{const x=it.filter(o=>o[1]>p).pop();return x?LVN[x[0]]+' '+fN(x[1],a.d):'none'})()}</b>. Nearest floor: <b>${(()=>{const x=it.find(o=>o[1]<p);return x?LVN[x[0]]+' '+fN(x[1],a.d):'none'})()}</b>.</p>${fine}`}
+ if(/level|support|resistance|pivot/.test(lq)){const p=a.last,it=Object.entries(a.L).sort((q,w)=>w[1]-q[1]);const up=it.filter(o=>o[1]>p),dn=it.filter(o=>o[1]<=p),ce=up[up.length-1],fl=dn[0],lr=([k,v])=>`<div class="orlv ${v>p?'up':'dn'}"><span>${v>p?'▲':'▼'}</span><b>${fN(v,a.d)}</b><span class="nm">${LVN[k]}</span><em class="${cls(v-p)}">${pct((v/p-1)*100)}</em></div>`;
+  return`<div class="orc"><div class="orhd"><div class="ortk"><b>${esc(s)}</b><span class="nm">Key levels</span></div></div>
+  <div class="orst"><div><small>Nearest ceiling</small><b class="d">${ce?fN(ce[1],a.d):'none'}</b><span class="m">${ce?LVN[ce[0]]:''}</span></div><div><small>Price now</small><b>${fN(p,a.d)}</b></div><div><small>Nearest floor</small><b class="u">${fl?fN(fl[1],a.d):'none'}</b><span class="m">${fl?LVN[fl[0]]:''}</span></div></div>
+  <div class="orsec">Above price</div><div class="orlvs">${up.map(lr).join('')||'<p class="m">None</p>'}</div>
+  <div class="orpx">Price ${fN(p,a.d)}</div>
+  <div class="orsec">Below price</div><div class="orlvs">${dn.map(lr).join('')||'<p class="m">None</p>'}</div>${fine}</div>`}
  if(/size|how many|risk|position/.test(lq)&&!/should/.test(lq)){const r=analyze(a,hz),acct=+(lq.match(/\$?([\d,]{3,})/)||[,'10000'])[1].replace(/,/g,'')||10000,risk=acct*.01,stopD=Math.abs(a.last-(r.stop||a.last-r.atr*1.6)),pv=PTV[s]||1,units=risk/(stopD*pv);return`<h4>Position size for ${s}</h4><ol><li>Account: $${fN(acct,0)}. Risk 1% per trade = <b>$${fN(risk,0)}</b>.</li><li>Stop distance: ${fN(stopD,a.d)} (about 1.6 ATR).</li><li>${PTV[s]?`Each point on ${s} is worth $${PTV[s]} per contract.`:'Each unit moves $1 per point.'}</li><li>Size = $${fN(risk,0)} ÷ ($${fN(stopD*pv,2)} risk per ${PTV[s]?'contract':'unit'}) = <b>${units>=1?fN(Math.floor(units),0):units.toFixed(3)} ${PTV[s]?'contracts':a.c==='cr'?s:'shares'}</b>.</li></ol>${PTV[s]&&units<1?'<p style="margin:0">That is under one contract: consider the micro contract (one-tenth the size).</p>':''}${fine}`}
  const r=analyze(a,hz),D=v=>v==null?'–':fN(v,a.d),sorted=r.f.slice().sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)),beg=P.mode==='beg';
- const verdict=r.bias==='L'?`I lean <b class="u">long</b> on ${s} for the ${HZ[hz].d}.`:r.bias==='S'?`I lean <b class="d">short</b> on ${s} for the ${HZ[hz].d}.`:`No trade on ${s} for the ${HZ[hz].d}. The signals don't agree enough.`;
- const hzs=[1,2,3].map(h=>{const o=h===hz?r:analyze(a,h);return`<div><small class="m">${HZ[h].n}</small><br><b class="${o.bias==='L'?'u':o.bias==='S'?'d':'m'}">${BN[o.bias]}</b><br><small class="m">${o.q}/100</small></div>`}).join('');
- return`<h4>${s}: ${BN[r.bias]} · quant score ${r.q}/100 · ${r.conv} conviction</h4><p style="margin:0 0 4px">${verdict} ${r.agree} of ${r.tot} signals point the same way.</p><div class="hzt">${hzs}</div>
- <details open><summary>How I got here: ${r.f.length} checks</summary><ol>${sorted.map(z=>`<li><b>${z.k}:</b> ${esc(beg?z.easy:z.txt)}${beg?` <span class="m">(${esc(z.txt)})</span>`:''} <b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts||'±0'}</b></li>`).join('')}</ol><p class="m" style="margin:4px 0">Points add up to a score from −100 to +100 (shown as 0 to 100). Above +28 I lean long, below −28 short, in between I wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
- ${r.bias!=='W'?`<p style="margin:6px 0"><b>Plan:</b> entry near ${D(r.entry)}, stop ${D(r.stop)} (1.6 ATR), first target ${D(r.t1)}, main target ${D(r.t2)}. Reward to risk ${r.rr!=null?r.rr.toFixed(1):'–'} to 1.</p>`:''}
- <p style="margin:6px 0"><b>What would change my mind:</b> ${esc(r.flip)}</p>${fine}`}
+ const bc=x=>x==='L'?'u':x==='S'?'d':'m',ch=dayStats(a).ch,nm=RU[s]?RU[s].n:a.n,cur=a.c==='stk'||RU[s]?'$':'';
+ const verdict=r.bias==='L'?`I lean <b class="u">long</b> for the ${HZ[hz].d}.`:r.bias==='S'?`I lean <b class="d">short</b> for the ${HZ[hz].d}.`:`No trade for the ${HZ[hz].d}: the signals don't agree enough.`;
+ const hzs=[1,2,3].map(h=>{const o=h===hz?r:analyze(a,h);return`<div class="${h===hz?'on':''}"><small>${HZ[h].n}</small><b class="${bc(o.bias)}">${BN[o.bias]}</b><span>${o.q}/100</span></div>`}).join('');
+ const mx=Math.max(10,...r.f.map(z=>Math.abs(z.pts)));
+ const row=z=>`<div class="orr ${z.pts>0?'pos':z.pts<0?'neg':'neu'}"><b>${z.k}</b><span class="tx">${esc(beg?z.easy:z.txt)}</span><span class="bar"><i style="${z.pts>=0?'left:50%':'right:50%'};width:${Math.abs(z.pts)/mx*50}%"></i></span><span class="pt">${z.pts>0?'+':''}${z.pts||'0'}</span></div>`;
+ const pos=sorted.filter(z=>z.pts>0),neg=sorted.filter(z=>z.pts<0),neu=sorted.filter(z=>!z.pts);
+ const grp=(t,L,c)=>L.length?`<div class="orgh ${c}">${t} <span>${L.length}</span></div>${L.map(row).join('')}`:'';
+ return`<div class="orc">
+ <div class="orhd"><div class="ortk"><b>${esc(s)}</b><span class="nm">${esc(nm===s?'':nm)}</span><span class="px">${cur}${fN(a.last,a.d)} <em class="${cls(ch)}">${pct(ch)}</em></span></div><span class="tag ${r.bias} orv">${BN[r.bias]}</span></div>
+ <p class="orsum">${verdict}</p>
+ <div class="orst"><div class="orq"><small>Quant score</small><div class="orqv"><b class="${bc(r.bias)}">${r.q}</b><span>/100</span></div><div class="orqb"><i style="left:${r.q}%"></i><u style="left:36%"></u><u style="left:64%"></u></div><div class="orql"><span>Short</span><span>Wait</span><span>Long</span></div></div>
+  <div><small>Conviction</small><b>${r.conv}</b></div><div><small>Signals agree</small><b>${r.agree} of ${r.tot}</b></div></div>
+ <div class="orhz">${hzs}</div>
+ ${r.bias!=='W'?`<div class="orsec">Trade plan</div><div class="orpl"><div><small>Entry</small><b>${D(r.entry)}</b></div><div><small>Stop</small><b class="d">${D(r.stop)}</b></div><div><small>Target 1</small><b class="u">${D(r.t1)}</b></div><div><small>Target 2</small><b class="u">${D(r.t2)}</b></div><div><small>R:R</small><b>${r.rr!=null?r.rr.toFixed(1):'–'} : 1</b></div></div>`:''}
+ <details class="orhow" open><summary><span>How I got here</span><small>${r.f.length} checks, biggest first</small></summary>
+  <div class="orrows">${grp('Bullish signals',pos,'u')}${grp('Bearish signals',neg,'d')}${grp('Neutral',neu,'m')}</div>
+  <p class="ornote">Each check adds or takes away points. Total above +28 means long, below −28 means short, in between means wait. Strong trends (ADX over 25) count 25% more; choppy markets count 35% less.</p></details>
+ <div class="orflip"><b>What would change my mind</b><span>${esc(r.flip)}</span></div>
+ ${fine}</div>`}
 /* The stock Oracle is focused on: set by the search box, by asking about a symbol, or by the Workstation selection */
 /* Starts on nothing every visit: Oracle only focuses on a stock once you ask about one */
 let BDS=null;
