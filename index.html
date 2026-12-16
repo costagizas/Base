@@ -84,7 +84,7 @@ main{padding:8px;min-width:0}
 .hmleg{display:flex;gap:1px;font-size:11px}.hmleg i{font-style:normal;padding:3px 7px;color:#fff}
 #hmMap{flex:1;position:relative;margin:6px;min-height:0}
 .hms{position:absolute;box-sizing:border-box;border:1px solid var(--bg)}.hms>span{position:absolute;left:0;right:0;top:0;height:16px;padding:0 5px;font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:16px;background:var(--p2)}
-.hmt{position:absolute;box-sizing:border-box;border:1px solid var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;text-align:center;cursor:default;line-height:1.15}.hmt:hover{outline:2px solid #fff;z-index:2}
+.hmt{position:absolute;box-sizing:border-box;border:1px solid var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;overflow:hidden;text-align:center;cursor:default;line-height:1.15}.hmt[data-t]{cursor:pointer}.hmt:hover{outline:2px solid #fff;z-index:2}
 .hmt b{font-weight:700}.hmt small{opacity:.9}
 #hmTip{position:fixed;z-index:61;background:var(--p3);border:1px solid var(--ln2);border-radius:7px;padding:8px 11px;font-size:12px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.5);min-width:170px}
 .secbr{display:flex;align-items:center;gap:8px;font-size:12px;flex:none}.secbr .bb{flex:1;max-width:260px;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--p3)}.secbr .bb i{display:block;height:100%}
@@ -1836,10 +1836,10 @@ $('#hmClose').onclick=hmClose;$('#hm').onclick=e=>{if(e.target.id==='hm')hmClose
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#hm').hidden)hmClose()});
 addEventListener('resize',()=>{if(!$('#hm').hidden)hmLayout()});
 $('#hmMap').onmousemove=e=>{const d=e.target.closest('.hmt'),tp=$('#hmTip');if(!d){tp.hidden=true;return}const v=+d.dataset.v,a=A[d.dataset.t]&&A[d.dataset.t].c==='stk'?A[d.dataset.t]:null;
- tp.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><b style="font-size:14px;color:var(--ink)">${d.dataset.t}</b><b class="${cls(v)}">${pct(v)}</b></div><div class="m">${d.dataset.n} · ${d.dataset.s}</div><div class="m" style="margin-top:4px">Market cap ~$${fN(+d.dataset.c,0)}B${a?` · Price ${fN(a.last,a.d)}`:''}</div>${a?'<div style="margin-top:4px;color:var(--ac)">Click to open on the workstation</div>':''}`;
+ tp.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px"><b style="font-size:14px;color:var(--ink)">${d.dataset.t}</b><b class="${cls(v)}">${pct(v)}</b></div><div class="m">${d.dataset.n} · ${d.dataset.s}</div><div class="m" style="margin-top:4px">Market cap ~$${fN(+d.dataset.c,0)}B${a?` · Price ${fN(a.last,a.d)}`:''}</div>${RU[d.dataset.t]?'<div style="margin-top:4px;color:var(--ac)">Click to open in Research</div>':''}`;
  tp.hidden=false;const X=Math.min(e.clientX+14,innerWidth-tp.offsetWidth-8),Y=Math.min(e.clientY+14,innerHeight-tp.offsetHeight-8);tp.style.left=X+'px';tp.style.top=Y+'px'};
 $('#hmMap').onmouseleave=()=>{$('#hmTip').hidden=true};
-$('#hmMap').onclick=e=>{const d=e.target.closest('.hmt');if(d&&A[d.dataset.t]&&A[d.dataset.t].c==='stk'){hmClose();select(d.dataset.t,'#workstation')}};
+$('#hmMap').onclick=e=>{const d=e.target.closest('.hmt'),t=d&&d.dataset.t;if(!t||!RU[t])return;hmClose();RS=t;P.rs=t;saveP();if(location.hash==='#research')buildRs();else location.hash='#research'};
 function fearGreed(){const es=A.ES,K=es.K,mo=(es.last/K[Math.max(0,K.length-60)].c-1)*100;return Math.round(clamp(50-(A.VIX.last-15)*3.2+mo*40+INT.add/60,2,98))}
 $('#macTiles').addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target.closest('[data-s]');if(t)mxOpen(t.dataset.s)});
 const EVI={
