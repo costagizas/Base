@@ -551,7 +551,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .ornote{margin:6px 12px 10px;font-size:12px;color:var(--dim);line-height:1.45}
 .orflip{margin-top:10px;border-left:3px solid var(--wa);background:var(--p1);border-radius:0 8px 8px 0;padding:8px 12px;display:flex;flex-direction:column;gap:3px}.orflip b{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--wa)}
 .orrs{margin-top:12px;width:100%;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer;background:linear-gradient(90deg,rgba(76,141,255,.16),rgba(176,124,255,.10));border:1px solid rgba(76,141,255,.45);border-radius:8px;padding:10px 14px;color:var(--ink);font:inherit}
-.orrs:hover{border-color:var(--ac);background:linear-gradient(90deg,rgba(76,141,255,.26),rgba(176,124,255,.16))}.orrs>span:first-child{font-size:20px}.orrs>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1}.orrs small{color:var(--mut);font-size:12px;text-transform:none;letter-spacing:0;font-weight:400}.orrs em{font-style:normal;color:var(--ac);font-weight:700;white-space:nowrap}
+.orrs:hover{border-color:var(--ac);background:linear-gradient(90deg,rgba(76,141,255,.26),rgba(176,124,255,.16))}.orrs>span:first-child{font-size:20px}.orrs>span:nth-child(2){display:flex;flex-direction:column;gap:2px;flex:1}.orrs small{color:var(--mut);font-size:12px;text-transform:none;letter-spacing:0;font-weight:400}.orrs i{font-style:normal}.orrs em{font-style:normal;color:var(--ac);font-weight:700;white-space:nowrap}
 .ortl{display:flex;flex-wrap:wrap;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden}
 .ortl>div{flex:1 1 130px;background:var(--p1);padding:8px 11px;display:flex;flex-direction:column;gap:2px}.ortl b{font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}.ortl b.u{color:var(--up)}.ortl b.d{color:var(--dn)}.ortl b.m{color:var(--mut)}.ortl span{font-size:11.5px;color:var(--mut)}
 .ortb{border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:var(--p1)}.ortr{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:10px;padding:6px 11px;border-top:1px solid var(--ln);font-size:13px;font-variant-numeric:tabular-nums;align-items:center}
@@ -1020,7 +1020,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   </div>
   <div class="grid">
    <div class="pn"><div class="ph">Company profile<button type="button" class="fdq" data-q="rsprof" aria-label="What is this?">?</button></div><div class="pb cpf" id="rsDesc"></div></div>
-   <div class="pn"><div class="ph">AI research summary<button type="button" class="fdq" data-q="rsai" aria-label="What is this?">?</button></div><div class="pb" id="rsAi" style="line-height:1.5"></div></div>
+   <div class="pn"><div class="ph">AI research summary<button type="button" class="fdq" data-q="rsai" aria-label="What is this?">?</button></div><div class="pb" style="line-height:1.5"><div id="rsAi"></div><button type="button" class="orrs" id="rsOr"><span>✦</span><span><b>Ask Oracle about <i id="rsOrS">this stock</i></b><small>Opens it in the Oracle chat for deeper research and your own questions</small></span><em>Open ›</em></button></div></div>
    <div class="pn"><div class="ph">Valuation and health<button type="button" class="fdq" data-q="rsval" aria-label="What is this?">?</button><span class="sp"></span><span class="vlhd" id="rsValH"></span></div><div class="pb vlpb" id="rsVal"></div></div>
    <div class="pn"><div class="ph">Last earnings call<button type="button" class="fdq" data-q="rscall" aria-label="What is this?">?</button><span class="m" id="rsCallD" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><button type="button" class="btn ecbtn" id="rsCallO">📄 Read the call</button></div><div class="pb" id="rsCall"></div></div>
   </div>
@@ -1604,6 +1604,7 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
  <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
 $('#bdView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.bdv=b.dataset.v;saveP();renderBuddyCard()};
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
+$('#rsOr').onclick=()=>{const t=RS;if(!t)return;BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)};
 $('#bdAsk').onclick=()=>{BDS=P.sel;P.bds=BDS;saveP();setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 const LVORD=['PDH','PDL','VWAP','ONH','ONL','ORH','ORL','PDC','WO','MO','P','R1','S1','AU','AD'];
 function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.PC};if(lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
@@ -2953,7 +2954,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#ecm').hidden)ecClose()}
 $('#rsCallO').onclick=()=>{ECT='hl';ecOpen()};
 function rsPeerSet(){const u=RU[RS],ind=PROF[RS]&&PROF[RS][0],o=RUL.filter(x=>x.t!==RS),same=o.filter(x=>ind&&PROF[x.t]&&PROF[x.t][0]===ind),G=same.length?same:o.filter(x=>x.sec===u.sec);return{L:G.slice(0,5).map(x=>x.t),lab:same.length?ind:rsSec(u.sec)}}
 function rsPeerList(){return rsPeerSet().L}
-function buildRs(){if(!RU[RS])RS='NVDA';rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
+function buildRs(){if(!RU[RS])RS='NVDA';$('#rsOrS').textContent=RS;rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
  $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;rsProf();
  {const ps=rsPeerSet();$('#rsPeerH').textContent=ps.L.length?`${ps.L.length===1?'The closest peer':'The '+ps.L.length+' biggest peers'} in ${ps.lab}`:'No close peers in our list'}
