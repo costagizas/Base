@@ -228,6 +228,7 @@ h1 small{font-size:13px;color:var(--mut);font-weight:500;margin-left:8px}
 #mfComp textarea{min-height:52px}
 #mfList .post{border:0;border-bottom:1px solid var(--ln);border-radius:0;margin:0;padding:9px 10px}
 #mfList .post p{margin:4px 0 0!important}
+#mfList .post:not(.removed){cursor:pointer}#mfList .post:not(.removed):hover{background:rgba(var(--fgr),.035)}#mfList [data-u]{cursor:pointer}#mfList .hd b[data-u]:hover{text-decoration:underline}
 .tabs{display:flex;gap:2px;padding:6px 6px;border-bottom:1px solid var(--ln);flex-wrap:wrap}#wlTabs{flex-wrap:nowrap}#wlTabs button{padding:4px 6px;font-size:12.5px}
 .tabs button{background:none;border:0;color:var(--mut);padding:4px 7px;border-radius:5px;cursor:pointer}
 .tabs button.on{background:var(--p3);color:var(--ink)}
@@ -3162,7 +3163,7 @@ const SEEDF={wl:[
 let FEED=LS.get('feed',null);
 const saveFeed=()=>{const m={v:3};['wl','chat','ideas'].forEach(k=>m[k]=FEED[k].slice(0,120));LS.set('feed',m)};
 const BAD=/(guarantee|100x|1000x|10x guaranteed|dm me|can'?t lose|free signals|pump it|to the moon guaranteed|join my (vip|group|telegram))/i;
-function postH(p,t){const hd=`<div class="hd">${p.mine&&PR.pic?`<img class="avi" src="${PR.pic}" alt="">`:`<span class="av" style="background:${avc(p.u)}">${esc(p.u.slice(0,2).toUpperCase())}</span>`}<b>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
+function postH(p,t){const du=p.mod?'':` data-u="${esc(p.mine?(P.handle||'you'):p.u)}" title="See ${esc(p.mine?'your':'@'+p.u+"'s")} profile"`;const hd=`<div class="hd">${p.mine&&PR.pic?`<img class="avi" src="${PR.pic}" alt=""${du}>`:`<span class="av" style="background:${avc(p.u)}"${du}>${esc(p.u.slice(0,2).toUpperCase())}</span>`}<b${du}>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
  if(p.removed)return`<div class="post removed" data-id="${p.id}">Removed by moderator: ${esc(p.removed)}</div>`;
  const act=`<div class="act"><button data-like="${p.id}" class="${p.liked?'on':''}">♥ ${p.likes||0}</button><button data-reply="${esc(p.u)}">Reply</button>${p.sym?`<button data-askb="${esc(p.sym)}">Ask Oracle about $${esc(p.sym)}</button>`:''}</div>`;
  if(t==='wl')return`<div class="post" data-id="${p.id}">${hd}<span class="pill ${p.res==='win'?'u':'d'}">${p.res==='win'?'Win':'Loss'}</span> <b class="${p.res==='win'?'u':'d'}">${esc(p.pnl||'')}</b><p style="margin:6px 0 0">${esc(p.text)}</p><div class="lesson"><b>Lesson:</b> ${esc(p.lesson)}</div>${act}</div>`;
@@ -3173,7 +3174,7 @@ const CT=[s=>`${s} holding VWAP so far, watching for a push into the highs`,s=>`
 const CU=['deltaneutral','mag7maxi','tapereader_mo','wickhunter','orb_queen','scalpgod_not','vwap_vince','fundingfarmer','ticktock_trader','pivotpete','slowandsteady'];
 function chatTick(){const s=pick(P.wl),u=pick(CU),bad=rn()<.08;const p={id:'c'+Date.now(),u,sym:s,text:bad?`${s} 100x guaranteed, DM me for my VIP signals`:pick(CT)(s),...xEng(4),sent:bad?null:rn()<.4?'bull':rn()<.5?'bear':null,ts:Date.now()};if(bad)p.removed='guaranteed-profit claims and signal selling are not allowed';if(!p.text.includes(s))p.sym='';FEED.chat.unshift(p);if(FEED.chat.length>150)FEED.chat.pop();
  xIncoming(p,'chat');
- if(MFT==='chat'&&$('#mfList')){const d=document.createElement('div');d.innerHTML=postH(p,'chat');const n=d.firstChild;n.classList.add('nw','new');n.style.cursor='default';$('#mfList').prepend(n);while($('#mfList').children.length>60)$('#mfList').lastChild.remove()}}
+ if(MFT==='chat'&&$('#mfList')){const d=document.createElement('div');d.innerHTML=postH(p,'chat');const n=d.firstChild;n.classList.add('nw','new');$('#mfList').prepend(n);while($('#mfList').children.length>60)$('#mfList').lastChild.remove()}}
 /* mini feed on workstation */
 let MFT='chat';
 function renderMF(){$$('#mfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===MFT));
@@ -3184,7 +3185,9 @@ $('#mfTabs').onclick=e=>{const b=e.target.closest('button');if(b){MFT=b.dataset.
 $('#mfList').onclick=e=>{const l=e.target.closest('[data-like]');if(l){const p=FEED[MFT].find(x=>x.id===l.dataset.like);if(p){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);l.className=p.liked?'on':'';l.textContent='♥ '+p.likes;saveFeed()}return}
  const rp=e.target.closest('[data-reply]');if(rp){$('#mfT').value='@'+rp.dataset.reply+' ';$('#mfT').focus();return}
  const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
- const op=e.target.closest('[data-open]');if(op){e.preventDefault();select(op.dataset.open)}};
+ const op=e.target.closest('[data-open]');if(op){e.preventDefault();select(op.dataset.open);return}
+ const un=e.target.closest('[data-u]');if(un){xGoUser(un.dataset.u);return}
+ const po=e.target.closest('.post[data-id]');if(po&&!po.classList.contains('removed')&&!e.target.closest('button,a,input,textarea')&&!getSelection().toString()&&xFindAny(po.dataset.id))xGoPost(po.dataset.id)};
 $('#mfComp').onsubmit=e=>{e.preventDefault();const T=$('#mfT').value.trim();if(!T)return;if(BAD.test(T)){toast('<b>Post blocked by moderation</b><br>No guaranteed-profit claims, signal selling or "DM me".');return}
  const s=P.sel,base={id:'u'+Date.now(),u:P.handle||'you',sym:s,text:T,likes:0,ts:Date.now(),mine:1};
  if(MFT==='chat')FEED.chat.unshift(base);
