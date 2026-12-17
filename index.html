@@ -460,6 +460,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .nwby{display:flex;gap:10px;align-items:center;font-size:13.5px}.nwby .m{font-size:12px;margin-top:2px}.nwav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:13px;flex:none;background:linear-gradient(135deg,#4c8dff,#b07cff)}
 .nwart{font-size:15px;line-height:1.65;color:var(--ink)}.nwart p{margin:0 0 12px}.nwart h3{margin:18px 0 6px;font-size:13px}.nwart ul{margin:0 0 12px;padding-left:20px}.nwart li{margin:3px 0}.nwart .nwlede{font-size:16.5px;font-weight:500}
 .nwart blockquote{margin:0 0 10px;padding:6px 12px;border-left:3px solid var(--ac);font-style:italic}.nwart blockquote small{display:block;font-style:normal;color:var(--mut);font-size:12px;margin-top:3px}
+.nwkp{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:10px 16px}.nwkp h3{margin:0 0 6px}.nwkp ul{margin:0;padding-left:20px;line-height:1.6;font-size:14.5px;color:var(--ink)}.nwh{margin:0 0 8px!important}
+.nwrel{display:grid;grid-template-columns:1fr 1fr;gap:6px}.nwrel button{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;text-align:left;background:var(--p2);border:1px solid var(--ln);border-radius:6px;padding:8px 10px;color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.nwrel button:hover{border-color:var(--ac)}.nwrel em{font-style:normal;color:var(--mut);font-size:11.5px;white-space:nowrap}.nwrel .nwsrc{font-size:12px}
+@media(max-width:800px){.nwrel{grid-template-columns:1fr}}
 .nwft{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--ln);padding-top:12px}.nwft .m{font-size:12px}
 .nwout{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:12px 14px}.nwout>div{display:flex;flex-direction:column;gap:3px;font-size:13.5px}.nwout .m{font-size:12px}.nwout .btn{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:6px;width:auto;flex:none;padding:7px 14px;overflow:visible}
 .rnw .nwb{font-size:10px;font-weight:700;color:#fff;background:var(--ac);border-radius:3px;padding:0 5px}
@@ -997,7 +1000,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <div id="erTip" hidden></div>
 <div id="erm" hidden><div class="evbox" id="erBox" style="width:min(860px,100%)"></div></div>
 <div id="fdm" hidden><div class="evbox" id="fdBox" style="width:min(940px,100%);height:min(820px,calc(100vh - 40px))"></div></div>
-<div id="nwm" hidden><div class="evbox" id="nwBox" style="width:min(780px,100%)"></div></div>
+<div id="nwm" hidden><div class="evbox" id="nwBox" style="width:min(1000px,100%)"></div></div>
 <div id="nem" hidden><div class="evbox" id="neBox" style="width:min(860px,100%)"></div></div>
 <div id="ecm" hidden><div class="evbox" id="ecBox" style="width:min(860px,100%);height:min(860px,calc(100vh - 40px))"></div></div>
 <!-- CRYPTO -->
@@ -2937,21 +2940,39 @@ function nwZm(t,kind){const a=rsMk(t),f=rsFun(t),c=ecBuild(t),nm=c.nm,r=analyze(
   ['What analysts asked',c.qa.slice(0,2).map((q,i)=>`<p><b>${esc(c.A3[i].f)}:</b> ${esc(q[0])}<br><span class="m">Answer:</span> ${esc(q[1])}</p>`).join('')],
   ['What it means for the stock',`${c.L.beat&&c.guid[0]==='Raised'?'A beat plus a raised outlook is the strongest combination a company can deliver, and it usually supports the stock between reports.':c.L.beat?'The beat is good news, but with guidance not raised the market will want more proof next quarter.':c.guid[0]==='Raised'?'The miss hurts, but a raised outlook tells you management sees business improving.':'A miss and a softer outlook put the burden on the next report.'} Oracle's swing view today is ${BN[r.bias].toLowerCase()} (score ${r.q}/100).`]];
  return{h,body,mins:4}}
+function nwExt(t,x,L){const a=rsMk(t),f=rsFun(t),c=ecBuild(t),nm=c.nm,u=RU[t],S=vlSec(u.sec),pe=a.last/f.ttm,ne=neBuild(t),d=dayStats(a),p0=pxAt(a,x.ts),ch=(a.last/p0-1)*100,dp=a.d||2,P=v=>'$'+fN(v,dp),peers=rsPeerSet().L.slice(0,3),R=mb32(hsh(x.h)),ex=Math.round((6+R()*10)),dt=new Date(ne.at).toLocaleDateString('en-US',{month:'long',day:'numeric'});
+ const ctx=`${nm} trades at ${pe.toFixed(1)} times earnings, against a sector median of ${S.pe.toFixed(1)}, with sales growing ${(f.g*100).toFixed(0)}% a year.`;
+ const pm=peers.map(s=>{const b=rsMk(s),q=dayStats(b).ch;return`${s} ${pct(q)}`}).join(', ');
+ let pts,paras;
+ if(x.cat==='an'){pts=[esc(x.h)+'.',`${t} trades at ${pe.toFixed(1)}× earnings vs a sector median of ${S.pe.toFixed(1)}.`,`Shares are ${pct(ch)} since the note came out.`,`Next earnings ${ne.conf?'on':'expected around'} ${dt}, when the call gets tested.`];
+  paras=[esc(x.more),`The analyst pointed to the company's last report, where earnings per share of $${c.L.eps.toFixed(2)} ${c.L.beat?'beat':'missed'} the $${c.L.est.toFixed(2)} Wall Street expected and management ${c.guid[0]==='Raised'?'raised':c.guid[0]==='Kept'?'kept':'lowered'} its outlook.`,esc(ctx),`Rating changes from big desks can move a stock for a day or two, as funds that follow them adjust. Over longer periods the stock still tends to follow earnings.`]}
+ else if(x.cat==='in'){pts=[esc(x.h)+'.',`Peers today: ${pm||'no close peers listed'}.`,`${t} is ${pct(d.ch)} today and ${pct(ch)} since the story.`,`Next ${t} report ${ne.conf?'on':'expected around'} ${dt}.`];
+  paras=[esc(x.more),`Stocks in the same industry often trade as a group, because they sell to the same customers and face the same costs. When one company reports, traders use it to guess how the others will do.`,`Among close peers today: ${pm||'none in our list'}. ${esc(ctx)}`,`Industry moves tend to fade unless the company's own numbers confirm them, so the next ${t} report on ${dt} is the real test.`]}
+ else{pts=[esc(x.h)+'.',`Sales are growing ${(f.g*100).toFixed(0)}% a year; the stock trades at ${pe.toFixed(1)}× earnings.`,`Shares are ${pct(ch)} since the story and ${pct(d.ch)} today.`,`Last quarter: EPS $${c.L.eps.toFixed(2)} vs $${c.L.est.toFixed(2)} expected, guidance ${c.guid[0].toLowerCase()}.`];
+  paras=[esc(x.more),`The news lands at a time when management sounds ${c.tone[0].toLowerCase()}: on the last call the company ${c.L.beat?'beat':'missed'} profit estimates and ${c.guid[0]==='Raised'?'raised':c.guid[0]==='Kept'?'kept':'lowered'} its outlook for next quarter.`,esc(ctx),`The next update comes with earnings ${ne.conf?'on':'around'} ${dt}. Options are pricing a move of about ±${ne.em.toFixed(1)}% on the day.`]}
+ const st=[['Price now',P(a.last),'',`Today ${pct(d.ch)}`],['Since the story',pct(ch),cls(ch),`From ${P(p0)}`],['Day range',`${P(d.l)} – ${P(d.h)}`,'',''],['Next earnings',dt,'',ne.conf?(ne.amc?'After the close':'Before the open'):'Estimated']];
+ const agree=(x.sent>0&&ch>0)||(x.sent<0&&ch<0),mean=x.sent===0?'':Math.abs(ch)<.3?'So far the stock has barely reacted.':agree?`The stock has moved the way the news points (${pct(ch)}), so the market is taking it seriously.`:`The stock has moved against the news (${pct(ch)}), which suggests it was already priced in or something bigger is driving it.`;
+ const rel=L.map((y,k)=>[k,y]).filter(([k,y])=>y!==x).slice(0,4);
+ return{pts,paras,st,mean,rel,mins:3+ex%4}}
 let NWO=null;
 function nwOpen(i){const L=rnList(RS),x=L[i];if(!x)return;NWO=i;const t=RS,sn=`<span class="sn ${x.sent>0?'u':x.sent<0?'d':'n'}">${x.sent>0?'▲ Positive':x.sent<0?'▼ Negative':'Neutral'}</span>`;
  let main;
  if(x.zm){const A2=nwZm(t,x.zm);x.h=A2.h;main=`<div class="nwby"><span class="nwav">✦</span><div><b>Oracle</b> · ZentraMarkets Research<div class="m">${rnAge(x.ts)} · ${A2.mins} min read · written by AI from ZentraMarkets data</div></div></div>
   <div class="nwart">${A2.body.map(([hd,tx])=>`${hd?`<h3>${hd}</h3>`:''}${/^<(ul|blockquote|p)/.test(tx)?tx:`<p>${tx}</p>`}`).join('')}</div>
+  ${(()=>{const E=nwExt(t,x,L);return`<div><h3 class="nwh">How ${t} is trading</h3><div class="mxst">${E.st.map(([l,b,c,sub])=>`<div><span>${l}</span><b class="${c}">${b}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('')}</div></div>${E.rel.length?`<div><h3 class="nwh">More ${t} headlines</h3><div class="nwrel">${E.rel.map(([k,y])=>`<button type="button" data-nwi="${k}">${nwTag(y)}<span>${esc(y.h)}</span><em>${rnAge(y.ts)}</em></button>`).join('')}</div></div>`:''}`})()}
   <div class="nwft"><button class="btn pri" type="button" id="nwAsk">✦ Ask Oracle about ${t}</button><span class="m">Not financial advice. Built from simulated prototype data.</span></div>`}
- else{main=`<div class="nwby"><span class="nwav" style="background:${x.src[1]}">${nwIni(x.src[0])}</span><div><b>${esc(x.src[0])}</b><div class="m">${rnAge(x.ts)} · ${RNC[x.cat]}</div></div></div>
-  <div class="nwart"><p class="nwlede">${esc(x.sum)}</p><p>${esc(x.more)}</p></div>
-  <div class="fdt mxmean"><b>What it means:</b> ${esc(x.why)}</div>
-  <div class="nwout"><div><b>This story is from ${esc(x.src[0])}</b><span class="m">Like Yahoo Finance and TradingView, we show the headline and summary here. The full article opens on the publisher's own site.</span></div><a class="btn pri" href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/news" target="_blank" rel="noopener noreferrer">Read the full article ↗</a></div>
+ else{const E=nwExt(t,x,L);main=`<div class="nwby"><span class="nwav" style="background:${x.src[1]}">${nwIni(x.src[0])}</span><div><b>${esc(x.src[0])}</b><div class="m">${rnAge(x.ts)} · ${RNC[x.cat]} · ${E.mins} min read on ${esc(x.src[0])}</div></div></div>
+  <div class="nwkp"><h3>Key points</h3><ul>${E.pts.map(z=>`<li>${z}</li>`).join('')}</ul></div>
+  <div class="nwart"><p class="nwlede">${esc(x.sum)}</p>${E.paras.map(z=>`<p>${z}</p>`).join('')}</div>
+  <div><h3 class="nwh">How ${t} has moved since the story</h3><div class="mxst">${E.st.map(([l,b,c,sub])=>`<div><span>${l}</span><b class="${c}">${b}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('')}</div></div>
+  <div class="fdt mxmean"><b>What it means:</b> ${esc(x.why)} ${E.mean}</div>
+  ${E.rel.length?`<div><h3 class="nwh">More ${t} headlines</h3><div class="nwrel">${E.rel.map(([k,y])=>`<button type="button" data-nwi="${k}">${nwTag(y)}<span>${esc(y.h)}</span><em>${rnAge(y.ts)}</em></button>`).join('')}</div></div>`:''}
+  <div class="nwout"><div><b>Read the full story on ${esc(x.src[0])}</b><span class="m">Like Yahoo Finance and TradingView, we show the key points here. The full article opens on the publisher's own site.</span></div><a class="btn pri" href="https://finance.yahoo.com/quote/${encodeURIComponent(t)}/news" target="_blank" rel="noopener noreferrer">Read the full article ↗</a></div>
   <p class="m" style="font-size:11.5px;margin:0">Prototype: headlines and publishers are samples. Until the live news feed is connected, the button opens real ${t} news on Yahoo Finance.</p>`}
  $('#nwBox').innerHTML=`<div class="evh"><div style="flex:1;min-width:0"><div class="nwmt">${nwTag(x)}<span class="m">${RNC[x.cat]}</span>${sn}<span class="mxtag">${t}</span></div><h2 style="font-size:21px;line-height:1.3;margin-top:8px">${esc(x.h)}</h2></div><button class="btn" type="button" id="nwX" title="Close (Esc)">✕ Close</button></div><div class="evb">${main}</div>`;
  $('#nwm').hidden=false;$('#nwBox').scrollTop=0;rnRender()}
 const nwClose=()=>{$('#nwm').hidden=true;NWO=null};
-$('#nwm').onclick=e=>{if(e.target.id==='nwm'||e.target.id==='nwX')return nwClose();if(e.target.id==='nwAsk'){const t=RS;nwClose();BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)}};
+$('#nwm').onclick=e=>{if(e.target.id==='nwm'||e.target.id==='nwX')return nwClose();const rb=e.target.closest('[data-nwi]');if(rb)return nwOpen(+rb.dataset.nwi);if(e.target.id==='nwAsk'){const t=RS;nwClose();BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&NWO!=null&&!$('#nwm').hidden)nwClose()});
 
 function ecBuild(t){if(ECC[t])return ECC[t];const f=rsFun(t),u=RU[t],R=mb32(hsh(t)*17+9),pk=a=>a[Math.floor(R()*a.length)],Q=f.q,L=Q[7],Y=Q[3],nm=(A[t]&&A[t].n)||u.n||t,ceo=(PROF[t]&&PROF[t][1])||'the CEO';
