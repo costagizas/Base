@@ -357,6 +357,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
 .calt td{padding-top:9px;padding-bottom:9px;vertical-align:middle}.calt tbody tr{cursor:pointer}.calt tbody tr:hover td{background:var(--p2)}
 .calt tr.cday td{background:var(--p2);color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;cursor:default}
+.calw{max-height:var(--calh,460px);overflow:auto}.calw thead th{position:sticky;top:0;z-index:1;background:var(--p1)}
+.cvt{display:inline-flex;gap:5px;margin-left:10px;font-weight:400}.cvt .chip{font-size:12px;padding:2px 10px}
 .calt tr.cnext td{background:rgba(76,141,255,.08)}.calt tr.cnext td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .calt tr.cdone td{color:var(--mut)}.calt .cur{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px}
 .ib{display:inline-flex;gap:2px;vertical-align:middle}.ib i{width:5px;height:12px;border-radius:1px;background:var(--p3)}.ib.H i{background:var(--dn)}.ib.M i:nth-child(-n+2){background:#f08a4b}.ib.L i:first-child{background:var(--wa)}
@@ -956,7 +958,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  </div>
  <div class="grid mac">
   <div class="grid">
-   <div class="pn"><div class="ph">Economic calendar<span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
+   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Only today's releases">1 day</button><button type="button" class="chip" data-v="w" title="Every release this week, Monday to Friday">1 week</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
    <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
   </div>
   <div class="grid">
@@ -1408,6 +1410,15 @@ const EVN=[['Initial jobless claims','H','eq',-1,'K',[215,232]],['ISM services P
 let CAL=[];
 function mkEv(at){const e=pick(EVN),[lo,hi]=e[5]||[0,0],f=e[5]?+(lo+rn()*(hi-lo)).toFixed(e[4]==='%'?1:e[4]==='K'?0:1):null;return{at,name:e[0],imp:e[1],g:e[2],dir:e[3],u:e[4],f,prev:e[5]?+(f+(rn()-.5)*(hi-lo)*.6).toFixed(e[4]==='%'?1:e[4]==='K'?0:1):null,act:null}}
 function initCal(){const now=Date.now();CAL=[2.5,8,15,24,38,55,80].map(m=>mkEv(now+m*60000));CAL.unshift(Object.assign(mkEv(now-40*60000),{}));CAL[0].act=CAL[0].f}
+/* A full Mon-Fri week of releases at normal US data times; today itself comes from the live CAL stream. */
+let WK=null;if(P.calv!=='w')P.calv='d';
+function calWeek(){const d=new Date();d.setHours(0,0,0,0);const dw=(d.getDay()+6)%7;d.setDate(d.getDate()-dw);const k=d.getTime();if(WK&&WK.k===k)return WK.ev;
+ const now=Date.now(),td=new Date().toDateString(),ev=[],used=new Set(),T=[[8,30],[10,0],[10,30],[13,0],[14,0],[15,30]];
+ for(let i=0;i<5;i++){const day=new Date(k+i*864e5);if(day.toDateString()===td)continue;const n=2+Math.floor(rn()*2);let ts=T.slice().sort(()=>rn()-.5).slice(0,n).sort((a,b)=>a[0]*60+a[1]-b[0]*60-b[1]);
+  ts.forEach(([h,m])=>{let e;let g=0;do{e=mkEv(0)}while(used.has(e.name)&&++g<40);if(e.name!=='Fed governor speaks')used.add(e.name);const at=new Date(day);at.setHours(h,m,0,0);e.at=at.getTime();
+   if(e.at<now){if(e.f==null)e.act='done';else{const u=e.u==='%'?1:e.u==='K'?0:1;e.act=+(e.f+(rn()-.5)*2*Math.abs(e.f||1)*.15).toFixed(u)}}ev.push(e)})}
+ WK={k,ev};return ev}
+let CVL=[];
 function calTick(){
  const now=Date.now();CAL.forEach(e=>{if(e.act==null&&now>=e.at){
   if(e.f==null){e.act='done';const hw=rn()<.5;GD.rt+=hw?.18:-.18;GD.eq+=hw?-.12:.12;VR.eq+=.6;VR.rt+=.6;news({txt:`Fed speaker sounds ${hw?'hawkish: rate cuts not urgent':'dovish: open to more cuts'}`,sent:hw?-1:1});toast(`<b>Fed speaker</b> sounds ${hw?'hawkish':'dovish'}. Markets react.`);return}
@@ -1970,13 +1981,16 @@ const EVH={};
 function evHist(e){if(EVH[e.name])return EVH[e.name];const d=EVN.find(x=>x[0]===e.name),L=[];if(d&&d[5]){const[lo,hi]=d[5],dg=e.u==='%'?1:e.u==='K'?0:1;for(let i=6;i>=1;i--){const f=+(lo+rn()*(hi-lo)).toFixed(dg),a=+(f+(rn()-.5)*(hi-lo)*.5).toFixed(dg);L.push({lab:e.name.includes('claims')||e.name.includes('inventor')||e.name.includes('storage')?i+'w ago':new Date(Date.now()-i*30*864e5).toLocaleDateString('en-US',{month:'short',year:'2-digit'}),a,f})}}return EVH[e.name]=L}
 const evCmp=e=>e.act==null||e.act==='done'||e.f==null?'':((e.act-e.f)*(e.dir||1)>0?'u':e.act===e.f?'':'d');
 function renderCal(){const now=Date.now(),nx=CAL.find(e=>e.act==null);let h='',lastD='';
- CAL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
+ const pb=$('#calBody').closest('.pb'),wk=P.calv==='w';if(!wk&&pb.offsetHeight>150)pb.style.setProperty('--calh',pb.offsetHeight+'px');pb.classList.toggle('calw',wk);
+ CVL=P.calv==='w'?calWeek().concat(CAL).sort((a,b)=>a.at-b.at):CAL;$$('#calV button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.calv));
+ CVL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday${td?' ctoday':''}"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
   const done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),nxt=e===nx;
-  h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${hm(e.at)}</b>${!done?`<span class="cdp">${nxt?'next · ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):''}</b></td><td class="n">${e.f==null?'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
+  h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${hm(e.at)}</b>${!done?`<span class="cdp">${nxt?'next · ':''}${e.at-now>=864e5?'in ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):''}</b></td><td class="n">${e.f==null?'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
  $('#calBody').innerHTML=h;$('#nextEv').textContent=nx?`Next: ${nx.name} in ${fmtCd(nx.at-now)}`:'';
  if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
+$('#calV').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||P.calv===b.dataset.v)return;P.calv=b.dataset.v;saveP();renderCal();const pb=$('#calBody').closest('.pb');pb.scrollTop=0;if(P.calv==='w'){const t=$('#calBody tr.ctoday');if(t)pb.scrollTop=t.offsetTop-pb.querySelector('thead').offsetHeight}};
 let EVO=null;
-function evOpen(i,upd){const e=CAL[i];if(!e)return;EVO=i;const I=EVI[e.name]||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),H=evHist(e);
+function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.name]||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),H=evHist(e);
  const imp=e.imp==='H'?'High':e.imp==='M'?'Medium':'Low',ic=e.imp==='H'?'var(--dn)':e.imp==='M'?'#f08a4b':'var(--wa)';
  $('#evBox').innerHTML=`<div class="evh"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="cur" style="font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px">USD</span><span class="ib ${e.imp}"><i></i><i></i><i></i></span><span style="color:${ic};font-size:12px;font-weight:600">${imp} impact</span></div><h2>${esc(e.name)}</h2><div class="m" style="margin-top:3px">${hm(e.at)} · ${done?'Released':'In '+fmtCd(e.at-now)}</div></div><button class="btn" type="button" id="evX">✕ Close</button></div>
  <div class="evb">
@@ -2134,7 +2148,7 @@ $('#mxm').onclick=e=>{if(e.target.id==='mxm'||e.target.id==='mxX')return mxClose
 $('#mxm').addEventListener('pointerdown',e=>{const d=e.target.closest('[data-aldel]');if(d){e.preventDefault();e.stopPropagation();delAlert(d.dataset.aldel)}},true);
 $('#mxm').addEventListener('mousemove',e=>{const sv=e.target.closest('.mxsvg');if(!sv){if(MXH!=null){MXH=null;$('#mxCh').innerHTML=mxChart(MXO)}return}const r=sv.getBoundingClientRect(),f=clamp((e.clientX-r.left)/r.width/((760-62)/760),0,1);MXH=f;$('#mxCh').innerHTML=mxChart(MXO)});
 addEventListener('keydown',e=>{if(!MXO||$('#mxm').hidden)return;if(e.key==='Escape')mxClose();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=MAC.findIndex(m=>m[0]===MXO);mxOpen(MAC[(i+(e.key==='ArrowRight'?1:MAC.length-1))%MAC.length][0])}});
-const fmtCd=ms=>{const s=Math.max(0,ms/1000|0);return s>=3600?(s/3600|0)+'h '+((s%3600)/60|0)+'m':(s/60|0)+'m '+String(s%60).padStart(2,'0')+'s'};
+const fmtCd=ms=>{const s=Math.max(0,ms/1000|0);return s>=86400?(s/86400|0)+'d '+((s%86400)/3600|0)+'h':s>=3600?(s/3600|0)+'h '+((s%3600)/60|0)+'m':(s/60|0)+'m '+String(s%60).padStart(2,'0')+'s'};
 
 /* ---------- crypto ---------- */
 let CS='BTC';
