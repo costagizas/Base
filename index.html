@@ -297,7 +297,7 @@ details.full summary{cursor:pointer;color:var(--ac);font-weight:600;font-size:12
 .indAdd{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}.indAdd select{flex:1;min-width:120px}
 .itg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);height:100%;min-height:100%}
 .itv{grid-column:1/-1;background:var(--p2);padding:5px 9px;display:flex;gap:8px;align-items:baseline;font-size:12px;white-space:nowrap;overflow:hidden}.itv b{font-size:13px}
-.it{background:var(--p1);padding:6px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:help}
+.it{background:var(--p1);padding:6px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:pointer;transition:background .12s}.it:hover{background:var(--p2)}
 .it .l{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.it .iw{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .iw.m{color:var(--mut)}
 .it .v{font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap}.it .v small{font-size:12px;font-weight:600}
 .it svg{width:100%;height:16px;display:block;margin-top:auto}
@@ -371,7 +371,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .evfx{width:100%;border-collapse:collapse;font-size:13px}.evfx td{padding:6px 8px;border-bottom:1px solid var(--ln)}.evfx td:first-child{color:var(--mut);width:90px}
 .evmeta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:13px}.evmeta div span{display:block;color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
 @media(max-width:700px){.evgb,.evnums,.evmeta{grid-template-columns:1fr}}
-#mxm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#mxm[hidden]{display:none}
+#inm,#mxm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#mxm[hidden],#inm[hidden]{display:none}.inhow{margin:0;padding-left:18px;line-height:1.55;color:var(--ink)}.inhow li{margin:2px 0}
 .mxtag{font-size:11px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:4px;padding:1px 6px}
 .mxtop{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}.mxbig{font-size:26px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}.mxchg{font-size:14px;font-weight:600}
 .mxvz{font-size:12px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid}.mxvz.u{color:var(--up);border-color:var(--up)}.mxvz.d{color:var(--dn);border-color:var(--dn)}.mxvz.w{color:var(--wa);border-color:var(--wa)}.mxvz.m{color:var(--mut);border-color:var(--ln2)}
@@ -966,6 +966,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 </section>
 <div id="hm" hidden><div class="hmbox"><div class="hmh"><b style="font-size:16px;color:var(--ink)">S&amp;P 500 heatmap</b><span class="m" style="font-size:12px">Size = market cap · Color = % change today</span><span class="sp" style="flex:1"></span><span class="hmleg" id="hmLeg"></span><button class="btn" type="button" id="hmClose" title="Close (Esc)">✕ Close</button></div><div id="hmMap"></div></div><div id="hmTip" hidden></div></div>
 <div id="evm" hidden><div class="evbox" id="evBox"></div></div>
+<div id="inm" hidden><div class="evbox" id="inBox" style="width:min(840px,100%)"></div></div>
 <div id="mxm" hidden><div class="evbox" id="mxBox" style="width:min(840px,100%)"></div></div>
 <!-- EARNINGS -->
 <section class="page" id="pg-earnings">
@@ -1648,7 +1649,7 @@ function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;cons
  $('#intBody').style.padding='0';const t=INT.tick,vx=A.VIX,vch=(vx.last/vx.PC-1)*100,es=dayStats(A.ES).ch,nq=dayStats(A.NQ).ch,sp=(arr,c)=>spark(arr.length>1?arr:[0,0],c,120,16);
  const tw=t>800?['Strong buying','u']:t>200?['Buying','u']:t<-800?['Strong selling','d']:t<-200?['Selling','d']:['Balanced','m'];
  const votes=[t>200?1:t<-200?-1:0,Math.sign(INT.add),Math.sign(INT.vold),INT.trin<.95?1:INT.trin>1.05?-1:0,vch<0?1:vch>0?-1:0,nq>es?1:-1],bu=votes.filter(v=>v>0).length,be=votes.filter(v=>v<0).length,ov=bu>=be+2?['Bullish','u']:be>=bu+2?['Bearish','d']:['Mixed','m'];
- const tile=(l,v,vc,w,wc,viz,tip)=>`<div class="it" title="${tip}"><div class="l"><span>${l}</span></div><div class="v ${vc}">${v}</div><div class="iw ${wc}">${w}</div>${viz}</div>`;
+ const tile=(l,v,vc,w,wc,viz,tip)=>`<div class="it" data-ik="${{'$TICK':'TICK',Tech:'TECH'}[l.split(' ')[0]]||l.split(' ')[0]}"><div class="l"><span>${l}</span></div><div class="v ${vc}">${v}</div><div class="iw ${wc}">${w}</div>${viz}</div>`;
  const gauge=(x,lo,hi,marks)=>`<div class="gg">${marks.map(m=>`<b style="left:${(m-lo)/(hi-lo)*100}%"></b>`).join('')}<i style="left:${clamp((x-lo)/(hi-lo),0,1)*100}%"></i></div>`;
  $('#intBody').innerHTML=`<div class="itg"><div class="itv"><span>Overall</span><b class="${ov[1]}">${ov[0]}</b><span class="m">${bu} of 6 bullish · ${be} bearish</span></div>
  ${tile('$TICK',(t>0?'+':'')+t,cls(t),tw[0],tw[1],gauge(t,-1500,1500,[-800,0,800]),'NYSE stocks ticking up minus ticking down. Above +800 is a wave of buying, below −800 a wave of selling.')}
@@ -1658,6 +1659,99 @@ function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;cons
  ${tile('VIX · fear',vx.last.toFixed(2)+' <small class="'+cls(-vch)+'">'+pct(vch)+'</small>','',vch>0?'Fear rising':'Fear easing',cls(-vch),sp(closes(vx,90),vch>0?C.dn:C.up),'Volatility index. Rising VIX usually means stocks are under pressure.')}
  ${tile('Tech vs S&P','NQ '+pct(nq),cls(nq),nq>es?'Tech leading':'Tech lagging',nq>es?'u':'d','<div class="l" style="margin-top:auto"><span>S&P (ES) '+pct(es)+'</span></div>','Nasdaq (tech) vs S&P 500 today. Tech leading is usually a healthy sign for the rally.')}
  </div>`}
+/* ---------- Market internals deep-dive pop-up (#inm): click a tile on the Workstation ----------
+   Session history is rebuilt from the ES/NQ/VIX 1-minute bars (deterministic noise per minute), then bent so the last point matches the live value. */
+const INK=['TICK','ADD','VOLD','TRIN','VIX','TECH'];
+const INI={
+ TICK:{tag:'$TICK',n:'NYSE TICK',sc:[-1500,1500],z:[[-1000,'Extreme selling','w'],[-400,'Selling','d'],[400,'Balanced','m'],[1000,'Buying','u'],[1500,'Extreme buying','w']],ch:'Each bar is one minute: the line is the high-to-low range of TICK, the dot is where it ended.',
+  w:'The number of NYSE stocks whose last trade was an uptick minus those whose last trade was a downtick, updated every second. It is a live snapshot of whether the whole market is being bought or sold right now.',
+  why:'Futures can move on a few big stocks. TICK tells you if the move has the whole market behind it. Day traders use it for timing entries, not for picking direction on its own.',
+  how:['Above +800 is a wave of buying, below −800 a wave of selling.','Readings past ±1000 are extremes. They often mark short-term exhaustion, so avoid chasing into them.','In an uptrend, look for longs when TICK dips toward 0 or slightly negative and then turns back up.','If TICK keeps making weaker highs while price makes higher highs, buyers are tiring.']},
+ ADD:{tag:'$ADD',n:'Advance-decline (breadth)',sc:[-2600,2600],z:[[-1500,'Broad selling','d'],[-500,'Leaning down','d'],[500,'Mixed','m'],[1500,'Leaning up','u'],[2600,'Broad buying','u']],ch:'Advancing minus declining NYSE stocks through the session.',
+  w:'The number of NYSE stocks up on the day minus the number down. Unlike TICK, it builds through the day, so it shows the trend of participation.',
+  why:'A rally with ADD rising means most stocks are joining in, which is healthier and more likely to last. A rally with ADD falling is narrow and driven by a few big names.',
+  how:['Steady and rising ADD = trend day. Favor trades in that direction and hold winners longer.','ADD flat around 0 = range day. Fade the edges instead of chasing breakouts.','Watch for ADD turning while price keeps going: that divergence often comes before a reversal.']},
+ VOLD:{tag:'$VOLD',n:'Up volume minus down volume',sc:[-6e7,6e7],z:[[-3e7,'Heavy selling','d'],[-5e6,'Sellers heavier','d'],[5e6,'Even','m'],[3e7,'Buyers heavier','u'],[6e7,'Heavy buying','u']],ch:'Volume in rising NYSE stocks minus volume in falling stocks, through the session.',
+  w:'Shares traded in stocks that are up minus shares traded in stocks that are down. It weighs breadth by how much money is moving.',
+  why:'ADD counts stocks, VOLD counts the size behind them. When both agree, the move has real money behind it.',
+  how:['VOLD and ADD rising together = strong, broad buying.','ADD positive but VOLD negative = many small stocks up, but the big money is selling. Be careful with longs.','A sharp VOLD reversal often shows up before price turns.']},
+ TRIN:{tag:'$TRIN',n:'Arms index (TRIN)',sc:[.3,2.6],z:[[.5,'Buying frenzy','w'],[.95,'Buyers in control','u'],[1.05,'Neutral','m'],[1.6,'Sellers in control','d'],[2.6,'Panic selling','w']],ch:'TRIN through the session. The dashed line at 1.0 is neutral. Lower is bullish.',
+  w:'(Advancing stocks ÷ declining stocks) divided by (up volume ÷ down volume). It compares how many stocks are moving with how much volume is behind them.',
+  why:'It works backwards to what you might expect: below 1 means volume is flowing into rising stocks (bullish), above 1 means it is flowing into falling stocks (bearish).',
+  how:['Below 1 and falling: buyers are in control.','Above 1.2 and rising: selling pressure is building.','Extreme readings (below 0.5 or above 2) often happen near short-term turning points.']},
+ VIX:{tag:'VIX',n:'Volatility index (fear gauge)',sc:[9,45],z:[[12,'Very calm','u'],[20,'Normal','m'],[30,'Nervous','w'],[45,'Fear','d']],ch:'VIX through the session. The dashed line is yesterday\'s close.',
+  w:'The market\'s expected volatility for the S&P 500 over the next 30 days, worked out from option prices. It usually rises when stocks fall.',
+  why:'Rising VIX means traders are paying up for protection. That usually comes with falling stocks and bigger, faster swings.',
+  how:['VIX falling while stocks rise = a healthy, calm rally.','VIX rising while stocks also rise = a warning; someone is buying protection.','A spike that fades quickly often marks a short-term low in stocks.']},
+ TECH:{tag:'NQ vs ES',n:'Tech vs the S&P 500',sc:[-1.5,1.5],z:[[-.5,'Tech lagging badly','d'],[-.1,'Tech lagging','d'],[.1,'In step','m'],[.5,'Tech leading','u'],[1.5,'Tech leading strongly','u']],ch:'% change from yesterday\'s close: Nasdaq 100 (NQ) vs S&P 500 (ES).',
+  w:'How the Nasdaq 100 (tech heavy) is doing today compared with the S&P 500.',
+  why:'Big tech is a large part of the market. Rallies led by tech tend to have more fuel. When tech lags, money may be rotating into safer sectors.',
+  how:['NQ leading ES on an up day = risk-on, healthy rally.','NQ lagging on an up day = rotation or caution; rallies may stall.','NQ falling harder than ES on a down day = risk-off selling.']}};
+let INO=null,INH=null;
+const inNz=(t,s)=>((hsh(s+t)>>>0)%10007)/10007*2-1;
+function inBars(a){return a.K.filter(k=>k.t>=SESS)}
+function inSeries(k){const E=inBars(A.ES),pc=A.ES.PC;if(E.length<2)return[];
+ const bend=(arr,live)=>{const n=arr.length,off=live-arr[n-1].v;return arr.map((p,i)=>({...p,v:p.v+off*(n>1?i/(n-1):1)}))};
+ if(k==='TICK')return E.map((b,i)=>{const last=i===E.length-1,c=last?INT.tick:clamp((b.c/b.o-1)*1e4*120+inNz(b.t,'tk')*200,-1100,1100),h=clamp(c+60+Math.pow(Math.abs(inNz(b.t,'th')),2)*520,-1600,1600),l=clamp(c-60-Math.pow(Math.abs(inNz(b.t,'tl')),2)*520,-1600,1600);return{t:b.t,v:c,h,l}});
+ if(k==='ADD'){let s=0;return bend(E.map(b=>{s=s*.9+inNz(b.t,'ad')*60;return{t:b.t,v:(b.c/pc-1)*100*1500+s}}),INT.add)}
+ if(k==='VOLD'){let s=0;return bend(E.map(b=>{s=s*.9+inNz(b.t,'vd')*4e5;return{t:b.t,v:(b.c/pc-1)*100*7e6+s}}),INT.vold)}
+ if(k==='TRIN'){let s=0;return bend(E.map(b=>{s=s*.85+inNz(b.t,'tr')*.025;return{t:b.t,v:clamp(1-(b.c/pc-1)*100*.9+s,.3,2.6)}}),INT.trin).map(p=>({...p,v:clamp(p.v,.3,2.6)}))}
+ if(k==='VIX'){const V=inBars(A.VIX);return V.map((b,i)=>({t:b.t,v:i===V.length-1?A.VIX.last:b.c}))}
+ if(k==='TECH'){const N=inBars(A.NQ),npc=A.NQ.PC,m=Math.min(E.length,N.length);return E.slice(-m).map((b,i)=>{const nb=N[N.length-m+i];return{t:b.t,v:(b.c/pc-1)*100,v2:(nb.c/npc-1)*100}})}
+ return[]}
+function inNow(k){const es=dayStats(A.ES).ch,nq=dayStats(A.NQ).ch;return k==='TICK'?INT.tick:k==='ADD'?INT.add:k==='VOLD'?INT.vold:k==='TRIN'?INT.trin:k==='VIX'?A.VIX.last:nq-es}
+function inFmt(k,v){return k==='TICK'||k==='ADD'?(v>0?'+':'')+Math.round(v):k==='VOLD'?(v>0?'+':'')+(v/1e6).toFixed(1)+'M':k==='TRIN'?v.toFixed(2):k==='VIX'?v.toFixed(2):(v>=0?'+':'')+v.toFixed(2)+'%'}
+function inZone(k,v){const z=INI[k].z;return z.find(q=>v<=q[0])||z[z.length-1]}
+function inChart(k){const S=inSeries(k);if(S.length<2)return'<div class="m" style="padding:30px;text-align:center">Not enough history yet. Give it a minute.</div>';
+ const W=760,H=240,pl=6,pr=62,pt=14,pb=24,n=S.length,X=i=>pl+(i+.5)/n*(W-pl-pr);let mn,mx;
+ if(k==='TICK'){mn=-1600;mx=1600}else{const vs=S.flatMap(p=>[p.v,p.v2,p.h,p.l].filter(v=>v!=null));if(k==='VIX')vs.push(A.VIX.PC);if(k==='TRIN')vs.push(1);if(k!=='VIX'&&k!=='TRIN')vs.push(0);mn=Math.min(...vs);mx=Math.max(...vs);const pd=(mx-mn)*.12||1;mn-=pd;mx+=pd}
+ const Y=v=>pt+(1-(v-mn)/(mx-mn))*(H-pt-pb),tagY=k==='TECH'?-99:Y(S[n-1].v),far=y=>Math.abs(y-tagY)>16,bY=Y(k==='TRIN'?1:k==='VIX'?A.VIX.PC:0);let g='';const ref=(v,lab,col,dash)=>{const y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${col}" stroke-opacity=".6" ${dash?'stroke-dasharray="4 4"':''}/>`;if(far(y))g+=`<text x="${W-pr+6}" y="${y+4}" class="mxax" style="fill:${col}">${lab}</text>`};
+ for(let j=0;j<=3;j++){const v=mn+(mx-mn)*(j+.5)/4,y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(${C.fgr},.07)"/>`;if(k!=='TICK'&&far(y)&&Math.abs(y-bY)>14)g+=`<text x="${W-pr+6}" y="${y+4}" class="mxax">${inFmt(k,v)}</text>`}
+ let body='';
+ if(k==='TICK'){[[1000,C.wa],[800,C.up],[0,C.mut],[-800,C.dn],[-1000,C.wa]].forEach(([v,c])=>ref(v,(v>0?'+':'')+v,c,v!==0));const bw=Math.max(1,(W-pl-pr)/n*.55);
+  S.forEach((p,i)=>{const c=p.v>=0?C.up:C.dn,x=X(i);body+=`<line x1="${x}" x2="${x}" y1="${Y(p.h)}" y2="${Y(p.l)}" stroke="${c}" stroke-opacity=".55" stroke-width="${bw}"/><circle cx="${x}" cy="${Y(p.v)}" r="${Math.min(2.4,bw)}" fill="${c}"/>`})}
+ else if(k==='TECH'){ref(0,'0%',C.mut,1);const ln=f=>S.map((p,i)=>X(i).toFixed(1)+','+Y(f(p)).toFixed(1)).join(' ');body+=`<polyline points="${ln(p=>p.v)}" fill="none" stroke="${C.ac}" stroke-width="1.8"/><polyline points="${ln(p=>p.v2)}" fill="none" stroke="${C.pu}" stroke-width="1.8"/><text x="${pl+6}" y="${pt+12}" class="mxax" style="fill:${C.pu};font-weight:700">NQ ${pct(S[n-1].v2)}</text><text x="${pl+96}" y="${pt+12}" class="mxax" style="fill:${C.ac};font-weight:700">ES ${pct(S[n-1].v)}</text>`}
+ else{const base=k==='TRIN'?1:k==='VIX'?A.VIX.PC:0,good=k==='TRIN'||k==='VIX'?-1:1;ref(base,k==='VIX'?'Prev '+base.toFixed(2):k==='TRIN'?'1.00':'0',C.mut,1);const yb=Y(base),pts=S.map((p,i)=>X(i).toFixed(1)+','+Y(p.v).toFixed(1)).join(' ');
+  body+=`<defs><clipPath id="inUp"><rect x="0" y="0" width="${W}" height="${yb}"/></clipPath><clipPath id="inDn"><rect x="0" y="${yb}" width="${W}" height="${H}"/></clipPath></defs>`;
+  const area=`<polygon points="${X(0)},${yb} ${pts} ${X(n-1)},${yb}"`;body+=`${area} fill="${good>0?C.up:C.dn}" fill-opacity=".16" clip-path="url(#inUp)"/>${area} fill="${good>0?C.dn:C.up}" fill-opacity=".16" clip-path="url(#inDn)"/><polyline points="${pts}" fill="none" stroke="${C.ink}" stroke-opacity=".85" stroke-width="1.6"/>`}
+ const lv=S[n-1],ly=Y(k==='TECH'?lv.v2-lv.v+0:lv.v),col=inZone(k,inNow(k))[2]==='u'?C.up:inZone(k,inNow(k))[2]==='d'?C.dn:inZone(k,inNow(k))[2]==='w'?C.wa:C.mut;
+ if(k!=='TECH')body+=`<rect x="${W-pr+2}" y="${Y(lv.v)-10}" width="${pr-4}" height="20" rx="4" fill="${col}"/><text x="${W-pr+6}" y="${Y(lv.v)+4}" class="mxax" style="fill:#fff;font-weight:700">${inFmt(k,lv.v)}</text>`;
+ [0,.5,1].forEach(f=>{const i=Math.round(f*(n-1));g+=`<text x="${X(i)}" y="${H-6}" class="mxax" text-anchor="${f?f===1?'end':'middle':'start'}">${hm(S[i].t)}</text>`});
+ let hv='';if(INH!=null){const i=clamp(Math.floor(INH*n),0,n-1),p=S[i],x=X(i),lab=k==='TECH'?`NQ ${pct(p.v2)} · ES ${pct(p.v)} · ${hm(p.t)}`:k==='TICK'?`${inFmt(k,p.v)} (high ${inFmt(k,p.h)}, low ${inFmt(k,p.l)}) · ${hm(p.t)}`:`${inFmt(k,p.v)} · ${hm(p.t)}`,tw=lab.length*6.4+14,tx=Math.min(Math.max(x-tw/2,pl),W-pr-tw);
+  hv=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="rgba(${C.fgr},.35)"/><rect x="${tx}" y="${pt}" width="${tw}" height="20" rx="4" fill="${C.p3}" stroke="${C.ln2}"/><text x="${tx+7}" y="${pt+14}" class="mxax" style="fill:${C.ink}">${lab}</text>`}
+ return`<svg viewBox="0 0 ${W} ${H}" class="mxsvg">${g}${body}${hv}</svg>`}
+function inStats(k){const S=inSeries(k),v=inNow(k);if(!S.length)return[];const vs=S.map(p=>k==='TECH'?p.v2-p.v:p.v),hi=Math.max(...(k==='TICK'?S.map(p=>p.h):vs)),lo=Math.min(...(k==='TICK'?S.map(p=>p.l):vs)),av=vs.reduce((a,b)=>a+b,0)/vs.length,ago=vs[Math.max(0,vs.length-31)];
+ const c=x=>k==='TRIN'||k==='VIX'?cls(-x):cls(x);
+ if(k==='TICK'){const up=S.filter(p=>p.h>=1000).length,dn=S.filter(p=>p.l<=-1000).length,a30=S.slice(-30).reduce((s,p)=>s+p.v,0)/Math.min(30,S.length);return[['Now',inFmt(k,v),cls(v)],['Average, last 30 min',inFmt(k,a30),cls(a30)],['Today high / low',`${inFmt(k,hi)} / ${inFmt(k,lo)}`,''],['Extremes today',`${up} up · ${dn} down`,'','Minutes that touched +1000 / −1000']]}
+ if(k==='VIX')return[['Now',inFmt(k,v),''],['Today',pct((v/A.VIX.PC-1)*100),c(v-A.VIX.PC)],['Today high / low',`${inFmt(k,hi)} / ${inFmt(k,lo)}`,''],['30 min ago',inFmt(k,ago),'',v>ago?'Rising since':'Falling since']];
+ return[[k==='TECH'?'Gap now (NQ − ES)':'Now',inFmt(k,v),c(k==='TRIN'?v-1:v)],[k==='TECH'?'Gap 30 min ago':'30 min ago',inFmt(k,ago),'',(k==='TRIN'?v<ago:v>ago)?'Improving since':'Weakening since'],['Today high / low',`${inFmt(k,hi)} / ${inFmt(k,lo)}`,''],['Session average',inFmt(k,av),c(k==='TRIN'?av-1:av)]]}
+function inMean(k){const S=inSeries(k),v=inNow(k),z=inZone(k,v)[1].toLowerCase(),n=S.length,ago=n?(k==='TECH'?S[Math.max(0,n-31)].v2-S[Math.max(0,n-31)].v:S[Math.max(0,n-31)].v):v,es=dayStats(A.ES).ch;
+ if(k==='TICK'){const a30=n?S.slice(-30).reduce((s,p)=>s+p.v,0)/Math.min(30,n):v;return`TICK is ${inFmt(k,v)} (${z}) and has averaged ${inFmt(k,a30)} over the last 30 minutes. ${a30>200?'Buyers have the edge: look for longs when TICK dips toward 0 and turns back up.':a30<-200?'Sellers have the edge: look for shorts when TICK pops toward 0 and rolls over.':'Neither side is in control, so expect chop and fade the extremes.'}${Math.abs(v)>=1000?' This reading is an extreme, so don\'t chase it.':''}`}
+ if(k==='ADD')return`ADD is ${inFmt(k,v)} (${z}) and ${v>ago?'rising':'falling'} over the last 30 minutes. ${v>500&&v>ago?'Most stocks are joining the move up: a trend day is possible.':v<-500&&v<ago?'Most stocks are falling and it is getting broader: rallies may be sold.':Math.abs(v)<500?'Participation is mixed, so this looks more like a range day.':`The ${v>0?'buying':'selling'} is losing breadth, so watch for a turn.`}${es>0&&v<0?' Note: the S&P is up but more stocks are down, so the rally is narrow.':es<0&&v>0?' Note: the S&P is down but more stocks are up, so the selling is narrow.':''}`;
+ if(k==='VOLD'){const ad=INT.add;return`VOLD is ${inFmt(k,v)} (${z}). ${(v>0)===(ad>0)?`It agrees with ADD (${inFmt('ADD',ad)}), so the ${v>0?'buying':'selling'} has real volume behind it.`:`It disagrees with ADD (${inFmt('ADD',ad)}): the ${v>0?'big money is buying while most stocks are down':'big money is selling while most stocks are up'}, so be careful.`}`}
+ if(k==='TRIN')return`TRIN is ${v.toFixed(2)} (${z}). ${v<.9?'Volume is flowing into rising stocks, which supports longs.':v>1.1?'Volume is flowing into falling stocks, which supports shorts.':'Buying and selling volume are about even.'}${v<.5||v>2?' This is an extreme reading, which often comes near a short-term turn.':''}`;
+ if(k==='VIX'){const ch=(v/A.VIX.PC-1)*100;return`VIX is ${v.toFixed(2)} (${z}), ${pct(ch)} today, while the S&P is ${pct(es)}. ${ch>0&&es>0?'Fear is rising even though stocks are up: a warning sign for the rally.':ch<0&&es>0?'Fear is easing as stocks rise: a healthy, calm market.':ch>0&&es<0?'Fear is rising as stocks fall: expect bigger swings and size down.':'Stocks are down but fear is easing: sellers may be running out of steam.'}`}
+ const nq=dayStats(A.NQ).ch;return`Nasdaq is ${pct(nq)} and the S&P ${pct(es)} today, a gap of ${inFmt(k,v)} (${z}). ${v>0&&es>0?'Tech is leading a rising market: a risk-on sign.':v<0&&es>0?'The market is up without tech leading: money may be rotating, so rallies can stall.':v<0&&es<0?'Tech is falling harder: risk-off selling.':'Tech is holding up better than the market on a down day.'}`}
+function inScale(k){const I=INI[k],[a,b]=I.sc,f=x=>clamp((x-a)/(b-a),0,1)*100,v=inNow(k);let p0=0;const seg=I.z.map(z=>{const e=f(Math.min(z[0],b)),w=e-p0,h=`<div class="mxz ${z[2]}" style="width:${w}%"><span>${z[1]}</span></div>`;p0=e;return h}).join('');
+ const tk=I.z.slice(0,-1).map(z=>`<span style="left:${f(z[0])}%">${inFmt(k,z[0])}</span>`).join('');
+ return`<h3>Where it stands</h3><div class="mxzb">${seg}<i class="mxnow" style="left:${clamp(f(v),3,97)}%"><b>${inFmt(k,v)}</b></i></div><div class="mxtk">${tk}</div>`}
+function inLive(){if(!INO)return;const k=INO,v=inNow(k),z=inZone(k,v);
+ $('#inTop').innerHTML=`<span class="mxbig">${inFmt(k,v)}</span>${k==='TECH'?`<span class="m" style="font-size:13px">gap · NQ ${pct(dayStats(A.NQ).ch)} vs ES ${pct(dayStats(A.ES).ch)}</span>`:''}<span class="mxvz ${z[2]}">${z[1]}</span>`;
+ $('#inCh').innerHTML=inChart(k);$('#inSt').innerHTML=inStats(k).map(([l,b,c,sub])=>`<div><span>${l}</span><b class="${c}">${b}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('');
+ $('#inZn').innerHTML=inScale(k);$('#inMean').innerHTML='<b>What it means:</b> '+inMean(k)}
+function inOpen(k){if(!INI[k])return;INO=k;INH=null;const I=INI[k],i=INK.indexOf(k),pv=INK[(i+5)%6],nx=INK[(i+1)%6];
+ $('#inBox').innerHTML=`<div class="evh"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="mxtag">${I.tag}</span><span class="m" style="font-size:12px">Market internals · today</span></div><h2>${I.n}</h2><div id="inTop" class="mxtop"></div></div><div class="mxnav"><button class="btn" type="button" data-in="${pv}" title="Previous (←)">‹ ${INI[pv].tag}</button><button class="btn" type="button" data-in="${nx}" title="Next (→)">${INI[nx].tag} ›</button><button class="btn" type="button" id="inX" title="Close (Esc)">✕ Close</button></div></div>
+ <div class="evb"><div><div id="inCh" class="mxch"></div><div class="m" style="font-size:12px;margin-top:6px">${I.ch}</div></div>
+  <div id="inSt" class="mxst"></div><div id="inZn"></div><div class="fdt mxmean" id="inMean"></div>
+  <div><h3>What it is</h3><p>${I.w}</p></div><div><h3>Why traders care</h3><p>${I.why}</p></div>
+  <div><h3>How to use it</h3><ul class="inhow">${I.how.map(h=>`<li>${h}</li>`).join('')}</ul></div>
+  ${k==='VIX'?'<div><button class="btn" type="button" id="inVix">Open the full VIX deep dive (1 day to 1 year) ›</button></div>':''}</div>`;
+ inLive();$('#inm').hidden=false;$('#inBox').scrollTop=0}
+const inClose=()=>{$('#inm').hidden=true;INO=null};
+$('#inm').onclick=e=>{if(e.target.id==='inm'||e.target.id==='inX')return inClose();const n=e.target.closest('[data-in]');if(n)return inOpen(n.dataset.in);if(e.target.id==='inVix'){inClose();mxOpen('VIX')}};
+$('#inm').addEventListener('mousemove',e=>{const sv=e.target.closest('.mxsvg');if(!sv){if(INH!=null){INH=null;$('#inCh').innerHTML=inChart(INO)}return}const r=sv.getBoundingClientRect();INH=clamp((e.clientX-r.left)/r.width/((760-62)/760),0,.9999);$('#inCh').innerHTML=inChart(INO)});
+addEventListener('keydown',e=>{if(!INO||$('#inm').hidden)return;if(e.key==='Escape')inClose();else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const i=INK.indexOf(INO);inOpen(INK[(i+(e.key==='ArrowRight'?1:5))%6])}});
+$('#intBody').addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target.closest('.it[data-ik]');if(t)inOpen(t.dataset.ik)});
 let TSlast=0;
 function tsUI(){const v=P.tsv||'list';$$('#tsView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#tsBody').hidden=v!=='list';$('#tsCv').hidden=v==='list';$('#tsMin').value=String(P.tsm||0)}
 let TSbar=0;
@@ -3530,7 +3624,7 @@ function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
 function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
  if(now-slow>1000){slow=now;evalSignals();calTick();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
   if(now>nextNews){genNews();nextNews=now+9000+rn()*16000}if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}if(now>nextXP){xNewPost();nextXP=now+30000+rn()*40000}
-  if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}if(MXO)mxLive();renderIdeasLive();xLive();if(PG==='research')renderRs();
+  if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}if(MXO)mxLive();if(INO)inLive();renderIdeasLive();xLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='research')rsDraw();
  if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));drawSub($('#cSub'),a,m,P.sub);
