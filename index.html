@@ -617,7 +617,7 @@ body[data-pg=feed]{height:auto}
 .xfhd{position:sticky;top:0;z-index:7;display:flex;background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
 .xfhd button{flex:1 1 auto;background:none;border:0;color:var(--mut);font-weight:600;font-size:14px;padding:15px 6px;cursor:pointer;position:relative;white-space:nowrap;transition:background .15s,color .15s}
 .xfhd button:hover{background:rgba(var(--fgr),.04);color:var(--ink)}
-.xfhd button.on{color:var(--ink)}
+.xfhd button.on{color:var(--ink)}.xbmc{display:inline-block;min-width:0;margin-left:5px;font-size:11px;color:var(--ac);font-weight:700}.xbmc:empty{display:none}
 .xfhd button.on::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:56px;height:4px;border-radius:2px;background:var(--ac)}
 .xfchip{position:sticky;top:51px;z-index:6;display:flex;justify-content:center;height:0}.xfchip[hidden]{display:none}.xfchip span{display:inline-flex;align-items:center;gap:8px;height:30px;margin-top:6px;padding:0 6px 0 12px;border-radius:99px;background:var(--p3);border:1px solid var(--ln2);color:var(--ink);font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.45)}.xfchip button{width:22px;height:22px;border-radius:50%;border:0;background:var(--p2);color:var(--ink);cursor:pointer}.xfchip button:hover{background:var(--dn);color:#fff}
 .xtr.on{background:rgba(76,141,255,.1);box-shadow:inset 3px 0 0 var(--ac)}.xtr .xx{grid-row:1;width:20px;height:20px;margin-left:-4px;border-radius:50%;border:0;background:var(--p3);color:var(--ink);font-size:11px;cursor:pointer;padding:0}.xtr .xx:hover{background:var(--dn);color:#fff}
@@ -806,6 +806,11 @@ body[data-pg=feed]{height:auto}
 .strow.dz>div:first-child{color:var(--dn)}
 @media(max-width:900px){.stwrap{grid-template-columns:minmax(0,1fr)}.stnav{position:static;flex-direction:row;overflow-x:auto}.stnav a{flex:none}.stth{grid-template-columns:minmax(0,1fr)}}
 .prof{max-width:none}.prof h1{display:none}
+#xWM{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.74);display:flex;align-items:center;justify-content:center;padding:4vh 3vw;animation:xpop .18s ease}#xWM[hidden]{display:none}
+.xwmb{width:min(600px,100%);max-height:min(86vh,820px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln2);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
+.xwmh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 18px}.xwmh b{font-size:20px;color:var(--ink)}
+.xwmf{display:flex;gap:10px;align-items:center;padding:4px 16px 12px;border-bottom:1px solid var(--ln)}.xwmf .xsrch{flex:1}
+.xwml{overflow:auto;flex:1}.xwml .xwho button{border-radius:99px;background:var(--ink);color:var(--bg);border:0;padding:6px 14px;font-weight:700;cursor:pointer}.xwml .xwho button.on{background:none;color:var(--ink);border:1px solid var(--ln2)}
 #prM{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.74);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;animation:xpop .18s ease}#prM[hidden]{display:none}
 .prmb{width:min(1280px,100%);height:min(94vh,980px);display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--ln2);border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6)}
 .prmsc{flex:1;overflow:auto;padding:0 12px 12px}.prmsc .prof>.pn:first-child{margin:0 -12px;border:0;border-radius:0}
@@ -1073,7 +1078,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="xf">
   <div class="xhr" role="note"><b>📌 House rules</b><span>No guaranteed-profit claims</span><i></i><span>No paid signals or "DM me"</span><i></i><span>Ideas need an entry, stop and target</span><i></i><span>Losses welcome, they teach the most</span></div>
   <div class="xfc">
-   <div class="xfhd" id="xfTabs"><button type="button" data-t="fy">For you</button><button type="button" data-t="fo">Following</button><button type="button" data-t="wl">Wins &amp; lessons</button><button type="button" data-t="chat">Market chat</button><button type="button" data-t="ideas">Trade ideas</button></div>
+   <div class="xfhd" id="xfTabs"><button type="button" data-t="fy">For you</button><button type="button" data-t="fo">Following</button><button type="button" data-t="wl">Wins &amp; lessons</button><button type="button" data-t="chat">Market chat</button><button type="button" data-t="ideas">Trade ideas</button><button type="button" data-t="bm" title="Posts you bookmarked">🔖 Saved<span class="xbmc" id="xBmC"></span></button></div>
    <div class="xfchip" id="xChip" hidden></div><div class="xnw"><button type="button" id="xNew" hidden></button></div>
    <div id="xSym"></div>
    <form class="xcomp" id="xComp" autocomplete="off"></form>
@@ -1089,6 +1094,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   </aside>
  </div>
 </section>
+<div id="xWM" hidden role="dialog" aria-modal="true" aria-label="Who to follow"><div class="xwmb"><div class="xwmh"><b>Who to follow</b><button type="button" class="xbk" id="xWMx" title="Close" aria-label="Close">✕</button></div><div class="xwmf"><div class="xsrch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="xWMq" placeholder="Search traders" autocomplete="off" spellcheck="false"></div><div class="seg" id="xWMt"><button type="button" data-t="sug" class="on">Suggested</button><button type="button" data-t="fol">Following</button></div></div><div class="xwml xul" id="xWMl"></div></div></div>
 <!-- PROFILE: pop-up opened from the Feed page -->
 <div id="prM" hidden role="dialog" aria-modal="true" aria-label="Your profile"><div class="prmb"><div class="prmsc">
  <div class="prof">
@@ -3758,7 +3764,7 @@ const XTY={wl:'Win / loss',chat:'Market chat',ideas:'Trade idea'};
 let XBUSY=0,XT='fy',FS=null,XN=0,XPEND=[],XOPEN={},XORO={},XC={ty:'chat',sent:null,res:'win',dir:'L'},XOLD=0;
 function xAll(){const L=[];['wl','chat','ideas'].forEach(k=>FEED[k].forEach(p=>L.push({p,k})));return L}
 function xItems(){let L;if(XT==='fy'){L=xAll();const cut=Date.now()-12*3600000;LOG.filter(e=>e.h===1&&e.ts>cut&&e.to!=='W').sort((a,b)=>b.ts-a.ts).slice(0,3).forEach(e=>L.push({p:{id:'o'+e.s+e.h+e.ts,ts:e.ts,sym:e.s,e},k:'or'}))}
- else if(XT==='fo'){const f=new Set(PR.following);L=xAll().filter(x=>x.p.mine||f.has(x.p.u))}else L=FEED[XT].map(p=>({p,k:XT}));
+ else if(XT==='bm'){L=xAll().filter(x=>x.p.bm)}else if(XT==='fo'){const f=new Set(PR.following);L=xAll().filter(x=>x.p.mine||f.has(x.p.u))}else L=FEED[XT].map(p=>({p,k:XT}));
  if(FS)L=L.filter(x=>x.p.sym===FS||(x.p.text||'').includes('$'+FS));
  const rk=x=>x.p.ts+(XT==='fy'&&(x.k==='wl'||x.k==='ideas'||x.p.mine)?50*60000:0);return L.sort((a,b)=>rk(b)-rk(a))}
 const XI={rp:'<path d="M4 5h16v11H9l-5 4z"/>',rt:'<path d="M7 7h11l-3-3M17 17H6l3 3M18 7v5M6 17v-5"/>',lk:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',vw:'<path d="M5 20V11M10 20V5M15 20v-7M20 20V9"/>',bm:'<path d="M6 4h12v16l-6-4-6 4z"/>'};
@@ -3801,12 +3807,12 @@ function xReps(p,k){if(!p.rep){p.rep=[];const n=p.mine?0:Math.min(p.rp||0,3),poo
  return`<div class="xrep">${p.rep.map(r=>`<div class="xr">${xAv(r)}<div><div class="xph"><span class="nm" data-u="${esc(r.mine?xme():r.u)}">${esc(xdn(r))}</span><span class="h" data-u="${esc(r.u)}">@${esc(r.u)}</span><span class="dt">· ${ago(r.ts)}</span></div><p>${xTx(r.text)}</p></div></div>`).join('')}<div class="xrin"><input placeholder="Post your reply" maxlength="280" data-rin="${p.id}"><button type="button" class="btn pri" data-x="send">Reply</button></div></div>`}
 function xSkel(){return Array.from({length:3},()=>`<div class="xsk"><i style="width:40px;height:40px;border-radius:50%"></i><div style="flex:1;display:grid;gap:8px"><i style="width:40%;height:12px"></i><i style="width:92%;height:12px"></i><i style="width:70%;height:12px"></i></div></div>`).join('')}
 function renderFeed(){XN=0;XPEND=[];xPill();$$('#xfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===XT));
- XC.ty=XT==='wl'||XT==='ideas'?XT:'chat';
+ XC.ty=XT==='wl'||XT==='ideas'?XT:'chat';$('#xComp').style.display=XT==='bm'?'none':'';xBmCount();
  xComp();xSymHd();$('#xList').innerHTML='';xMoreLoad(20);xRail();xRailPos();xFit()}
 function xRailPos(){const r=$('.xfr');if(r&&PG==='feed')r.style.top=Math.min(58,innerHeight-r.offsetHeight-8)+'px'}
 addEventListener('resize',xRailPos);
 function xMoreLoad(n){const L=xItems(),add=L.slice(XN,XN+n);if(add.length){$('#xList').insertAdjacentHTML('beforeend',add.map(x=>xPost(x)).join(''));XN+=add.length;xLive(1)}
- const m=$('#xMore');if(XN>=L.length){if(!FS&&XOLD<160){m.innerHTML=xSkel();m.dataset.gen=1}else{m.innerHTML=L.length?'You are all caught up.':'No posts here yet. Be the first.';m.dataset.gen=''}}else{m.innerHTML=xSkel();m.dataset.gen=''}
+ const m=$('#xMore');if(XN>=L.length){if(XT==='bm'){m.innerHTML=L.length?'That is everything you saved.':'<b style="color:var(--ink);font-size:17px">No saved posts yet</b><br>Tap the 🔖 on any post to save it here.';m.dataset.gen=''}else if(!FS&&XOLD<160){m.innerHTML=xSkel();m.dataset.gen=1}else{m.innerHTML=L.length?'You are all caught up.':'No posts here yet. Be the first.';m.dataset.gen=''}}else{m.innerHTML=xSkel();m.dataset.gen=''}
  if(window.xIO){xIO.unobserve(m);xIO.observe(m)}}
 function xGenOlder(){const k=XT==='fy'||XT==='fo'?null:XT,L=xItems(),last=L.length?L[L.length-1].p.ts:Date.now(),fo=XT==='fo'?PR.following.filter(u=>XU.includes(u)||CU.includes(u)):null;let t=last;
  for(let i=0;i<10;i++){const kk=k||pick(['wl','chat','chat','ideas']),u=fo&&fo.length?pick(fo):null;t-=(kk==='chat'?(1+rn()*6):(12+rn()*40))*60000;let p=kk==='wl'?xMkWl(t,u):kk==='ideas'?xMkIdea(t,u):xMkChat(t,u);if(!p&&kk==='ideas')p=xMkWl(t,u),FEED.wl.push(p);else if(p)FEED[kk].push(p);XOLD++}}
@@ -3851,7 +3857,7 @@ function xListClick(e){const un=e.target.closest('[data-u]');if(un&&!un.closest(
  const x=b.dataset.x;
  if(x==='lk'){if(k==='or')return;p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);b.classList.toggle('on',p.liked);b.classList.remove('pop');void b.offsetWidth;if(p.liked)b.classList.add('pop');b.querySelector('span').textContent=p.likes?xK(p.likes):'';saveFeed()}
  else if(x==='rt'){if(k==='or')return;p.rted=!p.rted;p.rt=(p.rt||0)+(p.rted?1:-1);b.classList.toggle('on',p.rted);b.querySelector('span').textContent=p.rt?xK(p.rt):'';saveFeed();if(p.rted)toast('Reposted to your followers.')}
- else if(x==='bm'){p.bm=!p.bm;b.classList.toggle('on',!!p.bm);saveFeed();toast(p.bm?'Saved to your bookmarks.':'Removed from bookmarks.')}
+ else if(x==='bm'){p.bm=!p.bm;b.classList.toggle('on',!!p.bm);saveFeed();xBmCount();if(!p.bm&&XT==='bm'&&ar.closest('#xList')){ar.style.transition='opacity .2s';ar.style.opacity='0';setTimeout(()=>{ar.remove();XN--;if(!$('#xList article'))xMoreLoad(0)},200)}xBmToast(p.bm)}
  else if(x==='or')xTog(ar,p,k,'or');
  else if(x==='rp'){if(k!=='or')xGoPost(p.id,1)}
  else if(x==='send')xReply(ar,p);}
@@ -3896,7 +3902,7 @@ $('#xPost').addEventListener('click',e=>{if(XUV){xUvClick(e);return}if(!XPV)retu
  const b=e.target.closest('[data-x]');if(!b)return;const x=b.dataset.x;
  if(x==='lk'){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);saveFeed();xPvRender()}
  else if(x==='rt'){p.rted=!p.rted;p.rt=(p.rt||0)+(p.rted?1:-1);saveFeed();xPvRender();if(p.rted)toast('Reposted to your followers.')}
- else if(x==='bm'){p.bm=!p.bm;saveFeed();xPvRender();toast(p.bm?'Saved to your bookmarks.':'Removed from bookmarks.')}
+ else if(x==='bm'){p.bm=!p.bm;saveFeed();xPvRender();xBmCount();xBmToast(p.bm)}
  else if(x==='or'){XORO[p.id]=!XORO[p.id];xPvRender();xLive(1)}
  else if(x==='rp'){$('#xpvT').focus()}});
 /* ---------- trader profile page (#feed/u/<handle>) ---------- */
@@ -3926,6 +3932,23 @@ function xUvClick(e){const u=XUV;
  const f=e.target.closest('[data-fw2]');if(f){const v=f.dataset.fw2,i=PR.following.indexOf(v);if(i>=0)PR.following.splice(i,1);else PR.following.push(v);saveProf();toast(i>=0?`Unfollowed <b>${esc(XDN[v])}</b>.`:`Following <b>${esc(XDN[v])}</b>.`);xUvRender();xRail();return}
  const un=e.target.closest('[data-u]');if(un){xGoUser(un.dataset.u)}}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&XUV&&!XPV&&PG==='feed'&&$('#prM').hidden&&!e.target.closest('input,textarea'))xPvBack()});
+/* ---------- Who to follow pop-up ---------- */
+let XWT='sug';
+function xWmOpen(){XWT='sug';$('#xWMq').value='';$$('#xWMt button').forEach(b=>b.classList.toggle('on',b.dataset.t===XWT));xWmRender();$('#xWM').hidden=false;$('#xWMl').scrollTop=0}
+function xWmClose(){$('#xWM').hidden=true}
+function xWmRender(){const q=$('#xWMq').value.trim().toLowerCase(),all=[...new Set(XU.concat(CU))].filter(u=>XDN[u]&&u!=='mod_team');
+ let L=XWT==='fol'?all.filter(u=>PR.following.includes(u)):all.slice().sort((a,b)=>(PR.following.includes(a)-PR.following.includes(b))||xrec(b)-xrec(a));
+ if(q)L=L.filter(u=>u.toLowerCase().includes(q)||XDN[u].toLowerCase().includes(q)||(PRBIO[u]||'').toLowerCase().includes(q));
+ $('#xWMl').innerHTML=L.length?L.map(u=>xUWho(u)).join(''):`<div class="xmore">${XWT==='fol'?'You are not following anyone yet.':'No traders match that search.'}</div>`}
+$('#xWMx').onclick=xWmClose;
+$('#xWM').addEventListener('click',e=>{if(e.target.id==='xWM'){xWmClose();return}const t=e.target.closest('#xWMt button');if(t){XWT=t.dataset.t;$$('#xWMt button').forEach(b=>b.classList.toggle('on',b===t));xWmRender();return}
+ const f=e.target.closest('[data-fw2]');if(f){const v=f.dataset.fw2,i=PR.following.indexOf(v);if(i>=0)PR.following.splice(i,1);else PR.following.push(v);saveProf();const on=i<0;f.classList.toggle('on',on);f.textContent=on?'Following':'Follow';toast(on?`Following <b>${esc(XDN[v])}</b>.`:`Unfollowed <b>${esc(XDN[v])}</b>.`);xRail();if(XUV)xUvRender();return}
+ const un=e.target.closest('[data-u]');if(un){xWmClose();xGoUser(un.dataset.u)}});
+$('#xWMq').addEventListener('input',xWmRender);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#xWM').hidden){e.stopImmediatePropagation();xWmClose()}},true);
+/* bookmarks: the Saved tab */
+function xBmCount(){const n=xAll().filter(x=>x.p.bm).length,e=$('#xBmC');if(e)e.textContent=n?n:''}
+function xBmToast(on){toast(on?'<b>Saved.</b> Find it under the 🔖 Saved tab. <u>View</u>':'Removed from Saved.',on?()=>{XT='bm';FS=null;if(XPV||XUV){XPBK=0;history.replaceState(null,'','#feed');xSubOff()}if(PG!=='feed')location.hash='#feed';renderFeed();XSC.scrollTo(0,0)}:null)}
 /* new posts arriving */
 function xMatch(p,k){if(FS&&p.sym!==FS)return false;return XT==='fy'||XT===k||(XT==='fo'&&PR.following.includes(p.u))}
 function xIncoming(p,k){if(PG!=='feed'||!xMatch(p,k))return;if(window.scrollY<140&&!XPEND.length){$('#xList').insertAdjacentHTML('afterbegin',xPost({p,k},1));XN++;xLive(1)}else{XPEND.push(p);xPill()}}
@@ -3958,7 +3981,7 @@ function xRail(){const cut=Date.now()-24*3600000,L=xAll().filter(x=>x.p.ts>cut&&
  $('#xWho').innerHTML=who.length?who.map(u=>`<div class="xwho">${xAv({u})}<div><b data-u="${u}" style="cursor:pointer">${esc(XDN[u])}</b><small>@${esc(u)} · ${xrec(u)}% hit rate</small></div><button type="button" data-fw="${u}">Follow</button></div>`).join('')+'<button type="button" class="xmore2" data-opm="suggest">See more people to follow</button>':'<p class="xrules">You follow everyone on the feed so far.</p>'}
 function xProfBtn(){const h=xme();$('#xProf').innerHTML=`${xAv({u:h,mine:1})}<div><b>${esc(PR.name||h)}</b><small>@${esc(h)}</small></div><em>My profile ›</em>`}
 $('#xProf').onclick=()=>prOpen();
-$('#xWho').addEventListener('click',e=>{const un=e.target.closest('[data-u]');if(un){xGoUser(un.dataset.u);return}const b=e.target.closest('[data-opm]');if(b){PRT=b.dataset.opm;prOpen()}});
+$('#xWho').addEventListener('click',e=>{const un=e.target.closest('[data-u]');if(un){xGoUser(un.dataset.u);return}const b=e.target.closest('[data-opm]');if(b)xWmOpen()});
 $('#xTrend').onclick=e=>{const r=e.target.closest('[data-ts2]');if(!r)return;if(e.target.closest('.xx')||FS===r.dataset.ts2){FS=null;renderFeed();return}xFilter(r.dataset.ts2)};
 $('#xWho').onclick=e=>{const b=e.target.closest('[data-fw]');if(!b)return;const u=b.dataset.fw;if(!PR.following.includes(u))PR.following.push(u);saveProf();toast(`Following <b>${esc(XDN[u]||u)}</b>. Their posts now show under Following.`);b.textContent='Following';b.classList.add('on');setTimeout(xRail,900)};
 let XQI=0;
