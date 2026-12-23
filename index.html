@@ -2477,7 +2477,7 @@ function drawCvd(){const cv=$('#cCvd'),g=prep(cv);if(!g)return;const{x,W,H}=g,a=
  $('#cvLs').hidden=!sO;pts.forEach(q=>q.z=lv?q.s/D.k:q.s);
  const sh=`${sO?`<span class="k">Spot</span><span class="v" style="color:#2fd3c4">${fu(S)}</span>`:''}<span class="k">Perps</span><span class="v" style="color:#a78bfa">${fu(Pp)}</span><span class="k">Price</span><span class="v ${cls(pc)}">${pct(pc)}</span>${lv?`<span class="k">${D.full?'last '+(P.cvw||'4h'):'since '+hm(a.fs)}</span>`:''}<b class="ch" style="background:${v[1]};color:${v[2]}">${v[0]}</b>`;
  const ss=$('#cvS');if(ss.dataset.h!==sh){ss.dataset.h=sh;ss.innerHTML=sh}
- const lead=lv?'':Math.abs(S)>Math.abs(Pp)*1.2?'Spot':Math.abs(Pp)>Math.abs(S)*1.2?'Perps':'',th=`<b>What it means:</b> ${v[3]}${lead?` ${lead} ${lead==='Spot'?'is':'are'} in charge over the last ${P.cvw||'4h'}.`:''}${lv?(sO?(D.SV<1e5&&D.el>=6e5?' Spot has barely traded so far.':'')+' Spot is much smaller, so each line has its own scale.':` There is no busy ${esc(CS)} spot market on Hyperliquid, so only perps are shown.`):''}`;
+ const lead=lv?'':Math.abs(S)>Math.abs(Pp)*1.2?'Spot':Math.abs(Pp)>Math.abs(S)*1.2?'Perps':'',th=`<b>What it means:</b> ${v[3]}${lead?` ${lead} ${lead==='Spot'?'is':'are'} in charge over the last ${P.cvw||'4h'}.`:''}${lv?(sO?(D.SV<1e5&&D.el>=6e5?' Spot has barely traded so far.':'')+' Spot is much smaller, so each line has its own scale.':LV.sm?` There is no busy ${esc(CS)} spot market on Hyperliquid, so only perps are shown.`:' Spot trades are still loading.'):''}`;
  const ft=$('#cvT');if(ft.dataset.h!==th){ft.dataset.h=th;ft.innerHTML=th}
  x.fillStyle=C.p1;x.fillRect(0,0,W,H);if(pts.length<2)return;
  const PR=78,L=6,T=6,B=H-20,pw=W-L-PR,n=pts.length,X=i=>L+(pts[i].t-pts[0].t)/((pts[n-1].t-pts[0].t)||1)*pw;
@@ -4240,7 +4240,7 @@ const lvTick=(px,szd)=>{const m=Math.pow(10,Math.floor(Math.log10(px))-4);return
    and keep some spare for the coin the visitor is looking at. */
 const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);return n>=LV.hold&&LV.used.reduce((t,u)=>t+u[1],0)+w<=(!s||s===P.sel||s===CS?1130:960)};
 async function lvInfo(body,w,s){
- for(;;){if(body.type==='metaAndAssetCtxs'||lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
+ for(;;){if(body.type==='metaAndAssetCtxs'||body.type==='spotMetaAndAssetCtxs'||lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
  LV.used.push([Date.now(),w]);LS.set('lvu',LV.used); /* remembered, so refreshing the page a lot stays under the limit too */
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
  try{const r=await fetch(LVAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
