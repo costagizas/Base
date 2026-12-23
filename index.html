@@ -4134,7 +4134,7 @@ const lvIs=a=>!!(a&&a.hl&&LV.on);
 const lvTick=(px,szd)=>{const m=Math.pow(10,Math.floor(Math.log10(px))-4);return Math.min(1,Math.max(m,Math.pow(10,-(6-szd))))};
 /* Hyperliquid allows 1200 "weight" a minute per visitor. Stay under it so a page load is never refused,
    and keep some spare for the coin the visitor is looking at. */
-const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);return n>=LV.hold&&LV.used.reduce((t,u)=>t+u[1],0)+w<=(!s||s===P.sel||s===CS?1100:850)};
+const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);return n>=LV.hold&&LV.used.reduce((t,u)=>t+u[1],0)+w<=(!s||s===P.sel||s===CS?1130:1000)};
 async function lvInfo(body,w,s){
  for(;;){if(lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
  LV.used.push([Date.now(),w]);LS.set('lvu',LV.used); /* remembered, so refreshing the page a lot stays under the limit too */
@@ -4180,7 +4180,8 @@ async function lvLoad(a){const from=Math.floor((Date.now()-25*HRMS)/HRMS)*HRMS,[
 /* Load candles one coin at a time, what the visitor is looking at first */
 function lvWant(s){const i=LV.q.indexOf(s);if(i>0){LV.q.splice(i,1);LV.q.unshift(s)}}
 async function lvPump(){if(LV.busy)return;LV.busy=1;
- while(LV.q.length){if(!lvRoom(110,LV.q[0])){await new Promise(r=>setTimeout(r,300));continue}const s=LV.q.shift(),a=A[s];try{await lvLoad(a)}catch(e){LV.q.push(s);await new Promise(r=>setTimeout(r,4000))}}
+ try{const c=await caches.open('zm-candles');for(const s of LV.q)if(await c.match(lvKey(A[s])))A[s].warm=1}catch(e){} /* saved from an earlier visit, so cheap to load */
+ while(LV.q.length){if(!lvRoom(A[LV.q[0]].warm?22:110,LV.q[0])){await new Promise(r=>setTimeout(r,300));continue}const s=LV.q.shift(),a=A[s];try{await lvLoad(a)}catch(e){LV.q.push(s);await new Promise(r=>setTimeout(r,4000))}}
  LV.busy=0}
 /* Insert or replace a one-minute bar, keeping the buy/sell split counted from real trades */
 function lvPut(a,b){const K=a.K;let i=K.length-1;while(i>=0&&K[i].t>b.t)i--;
