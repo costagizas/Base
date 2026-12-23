@@ -50,7 +50,7 @@ textarea{resize:vertical;width:100%}
 #sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
 .lvt{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;border-radius:4px;padding:3px 6px;flex:none;background:rgba(var(--fgr),.07);color:var(--dim);vertical-align:middle;letter-spacing:.1px;cursor:help}
 .lvt.live{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.part,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
-.strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}.bdtt>b{display:inline-block}.bdtt>.lvt{vertical-align:3px}.xhr i.lvt{background:rgba(229,182,74,.13);width:auto;height:auto;border-radius:4px;opacity:1}@media(max-width:1500px){#ixLbl{display:none}.bdh .lvt{padding:3px;font-size:10px}.bdh{gap:3px!important}.bdh .seg button{padding-left:5px;padding-right:5px}}.fdr .lvt{padding:2px 4px;font-size:9.5px;vertical-align:1px}
+.strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}.bdtt>b{display:inline-block}.bdtt>.lvt{vertical-align:3px}.xhr i.lvt{background:rgba(229,182,74,.13);width:auto;height:auto;border-radius:4px;opacity:1}@media(max-width:1500px){#ixLbl{display:none}.xhr{font-size:11.5px;column-gap:7px;padding:8px 10px}.bdh .lvt{padding:3px;font-size:10px}.bdh{gap:3px!important}.bdh .seg button{padding-left:5px;padding-right:5px}}.fdr .lvt{padding:2px 4px;font-size:9.5px;vertical-align:1px}
 .lvkey{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:16px;font-size:12px;font-weight:400;color:var(--mut);vertical-align:middle;letter-spacing:0}.lvkey .lvt{margin:0 6px 0 0!important}
 /* never let sample candles pass for real ones while the real ones load */
 .ws.lvw .chp .cv,.ws.lvw #bdCard,.ws.lvw #lvBody,.ws.lvw #indBody,.ws.lvw .chp .st{opacity:.12;pointer-events:none}
@@ -3998,7 +3998,7 @@ function xLive(force){if(PG!=='feed')return;const now=Date.now();if(!force&&now-
  FEED.ideas.forEach(p=>{const nws=$$(`[data-xnow="${p.id}"]`);if(!nws.length)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1);
   if(!p.status){if(p.dir==='L'?a.last>=p.target:a.last<=p.target)p.status='Target hit';else if(p.dir==='L'?a.last<=p.stop:a.last>=p.stop)p.status='Stopped out'}
   nws.forEach(nw=>nw.innerHTML=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>`);
-  const sth=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">● Live</span>';$$(`[data-xst="${p.id}"]`).forEach(st=>st.innerHTML=sth);
+  const sth=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">Open trade</span>';$$(`[data-xst="${p.id}"]`).forEach(st=>st.innerHTML=sth);
   const lo=p.stop,hi=p.target;let f=(a.last-lo)/(hi-lo);$$(`[data-xpg="${p.id}"]`).forEach(g=>g.style.left=clamp(f,0,1)*100+'%');
   if(redraw){$$(`[data-ch="${p.id}"]`).forEach(sv=>{const d=document.createElement('div');d.innerHTML=xChart(p);sv.replaceWith(d.firstChild)})}});
  if(now%10000<1000||force)$$('#xList [data-ts],#xPost [data-ts]').forEach(el=>el.textContent=ago(+el.dataset.ts))}
