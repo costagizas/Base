@@ -49,7 +49,9 @@ textarea{resize:vertical;width:100%}
 .logo span{color:var(--mut);font-weight:500;font-size:13px}
 #sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
 .lvt{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;border-radius:4px;padding:3px 6px;flex:none;background:rgba(var(--fgr),.07);color:var(--dim);vertical-align:middle;letter-spacing:.1px;cursor:help}
-.lvt.live,.lvt.mix{background:rgba(31,199,126,.13);color:var(--up)}.lvt.slow,.lvt.down,.lvt.load{background:rgba(229,182,74,.15);color:var(--wa)}
+.lvt.live{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.part,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
+.strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}.bdtt>b{display:inline-block}.bdtt>.lvt{vertical-align:3px}.xhr i.lvt{background:rgba(229,182,74,.13);width:auto;height:auto;border-radius:4px;opacity:1}@media(max-width:1500px){#ixLbl{display:none}.xhr{font-size:11.5px;column-gap:7px;padding:8px 10px}.bdh .lvt{padding:3px;font-size:10px}.bdh{gap:3px!important}.bdh .seg button{padding-left:5px;padding-right:5px}}.fdr .lvt{padding:2px 4px;font-size:9.5px;vertical-align:1px}
+.lvkey{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:16px;font-size:12px;font-weight:400;color:var(--mut);vertical-align:middle;letter-spacing:0}.lvkey .lvt{margin:0 6px 0 0!important}
 /* never let sample candles pass for real ones while the real ones load */
 .ws.lvw .chp .cv,.ws.lvw #bdCard,.ws.lvw #lvBody,.ws.lvw #indBody,.ws.lvw .chp .st{opacity:.12;pointer-events:none}
 h1 .lvt,.ph span>.lvt,.bdtt .lvt{margin-left:6px}.strip .ph{white-space:nowrap}.bdh{gap:5px!important}.bdh .lvt{padding:3px 4px;margin-left:4px!important}.stat small .lvt,.kv .lvt{padding:2px 4px;font-size:9.5px;margin-left:5px}
@@ -191,7 +193,7 @@ main{padding:8px;min-width:0}
 .fdq{display:inline-grid;place-items:center;width:16px;height:16px;padding:0;border-radius:50%;border:1px solid var(--ln2);background:none;font-size:10px;color:var(--mut);margin-left:6px;cursor:pointer;font-weight:700;line-height:1}.fdq:hover,.fdq.on{border-color:var(--ac);color:#fff;background:var(--ac)}
 #qpop{position:fixed;z-index:80;width:340px;max-width:calc(100vw - 20px);background:var(--p1);border:1px solid var(--ln2);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.55);padding:12px 14px 12px;font-size:13px;line-height:1.45;color:var(--ink)}#qpop h4{margin:0 26px 8px 0;font-size:14px}#qpop .qx{position:absolute;top:8px;right:8px;background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer}#qpop .qpsec{margin-top:8px}#qpop .qpsec b{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}#qpop .qpsec p{margin:0}#qpop ul{margin:0;padding-left:16px}#qpop li{margin:2px 0}
 .fdv{display:flex;align-items:center;gap:8px;padding:5px 10px;margin-bottom:3px;white-space:nowrap;overflow:hidden;border-bottom:1px solid var(--ln);font-size:12.5px;line-height:1.35}.fdv>span{overflow:hidden;text-overflow:ellipsis}.fdv b.ch{flex:none;border-radius:5px;padding:2px 8px;font-size:11.5px;font-weight:700;white-space:nowrap}
-.fdr .nm{white-space:nowrap}.fdr{display:grid;grid-template-columns:90px minmax(0,1fr) 62px 74px;gap:8px;align-items:center;padding:0 10px;height:19px;font-size:12.5px}.fdr.hot{background:rgba(255,193,77,.07)}.fdr.hot .nm::after{content:' ●';color:#ffc14d;font-size:9px;vertical-align:2px}
+.fdr .nm{white-space:nowrap}.fdr{display:grid;grid-template-columns:118px minmax(0,1fr) 62px 74px;gap:8px;align-items:center;padding:0 10px;height:19px;font-size:12.5px}.fdr.hot{background:rgba(255,193,77,.07)}.fdr.hot .nm::after{content:' ●';color:#ffc14d;font-size:9px;vertical-align:2px}
 .fdr .n{text-align:right;font-variant-numeric:tabular-nums}.fdr .pay{font-size:11px;text-align:right;white-space:nowrap}
 .fdb{position:relative;height:8px;background:rgba(var(--fgr),.04);border-radius:4px}.fdb i{position:absolute;top:0;bottom:0;border-radius:4px}.fdb .z{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--ln2)}.fdb .nr{position:absolute;top:-3px;bottom:-3px;width:0;border-left:1px dashed rgba(var(--fgr),.35)}
 .fdh{display:grid;grid-template-columns:78px minmax(0,1fr) 62px 74px;gap:8px;padding:3px 10px 1px;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:.05em}.fdh span:nth-child(2){display:flex;justify-content:space-between}
@@ -1020,7 +1022,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <!-- CRYPTO -->
 <section class="page" id="pg-crypto">
  <h1>Crypto desk <small>derivatives, positioning and flows</small></h1>
- <div class="crbar"><div class="crsrch"><span class="crsi">⌕</span><input id="crQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search a coin or index, e.g. LINK or TOTAL2"><div class="crdd" id="crDd" hidden></div></div><div class="crfav" id="crTabs"></div><button class="btn" type="button" id="crGo">Open in workstation ›</button></div>
+ <div class="crbar"><div class="crsrch"><span class="crsi">⌕</span><input id="crQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search any coin, e.g. PEPE or NEAR"><div class="crdd" id="crDd" hidden></div></div><div class="crfav" id="crTabs"></div><button class="btn" type="button" id="crGo">Open in workstation ›</button></div>
  <div class="pn" style="margin-bottom:8px"><div class="stat" id="crStat"></div></div>
  <div class="grid cr">
   <div class="grid">
@@ -1228,10 +1230,14 @@ const DEF=[
 ['US10Y','US 10-year yield','mac','rt',4.212,.001,3,.00006,.95,0],['US02Y','US 2-year yield','mac','rt',4.118,.001,3,.00005,.85,0],
 ['DXY','US dollar index','mac','fx',106.32,.01,2,.00003,1,0],['VIX','Volatility index','mac','eq',14.82,.01,2,.0003,-.75,0],
 ['MOVE','Bond volatility index','mac','rt',88.4,.1,1,.0002,.5,0],['DVOL','Bitcoin volatility index','mac','cr',54.2,.1,1,.00025,-.6,0]];
+/* Extra coins the visitor added from Hyperliquid's list (starred, on the watchlist or with an alert) */
+const LVX=(Array.isArray(P.xc)?P.xc:[]).filter(x=>x&&x.s&&x.n&&!DEF.some(d=>d[0]===x.s));
+{const px=LS.get('lvpx',{});LVX.forEach(x=>{const p=+px[x.s]||1;DEF.push([x.s,x.nm||x.s,'cr','cr',p,p/1e4,Math.max(0,4-Math.floor(Math.log10(p))),.0003,.75,0])})}
 const A={},AL=[];
 DEF.forEach(([s,n,c,g,p,t,d,v,rho,b])=>{const a={s,n,c,g,p0:p,px:p,last:p,t,d,v,rho,b:c==='cr'?25000/p:b,drift:0,K:[],prints:[]};A[s]=a;AL.push(a)});
 const CRY={BTC:{oi:62e9,sup:19.8e6,ls:1},ETH:{oi:24e9,sup:120.5e6,ls:.6},SOL:{oi:6.1e9,sup:4.8e8,ls:.3},XRP:{oi:4.2e9,sup:5.7e10,ls:.2},DOGE:{oi:3.1e9,sup:1.47e11,ls:.15},BNB:{oi:1.1e9,sup:1.46e8,ls:.12},ADA:{oi:.9e9,sup:3.5e10,ls:.1},AVAX:{oi:.7e9,sup:4.1e8,ls:.09},LINK:{oi:.8e9,sup:6.3e8,ls:.09},DOT:{oi:.5e9,sup:1.5e9,ls:.07},LTC:{oi:.6e9,sup:7.5e7,ls:.07},GRAM:{oi:.3e9,sup:2.5e9,ls:.05},SUI:{oi:1.2e9,sup:2.9e9,ls:.12},HYPE:{oi:1.6e9,sup:3.3e8,ls:.14},SHIB:{oi:.4e9,sup:5.89e14,ls:.06},
 TOTAL:{oi:118e9,sup:0,ls:1.8,idx:1},TOTAL2:{oi:52e9,sup:0,ls:.9,idx:1},TOTAL3:{oi:28e9,sup:0,ls:.6,idx:1},OTHERS:{oi:9e9,sup:0,ls:.3,idx:1},BTCD:{oi:62e9,sup:0,ls:.5,idx:1}};
+LVX.forEach(x=>{CRY[x.s]={oi:1e7,sup:0,ls:.05}});
 const CRIDX=s=>!!(CRY[s]&&CRY[s].idx);
 const DEFWL=['AAPL','MSFT','NVDA','GOOGL','AMZN','META','TSLA','BTC','ETH','SOL','XRP','DOGE','ES','NQ','YM','RTY','CL','GC','SI','HG'];
 if(!Array.isArray(P.wl)||!P.wl.length)P.wl=DEFWL.slice();
@@ -1537,7 +1543,7 @@ $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.mode
 function select(s,pg){if(!A[s])return;P.sel=s;lvWant(s);saveP();buildQuote();markWl();$('#newsBody')&&0;if(pg)location.hash=pg;dirty=1}
 
 /* ---------- search ---------- */
-const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:null};
+const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;if(LV.all[q]||(LV.all[q+'.X']&&!A[q]))return lvFind(q);const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:lvFind(q)};
 $('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):PG==='buddy'?$('#askIn'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
@@ -2204,16 +2210,16 @@ if(!Array.isArray(P.crFav))P.crFav=['BTC','ETH','SOL','XRP','DOGE'];P.crFav=P.cr
 const crCh=s=>{const d=dayStats(A[s]);return d.ch};
 function buildCr(){const chip=(k,tmp)=>{const ch=crCh(k),fav=P.crFav.includes(k);return`<span class="crc ${k===CS?'on':''} ${tmp?'tmp':''}" data-s="${k}" ${tmp?'':'draggable="true" title="Drag to reorder"'}>${tmp?'':'<i class="crgr">⋮⋮</i>'}<button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Remove from your bar':'Star it to keep it here'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="ch ${cls(ch)}">${pct(ch)}</span>${tmp?'<span class="tg">not saved</span>':''}</span>`};
  $('#crTabs').innerHTML=P.crFav.map(k=>chip(k,0)).join('')+(P.crFav.includes(CS)?'':chip(CS,1))+(P.crFav.length?'':'<span class="crempty">Star a coin to pin it here.</span>');dirty=1}
-function crStar(k){const i=P.crFav.indexOf(k);if(i>=0){P.crFav.splice(i,1);toast((k==='BTCD'?'BTC.D':k)+' removed from your bar')}else{P.crFav.push(k);toast((k==='BTCD'?'BTC.D':k)+' pinned to your bar')}saveP();buildCr();if(!$('#crDd').hidden)crDd()}
+function crStar(k){if(!A[k]&&!lvAdd(k))return;const i=P.crFav.indexOf(k);if(i>=0){P.crFav.splice(i,1);toast((k==='BTCD'?'BTC.D':k)+' removed from your bar')}else{P.crFav.push(k);toast((k==='BTCD'?'BTC.D':k)+' pinned to your bar')}saveP();buildCr();if(!$('#crDd').hidden)crDd()}
 let CRH=0;
-function crList(){const q=$('#crQ').value.trim().toUpperCase().replace('.','');return Object.keys(CRY).filter(k=>!q||k.startsWith(q)||A[k].n.toUpperCase().includes(q)).sort((m,n)=>{const a=m.startsWith(q)?0:1,b=n.startsWith(q)?0:1;return a-b})}
-function crDd(){const L=crList(),row=(k,i)=>{const a=A[k],ch=crCh(k),fav=P.crFav.includes(k);return`<div class="crr ${i===CRH?'hi':''}" data-s="${k}"><button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Unstar':'Star to pin it'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="nm">${esc(a.n.replace(/ E-mini$/,'').replace('Meta Platforms','Meta'))}</span><span class="px">${fN(a.last,a.d)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`};
+function crList(){const q=$('#crQ').value.trim().toUpperCase().replace('.','');const nn=k=>(A[k]?A[k].n:LV.all[k].nm).toUpperCase();return Object.keys(CRY).concat(Object.values(LV.all).sort((a,b)=>b.vol-a.vol).map(e=>e.s)).filter(k=>!q||k.startsWith(q)||nn(k).includes(q)).sort((m,n)=>{const a=m.startsWith(q)?0:1,b=n.startsWith(q)?0:1;return a-b})}
+function crDd(){const L=crList(),row=(k,i)=>{const e=LV.all[k],a=A[k]||{n:e.nm,last:e.p,d:e.d},ch=e?e.ch:crCh(k),fav=P.crFav.includes(k);return`<div class="crr ${i===CRH?'hi':''}" data-s="${k}"><button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Unstar':'Star to pin it'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="nm">${esc(a.n.replace(/ E-mini$/,'').replace('Meta Platforms','Meta'))}</span><span class="px">${fN(a.last,a.d)}</span><span class="ch ${cls(ch)}">${pct(ch)}</span></div>`};
  const co=L.filter(k=>!CRIDX(k)),ix=L.filter(k=>CRIDX(k));let n=0;
- $('#crDd').innerHTML=L.length?(co.length?'<h5>Coins</h5>'+co.map(k=>row(k,n++)).join(''):'')+(ix.length?'<h5>Crypto indexes</h5>'+ix.map(k=>row(k,n++)).join(''):''):'<p class="m" style="padding:8px 12px;margin:0">Nothing matches that. Try BTC, SOL or TOTAL.</p>';
- CRH=Math.min(CRH,Math.max(0,L.length-1));$('#crDd').hidden=false}
+ $('#crDd').innerHTML=L.length?(co.length?`<h5>Coins · ${co.length}</h5>`+co.map(k=>row(k,n++)).join(''):'')+(ix.length?'<h5>Crypto indexes</h5>'+ix.map(k=>row(k,n++)).join(''):''):`<p class="m" style="padding:8px 12px;margin:0">${LV.on?'No coin on Hyperliquid matches that. Try PEPE, NEAR or TOTAL.':'Nothing matches that. Try BTC, SOL or TOTAL.'}</p>`;
+ CRH=Math.min(CRH,Math.max(0,L.length-1));$('#crDd').hidden=false;const hi=$('#crDd .hi');if(CRH&&hi)hi.scrollIntoView({block:'nearest'});else if(!CRH)$('#crDd').scrollTop=0}
 const crOrd=()=>{const L=crList();return L.filter(k=>!CRIDX(k)).concat(L.filter(k=>CRIDX(k)))};
-function crPick(k){CS=k;lvWant(k);$('#crQ').value='';$('#crDd').hidden=true;$('#crQ').blur();LQC={};buildCr()}
-$('#crQ').oninput=()=>{CRH=0;crDd()};$('#crQ').onfocus=()=>{CRH=0;crDd()};
+function crPick(k){if(!A[k]&&!lvAdd(k))return;CS=k;lvWant(k);$('#crQ').value='';$('#crDd').hidden=true;$('#crQ').blur();LQC={};buildCr()}
+$('#crQ').oninput=()=>{CRH=0;crDd()};$('#crQ').onfocus=()=>{CRH=0;crDd();lvRefresh().then(()=>{if(document.activeElement===$('#crQ'))crDd()})};
 $('#crQ').onkeydown=e=>{const L=crOrd();if(e.key==='ArrowDown'){CRH=Math.min(L.length-1,CRH+1);crDd();e.preventDefault()}else if(e.key==='ArrowUp'){CRH=Math.max(0,CRH-1);crDd();e.preventDefault()}else if(e.key==='Enter'){if(L[CRH])crPick(L[CRH])}else if(e.key==='Escape'){$('#crDd').hidden=true;$('#crQ').blur()}};
 $('#crDd').onmousedown=e=>e.preventDefault();
 $('#crDd').onclick=e=>{const st=e.target.closest('[data-star]');if(st){crStar(st.dataset.star);return}const r=e.target.closest('.crr');if(r)crPick(r.dataset.s)};
@@ -2259,7 +2265,8 @@ function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':
  box.querySelectorAll('.lsr').forEach(r=>{const t=lsAgo(now-+r.dataset.ts),e=r.firstChild;if(e.textContent!==t)e.textContent=t})}
 $('#lsF').onclick=e=>{const b=e.target.closest('button');if(b){LSF=b.dataset.f;LSN=0;lsRender()}};
 function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
- $('#crStat').innerHTML=[[c.idx?'Value':'Price',`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h',`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h',c.fund.toFixed(4)+'%'],['Open interest',usd(c.oi)],[c.lv?'OI since you opened':'OI change',`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short'+(c.lv?lvTag('sample'):''),c.lsr.toFixed(2)],['Basis (annual)'+(c.lv?lvTag('sample'):''),c.basis.toFixed(2)+'%'],['Market cap'+(c.lv?lvTag('sample'):''),c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+ const ts=lvTag('sample'),tg=c.lv?lvTag(lvNow(a)):ts;
+ $('#crStat').innerHTML=[[(c.idx?'Value':'Price')+tg,`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h'+tg,`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h'+tg,c.fund.toFixed(4)+'%'],['Open interest'+tg,usd(c.oi)],[(c.lv?'OI since you opened':'OI change')+tg,`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short'+ts,c.lsr.toFixed(2)],['Basis (annual)'+ts,c.basis.toFixed(2)+'%'],['Market cap'+ts,c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  {const lv=c.lv,HL='Hyperliquid',F=Object.entries(EXO).map(([n,o])=>[n,lv&&n===HL?c.fund:c.fund+o+Math.sin(Date.now()/5000+o*900)*.0015]);if(lv)F.sort((p,q)=>(q[0]===HL)-(p[0]===HL));const av=lv?c.fund:F.reduce((t,f)=>t+f[1],0)/F.length,NR=.01,MX=.05;
  const hot=lv?F[0]:F.reduce((m,f)=>Math.abs(f[1]-av)>Math.abs(m[1]-av)?f:m,F[0]),dev=hot[1]-av;
  const v=av>.03?['Longs crowded','rgba(255,107,122,.18)','#ff6b7a']:av>.014?['Leaning long','rgba(255,193,77,.16)','#ffc14d']:av<-.003?['Shorts crowded','rgba(47,227,154,.16)','#2fe39a']:['Normal','rgba(255,255,255,.08)','var(--ink)'];
@@ -2267,10 +2274,10 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  const mean=av>.03?'Lots of traders are betting up with leverage. If price stalls, a flush down gets likely.':av>.014?`More traders are betting up than usual (normal is ${NR.toFixed(3)}%).`:av<-.003?'More traders are betting down. That is fuel for a squeeze up.':`About normal (${NR.toFixed(3)}%). Nobody is overcrowded.`;
  const pos=f=>50+clamp(f/MX,-1,1)*50;
  const ms=(lv?1:8)*3600e3,nx=Math.ceil(Date.now()/ms)*ms-Date.now();$('#fdNext').textContent='next payment in '+fmtCd(nx);
- const take=lv?`Hyperliquid collects it every hour, an eighth at a time. The other exchanges are sample rows for now.`:Math.abs(dev)<.002?`All exchanges agree, so this is market-wide, not one venue.`:dev>0?(av>.014?`<b>${hot[0]}</b> is the hottest: longs there pay ${hot[1].toFixed(4)}%, the most. They are first in line to get flushed.`:`<b>${hot[0]}</b> runs a little hotter than the rest at ${hot[1].toFixed(4)}%.`):hot[1]<0?`<b>${hot[0]}</b> is the odd one out: shorts pay there (${hot[1].toFixed(4)}%), so a squeeze could start there.`:`<b>${hot[0]}</b> is the calmest at ${hot[1].toFixed(4)}%.`;
+ const take=lv?`Hyperliquid collects it every hour, an eighth at a time.`:Math.abs(dev)<.002?`All exchanges agree, so this is market-wide, not one venue.`:dev>0?(av>.014?`<b>${hot[0]}</b> is the hottest: longs there pay ${hot[1].toFixed(4)}%, the most. They are first in line to get flushed.`:`<b>${hot[0]}</b> runs a little hotter than the rest at ${hot[1].toFixed(4)}%.`):hot[1]<0?`<b>${hot[0]}</b> is the odd one out: shorts pay there (${hot[1].toFixed(4)}%), so a squeeze could start there.`:`<b>${hot[0]}</b> is the calmest at ${hot[1].toFixed(4)}%.`;
  $('#fundBody').innerHTML=`<div class="fdv"><b class="ch" style="background:${v[1]};color:${v[2]}">${v[0]}</b><span>${who} (about ${(av*1095).toFixed(0)}%/yr)</span></div>
 
- ${F.map(([n,f])=>{const a=pos(0),b=pos(f),col=f<0?'#2fe39a':f>.03?'#ff6b7a':f>.014?'#ffc14d':'#7f8ba3';return`<div class="fdr ${n===hot[0]&&Math.abs(dev)>=.002?'hot':''}" title="${lv?(n===HL?'Live. ':'Sample. '):''}${n}: ${f.toFixed(4)}% per 8h, about ${(f*1095).toFixed(1)}% a year"><span class="nm"${lv&&n!==HL?' style="opacity:.55"':''}>${n}</span><span class="fdb"${lv&&n!==HL?' style="opacity:.45"':''}><span class="z"></span><span class="nr" style="left:${pos(NR)}%" title="normal 0.01%"></span><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${col}"></i></span><span class="n" style="color:${col}">${f>=0?'+':''}${f.toFixed(4)}%</span><span class="pay ${f>=0?'d':'u'}">${f>=0?'longs → shorts':'shorts → longs'}</span></div>`}).join('')}
+ ${F.map(([n,f])=>{const a=pos(0),b=pos(f),col=f<0?'#2fe39a':f>.03?'#ff6b7a':f>.014?'#ffc14d':'#7f8ba3';return`<div class="fdr ${n===hot[0]&&Math.abs(dev)>=.002?'hot':''}" title="${lv?(n===HL?'Live. ':'Sample. '):''}${n}: ${f.toFixed(4)}% per 8h, about ${(f*1095).toFixed(1)}% a year"><span class="nm"${lv&&n!==HL?' style="opacity:.75"':''}>${n}${n===HL&&lv?' <i class="lvt live">● Live</i>':' <i class="lvt sample">Sample</i>'}</span><span class="fdb"${lv&&n!==HL?' style="opacity:.45"':''}><span class="z"></span><span class="nr" style="left:${pos(NR)}%" title="normal 0.01%"></span><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${col}"></i></span><span class="n" style="color:${col}">${f>=0?'+':''}${f.toFixed(4)}%</span><span class="pay ${f>=0?'d':'u'}">${f>=0?'longs → shorts':'shorts → longs'}</span></div>`}).join('')}
  <div class="fdt" title="${(mean+' '+take).replace(/<[^>]+>/g,'')}"><b>What it means:</b> ${mean} ${take}</div>`}
  lsRender();
  {const now=Date.now(),t24=now-864e5,ser=(a,f)=>{const K=a.K.filter(k=>k.t>=t24),st=Math.max(1,Math.floor(K.length/36));const o=[];for(let i=0;i<K.length;i+=st)o.push(f?f(K[i],i):K[i].c);if(K.length)o.push(f?f(K[K.length-1],K.length-1):K[K.length-1].c);return o};
@@ -2292,7 +2299,7 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  let mean=tc>.3&&dPt>.05?'Crypto is rising, but money is piling into Bitcoin first. Favor BTC; alts tend to lag until dominance turns down.':tc>.3?'Money is coming in and spreading into altcoins. A risk-on mood where alts can outrun BTC.':tc<-.3&&dPt>.05?'Money is leaving crypto and hiding in Bitcoin. Alts usually get hit hardest here, so be careful with them.':tc<-.3?'The whole market is cooling, with Bitcoin leading the drop. Watch whether alts hold up.':'A quiet day with no clear rotation between Bitcoin and alts.';
  mean+=swk>0?' Stablecoin supply is growing, so there is cash on the sidelines ready to buy.':' Stablecoin supply is shrinking, so less fresh cash is coming in.';
  $('#crStruct').innerHTML=rows.map(([n,sb,sp,v,c,tg,d])=>`<div class="msr"><span class="nm">${n}${sb?`<small>${sb}</small>`:''}</span><span class="sk">${spark(sp,col(d),54,16)}</span><span class="n">${v}</span><span class="n">${c}</span>${tg}</div>`).join('')+`<div class="fdt mst"><b>What it means:</b> ${mean}</div>`
-+`<div style="margin-top:8px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days <span style="font-weight:400">(sample)</span></div><div class="fbar" style="height:74px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
++`<div style="margin-top:8px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days ${lvTag('sample')}</div><div class="fbar" style="height:74px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
  <div class="bx m">ETF inflows mean big money is buying spot bitcoin through funds. Rising stablecoin supply is dry powder waiting to buy.</div>`}
  drawHeat();drawCvd()}
 const LQTF={'12h':[12*3600e3,300e3,.022],'24h':[24*3600e3,600e3,.03],'3d':[72*3600e3,1800e3,.05],'7d':[168*3600e3,3600e3,.075]};
@@ -3103,7 +3110,7 @@ function rsPeerSet(){const u=RU[RS],ind=PROF[RS]&&PROF[RS][0],o=RUL.filter(x=>x.
 function rsPeerList(){return rsPeerSet().L}
 function buildRs(){if(!RU[RS])RS='NVDA';$('#rsOrS').textContent=RS;rsTb();const f=rsFun(RS),a=rsMk(RS),u=RU[RS];
 
- $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))} · sample fundamentals for the prototype</small>`;rsProf();
+ $('#rsTitle').innerHTML=`${esc(a.n)} <small>${RS} · ${NASDAQ.has(RS)?'Nasdaq':'NYSE'} · ${esc(rsSec(u.sec))}</small>`;rsProf();
  {const ps=rsPeerSet();$('#rsPeerH').textContent=ps.L.length?`${ps.L.length===1?'The closest peer':'The '+ps.L.length+' biggest peers'} in ${ps.lab}`:'No close peers in our list'}
  rsPeerList().forEach(rsMk);
  rsFin(f);{const t=$('#fnTip');if(t)t.hidden=true}
@@ -3265,11 +3272,16 @@ const BD_NOTK=new Set('MA PM AM ET DE SO ALL'.split(' ')),BD_LOWOK=t=>t.length>=
 const bdNm=x=>x.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9&]+/g,' ').trim();
 const BD_LOWNO=new Set('MOVE LINK GRAM DOT HYPE TOTAL TOTAL2 TOTAL3 OTHERS ES SI TICK'.split(' '));
 let BDNAMES=null;function bdNames(){if(BDNAMES)return BDNAMES;const M=[];Object.values(RU).forEach(u=>{[u.n,u.full].forEach(n=>{const k=bdNm(n);if(k.length>2&&!BD_NMSKIP.has(k)&&!M.some(m=>m[0]===k))M.push([k,u.t])})});return BDNAMES=M.sort((a,b)=>b[0].length-a[0].length)}
+/* coin names that are also everyday words */
+const LVAMW=new Set('NEAR MOVE GAS NOT ME PEOPLE LAYER W S IO OP ALT SUPER TURBO BIO ACE MEME PUMP HYPER SAGA MET STABLE CC PROVE INIT BLUR SAND COMP APE CAKE SKY AR GOAT LIT MEGA MON GRASS RENDER BABY BANANA SAFE FOGO PURR USUAL TRUMP USELESS TST ZEN DASH ANIME BIGTIME SUN HOME OPEN CHIP REZ'.split(' '));
+const LVAMB=new Set('COMPOUND RENDER BLUR GALA SAGA GRASS PURR USUAL TURBO SONIC STABLE PLASMA MOVEMENT TENSOR JUPITER MANTLE BLUR LINEA DASH STACKS CURVE GAS SKY ASTER TRON'.split(' '));
 function symsIn(t){const u=t.toUpperCase(),out=[],add=s=>{if(s&&!out.includes(s))out.push(s)};const NM={BITCOIN:'BTC',ETHER:'ETH',ETHEREUM:'ETH',SOLANA:'SOL',DOGECOIN:'DOGE',CHAINLINK:'LINK',TONCOIN:'GRAM',POLKADOT:'DOT',HYPERLIQUID:'HYPE',CARDANO:'ADA',AVALANCHE:'AVAX',LITECOIN:'LTC',RIPPLE:'XRP',SHIBA:'SHIB',BINANCE:'BNB',APPLE:'AAPL',MICROSOFT:'MSFT',NVIDIA:'NVDA',GOOGLE:'GOOGL',ALPHABET:'GOOGL',AMAZON:'AMZN',META:'META',FACEBOOK:'META',TESLA:'TSLA',GOLD:'GC',OIL:'CL',SILVER:'SI',COPPER:'HG',NASDAQ:'NQ',SPX:'ES','S&P':'ES',DOW:'YM',RUSSELL:'RTY'};
  const hits=[];
  /* tickers: watchlist symbols any case; other stocks when typed in capitals or with a $ (so "now" or "low" never count) */
  t.replace(/(\$?)([A-Za-z][A-Za-z0-9.&]*[A-Za-z0-9]|[A-Za-z])/g,(m,d,w,i)=>{const W=w.toUpperCase(),cap=w===W;let s=null;
-  if(A[W]&&W.length>1&&!RU[W]&&(cap||d||!BD_LOWNO.has(W)))s=W;else if(RU[W]&&(d||(cap&&W.length>1&&!BD_NOTK.has(W))||(!cap&&BD_LOWOK(W))))s=W;else if(NM[W])s=NM[W];
+  if(A[W]&&W.length>1&&!RU[W]&&(cap||d||!(BD_LOWNO.has(W)||LVAMW.has(W))))s=W;else if(RU[W]&&(d||(cap&&W.length>1&&!BD_NOTK.has(W))||(!cap&&BD_LOWOK(W))))s=W;else if(NM[W])s=NM[W];
+  else if(LV.on&&(LV.all[W]||LV.all[W+'.X'])&&(d||(!BD_WORDS.has(W)&&((cap&&W.length>2)||(!LVAMW.has(W)&&/\b(buy|sell|short|long|about|on|for|vs|and|is|of)\s+$/i.test(t.slice(0,i)))))))s=lvAdd(LV.all[W]?W:W+'.X');
+  else if(LV.on&&w.length>3&&!LVAMB.has(W)){const e=Object.values(LV.all).find(e=>e.nm.toUpperCase()===W);if(e)s=lvAdd(e.s)}
   if(s)hits.push([i,s]);return m});
  /* company names, e.g. "Costco", "Home Depot", "Bank of America" */
  const low=' '+bdNm(t)+' ';bdNames().forEach(([k,tk])=>{const i=low.indexOf(' '+k+' ');if(i>=0)hits.push([i/Math.max(1,low.length)*t.length,tk])});
@@ -3281,7 +3293,7 @@ function bdUnknown(t){const d=t.match(/\$([A-Za-z]{1,5})\b/);if(d){const W=d[1].
  return (t.match(/\b[A-Z]{2,5}\b/g)||[]).find(w=>!BD_WORDS.has(w)&&!A[w]&&!RU[w])||null}
 function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#buddy')location.hash='#buddy';addMsg(esc(q),1);
  const syms=symsIn(q),unk=!syms.length&&bdUnknown(q);
- if(unk){addMsg(`<h4>I don't have ${esc(unk)} yet</h4><p style="margin:0">In this prototype I can read your watchlist plus the 100 biggest US stocks. Start typing a name or ticker in the box below to see everything I cover, like Costco or Home Depot.</p>`);return}
+ if(unk){addMsg(`<h4>I don't have ${esc(unk)} yet</h4><p style="margin:0">I can read your watchlist, every coin on Hyperliquid and the 100 biggest US stocks. Start typing a name or ticker in the box below to see everything I cover, like Costco or Home Depot.</p>`);return}
  chatBusy=true;if(syms[0]&&syms[0]!==BDS){BDS=syms[0];P.bds=BDS;saveP();buildQP()}
  const s=syms[0]||BDS,lq=q.toLowerCase(),hz=/long.?term|invest|months?|years?|hold(ing)? for/.test(lq)?3:/swing|weeks?|days/.test(lq)?2:/\bday\b|today|intraday|scalp|minute|quick/.test(lq)?1:SBH;
  const steps=!s?['Reading your question','Checking the market']:['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels',s&&A[s].c==='cr'?'Checking funding and positioning':'Checking market internals','Weighing it all up'];
@@ -3986,7 +3998,7 @@ function xLive(force){if(PG!=='feed')return;const now=Date.now();if(!force&&now-
  FEED.ideas.forEach(p=>{const nws=$$(`[data-xnow="${p.id}"]`);if(!nws.length)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1);
   if(!p.status){if(p.dir==='L'?a.last>=p.target:a.last<=p.target)p.status='Target hit';else if(p.dir==='L'?a.last<=p.stop:a.last>=p.stop)p.status='Stopped out'}
   nws.forEach(nw=>nw.innerHTML=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>`);
-  const sth=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">● Live</span>';$$(`[data-xst="${p.id}"]`).forEach(st=>st.innerHTML=sth);
+  const sth=p.status?`<span class="xbdg ${p.status==='Target hit'?'bu':'be'}">${p.status==='Target hit'?'✓ ':''}${p.status}</span>`:'<span class="xbdg ai">Open trade</span>';$$(`[data-xst="${p.id}"]`).forEach(st=>st.innerHTML=sth);
   const lo=p.stop,hi=p.target;let f=(a.last-lo)/(hi-lo);$$(`[data-xpg="${p.id}"]`).forEach(g=>g.style.left=clamp(f,0,1)*100+'%');
   if(redraw){$$(`[data-ch="${p.id}"]`).forEach(sv=>{const d=document.createElement('div');d.innerHTML=xChart(p);sv.replaceWith(d.firstChild)})}});
  if(now%10000<1000||force)$$('#xList [data-ts],#xPost [data-ts]').forEach(el=>el.textContent=ago(+el.dataset.ts))}
@@ -4128,15 +4140,16 @@ function drawIdx(){const cv=$('#cIdx'),g=prep(cv);if(!g)return;const{x,W,H}=g;x.
    candles still loading) and a.live (everything real). Once live, a coin never goes back to
    made-up prices: if the feed drops, prices freeze and the page says so. */
 const LVMAP={BTC:['BTC'],ETH:['ETH'],SOL:['SOL'],XRP:['XRP'],DOGE:['DOGE'],BNB:['BNB'],ADA:['ADA'],AVAX:['AVAX'],LINK:['LINK'],DOT:['DOT'],LTC:['LTC'],GRAM:['GRAM'],SUI:['SUI'],HYPE:['HYPE'],SHIB:['kSHIB',1000]};
+LVX.forEach(x=>{LVMAP[x.s]=[x.n,x.k||1]});
 const LVAPI='https://api.hyperliquid.xyz/info',LVWS='wss://api.hyperliquid.xyz/ws',DAYMS=864e5,HRMS=36e5;
-const LV={on:0,st:'wait',rx:0,ws:null,try:0,book:null,used:LS.get('lvu',[]),q:[],busy:0,by:{},missing:[],hold:0};
+const LV={on:0,all:{},st:'wait',rx:0,ws:null,try:0,book:null,used:LS.get('lvu',[]),q:[],busy:0,by:{},missing:[],hold:0};
 const lvIs=a=>!!(a&&a.hl&&LV.on);
 const lvTick=(px,szd)=>{const m=Math.pow(10,Math.floor(Math.log10(px))-4);return Math.min(1,Math.max(m,Math.pow(10,-(6-szd))))};
 /* Hyperliquid allows 1200 "weight" a minute per visitor. Stay under it so a page load is never refused,
    and keep some spare for the coin the visitor is looking at. */
-const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);return n>=LV.hold&&LV.used.reduce((t,u)=>t+u[1],0)+w<=(!s||s===P.sel||s===CS?1130:1000)};
+const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);return n>=LV.hold&&LV.used.reduce((t,u)=>t+u[1],0)+w<=(!s||s===P.sel||s===CS?1130:760)};
 async function lvInfo(body,w,s){
- for(;;){if(lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
+ for(;;){if(body.type==='metaAndAssetCtxs'||lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
  LV.used.push([Date.now(),w]);LS.set('lvu',LV.used); /* remembered, so refreshing the page a lot stays under the limit too */
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
  try{const r=await fetch(LVAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
@@ -4150,7 +4163,29 @@ async function lvFirst(){
   const p=+x.markPx/k;a.t=lvTick(+x.markPx,a.szd)/k;a.d=Math.max(0,Math.round(-Math.log10(a.t)));a.rnd=0;a.b=25000/p;
   a.p0=a.px=a.last=p;lvCtx(a,x);
   if(a.K.length){const r=p/old,f=b=>{b.o*=r;b.h*=r;b.l*=r;b.c*=r};a.K.forEach(f);(a.H||[]).forEach(f);a.PC=+x.prevDayPx/k;for(const q in a.L)a.L[q]*=r;CRY[s].liq=[];for(let j=0;j<16;j++)CRY[s].liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}}
- LV.missing=miss;LV.on=1;LV.rx=Date.now()}
+ const gone=miss.filter(s=>LVX.some(x=>x.s===s));if(gone.length){P.wl=P.wl.filter(s=>!gone.includes(s));P.crFav=P.crFav.filter(s=>!gone.includes(s));P.xc=LVX.filter(x=>!gone.includes(x.s));saveP()}
+ lvList(meta,ctx);LV.missing=miss;LV.on=1;LV.rx=Date.now()}
+/* Full names for the coin search. The feed only gives tickers; a new coin without a name here shows its ticker. */
+const LVN2={ATOM:'Cosmos',DYDX:'dYdX',APE:'ApeCoin',OP:'Optimism',ARB:'Arbitrum',INJ:'Injective',PEPE:'Pepe',CRV:'Curve',LDO:'Lido',STX:'Stacks',CFX:'Conflux',GMX:'GMX',SNX:'Synthetix',BCH:'Bitcoin Cash',APT:'Aptos',AAVE:'Aave',COMP:'Compound',WLD:'Worldcoin',YGG:'Yield Guild Games',TRX:'Tron',UNI:'Uniswap',SEI:'Sei',RUNE:'THORChain',ZRO:'LayerZero',BANANA:'Banana Gun',TRB:'Tellor',BIGTIME:'Big Time',KAS:'Kaspa',BLUR:'Blur',TIA:'Celestia',BSV:'Bitcoin SV',MINA:'Mina',POLYX:'Polymesh',GAS:'Gas (Neo)',PENDLE:'Pendle',FET:'Fetch.ai (ASI)',NEAR:'NEAR Protocol',MEME:'Memecoin',ORDI:'Ordinals',NEO:'Neo',ZEN:'Horizen',FIL:'Filecoin',PYTH:'Pyth Network',SUSHI:'SushiSwap',IMX:'Immutable',BONK:'Bonk',GMT:'STEPN',SUPER:'SuperVerse',JUP:'Jupiter',LUNC:'Terra Classic',RSR:'Reserve Rights',GALA:'Gala',JTO:'Jito',ACE:'Fusionist',WIF:'dogwifhat',CAKE:'PancakeSwap',PEOPLE:'ConstitutionDAO',ENS:'Ethereum Name Service',ETC:'Ethereum Classic',XAI:'Xai',MANTA:'Manta Network',UMA:'UMA',ONDO:'Ondo',ALT:'AltLayer',ZETA:'ZetaChain',DYM:'Dymension',W:'Wormhole',STRK:'Starknet',TAO:'Bittensor',AR:'Arweave',FLOKI:'Floki',BOME:'Book of Meme',ETHFI:'ether.fi',ENA:'Ethena',MNT:'Mantle',TNSR:'Tensor',SAGA:'Saga',MERL:'Merlin Chain',HBAR:'Hedera',POPCAT:'Popcat',EIGEN:'EigenLayer',REZ:'Renzo',NOT:'Notcoin',TURBO:'Turbo',BRETT:'Brett',IO:'io.net',ZK:'ZKsync',RENDER:'Render',POL:'Polygon',CELO:'Celo',HMSTR:'Hamster Kombat',NEIRO:'Neiro',GOAT:'Goatseus Maximus',MOODENG:'Moo Deng',GRASS:'Grass',PURR:'Purr',XLM:'Stellar',SAND:'The Sandbox',IOTA:'IOTA',ALGO:'Algorand',ME:'Magic Eden',MOVE:'Movement',VIRTUAL:'Virtuals Protocol',PENGU:'Pudgy Penguins',USUAL:'Usual',FARTCOIN:'Fartcoin',AIXBT:'aixbt',BIO:'Bio Protocol',GRIFFAIN:'Griffain',SPX:'SPX6900',S:'Sonic',MORPHO:'Morpho',TRUMP:'Official Trump',MELANIA:'Melania Meme',ANIME:'Animecoin',VVV:'Venice Token',BERA:'Berachain',LAYER:'Solayer',KAITO:'Kaito',NIL:'Nillion',PAXG:'PAX Gold',BABY:'Babylon',WCT:'WalletConnect',HYPER:'Hyperlane',ZORA:'Zora',INIT:'Initia',NXPC:'NEXPACE',SOPH:'Sophon',RESOLV:'Resolv',SYRUP:'Maple Finance',PUMP:'Pump.fun',PROVE:'Succinct',XPL:'Plasma',WLFI:'World Liberty Financial',LINEA:'Linea',SKY:'Sky',ASTER:'Aster',AVNT:'Avantis',STBL:'STBL','0G':'0G',HEMI:'Hemi','2Z':'DoubleZero',ZEC:'Zcash',MON:'Monad',MET:'Meteora',MEGA:'MegaETH',CC:'Canton',ICP:'Internet Computer',AERO:'Aerodrome',STABLE:'Stable',FOGO:'Fogo',LIT:'Lighter',XMR:'Monero',AXS:'Axie Infinity',DASH:'Dash',SKR:'Seeker',AZTEC:'Aztec',USELESS:'Useless Coin'};
+/* Every coin with a live market on Hyperliquid, so all of them can be searched. New listings show up on their own. */
+function lvList(meta,ctx){const have=new Set(Object.values(LVMAP).map(m=>m[0]));LV.lt=Date.now();
+ meta.universe.forEach((u,i)=>{const x=ctx[i];if(u.isDelisted||!x||!(+x.markPx>0)||have.has(u.name))return;
+  const kk=/^k[A-Z0-9]/.test(u.name),tk=kk?u.name.slice(1):u.name,k=kk?1000:1;
+  /* .X marks a coin whose ticker is also a stock or an index here, such as MOVE */
+  const s=(A[tk]&&A[tk].hl!==u.name)||RU[tk]?tk+'.X':tk,p=+x.markPx/k,t=lvTick(+x.markPx,u.szDecimals)/k;
+  LV.all[s]={s,n:u.name,k,nm:LVN2[tk]||tk,szd:u.szDecimals,p,t,d:Math.max(0,Math.round(-Math.log10(t))),ch:(x.markPx/x.prevDayPx-1)*100,vol:+x.dayNtlVlm,x}})}
+const lvRefresh=()=>{if(LV.on&&LV.st==='live'&&Date.now()-LV.lt>15000){LV.lt=Date.now();return lvInfo({type:'metaAndAssetCtxs'},20).then(([m,c])=>lvList(m,c)).catch(()=>{})}return Promise.resolve()};
+/* Bring one of those coins onto the site: live price at once, then real candles, trades and order book */
+function lvAdd(s){if(A[s])return s;const e=LV.all[s];if(!e)return null;const T=A.SOL,f=e.p/T.last,now=Date.now(),cp=b=>({...b,o:b.o*f,h:b.h*f,l:b.l*f,c:b.c*f,v:b.v/f,dp:b.dp/f,ds:b.ds/f});
+ const a={s,n:e.nm,c:'cr',g:'cr',p0:e.p,px:e.p,last:e.p,t:e.t,d:e.d,v:.0003,rho:.75,b:25000/e.p,drift:0,K:T.K.map(cp),H:T.H.map(cp),prints:[],L:{},hl:e.n,hk:e.k,szd:e.szd};
+ a.K.ss=T.K.ss;for(const q in T.L)a.L[q]=T.L[q]*f;a.SO=T.SO*f;a.PC=e.p;
+ CRY[s]={oi:0,sup:0,ls:.05,fund:0,lsr:1.05,basis:9,liq:[]};A[s]=a;AL.push(a);LVMAP[s]=[e.n,e.k];LV.by[e.n]=a;delete LV.all[s];lvCtx(a,e.x);
+ for(let j=0;j<16;j++)CRY[s].liq.push(mkCl(a,'L',now),mkCl(a,'S',now));
+ for(const type of['trades','activeAssetCtx','candle'])lvSub(1,type==='candle'?{type,coin:e.n,interval:'1m'}:{type,coin:e.n});
+ LV.ex=LV.ex||{};LV.ex[s]={s,n:e.n,k:e.k,nm:e.nm};LV.q.unshift(s);lvPump();return s}
+/* Remember added coins only while they are starred, on the watchlist, selected or have an alert */
+function lvSaveX(){const all={...(LV.ex||{})};LVX.forEach(x=>all[x.s]=x);const keep=Object.values(all).filter(x=>P.wl.includes(x.s)||P.crFav.includes(x.s)||P.sel===x.s||ALERTS.some(q=>q.s===x.s&&!q.done)),j=JSON.stringify(keep);if(j!==JSON.stringify(P.xc||[])){P.xc=keep;saveP()}}
+const lvFind=q=>{if(!q||!LV.on)return null;if(LV.all[q])return lvAdd(q);if(LV.all[q+'.X']&&!A[q])return lvAdd(q+'.X');const L=Object.values(LV.all).sort((a,b)=>b.vol-a.vol),m=L.find(e=>e.nm.toUpperCase()===q)||L.find(e=>e.nm.toUpperCase().startsWith(q))||(q.length>2&&L.find(e=>e.nm.toUpperCase().includes(q)));return m?lvAdd(m.s):null};
 function lvCtx(a,x){const c=CRY[a.s],k=a.hk;
  if(x.funding!=null)c.fund=+x.funding*800; /* the API gives the hourly rate; the site shows % per 8 hours */
  if(x.openInterest!=null&&+x.markPx>0){c.oi=+x.openInterest*+x.markPx;if(!c.lv){c.lv=1;c.oi0=c.oi}}
@@ -4233,7 +4268,7 @@ function lvDown(){const w=LV.ws;LV.ws=null;if(w)try{w.close()}catch(e){}LV.st='d
 /* After a drop, fetch the minutes that were missed */
 async function lvBackfill(){for(const n in LV.by){const a=LV.by[n];if(!a.live)continue;const from=a.K[a.K.length-1].t-120000;
  try{(await lvCandles(a,'1m',from,22)).forEach(b=>{b.cv=1;lvPut(a,b)});delete HZC[a.s+'|1']}catch(e){}}}
-function lvWatch(){const n=Date.now();if(!LV.on){lvUI();return}
+function lvWatch(){const n=Date.now();lvSaveX();if(!LV.on){lvUI();return}
  if(!LV.ws){if(n>=(LV.next||0))lvOpen()}
  else{const q=n-Math.max(LV.rx,LV.op);if(q>25000)lvDown();else if(q>8000&&LV.st==='live'){LV.st='slow';lvUI()}
   if(n-(LV.pg||0)>25000){LV.pg=n;lvSend({method:'ping'})}}
@@ -4261,26 +4296,37 @@ const lvAl=al=>!LVMAP[al.s]||!!al.lv===lvIs(A[al.s]);
 function lvOldFeed(){if(!LV.on||!FEED)return false;return['wl','ideas'].some(k=>(FEED[k]||[]).some(p=>!p.mine&&A[p.sym]&&A[p.sym].hl&&+p.entry>0&&Math.abs(p.entry/A[p.sym].last-1)>.2))}
 
 /* Live / Sample tags. Every panel says which one it is. */
-const LVT={live:['● Live','Live from Hyperliquid'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.']};
+const LVT={live:['● Live','Live from Hyperliquid'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.'],part:['Part live','Some rows are real and some are made up. Crypto rows from Hyperliquid are the real ones.'],posts:['Sample posts','Made-up traders and posts. Real accounts are not connected yet.'],allsmp:['Everything on this page is sample data','Made-up numbers. This page is not connected to real data yet.']};
 const lvState=a=>!lvIs(a)?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':a.live?'live':'load';
+/* The price, 24h change, funding and open interest are real right away; only the candles take a moment */
+const lvNow=a=>{const k=lvState(a);return k==='load'?'live':k};
 const lvMix=()=>!LV.on?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':'mix';
 const lvTag=k=>`<i class="lvt ${k}" title="${LVT[k][1]}">${LVT[k][0]}</i>`;
 const LVS=()=>lvIs(A[P.sel])?lvState(A[P.sel]):'sample';
-const LVP=[['.wl>.ph',null],['.ixp>.ph'],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',()=>LVS()],['.strip>.pn:nth-child(3)>.ph',LVS],['.strip>.pn:nth-child(4)>.ph',LVS],['.nwp>.ph'],['.mf>.ph'],
- ['#pg-macro>h1'],['#pg-earnings>h1'],['#pg-research>.rsrow'],['.lqp>.ph'],['.cvp>.ph'],['.fdp>.ph',()=>lvState(A[CS])],['.lsp>.ph'],['#crStruct'],['.sbtl',lvMix,1]];
+const lvPart=()=>{const k=lvMix();return k==='mix'?'part':k};
+const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',LVS],['.strip>.pn:nth-child(3)>.ph',LVS],['.strip>.pn:nth-child(4)>.ph',LVS],
+ ['#pg-macro>h1',()=>'allsmp'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>'allsmp'],['.fdp>.ph',()=>{const k=lvState(A[CS]);return k==='live'||k==='load'?'part':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
+/* Every other panel with a title is sample data, and says so. Settings and the profile hold no market data. */
+const lvRest=()=>{$$('.page:not(#pg-prefs) .pn>.ph:not(.bdttl),#pg-feed .xbox>h3').forEach(h=>{if(!h.lvt&&!h.querySelector('.lvt')&&!h.closest('.pgrid')&&!(h.nextElementSibling&&h.nextElementSibling.id==='xWho'))lvPut1(h,'sample')})};
+function lvPut1(h,s,after){let t=h.lvt;
+ if(!t||!t.isConnected){t=h.lvt=document.createElement('i');const b=h.querySelector(':scope>.fdq'),sp=h.querySelector(':scope>.sp');if(after===2)h.before(t);else if(after)h.after(t);else if(b)b.after(t);else if(sp)sp.before(t);else h.append(t)}
+ if(t.dataset.k!==s){t.dataset.k=s;t.className='lvt '+s;t.textContent=LVT[s][0];t.title=LVT[s][1]}}
+/* One line at the top of the Crypto page that spells out which parts are real */
+function lvKeyLine(){const h=$('#pg-crypto>h1');let e=h.querySelector('.lvkey');if(!e){e=document.createElement('span');e.className='lvkey';h.append(e)}
+ const k=lvNow(A[CS]),x=lvIs(A[CS])?`<span>${lvTag(k)}Price, 24h change, open interest, Hyperliquid funding</span><span>${lvTag('sample')}Everything else on this page</span>`:`<span>${lvTag('sample')}Everything on this page${CRY[CS].idx?' while an index is selected':''}</span>`;
+ if(e.dataset.k!==k+CS){e.dataset.k=k+CS;e.innerHTML=x}}
 function lvUI(){
  const n=Object.values(LV.by).length,el=$('.sim'),k=!LV.on?(LV.st==='off'?'sample':'load'):lvMix();
  const tx=k==='mix'?'<b>●</b> Crypto live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
- el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`${n} coins are live from Hyperliquid.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
- for(const[q,f,after]of LVP){if(f===null)continue;const h=$(q);if(!h)continue;const s=f?f():'sample';let t=h.lvt;
-  if(!t||!t.isConnected){t=h.lvt=document.createElement('i');const b=h.querySelector(':scope>.fdq'),sp=h.querySelector(':scope>.sp');if(after)h.after(t);else if(q==='#crStruct')$('#msG').before(t);else if(b)b.after(t);else if(sp)sp.before(t);else h.append(t)}
-  if(t.dataset.k!==s){t.dataset.k=s;t.className='lvt '+s;t.textContent=LVT[s][0];t.title=LVT[s][1]}}
+ el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
+ for(const[q,f,after]of LVP){const h=$(q);if(h)lvPut1(h,f(),after)}
+ lvRest();lvKeyLine();
  $('.ws').classList.toggle('lvw',LV.on&&LVS()==='load');
  const wl=lvMix();for(const s in WLR){const c=lvIs(A[s])?(wl==='mix'?'live':wl):'';if(WLR[s].lk!==c){WLR[s].lk=c;WLR[s].r.classList.toggle('lvr',c==='live');WLR[s].r.classList.toggle('lvx',c==='slow'||c==='down')}}}
 async function lvBoot(){const px=LS.get('lvpx',{});for(const s in px)if(A[s]&&+px[s]>0){const a=A[s];a.p0=a.px=a.last=+px[s];a.t=lvTick(a.p0,0);a.d=Math.max(0,Math.round(-Math.log10(a.t)));a.b=25000/a.p0}
- let up;const go=lvFirst().then(()=>{up=1},()=>{LV.st='off'});await Promise.race([go,new Promise(r=>setTimeout(r,1500))]);
+ let up;const go=lvFirst().then(()=>{up=1;$('#symlist').insertAdjacentHTML('beforeend',Object.values(LV.all).map(e=>`<option value="${esc(e.s)}">${esc(e.nm)}</option>`).join(''))},()=>{LV.st='off'});await Promise.race([go,new Promise(r=>setTimeout(r,1500))]);
  const start=()=>{for(const n in LV.by){const a=LV.by[n];if(a.live)continue;a.last=a.px=a.p0;const c=CRY[a.s];c.liq=[];for(let j=0;j<16;j++)c.liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}
-  const o=[P.sel,CS,'BTC','ETH',...P.wl,...Object.keys(LVMAP)];LV.q=[...new Set(o)].filter(s=>A[s]&&A[s].hl&&!A[s].live);LV.st='wait';lvOpen();lvPump();lvUI()};
+  const o=[P.sel,CS,'BTC','ETH',...P.wl,...P.crFav,...Object.keys(LVMAP)];LV.q=[...new Set(o)].filter(s=>A[s]&&A[s].hl&&!A[s].live);LV.st='wait';lvOpen();lvPump();lvUI()};
  const retry=()=>setTimeout(()=>lvFirst().then(start,()=>{LV.st='off';lvUI();retry()}),15000);
  return()=>{if(up)start();else go.then(()=>up?start():retry());setInterval(lvWatch,1000);lvUI()}}
 
