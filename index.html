@@ -49,7 +49,7 @@ textarea{resize:vertical;width:100%}
 .logo span{color:var(--mut);font-weight:500;font-size:13px}
 #sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
 .lvt{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;border-radius:4px;padding:3px 6px;flex:none;background:rgba(var(--fgr),.07);color:var(--dim);vertical-align:middle;letter-spacing:.1px;cursor:help}
-.lvt.live{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.part,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
+.lvt.live,.lvt.cmc{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.part,.lvt.cmpart,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.cmold,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
 .strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}.bdtt>b{display:inline-block}.bdtt>.lvt{vertical-align:3px}.xhr i.lvt{background:rgba(229,182,74,.13);width:auto;height:auto;border-radius:4px;opacity:1}@media(max-width:1500px){#ixLbl{display:none}.xhr{font-size:11.5px;column-gap:7px;padding:8px 10px}.bdh .lvt{padding:3px;font-size:10px}.bdh{gap:3px!important}.bdh .seg button{padding-left:5px;padding-right:5px}}.fdr .lvt{padding:2px 4px;font-size:9.5px;vertical-align:1px}
 .lvkey{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:16px;font-size:12px;font-weight:400;color:var(--mut);vertical-align:middle;letter-spacing:0}.lvkey .lvt{margin:0 6px 0 0!important}
 /* never let sample candles pass for real ones while the real ones load */
@@ -1034,7 +1034,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
   <div class="grid">
    <div class="pn fdp"><div class="ph">Funding by exchange<button type="button" class="fdq" data-q="fund" aria-label="What is this?">?</button><span class="sp" style="flex:1"></span><span class="m" style="font-weight:400;font-size:12px" id="fdNext"></span></div><div class="pb" style="padding:0" id="fundBody"></div><div class="bx explain">Funding is a fee leveraged traders pay each other every 8 hours. Longs paying a lot means the crowd is all-in on up, which often comes before a flush down. Shorts paying means a squeeze up is possible.</div></div>
    <div class="pn lsp" style="height:250px"><div class="ph">Liquidations stream<button type="button" class="fdq" data-q="lstream" aria-label="What is this?">?</button><span class="sp" style="flex:1"></span><div class="seg" id="lsF"><button data-f="all">All coins</button><button data-f="one" id="lsOne">BTC</button></div></div><div class="lsb" id="liqBody"></div></div>
-   <div class="pn"><div class="ph">Market structure<button type="button" class="fdq" data-q="struct" aria-label="What is this?">?</button><span class="sp" style="flex:1"></span><span class="msg" id="msG"></span></div><div class="pb" id="crStruct"></div></div>
+   <div class="pn"><div class="ph" id="crStPh">Market structure<button type="button" class="fdq" data-q="struct" aria-label="What is this?">?</button><span class="sp" style="flex:1"></span><span class="msg" id="msG"></span></div><div class="pb" id="crStruct"></div></div>
   </div>
  </div>
 </section>
@@ -1268,6 +1268,7 @@ function stepAll(ts,dt,vm,live){
  const sq=Math.sqrt(dt),dG=Math.exp(-dt/240),dA=Math.exp(-dt/180),dV=Math.exp(-dt/45);
  for(const g in GD){GD[g]=GD[g]*dG+randn()*.003*sq;VR[g]=VR[g]*dV+randn()*.09*sq;if(rn()<dt/600)VR[g]+=.6+rn()*.6;VR[g]=clamp(VR[g],-.7,1.3);FZ[g]=randn();F[g]=FZ[g]}
  for(const a of AL){
+  if(a.cm)continue;
   if(a.live||(live&&lvIs(a))){if(live&&rn()<dt*2.5){const v=a.v;crStep(a,randn()*v,v,ts,1)}continue}
   a.drift=a.drift*dA+randn()*.0035*sq;
   const vx=Math.exp(VR[a.g]),sig=a.v*.42*vx,R=a.rnd||(a.rnd=RND(a)),near=Math.round(a.px/R)*R,dd=(a.px-near)/R;
@@ -1555,7 +1556,7 @@ function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{
  const ses=!wk?'Weekend: crypto only':mins>=570&&mins<960?'US cash session open':mins>=240&&mins<570?'Pre-market':'Globex / overnight';
  const tf=new Intl.DateTimeFormat('en-US',Object.assign({hour:'numeric',minute:'2-digit',second:'2-digit',hour12:!!P.h12},P.tz==='loc'?{}:{timeZone:'America/New_York'})).format(now);
  $('#clock').innerHTML=`<b>${tf}</b> ${P.tz==='loc'?'Your time':'New York'}<small>${ses}</small>`;
- $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
+ $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>${CM.on?`Market totals: live from CoinMarketCap.<br>`:''}Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
 
 /* ---------- watchlist ---------- */
 let WLF='all';const WLR={};
@@ -1596,7 +1597,7 @@ $('#alBtn').onclick=()=>{const p=$('#alPop');p.hidden=!p.hidden;if(!p.hidden){$(
 $('#alX').onclick=()=>$('#alPop').hidden=true;
 $('#alPop').onsubmit=e=>{e.preventDefault();addAlert(P.sel,$('#alPx').value);$('#alPop').hidden=true};
 let ALERTS=LS.get('alerts',[]);
-function addAlert(s,v){const px=parseFloat(String(v).replace(/,/g,''));if(!A[s]||!isFinite(px)){toast('Enter a valid price.');return}const a=A[s];let id=Date.now();while(ALERTS.some(q=>q.id===id))id++;ALERTS.push({id,s,px,dir:px>=a.last?'above':'below',done:0,lv:lvIs(a)?1:0});LS.set('alerts',ALERTS);toast(`<b>Alert set</b> ${s} ${px>=a.last?'rises to':'falls to'} ${fN(px,a.d)}`);if(PG==='prefs')renderAlerts()}
+function addAlert(s,v){const px=parseFloat(String(v).replace(/,/g,''));if(!A[s]||!isFinite(px)){toast('Enter a valid price.');return}const a=A[s];let id=Date.now();while(ALERTS.some(q=>q.id===id))id++;ALERTS.push({id,s,px,dir:px>=a.last?'above':'below',done:0,lv:lvReal(a)?1:0});LS.set('alerts',ALERTS);toast(`<b>Alert set</b> ${s} ${px>=a.last?'rises to':'falls to'} ${fN(px,a.d)}`);if(PG==='prefs')renderAlerts()}
 /* Price alerts drawn on charts: an orange line with a "🔔 Alert" tag and a ✕ to delete it. Alerts outside the chart's range show as a ▲/▼ tag at the edge. */
 const ALC='#ff9f1a',ALHIT={};
 function alDraw(x,id,a,y,lo,hi,L,Rx,RW,top,bot){const hit=ALHIT[id]=[],list=ALERTS.filter(al=>!al.done&&al.s===a.s&&lvAl(al));if(!list.length)return;
@@ -1694,7 +1695,8 @@ $('#indBody').addEventListener('change',e=>{if(e.target.id==='indAddSel'&&e.targ
 $('#indBody').addEventListener('dragstart',e=>{const r=e.target.closest('.indE');if(!r)return;indDrag=r.dataset.k;r.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',indDrag)}catch(_){}});
 $('#indBody').addEventListener('dragover',e=>{const r=e.target.closest('.indE');if(!r||!indDrag)return;e.preventDefault();const k=r.dataset.k;if(k===indDrag)return;const from=P.ind.indexOf(indDrag),to=P.ind.indexOf(k);P.ind.splice(from,1);P.ind.splice(to,0,indDrag);const el=$(`.indE[data-k="${indDrag}"]`);if(from<to)r.after(el);else r.before(el)});
 $('#indBody').addEventListener('dragend',()=>{indDrag=null;saveP();renderInd(true)});
-function renderInt(){const a=A[P.sel];if(a.c==='cr'){const c=CRY[a.s],K=a.K;const lq=LIQ.filter(l=>l.s===a.s).slice(0,6);
+function renderInt(){const a=A[P.sel];if(a.cm){$('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv">${cmStats(a).map(([k,v,c])=>`<span>${k}</span><span class="${c||''}">${v}</span><span></span>`).join('')}</div><div class="bx" style="color:var(--mut);margin:6px 0">This is a market total, not a coin, so it has no funding, open interest or liquidations.</div><p class="m" style="margin:0">${CMBY}</p>`;return}
+ if(a.c==='cr'){const c=CRY[a.s],K=a.K;const lq=LIQ.filter(l=>l.s===a.s).slice(0,6);
   $('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv"><span>Funding (8h)</span><span class="${c.fund>.03?'d':c.fund<0?'u':''}">${c.fund.toFixed(4)}%</span><span class="m">${(c.fund*3*365).toFixed(1)}% /yr</span>
   <span>Open interest</span><span>${usd(c.oi)}</span><span class="${cls(c.oi-c.oi0)}"${c.lv?' title="Change since you opened the page"':''}>${pct((c.oi/c.oi0-1)*100)}</span>
   <span>Long / short${c.lv?lvTag('sample'):''}</span><span>${c.lsr.toFixed(2)}</span><span class="m">${(c.lsr/(1+c.lsr)*100).toFixed(0)}% long</span>
@@ -2266,7 +2268,7 @@ function lsRender(){const now=Date.now(),one=LSF==='one',nm=CS==='BTCD'?'BTC.D':
 $('#lsF').onclick=e=>{const b=e.target.closest('button');if(b){LSF=b.dataset.f;LSN=0;lsRender()}};
 function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  const ts=lvTag('sample'),tg=c.lv?lvTag(lvNow(a)):ts;
- $('#crStat').innerHTML=[[(c.idx?'Value':'Price')+tg,`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h'+tg,`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h'+tg,c.fund.toFixed(4)+'%'],['Open interest'+tg,usd(c.oi)],[(c.lv?'OI since you opened':'OI change')+tg,`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short'+ts,c.lsr.toFixed(2)],['Basis (annual)'+ts,c.basis.toFixed(2)+'%'],['Market cap'+ts,c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
+ $('#crStat').innerHTML=a.cm?cmStats(a).map(([k,v,cl])=>`<div><small>${k}${lvTag(cmState())}</small><b><span class="${cl||''}">${v}</span></b></div>`).join(''):[[(c.idx?'Value':'Price')+tg,`<span class="${cls(d.ch)}">${fN(a.last,a.d)}${CS==='BTCD'?'%':c.idx?'B':''}</span>`],['24h'+tg,`<span class="${cls(d.ch)}">${pct(d.ch)}</span>`],['Funding 8h'+tg,c.fund.toFixed(4)+'%'],['Open interest'+tg,usd(c.oi)],[(c.lv?'OI since you opened':'OI change')+tg,`<span class="${cls(c.oi-c.oi0)}">${pct((c.oi/c.oi0-1)*100)}</span>`],['Long/short'+ts,c.lsr.toFixed(2)],['Basis (annual)'+ts,c.basis.toFixed(2)+'%'],['Market cap'+ts,c.sup?usd(a.last*c.sup):'—']].map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('');
  {const lv=c.lv,HL='Hyperliquid',F=Object.entries(EXO).map(([n,o])=>[n,lv&&n===HL?c.fund:c.fund+o+Math.sin(Date.now()/5000+o*900)*.0015]);if(lv)F.sort((p,q)=>(q[0]===HL)-(p[0]===HL));const av=lv?c.fund:F.reduce((t,f)=>t+f[1],0)/F.length,NR=.01,MX=.05;
  const hot=lv?F[0]:F.reduce((m,f)=>Math.abs(f[1]-av)>Math.abs(m[1]-av)?f:m,F[0]),dev=hot[1]-av;
  const v=av>.03?['Longs crowded','rgba(255,107,122,.18)','#ff6b7a']:av>.014?['Leaning long','rgba(255,193,77,.16)','#ffc14d']:av<-.003?['Shorts crowded','rgba(47,227,154,.16)','#2fe39a']:['Normal','rgba(255,255,255,.08)','var(--ink)'];
@@ -2283,8 +2285,9 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  {const now=Date.now(),t24=now-864e5,ser=(a,f)=>{const K=a.K.filter(k=>k.t>=t24),st=Math.max(1,Math.floor(K.length/36));const o=[];for(let i=0;i<K.length;i+=st)o.push(f?f(K[i],i):K[i].c);if(K.length)o.push(f?f(K[K.length-1],K.length-1):K[K.length-1].c);return o};
  const ch=k=>dayStats(A[k]).ch,dPt=A.BTCD.last-A.BTCD.PC,eb=A.ETH.last/A.BTC.last,ebPC=A.ETH.PC/A.BTC.PC,ebc=(eb/ebPC-1)*100;
  const bK=A.BTC.K,eK=A.ETH.K,off=bK.length-eK.length,ebS=ser(A.ETH,(k,i)=>{const b=bK[A.ETH.K.indexOf(k)+off];return b?k.c/b.c:k.c/A.BTC.last});
- const tc=ch('TOTAL'),t2=ch('TOTAL2'),t3=ch('TOTAL3'),bc=ch('BTC'),stv=214.6e9*(1+GD.cr*.01)+Math.sin(now/60000)*3e8,swk=.4+GD.cr*3;
- const stS=[...Array(30)].map((_,i)=>i*swk/29+Math.sin(i*.9+now/600000)*.05);
+ const tc=ch('TOTAL'),t2=ch('TOTAL2'),t3=ch('TOTAL3'),bc=ch('BTC');let stv=214.6e9*(1+GD.cr*.01)+Math.sin(now/60000)*3e8,swk=.4+GD.cr*3;
+ const stR=CM.on&&CM.st;let stS=[...Array(30)].map((_,i)=>i*swk/29+Math.sin(i*.9+now/600000)*.05);
+ if(stR){stS=stR.map(q=>q[1]);stv=stS[stS.length-1]*1e9;swk=(stS[stS.length-1]/stS[0]-1)*100}else if(CM.on)stS=null;
  const T=(t,c)=>`<span class="tg" style="background:${c==='u'?'rgba(47,227,154,.14)':c==='d'?'rgba(255,107,122,.14)':c==='a'?'rgba(247,147,26,.16)':'rgba(var(--fgr),.07)'};color:${c==='u'?'#2fe39a':c==='d'?'#ff6b7a':c==='a'?'#f7a84a':'var(--mut)'}">${t}</span>`;
  const col=v=>v>0?C.up:v<0?C.dn:C.dim,sg=v=>v>0?'+':'';
  const rows=[
@@ -2293,12 +2296,12 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
   ['Total market','TOTAL',ser(A.TOTAL),usd(A.TOTAL.last*1e9),`<span class="${cls(tc)}">${pct(tc)}</span>`,tc>1?T('Money coming in','u'):tc<-1?T('Money leaving','d'):T('Flat','n'),tc],
   ['Alts ex BTC','TOTAL2',ser(A.TOTAL2),usd(A.TOTAL2.last*1e9),`<span class="${cls(t2)}">${pct(t2)}</span>`,t2-bc>.3?T('Alts beating BTC','u'):t2-bc<-.3?T('Alts trailing BTC','d'):T('Moving with BTC','n'),t2],
   ['Small alts','TOTAL3',ser(A.TOTAL3),usd(A.TOTAL3.last*1e9),`<span class="${cls(t3)}">${pct(t3)}</span>`,t3-bc>.5?T('Small caps hot','u'):t3-bc<-.5?T('Small caps cold','d'):T('Neutral','n'),t3],
-  ['Stablecoins','7d',stS,usd(stv),`<span class="${cls(swk)}">${sg(swk)}${swk.toFixed(1)}% wk</span>`,swk>0?T('Dry powder building','u'):T('Cash leaving','d'),swk]];
+  stS?['Stablecoins',stR?'USDT+USDC':'7d',stS,usd(stv),`<span class="${cls(swk)}">${sg(swk)}${swk.toFixed(1)}% wk</span>`,swk>.05?T('Dry powder building','u'):swk<-.05?T('Cash leaving','d'):T('Steady','n'),swk]:['Stablecoins','',[0,0],'–','','<span class="m">Not available right now</span>',0]];
  const alt=clamp(50+(t3-bc)*12-dPt*40,5,95),altW=alt<35?'Bitcoin season':alt>65?'Altcoin season':'Mixed';
  const gh=`<span>BTC</span><span class="tr"><i style="left:${alt.toFixed(0)}%"></i></span><span>Alts</span><b>${altW}</b>`,gg=$('#msG');if(gg.dataset.h!==gh){gg.dataset.h=gh;gg.innerHTML=gh}
  let mean=tc>.3&&dPt>.05?'Crypto is rising, but money is piling into Bitcoin first. Favor BTC; alts tend to lag until dominance turns down.':tc>.3?'Money is coming in and spreading into altcoins. A risk-on mood where alts can outrun BTC.':tc<-.3&&dPt>.05?'Money is leaving crypto and hiding in Bitcoin. Alts usually get hit hardest here, so be careful with them.':tc<-.3?'The whole market is cooling, with Bitcoin leading the drop. Watch whether alts hold up.':'A quiet day with no clear rotation between Bitcoin and alts.';
- mean+=swk>0?' Stablecoin supply is growing, so there is cash on the sidelines ready to buy.':' Stablecoin supply is shrinking, so less fresh cash is coming in.';
- $('#crStruct').innerHTML=rows.map(([n,sb,sp,v,c,tg,d])=>`<div class="msr"><span class="nm">${n}${sb?`<small>${sb}</small>`:''}</span><span class="sk">${spark(sp,col(d),54,16)}</span><span class="n">${v}</span><span class="n">${c}</span>${tg}</div>`).join('')+`<div class="fdt mst"><b>What it means:</b> ${mean}</div>`
+ if(stS)mean+=Math.abs(swk)<=.05?' Stablecoin supply is steady.':swk>0?' Stablecoin supply is growing, so there is cash on the sidelines ready to buy.':' Stablecoin supply is shrinking, so less fresh cash is coming in.';
+ $('#crStruct').innerHTML=rows.map(([n,sb,sp,v,c,tg,d])=>`<div class="msr"><span class="nm">${n}${sb?`<small>${sb}</small>`:''}</span><span class="sk">${spark(sp,col(d),54,16)}</span><span class="n">${v}</span><span class="n">${c}</span>${tg}</div>`).join('')+`<div class="fdt mst"><b>What it means:</b> ${mean}${CM.on?`<div class="m" style="margin-top:3px">${CMBY}</div>`:''}</div>`
 +`<div style="margin-top:8px;color:var(--mut);font-weight:600">Spot BTC ETF flows, last 7 days ${lvTag('sample')}</div><div class="fbar" style="height:74px">${[412,-128,655,238,-87,301,190].map((v,i)=>`<div><span class="${cls(v)}">${v>0?'+':''}${v}M</span><i style="height:${Math.abs(v)/655*60}%;background:${v>=0?C.up:C.dn}"></i>${['M','T','W','T','F','M','T'][i]}</div>`).join('')}</div>
  <div class="bx m">ETF inflows mean big money is buying spot bitcoin through funds. Rising stablecoin supply is dry powder waiting to buy.</div>`}
  drawHeat();drawCvd()}
@@ -2503,7 +2506,7 @@ const QH={
  rschart:['Price chart','A candlestick chart of the stock. Each candle is one slice of time: green means it closed higher than it opened, red means lower. Pick how much time each candle covers and which indicators to show.','The chart shows the trend and where buyers and sellers stepped in. Investors usually look at daily or weekly candles. Day traders look at minutes.',['Day traders: use 1m to 15m candles with VWAP and EMA 9 / 21.','Swing traders and investors: use 1D or 1W candles with MA 50 and MA 200. Price above both means the long-term trend is up.','Add RSI or MACD in the lower panel to see if a move is stretched or losing steam.']],
  rsprof:['Company profile','A quick, plain-English picture of the business: what it sells, who runs it, how big it is, where its money comes from and who it competes with.','Before you buy a stock you should know what you own. Knowing where the money comes from tells you which news will move the stock, and which numbers to watch at earnings.',['Check "Revenue by segment": the biggest slice is what Wall Street watches most at earnings.','Click a competitor to compare it in one step.','"What usually moves the stock" tells you which news and data to keep an eye on.']],
  erbig:['Biggest expected moves','How much the options market expects each stock to jump or drop the day after it reports earnings. The blue band is that expected move, up or down. The white ticks show how much the stock has actually moved after its last 8 reports, on average.','Earnings are the biggest scheduled risk for a stock. A ±9% expected move means a stock can gap that much overnight, right past your stop. When the expected move is bigger than the usual one, traders are bracing for a big surprise.',['Holding through earnings? Size smaller on names with big expected moves.','Blue band wider than the white ticks: options expect a bigger move than usual (more risk, and options cost more).','White ticks outside the band: the stock tends to move more than options expect, so it often surprises.']],
- struct:['Market structure','Where money is flowing inside crypto: into Bitcoin, into altcoins, or out of crypto altogether. It also covers stablecoins (cash waiting on the sidelines) and spot Bitcoin ETF flows.','Coins rarely move alone. Knowing whether money is rotating into BTC, into alts, or leaving entirely helps you pick what to trade and how much risk to take.',['BTC dominance rising: money is hiding in Bitcoin, and alts usually lag.','TOTAL2 and TOTAL3 beating BTC: risk-on, alts can outrun Bitcoin.','Rising stablecoin supply and ETF inflows mean fresh money is ready to buy.']]};
+ struct:['Market structure','Where money is flowing inside crypto: into Bitcoin, into altcoins, or out of crypto altogether. It also covers stablecoins (cash waiting on the sidelines; the live row adds up USDT and USDC, the two biggest) and spot Bitcoin ETF flows.','Coins rarely move alone. Knowing whether money is rotating into BTC, into alts, or leaving entirely helps you pick what to trade and how much risk to take.',['BTC dominance rising: money is hiding in Bitcoin, and alts usually lag.','TOTAL2 and TOTAL3 beating BTC: risk-on, alts can outrun Bitcoin.','Rising stablecoin supply and ETF inflows mean fresh money is ready to buy.']]};
 let QK=null;
 let QHV=null,QHT=0;
 function qClose(){$('#qpop').hidden=true;QK=null;QHV=null;clearTimeout(QHT);$$('.fdq.on').forEach(b=>b.classList.remove('on'))}
@@ -3520,7 +3523,7 @@ function orTalk(a,k,lq,fine,plan){const s=a.s,ch=dayStats(a).ch,nm=RU[s]?RU[s].n
 /* "More on this stock" button: opens the Research page with the stock loaded (stocks only) */
 const orRs=t=>CRY[t]&&!CRIDX(t)&&A[t]?`<button type="button" class="orrs" data-cr="${t}"><span>🪙</span><span><b>Open ${t} on the Crypto desk</b><small>Liquidation map, funding, spot vs perp CVD and market structure</small></span><em>Open ›</em></button>`:RU[t]?`<button type="button" class="orrs" data-rs="${t}"><span>📊</span><span><b>Research ${t} in depth</b><small>Financials, earnings, valuation, analysts and news</small></span><em>Open ›</em></button>`:'';
 $('#chat').addEventListener('click',e=>{const n=e.target.closest('[data-ask]');if(n){ask(n.dataset.ask);return}const c=e.target.closest('[data-cr]');if(c){const k=c.dataset.cr;if(CRY[k]){CS=k;LQC={};location.hash='#crypto'}return}const b=e.target.closest('[data-rs]');if(!b)return;const t=b.dataset.rs;if(!RU[t])return;RS=t;P.rs=t;saveP();if(location.hash==='#research')buildRs();else location.hash='#research'});
-function answer(q,lq,syms,s,hz){const la=A[s||syms[0]],fine=`<p class="fine">${lvIs(la)?`${la.s} price, candles, funding and open interest are live from Hyperliquid. Long/short, basis, liquidations and crowd scores are sample data.`:'Built from sample data in this prototype.'} Not financial advice: you make the call.</p>`;
+function answer(q,lq,syms,s,hz){const la=A[s||syms[0]],fine=`<p class="fine">${lvIs(la)?`${la.s} price, candles, funding and open interest are live from Hyperliquid. Long/short, basis, liquidations and crowd scores are sample data.`:la.cm?`${la.s==='BTCD'?'BTC.D':la.s} is live, updated every 5 minutes. ${CMBY}`:'Built from sample data in this prototype.'} Not financial advice: you make the call.</p>`;
  const gk=Object.keys(GK).find(k=>lq.includes(k)),gl=gk?GK[gk]:Object.keys(GLO).find(k=>new RegExp('\\b'+k).test(lq));
  const isDef=/explain|define|definition|meaning|\bmean\b|how does .* work|what('s| is| are) (an? )?(vwap|ema|rsi|macd|atr|adx|tsi|cvd|poc|delta|funding|open interest|basis|squeeze|bollinger|keltner|pivot|liquidation|quant|conviction|dominance|acd|globex|volume profile|order flow|market profile|value area|relative volume|opening range|move index|the vix|vix|dxy|\$?tick)s?\??\s*$/.test(lq);
  if(gl&&(isDef||!s)&&!/should|buy|sell|long|short/.test(lq)&&!(syms.length&&A[syms[0]]&&orTopics(lq,A[syms[0]]).length>1)){const a=s?A[s]:null,I=a?calc(hzBars(a,Math.max(1,hz))).last:{};let live='';
@@ -4278,7 +4281,7 @@ function lvWatch(){const n=Date.now();lvSaveX();if(!LV.on){lvUI();return}
 addEventListener('offline',()=>{if(LV.on&&LV.ws)lvDown()});addEventListener('online',()=>{LV.next=0;LV.try=0});
 /* Real key levels. Crypto never closes, so a day runs midnight to midnight UTC, as on crypto exchanges.
    Overnight = midnight UTC until the US stock market opens. */
-function lvLevels(a){const now=Date.now(),d0=now-now%DAYMS,all=a.H.concat(a.K),rt=x=>Math.round(x/a.t)*a.t,rg=(x,y)=>all.filter(b=>b.t>=x&&b.t<y);
+function lvLevels(a,now=Date.now()){const d0=now-now%DAYMS,all=a.H.concat(a.K),rt=x=>Math.round(x/a.t)*a.t,rg=(x,y)=>all.filter(b=>b.t>=x&&b.t<y);
  const hi=B=>Math.max(...B.map(b=>b.h)),lo=B=>Math.min(...B.map(b=>b.l)),pd=rg(d0-DAYMS,d0),td=rg(d0,now+1);if(!pd.length||!td.length)return;
  const ny=new Date(new Date(d0+12*HRMS).toLocaleString('en-US',{timeZone:'America/New_York'})).getHours(),open=d0+(12-ny+9.5)*HRMS,on=rg(d0,Math.min(now+1,open)),or=rg(d0,d0+18e5);
  const L={ONH:hi(on),ONL:lo(on),ORH:hi(or),ORL:lo(or),PDH:hi(pd),PDL:lo(pd)};a.pdc=pd[pd.length-1].c;
@@ -4291,38 +4294,42 @@ function lvFlip(a,h,bias){const K=hzBars(a,h),n=K.length,lim=Math.max(40,n-60);l
 /* Buy/sell pressure before the page was opened is estimated from candle shapes; trades since then are counted */
 const lvEst=a=>a.live&&Date.now()-a.since<HRMS?' (partly estimated)':'';
 /* An alert only counts on the kind of price it was set on: live or sample */
-const lvAl=al=>!LVMAP[al.s]||!!al.lv===lvIs(A[al.s]);
+const lvReal=a=>lvIs(a)||!!(a&&a.cm);
+const lvAl=al=>!(LVMAP[al.s]||CMF[al.s])||!!al.lv===lvReal(A[al.s]);
 /* Posts and ideas saved while prices were made up would show impossible entries next to a real price */
 function lvOldFeed(){if(!LV.on||!FEED)return false;return['wl','ideas'].some(k=>(FEED[k]||[]).some(p=>!p.mine&&A[p.sym]&&A[p.sym].hl&&+p.entry>0&&Math.abs(p.entry/A[p.sym].last-1)>.2))}
 
 /* Live / Sample tags. Every panel says which one it is. */
-const LVT={live:['● Live','Live from Hyperliquid'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.'],part:['Part live','Some rows are real and some are made up. Crypto rows from Hyperliquid are the real ones.'],posts:['Sample posts','Made-up traders and posts. Real accounts are not connected yet.'],allsmp:['Everything on this page is sample data','Made-up numbers. This page is not connected to real data yet.']};
-const lvState=a=>!lvIs(a)?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':a.live?'live':'load';
+const LVT={live:['● Live','Live from Hyperliquid'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.'],cmc:['● Live','Live from CoinMarketCap, updated every 5 minutes'],cmold:['Delayed','No new market totals for a while. The last real numbers stay on screen.'],cmpart:['Part live','Market totals are live from CoinMarketCap, updated every 5 minutes. ETF flows are sample data.'],part:['Part live','Some rows are real and some are made up. Crypto rows from Hyperliquid are the real ones.'],posts:['Sample posts','Made-up traders and posts. Real accounts are not connected yet.'],allsmp:['Everything on this page is sample data','Made-up numbers. This page is not connected to real data yet.']};
+const lvState=a=>a.cm?cmState():!lvIs(a)?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':a.live?'live':'load';
 /* The price, 24h change, funding and open interest are real right away; only the candles take a moment */
 const lvNow=a=>{const k=lvState(a);return k==='load'?'live':k};
 const lvMix=()=>!LV.on?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':'mix';
 const lvTag=k=>`<i class="lvt ${k}" title="${LVT[k][1]}">${LVT[k][0]}</i>`;
-const LVS=()=>lvIs(A[P.sel])?lvState(A[P.sel]):'sample';
+const LVS=()=>lvReal(A[P.sel])?lvState(A[P.sel]):'sample';
+/* An index has no trades or order book, so those panels get no tag */
+const LVTR=()=>A[P.sel].cm?'':LVS();
 const lvPart=()=>{const k=lvMix();return k==='mix'?'part':k};
-const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',LVS],['.strip>.pn:nth-child(3)>.ph',LVS],['.strip>.pn:nth-child(4)>.ph',LVS],
- ['#pg-macro>h1',()=>'allsmp'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>'allsmp'],['.fdp>.ph',()=>{const k=lvState(A[CS]);return k==='live'||k==='load'?'part':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
+const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',LVS],['.strip>.pn:nth-child(3)>.ph',LVTR],['.strip>.pn:nth-child(4)>.ph',LVTR],
+ ['#pg-macro>h1',()=>'allsmp'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>'allsmp'],['#crStPh',()=>!CM.on?'sample':cmState()==='cmc'?'cmpart':'cmold'],['.fdp>.ph',()=>{if(A[CS].cm)return'sample';const k=lvState(A[CS]);return k==='live'||k==='load'?'part':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
 /* Every other panel with a title is sample data, and says so. Settings and the profile hold no market data. */
 const lvRest=()=>{$$('.page:not(#pg-prefs) .pn>.ph:not(.bdttl),#pg-feed .xbox>h3').forEach(h=>{if(!h.lvt&&!h.querySelector('.lvt')&&!h.closest('.pgrid')&&!(h.nextElementSibling&&h.nextElementSibling.id==='xWho'))lvPut1(h,'sample')})};
 function lvPut1(h,s,after){let t=h.lvt;
  if(!t||!t.isConnected){t=h.lvt=document.createElement('i');const b=h.querySelector(':scope>.fdq'),sp=h.querySelector(':scope>.sp');if(after===2)h.before(t);else if(after)h.after(t);else if(b)b.after(t);else if(sp)sp.before(t);else h.append(t)}
- if(t.dataset.k!==s){t.dataset.k=s;t.className='lvt '+s;t.textContent=LVT[s][0];t.title=LVT[s][1]}}
+ t.hidden=!s;if(s&&t.dataset.k!==s){t.dataset.k=s;t.className='lvt '+s;t.textContent=LVT[s][0];t.title=LVT[s][1]}}
 /* One line at the top of the Crypto page that spells out which parts are real */
 function lvKeyLine(){const h=$('#pg-crypto>h1');let e=h.querySelector('.lvkey');if(!e){e=document.createElement('span');e.className='lvkey';h.append(e)}
- const k=lvNow(A[CS]),x=lvIs(A[CS])?`<span>${lvTag(k)}Price, 24h change, open interest, Hyperliquid funding</span><span>${lvTag('sample')}Everything else on this page</span>`:`<span>${lvTag('sample')}Everything on this page${CRY[CS].idx?' while an index is selected':''}</span>`;
- if(e.dataset.k!==k+CS){e.dataset.k=k+CS;e.innerHTML=x}}
+ const k=lvNow(A[CS]),mt=CM.on?`<span>${lvTag(cmState())}Market totals</span>`:'',rest=t=>`<span>${lvTag('sample')}${t}</span>`;
+ const x=A[CS].cm?`<span>${lvTag(k)}${CS==='BTCD'?'BTC.D':CS} value, changes, dominance and volume</span>${rest('Everything else on this page')}<span>${CMBY}</span>`:lvIs(A[CS])?`<span>${lvTag(k)}Price, 24h change, open interest, Hyperliquid funding</span>${mt}${rest('Everything else on this page')}`:CM.on?mt+rest('Everything else on this page'):rest('Everything on this page'+(CRY[CS].idx?' while an index is selected':''));
+ if(e.dataset.h!==x){e.dataset.h=x;e.innerHTML=x}}
 function lvUI(){
  const n=Object.values(LV.by).length,el=$('.sim'),k=!LV.on?(LV.st==='off'?'sample':'load'):lvMix();
  const tx=k==='mix'?'<b>●</b> Crypto live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
- el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
+ el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''}${CM.on?' Market totals are live from CoinMarketCap.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
  for(const[q,f,after]of LVP){const h=$(q);if(h)lvPut1(h,f(),after)}
  lvRest();lvKeyLine();
  $('.ws').classList.toggle('lvw',LV.on&&LVS()==='load');
- const wl=lvMix();for(const s in WLR){const c=lvIs(A[s])?(wl==='mix'?'live':wl):'';if(WLR[s].lk!==c){WLR[s].lk=c;WLR[s].r.classList.toggle('lvr',c==='live');WLR[s].r.classList.toggle('lvx',c==='slow'||c==='down')}}}
+ const wl=lvMix();for(const s in WLR){const c=A[s].cm?(cmState()==='cmc'?'live':'slow'):lvIs(A[s])?(wl==='mix'?'live':wl):'';if(WLR[s].lk!==c){WLR[s].lk=c;WLR[s].r.classList.toggle('lvr',c==='live');WLR[s].r.classList.toggle('lvx',c==='slow'||c==='down')}}}
 async function lvBoot(){const px=LS.get('lvpx',{});for(const s in px)if(A[s]&&+px[s]>0){const a=A[s];a.p0=a.px=a.last=+px[s];a.t=lvTick(a.p0,0);a.d=Math.max(0,Math.round(-Math.log10(a.t)));a.b=25000/a.p0}
  let up;const go=lvFirst().then(()=>{up=1;$('#symlist').insertAdjacentHTML('beforeend',Object.values(LV.all).map(e=>`<option value="${esc(e.s)}">${esc(e.nm)}</option>`).join(''))},()=>{LV.st='off'});await Promise.race([go,new Promise(r=>setTimeout(r,1500))]);
  const start=()=>{for(const n in LV.by){const a=LV.by[n];if(a.live)continue;a.last=a.px=a.p0;const c=CRY[a.s];c.liq=[];for(let j=0;j<16;j++)c.liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}
@@ -4330,12 +4337,38 @@ async function lvBoot(){const px=LS.get('lvpx',{});for(const s in px)if(A[s]&&+p
  const retry=()=>setTimeout(()=>lvFirst().then(start,()=>{LV.st='off';lvUI();retry()}),15000);
  return()=>{if(up)start();else go.then(()=>up?start():retry());setInterval(lvWatch,1000);lvUI()}}
 
+/* ---------- live market totals (CoinMarketCap, through our own /api/totals) ----------
+   Rows are [time, total $B, BTC %, ETH %, 24h volume $B]. An index with a.cm is real: no made-up ticks,
+   no order book and no trades. Without a key or a connection the indexes stay sample and say so. */
+const CMF={TOTAL:r=>r[1],TOTAL2:r=>r[1]*(1-r[2]/100),TOTAL3:r=>r[1]*(1-(r[2]+r[3])/100),BTCD:r=>r[2]};
+const CMBY='<a class="lnk" href="https://coinmarketcap.com" target="_blank" rel="noopener">Data provided by CoinMarketCap.com</a>';
+const CM={on:0,h:null,ht:0,rc:[],st:null,last:null,busy:0,at:0};
+const cmState=()=>CM.last&&Date.now()-CM.last[0]<25*60e3?'cmc':'cmold';
+/* Each reading is a snapshot, so a candle runs from one reading to the next */
+const cmBars=(R,f)=>R.map((r,i)=>{const c=f(r),o=i?f(R[i-1]):c;return{t:i?R[i-1][0]:r[0],o,h:Math.max(o,c),l:Math.min(o,c),c,v:0,dp:0,ds:0}}).slice(1);
+const cmMerge=(...L)=>[...new Map(L.flat().map(r=>[r[0]-r[0]%3e5,[r[0]-r[0]%3e5,...r.slice(1)]])).values()].sort((a,b)=>a[0]-b[0]);
+function cmStats(a){const pt=a.s==='BTCD',now=Date.now(),d=(ms,p)=>{const o=p||pxAt(a,now-ms),v=pt?a.last-o:(a.last/o-1)*100;return[(v>0?'+':'')+v.toFixed(2)+(pt?' pt':'%'),cls(v)]},r=CM.last;
+ return[['Value',pt?a.last.toFixed(2)+'%':usd(a.last*1e9)],['24h',...d(0,a.PC)],['7 days',...d(7*DAYMS)],['30 days',...d(30*DAYMS)],['BTC dominance',r[2].toFixed(2)+'%'],['ETH dominance',r[3].toFixed(2)+'%'],['Total market',usd(r[1]*1e9)],['Volume 24h',usd(r[4]*1e9)]]}
+function cmApply(){const now=Date.now(),R=cmMerge(CM.h.day,CM.rc).filter(r=>r[0]>=now-26*HRMS);if(R.length<60)return;
+ const hr=cmMerge(CM.h.hours),dy=cmMerge(CM.h.days).filter(r=>r[0]<hr[0][0]),L=CM.last=R[R.length-1],ago=R.reduce((m,r)=>Math.abs(r[0]-L[0]+DAYMS)<Math.abs(m[0]-L[0]+DAYMS)?r:m),first=!CM.on;
+ for(const s in CMF){const a=A[s],f=CMF[s];a.K=cmBars(R,f);a.H=cmBars([...dy,...hr],f).filter(b=>b.t<a.K[0].t);a.p0=a.px=a.last=f(L);a.PC=f(ago);a.b=0;a.prints=[];a.cm=a.live=1;lvLevels(a,L[0]-1);
+  [0,1,2,3].forEach(h=>{if(first)delete SIG[s+h];delete HZC[s+'|'+h]});
+  if(first){for(let i=LOG.length-1;i>=0;i--)if(LOG[i].s===s)LOG.splice(i,1);logN=null}}
+ CM.on=1;dirty=1;lvUI()}
+async function cmGet(q){const r=await fetch('/api/totals'+q,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why);return j}
+async function cmLoad(){if(CM.busy||document.hidden)return;CM.busy=1;CM.at=Date.now();
+ try{const n=Date.now(),[c,h]=await Promise.all([cmGet(''),n-CM.ht>6*HRMS?cmGet('?part=history').catch(e=>{if(CM.h)return null;throw e}):null]);
+  if(h){CM.h=h;CM.ht=n;if(h.stables)CM.st=h.stables}
+  CM.rc=cmMerge(CM.rc,c.recent).filter(r=>r[0]>n-26*HRMS);cmApply()}
+ catch(e){console.info('market totals:',e.message)}finally{CM.busy=0}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-CM.at>120000)cmLoad()});
+
 /* ---------- boot ---------- */
 lvBoot().then(liveGo=>{
 seed();initCal();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();setBig(P.bigc);renderMF();
 for(let i=0;i<4;i++)genNews();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();
+evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);
 });
 addEventListener('resize',()=>dirty=1);
 }
