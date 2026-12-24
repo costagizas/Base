@@ -167,3 +167,5 @@ module.exports = async (req, res) => {
   const y = await settle(shared('yields', 30 * MIN, yields));
   return send({ ok: !!y, yields: y }, y ? 30 * MIN : 5 * MIN);
 };
+/* Shared with api/calendar.js */
+module.exports.tools = { get, eastern, shared };
