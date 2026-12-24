@@ -79,7 +79,8 @@ function covers(id, date) {
 
 const listed = () => Object.entries(DATES).flatMap(([y, ids]) => Object.entries(ids).flatMap(([id, days]) => days.split(' ').map(d => ({ id, date: `${y}-${d}`, time: TIMES[id] }))));
 
-const schedule = () => listed().map(e => ({ id: e.id, at: eastern(e.date, e.time), per: covers(e.id, e.date) })).sort((a, b) => a.at - b.at);
+/* Productivity comes out twice per quarter. rev marks the second report: it follows a first estimate that BLS's feed no longer has */
+const schedule = () => listed().map(e => ({ id: e.id, at: eastern(e.date, e.time), per: covers(e.id, e.date), ...(e.id === 'prod' && +e.date.slice(5, 7) % 3 === 0 ? { rev: 1 } : {}) })).sort((a, b) => a.at - b.at);
 
 /* The last 14 readings of every series: { cpi: [['2026-11', 0.3], ...] }, oldest first */
 async function results() {

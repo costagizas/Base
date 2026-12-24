@@ -2041,7 +2041,7 @@ function renderCal(){const now=Date.now(),nx=CAL.find(e=>MCD.on?e.at>now&&!e.hol
  if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
 $('#calV').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||P.calv===b.dataset.v)return;P.calv=b.dataset.v;saveP();renderCal();const pb=$('#calBody').closest('.pb');pb.scrollTop=0;if(P.calv==='w'){const t=$('#calBody tr.ctoday');if(t)pb.scrollTop=t.offsetTop-pb.querySelector('thead').offsetHeight}};
 let EVO=null;
-function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.name]||(e.real&&mcInfo(e))||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>mcF(e,v),cm=evCmp(e);
+function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.nth?e.name.replace(/ \(.*/,''):e.name]||(e.real&&mcInfo(e))||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>mcF(e,v),cm=evCmp(e);
  const imp=e.imp==='H'?'High':e.imp==='M'?'Medium':'Low',ic=e.imp==='H'?'var(--dn)':e.imp==='M'?'#f08a4b':'var(--wa)';
  $('#evBox').innerHTML=`<div class="evh"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="cur" style="font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px">USD</span><span class="ib ${e.imp}"><i></i><i></i><i></i></span><span style="color:${ic};font-size:12px;font-weight:600">${imp} impact</span></div><h2>${esc(e.name)}</h2><div class="m" style="margin-top:3px">${e.real?new Date(e.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', ':''}${e.hol?'All day':hm(e.at)} · ${e.hol?'Banks closed':done?(e.t?'Done':'Released'):e.at<=now?e.rep==='claims'&&!(MCD.cal.rows&&MCD.cal.rows.claims)?'Out, the number is not connected yet':'Out now, waiting for the number':'In '+fmtCd(e.at-now)}${e.real&&!e.t&&!/^(au|tp)\d|^fomc$/.test(e.rep)?' · covers '+(e.per.length>7?'the week to ':'')+mcPer(e.per):''}</div></div><button class="btn" type="button" id="evX">✕ Close</button></div>
  <div class="evb">
@@ -4681,14 +4681,14 @@ const mcBLS=e=>/^(jobs|cpi|ppi|jolts|imp|eci|prod)$/.test(e.rep),mcLk=(u,t)=>`<a
 const mcSrc=e=>mcBLS(e)?['www.bls.gov','US Bureau of Labor Statistics']:/^(gdp|pce)$/.test(e.rep)?['www.bea.gov','US Bureau of Economic Analysis']:/^(crude|gas)$/.test(e.rep)?['www.eia.gov','US Energy Information Administration']:/^(au|tp)\d/.test(e.rep)?['www.treasurydirect.gov','US Treasury']:e.rep==='claims'?['www.dol.gov/ui/data.pdf','US Department of Labor']:/^(fomc|presser|minutes|beige|speak|ip|holiday)$/.test(e.rep)?['www.federalreserve.gov','Federal Reserve']:['www.census.gov/economic-indicators/','US Census Bureau'];
 const mcFred=()=>!!(MCD.cal&&MCD.cal.rows&&MCD.cal.rows.claims),mcFredT=`Jobless claims: this product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis (${mcLk('fred.stlouisfed.org/docs/api/terms_of_use.html','terms')}).`;
 const mcAt=()=>mcVals()&&MCD.cal.at?', retrieved '+new Date(MCD.cal.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):'';
-const MCBY=e=>`Date${e.t?'':' and result'}: ${mcLk(...mcSrc(e))}${mcAt()}. ${mcBLS(e)?'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. ':''}${e.rep==='claims'&&!(MCD.cal.rows&&MCD.cal.rows.claims)?'The result is not connected yet, so read it at the link. ':''}${e.f!=null?'Forecasts are sample numbers. ':''}${e.rep==='claims'&&mcFred()?mcFredT+' ':''}Not financial advice.`;
+const MCBY=e=>`Date${e.t?'':' and result'}: ${mcLk(...mcSrc(e))}${mcAt()}. ${mcBLS(e)?'BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. ':''}${e.rep==='claims'&&!(MCD.cal.rows&&MCD.cal.rows.claims)?'The result is not connected yet, so read it at the link. ':''}${e.est?`Previous is the earlier estimate for the same ${/Q/.test(e.per)?'quarter':'month'}${e.prev==null?', which could not be loaded':''}. `:e.g==='rt'&&/y\/y/.test(e.name)&&e.pper&&(Date.parse(e.per+'-01')-Date.parse(e.pper+'-01'))/864e5>32?`Previous is from ${new Date(e.pper+'-15').toLocaleDateString('en-US',{month:'long'})}, because no yearly rate was published for the month after it. `:''}${e.f!=null?'Forecasts are sample numbers. ':''}${e.rep==='claims'&&mcFred()?mcFredT+' ':''}Not financial advice.`;
 function mcBuild(){const{dates,rows}=MCD.cal,ev=[],now=Date.now();
  for(const d of dates){const N=MCN[d.id],sp=d.id==='speak'&&d.who,ln=sp?d.who.split(' ').pop():'';
   if(N||sp)ev.push({real:1,rep:d.id,k:d.id,t:1,per:d.per,at:d.at,name:sp?`Fed's ${ln} speaks`:N[0],imp:sp?(d.top?'H':'L'):N[1],dir:0,u:'',act:d.at<=now?'done':null,dn:sp?'Spoke':N[2],prev:null,f:null,who:d.who,about:d.about,where:d.where});
   if(d.id==='holiday')ev.push({real:1,hol:1,rep:'holiday',k:'holiday',t:1,per:d.per,at:d.at,name:'Bank holiday: '+d.what,imp:'L',dir:0,u:'',act:'done',dn:'Closed',prev:null,f:null});
   for(const k in MCE){const[rep,name,imp,g,dir,u,dg,mis]=MCE[k];if(rep!==d.id)continue;const per=k==='contin'&&d.per2||d.per;
-  const R=(rows&&rows[k])||[],i=R.findIndex(r=>r[0]===per),out=d.at<=now&&!d.wait,act=out&&i>=0?R[i][1]:null,b=i>=0?R[i-1]:R[R.length-1],prev=b&&b[0]<per?b[1]:null,j=Math.abs(hsh(k+per))%3-1;
-  ev.push({real:1,rep,k,per,at:d.at,name,imp,g,dir,u,dg,act,prev,pper:prev==null?'':b[0],f:prev==null||mis==null?null:+(prev+j*mis).toFixed(dg),btc:d.btc,size:d.size})}}
+  const R=(rows&&rows[k])||[],i=R.findIndex(r=>r[0]===per),out=d.at<=now&&!d.wait,act=out?(d.act!=null?d.act:i>=0?R[i][1]:null):null,b=i>=0?R[i-1]:R[R.length-1],prev=d.rev?(i=>i?i[1]:null)(((MCD.first||{})[k]||[]).find(r=>r[0]===per)):'prev'in d?d.prev:b&&b[0]<per?b[1]:null,j=Math.abs(hsh(k+per))%3-1;
+  ev.push({real:1,rep,k,per,at:d.at,name:d.nth?`${name} (${d.nth})`:name,nth:d.nth,rev:d.rev,est:d.est||d.nth&&d.nth!=='Advance'||d.rev,imp,g,dir,u,dg,act,prev,pper:prev==null||!b?'':d.est||d.rev||d.nth&&d.nth!=='Advance'?per:b[0],f:prev==null||mis==null?null:+(prev+j*mis).toFixed(dg),btc:d.btc,size:d.size})}}
  const I={H:0,M:1,L:2};return ev.sort((a,b)=>a.at-b.at||(a.at<=now)*((a.act==null)-(b.act==null))||I[a.imp]-I[b.imp])}
 /* 1 day: everything today. Until today's first result is out, the last day with reports stays on top of it.
    1 week: everything from Monday to Sunday. Quiet days and weeks fill up with what comes next */
@@ -4759,7 +4759,7 @@ function mcJoin(a,b){const old=MCD.cal||LS.get('ecal',null)||{dates:[]},od=old.d
  if(b&&b.off&&b.off.length)for(const d of od)if(!mcOwn(d)&&!b.dates.some(e=>e.id===d.id))dates.push(d);
  dates.sort((x,y)=>x.at-y.at);return{ok:true,part:(!a&&!od.some(mcOwn))||(!b&&!od.some(d=>!mcOwn(d)))||!!(b&&b.off&&b.off.some(x=>/^(bea|fed|auctions)$/.test(x)))?1:0,dates,rows:Object.keys(rows).length?rows:null,at:Math.max(a&&a.at||0,b&&b.at||0)||old.at}}
 function mcApply(j){
- const was=MCD.on&&mcVals()?CAL:null;MCD.cal=j;CAL=mcBuild();MCD.on=1;if(j.rows)LS.set('ecal',j);
+ const was=MCD.on&&mcVals()?CAL:null;MCD.cal=j;CAL=mcBuild();MCD.on=1;if(j.rows){const{claims,contin,...keep}=j.rows;LS.set('ecal',{...j,rows:keep})} /* FRED does not allow stored copies */
  if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)&&Date.now()-e.at<36e5){const t=e.t?e.name:`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;news({txt:t,sent:0});toast(`<b>Data out</b> ${esc(t)}`)}});
  $('#pg-macro .explain').innerHTML='Click any event for what it measures and how it moves markets. <span class="u">Green</span> = good for the US dollar compared with last time, <span class="d">red</span> = bad. Dates and results come from the US government agencies that publish them. Forecasts in <i>grey</i> are sample numbers.';
  /* Look again two and a half minutes after the next report, and every 10 minutes while a result is missing */
@@ -4767,9 +4767,11 @@ function mcApply(j){
 /* The last real answer is kept in the browser, so a returning visitor sees real numbers from the first moment */
 function mcSaved(){try{const j=LS.get('ecal',null),R=LS.get('eyld',null);if(j&&j.rows&&Array.isArray(j.dates)&&j.dates.some(d=>d.at>Date.now()))mcApply(j);if(Array.isArray(R))tyApply(R)}catch(e){console.info('macro data:',e.message)}}
 /* Ask right away, while the rest of the page is still starting */
-const mcAsk=()=>[mcGet('macro?part=cal'),mcGet('macro'),mcGet('calendar')];let mcFirst=mcAsk();mcFirst.forEach(p=>p.catch(()=>{}));
+const mcAsk=()=>[mcGet('macro?part=cal'),mcGet('macro'),mcGet('calendar'),mcGet('calendar?part=claims')];let mcFirst=mcAsk();mcFirst.forEach(p=>p.catch(()=>{}));
 async function mcLoad(){const n=Date.now(),late=MCD.on&&CAL.some(e=>e.act==null&&e.at<n&&e.at>n-216e5&&(e.rep!=='claims'||e.prev!=null));if(MCD.busy||document.hidden||n-MCD.at<(late?54e4:174e4))return;MCD.busy=1;MCD.at=n;
- const[c,y,u]=await Promise.allSettled(mcFirst||mcAsk());mcFirst=null;
+ const[c,y,u,w]=await Promise.allSettled(mcFirst||mcAsk());mcFirst=null;if(u.value&&w.value)Object.assign(u.value.rows,w.value.rows);
+ /* The second productivity report is compared with the first one, asked for only around that day */
+ if(c.value&&!MCD.first&&c.value.dates.some(d=>d.rev&&Math.abs(d.at-n)<864e6))MCD.first=(await mcGet('calendar?part=prod').catch(()=>({}))).rows;
  try{const j=mcJoin(c.value,u.value);if(j)mcApply(j);if(y.status==='fulfilled')tyApply(y.value.yields);if(!c.value||!u.value)MCD.at=n-12e5;if(!MCD.on||!MCD.ty)MCD.at=n-12e5;MRT=0;dirty=1;lvUI();if(PG==='macro'){renderMac();renderCal()}}
  catch(e){console.info('macro data:',e.message)}finally{MCD.busy=0;MCD.done=1;if(PG==='macro')renderCal();lvUI()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mcLoad()});
