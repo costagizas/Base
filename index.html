@@ -1567,7 +1567,7 @@ function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{
  const ses=!wk?'Weekend: crypto only':mins>=570&&mins<960?'US cash session open':mins>=240&&mins<570?'Pre-market':'Globex / overnight';
  const tf=new Intl.DateTimeFormat('en-US',Object.assign({hour:'numeric',minute:'2-digit',second:'2-digit',hour12:!!P.h12},P.tz==='loc'?{}:{timeZone:'America/New_York'})).format(now);
  $('#clock').innerHTML=`<b>${tf}</b> ${P.tz==='loc'?'Your time':'New York'}<small>${ses}</small>`;
- $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>${LT.on?`Liquidations: Lighter${CZ.on?' and Coinalyze':''}.<br>`:''}${CZ.on?`CVD and long/short: Coinalyze.<br>`:''}${CM.on?`Market totals: live from CoinMarketCap.<br>`:''}Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
+ $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>${LT.on?`Liquidations: Lighter${CZ.on?' and Coinalyze':''}.<br>`:''}${CZ.on?`CVD and long/short: Coinalyze.<br>`:''}${CM.on?`Market totals: live from CoinMarketCap.<br>`:''}${Object.values(SX).some(s=>s.v)?`Company reports: live from the SEC.<br>`:''}Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
 
 /* ---------- watchlist ---------- */
 let WLF='all';const WLR={};
@@ -4457,7 +4457,7 @@ function lvKeyLine(){const h=$('#pg-crypto>h1');let e=h.querySelector('.lvkey');
  if(e.dataset.h!==x){e.dataset.h=x;e.innerHTML=x}}
 function lvUI(){
  const n=Object.values(LV.by).length,el=$('.sim'),k=!LV.on?(LV.st==='off'?'sample':'load'):lvMix();
- const tx=k==='mix'?'<b>●</b> Crypto live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
+ const tx=k==='mix'?'<b>●</b> Crypto '+(sxV(RS)?'and filings ':'')+'live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
  el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''}${CM.on?' Market totals are live from CoinMarketCap.':''}${LT.on?' Liquidations are live from Lighter.':''}${CZ.on?' CVD, long/short and more liquidations come from Coinalyze.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
  for(const[q,f,after]of LVP){const h=$(q);if(h)lvPut1(h,f(),after)}
  lvRest();lvKeyLine();
