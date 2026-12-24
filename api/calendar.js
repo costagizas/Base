@@ -37,6 +37,34 @@ const change = (v, n = 1) => v.map((r, i) => [r[0], pct(v, i, n)]).filter(r => r
 const scale = (v, k, d) => v.map(r => [r[0], Number((r[1] * k).toFixed(d)) + 0]);
 const text = s => (s || '').replace(/&#(\d+);/g, (_, n) => String.fromCharCode(n)).replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+/* One file out of a zip: the named one, or the first */
+function unzip(b, name) {
+  let p = b.readUInt32LE(b.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1')) + 16);
+  while (name && b.readUInt32LE(p) === 0x02014b50 && b.toString('latin1', p + 46, p + 46 + b.readUInt16LE(p + 28)) !== name) p += 46 + b.readUInt16LE(p + 28) + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32);
+  if (b.readUInt32LE(p) !== 0x02014b50) throw new Error(`no ${name || 'file'} in zip`);
+  const size = b.readUInt32LE(p + 20), at = b.readUInt32LE(p + 42);
+  const from = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28), raw = b.subarray(from, from + size);
+  return (b.readUInt16LE(p + 10) ? zlib.inflateRawSync(raw) : raw).toString('latin1').replace(/\r\n/g, '\n');
+}
+
+/* Every GDP estimate as it was first published: { '2026-Q3': [['2026-12-23', 4.3, 'Third'], ['2026-11-25', 4.3, 'Second'], ...] }, newest first */
+async function gdpEstimates() {
+  const b = Buffer.from(await (await get('https://apps.bea.gov/national/xls/gdp-gdi-vintage-history.xlsx', { signal: AbortSignal.timeout(15000) })).arrayBuffer());
+  const words = [...unzip(b, 'xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => text([...m[1].matchAll(/<t[^>]*>([^<]*)</g)].map(x => x[1]).join('')));
+  const out = {};
+  let q = null;
+  for (const [, row] of unzip(b, 'xl/worksheets/sheet2.xml').matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {
+    const c = {};
+    for (const [, col, a, v] of row.matchAll(/<c r="([A-Z]+)\d+"([^>]*)><v>([^<]*)<\/v>/g)) c[col] = /t="s"/.test(a) ? words[+v] : v;
+    const m = /^(\d{4})\s*Q(\d)/.exec(c.A || ''), d = /^([A-Z][a-z]{2})[a-z]*\.? (\d+), (\d{4})/.exec(c.G || ''), n = parseFloat(c.E);
+    if (m) out[q = `${m[1]}-Q${m[2]}`] = [];
+    else if (q && d && Number.isFinite(n)) out[q].push([`${d[3]}-${String(MON.indexOf(d[1]) + 1).padStart(2, '0')}-${d[2].padStart(2, '0')}`, n, c.B]);
+  }
+  if (Object.keys(out).length < 8) throw new Error('BEA estimate history has a new layout');
+  return out;
+}
+
 /* ---- BEA: every national accounts series is in two text files, one line per number ---- */
 async function bea(now) {
   const file = async n => {
@@ -56,7 +84,7 @@ async function bea(now) {
       }
     };
   };
-  const [dates, q, m] = await Promise.all([get('https://apps.bea.gov/API/signup/release_dates.json').then(r => r.json()), file('Q'), file('M')]);
+  const [dates, q, m, est] = await Promise.all([get('https://apps.bea.gov/API/signup/release_dates.json').then(r => r.json()), file('Q'), file('M'), gdpEstimates().catch(e => { console.error('gdp estimates', e.message); return null; })]);
   const list = (name, id, per) => (dates[name] ? dates[name].release_dates : []).map(s => {
     const at = Date.parse(s), d = iso(at);
     return { id, at, per: per(d) };
@@ -66,18 +94,20 @@ async function bea(now) {
   /* GDP comes out three times per quarter. Until the file is newer than the report, the old estimate must not pass for the new one. */
   const last = out.filter(e => e.id === 'gdp' && e.at <= now).sort((a, b) => b.at - a.at)[0];
   if (last && q.at < last.at - 5 * MIN) last.wait = 1;
-  const p = m.series('DPCERG'), c = m.series('DPCCRG');
-  return { dates: out, rows: { gdp: q.series('A191RL'), pcem: change(p), pcey: change(p, 12), cpcem: change(c), cpcey: change(c, 12), income: change(m.series('A065RC')), spend: change(m.series('DPCERC')) } };
+  const p = m.series('DPCERG'), c = m.series('DPCCRG'), gdp = q.series('A191RL');
+  /* The second and third report on a quarter follow the estimate before them, not the quarter before */
+  const NTH = ['Advance', '2nd estimate', '3rd estimate'], per = {};
+  for (const e of out.filter(x => x.id === 'gdp').sort((x, y) => x.at - y.at)) {
+    const d = iso(e.at), n = per[e.per] = (per[e.per] || 0) + 1, all = (est && est[e.per]) || [], k = all.findIndex(v => v[0] === d);
+    e.nth = NTH[n - 1] || '';
+    if (n > 1) { const older = k >= 0 ? all[k + 1] : all.find(v => v[0] < d); e.prev = older ? older[1] : null; }
+    else { const y = +e.per.slice(0, 4), qn = +e.per.slice(6), last = est && (est[qn > 1 ? `${y}-Q${qn - 1}` : `${y - 1}-Q4`] || []).find(v => v[0] <= d); if (last) e.prev = last[1]; }
+    if (k >= 0) { e.act = all[k][1]; delete e.wait; }
+  }
+  return { dates: out, rows: { gdp, pcem: change(p), pcey: change(p, 12), cpcem: change(c), cpcey: change(c, 12), income: change(m.series('A065RC')), spend: change(m.series('DPCERC')) } };
 }
 
 /* ---- Census Bureau: each survey is a zip with one CSV ---- */
-function unzip(b) {
-  const end = b.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1')), cd = b.readUInt32LE(end + 16);
-  const size = b.readUInt32LE(cd + 20), at = b.readUInt32LE(cd + 42);
-  const from = at + 30 + b.readUInt16LE(at + 26) + b.readUInt16LE(at + 28), raw = b.subarray(from, from + size);
-  return (b.readUInt16LE(cd + 10) ? zlib.inflateRawSync(raw) : raw).toString('latin1').replace(/\r\n/g, '\n');
-}
-const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 async function survey(code, want) {
   const r = await get(`https://www.census.gov/econ_getzippedfile/?programCode=${code}`, { signal: AbortSignal.timeout(20000) });
   const t = unzip(Buffer.from(await r.arrayBuffer())), part = (from, to) => { const i = t.search(from), s = t.slice(i); const j = s.slice(5).search(to); return (j < 0 ? s : s.slice(0, j + 5)).split('\n'); };
@@ -95,6 +125,17 @@ async function survey(code, want) {
   for (const k in want) if (!out[k]) throw new Error(`Census ${code} has no ${k}`);
   return out;
 }
+/* Wholesale inventories come out twice: an advance estimate, then the full report. Census names the advance number on both pages */
+async function advance() {
+  const page = u => get(u).then(r => r.text()).then(t => t.replace(/<[^>]*>/g, ' ').replace(/&\w+;/g, ' ').replace(/\s+/g, ' ')).catch(e => { console.error('advance', e.message); return ''; });
+  const [full, early] = await Promise.all([page('https://www.census.gov/wholesale/current/index.html'), page('https://www.census.gov/econ/indicators/current/index.html')]);
+  const row = (month, year, how, n) => { const m = MON.indexOf(month.slice(0, 3)) + 1; return m && [`${year}-${String(m).padStart(2, '0')}`, /unchanged/.test(how) ? 0 : (how === 'down' ? -1 : 1) * parseFloat(n)]; };
+  const a = /Total inventories of merchant.*? to (\w+) (\d{4}) percent change was (?:un)?revised from the advance estimate of (up|down|(?:virtually )?unchanged) ?([\d.]*)/.exec(full);
+  const b = /Indicators Report - (\w+) (\d{4})/.exec(early), c = /Wholesale inventories for \w+, .*? billion, (up|down|(?:virtually )?unchanged) ?([\d.]*)/.exec(early);
+  const out = [a && row(a[1], a[2], a[3], a[4]), b && c && row(b[1], b[2], c[1], c[2])].filter(r => r && Number.isFinite(r[1]));
+  if (!out.length) console.error('advance: Census pages have a new layout');
+  return out;
+}
 const SURVEYS = {
   retail: () => survey('MARTS', { retail: ['44X72', 'MPCSM'], retailx: ['44Y72', 'MPCSM'] }),
   starts: async () => { const s = await survey('RESCONST', { starts: ['ASTARTS', 'TOTAL'], permits: ['APERMITS', 'TOTAL'] }); return { starts: scale(s.starts, .001, 2), permits: scale(s.permits, .001, 2) }; },
@@ -103,7 +144,7 @@ const SURVEYS = {
   trade: async () => ({ trade: scale((await survey('FTD', { t: ['BOPGS', 'BAL'] })).t, .001, 1) }),
   constr: async () => ({ constr: change((await survey('VIP', { t: ['AXXXX', 'T'] })).t) }),
   factory: () => survey('M3', { factory: ['MTM', 'MPCNO'] }),
-  whole: async () => ({ whole: change((await survey('MWTS', { t: ['42', 'IM'] })).t) }),
+  whole: async () => { const [s, wholeadv] = await Promise.all([survey('MWTS', { t: ['42', 'IM'] }), advance()]); return { whole: change(s.t), wholeadv }; },
   businv: () => survey('MTIS', { businv: ['TOTBUS', 'MPCIM'] })
 };
 
@@ -262,11 +303,18 @@ async function auctions() {
   return { dates, rows };
 }
 
-/* ---- jobless claims, only with a key ---- */
+/* ---- jobless claims, only with a key. FRED's terms do not allow stored copies, so each visit asks FRED (/api/calendar?part=claims) ---- */
 async function claims() {
   const s = async id => (await get(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&file_type=json&sort_order=desc&limit=20&api_key=${process.env.FRED_API_KEY}`).then(r => r.json())).observations.map(o => [o.date, parseFloat(o.value) / 1000]).filter(r => Number.isFinite(r[1])).reverse();
   const [a, b] = await Promise.all([s('ICSA'), s('CCSA')]);
   return { claims: a, contin: scale(b, .001, 2) };
+}
+
+/* The first estimate of productivity and labor costs per quarter. The Labor Department's own feed only has the latest one */
+async function firsts() {
+  const s = async id => (await get(`https://api.stlouisfed.org/fred/series/observations?series_id=${id}&file_type=json&output_type=4&realtime_start=${iso(Date.now() - 400 * DAY)}&realtime_end=9999-12-31&observation_start=${iso(Date.now() - 370 * DAY)}&api_key=${process.env.FRED_API_KEY}`).then(r => r.json())).observations.map(o => [`${o.date.slice(0, 4)}-Q${(+o.date.slice(5, 7) + 2) / 3}`, parseFloat(o.value)]).filter(r => Number.isFinite(r[1]));
+  const [prod, ulc] = await Promise.all([s('PRS85006092'), s('PRS85006112')]);
+  return { prod, ulc };
 }
 
 /* ---- put together ---- */
@@ -298,11 +346,13 @@ async function load() {
   const own = (ids, key) => d => wait(d.dates, ids, key)(d);
   const jobs = [src('bea', d => Math.min(own(['gdp'])(d), own(['pce'], 'pcem')(d)), () => bea(Date.now())), src('fed', d => Math.min(own(['ip'])(d), own(['fomc'])(d), 3 * HOUR), () => fed(Date.now())), src('auctions', d => Math.min(3 * HOUR, wait(d.dates, [...new Set(d.dates.map(e => e.id))])(d)), auctions)];
   const nums = [...Object.keys(SURVEYS).map(k => src(k, wait(base, [k]), SURVEYS[k])), src('crude', wait(base, ['crude']), crude), src('gas', wait(base, ['gas']), gas)];
-  if (process.env.FRED_API_KEY) nums.push(src('claims', wait(base, ['claims']), claims));
   const whole = await Promise.all(jobs), flat = await Promise.all(nums);
   const dates = [...base, ...whole.filter(Boolean).flatMap(w => w.dates)].filter(e => e.at > now - 60 * DAY && e.at < now + 90 * DAY).sort((a, b) => a.at - b.at);
   const rows = {};
   for (const r of [...whole.filter(Boolean).map(w => w.rows), ...flat.filter(Boolean)]) for (const k in r) rows[k] = r[k].slice(-14);
+  /* The full wholesale report follows the advance estimate of the same month */
+  for (const e of dates) if (e.id === 'whole') { const a = (rows.wholeadv || []).find(r => r[0] === e.per); if (a) { e.prev = a[1]; e.est = 1; } else if (e.at < now) e.rev = 1; }
+  delete rows.wholeadv;
   return { ok: Object.keys(rows).length > 0, dates, rows, off, at: now };
 }
 /* How long the whole answer may be shared: until just after the next report, at most half an hour, less while a result is missing */
@@ -314,6 +364,13 @@ function fresh(j) {
 }
 
 module.exports = async (req, res) => {
+  const part = /[?&]part=(claims|prod)\b/.exec(req.url);
+  if (part) {
+    const rows = process.env.FRED_API_KEY ? await (part[1] === 'prod' ? firsts() : claims()).catch(e => { console.error(part[1], e.message); return null; }) : null;
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Content-Type', 'application/json');
+    return res.end(JSON.stringify({ ok: !!rows, rows }));
+  }
   const j = await load().catch(e => { console.error('calendar', e.message); return { ok: false }; });
   const s = Math.round((j.ok ? fresh(j) : 2 * MIN) / 1000);
   res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${s}, stale-while-revalidate=60`);
