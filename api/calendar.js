@@ -168,19 +168,77 @@ function factoryOutput(t, per) {
   return out;
 }
 
-/* ---- EIA: weekly stocks. The history page has one row per month: 2026-Dec  12/04 424,555  12/11 ... ---- */
-async function stocks(path) {
-  const h = text((await get(`https://www.eia.gov/dnav/${path}`, { headers: { 'User-Agent': 'economic-calendar/1.0' } }).then(r => r.text())).replace(/&nbsp;/g, ' '));
-  const v = [];
-  for (const m of h.matchAll(/(\d{4})-[A-Z][a-z]{2}((?:\s+\d\d\/\d\d\s+[\d,]+)+)/g)) for (const w of m[2].matchAll(/(\d\d)\/(\d\d)\s+([\d,]+)/g)) v.push([`${m[1]}-${w[1]}-${w[2]}`, +w[3].replace(/,/g, '')]);
-  if (v.length < 10) throw new Error('EIA sent no stocks');
-  return v.map((r, i) => i ? [r[0], r[1] - v[i - 1][1]] : null).filter(Boolean);
+/* ---- EIA: weekly stocks, from ir.eia.gov, the site EIA keeps for release-time downloads.
+   (www.eia.gov turns away automated readers.) Oil comes only as a PDF there, gas as an old Excel file. ---- */
+const eia = async path => Buffer.from(await (await get(`https://ir.eia.gov/${path}`, { headers: { 'User-Agent': 'economic-calendar/1.0' }, signal: AbortSignal.timeout(15000) })).arrayBuffer());
+
+/* The words on the first page of a PDF, in drawing order: one entry per placed piece of text */
+function pdfText(b) {
+  const s = b.toString('latin1');
+  const obj = n => { const m = new RegExp(`(?:^|\\n)${n} 0 obj\\b`).exec(s); return m ? [m.index, s.slice(m.index, s.indexOf('endobj', m.index))] : [0, '']; };
+  const body = n => {
+    const [i, o] = obj(n), m = /stream\r?\n/.exec(o), len = m && /\/Length (\d+)(?! \d+ R)/.exec(o.slice(0, m.index));
+    if (!len) throw new Error('unreadable PDF');
+    const a = i + m.index + m[0].length, raw = b.subarray(a, a + +len[1]);
+    return (/FlateDecode/.test(o.slice(0, m.index)) ? zlib.inflateSync(raw) : raw).toString('latin1');
+  };
+  const page = obj(/\/Kids \[ (\d+)/.exec(s)[1])[1], fonts = {};
+  const uni = h => (h.match(/.{4}/g) || []).map(x => String.fromCharCode(parseInt(x, 16))).join('');
+  for (const [, name, n] of page.matchAll(/\/(F\d+) (\d+) 0 R/g)) {
+    const map = fonts[name] = {}, t = body(/\/ToUnicode (\d+)/.exec(obj(n)[1])[1]);
+    for (const [, block] of t.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) for (const [, a, c] of block.matchAll(/<(\w+)> <(\w+)>/g)) map[a.toUpperCase()] = uni(c);
+    for (const [, block] of t.matchAll(/beginbfrange([\s\S]*?)endbfrange/g)) for (const [, a, z, c] of block.matchAll(/<(\w+)> <(\w+)> <(\w+)>/g)) for (let k = parseInt(a, 16), q = 0; k <= parseInt(z, 16); k++, q++) map[k.toString(16).toUpperCase().padStart(4, '0')] = String.fromCharCode(parseInt(c, 16) + q);
+  }
+  const out = [];
+  let font = {}, cur = '';
+  for (const [, f, hex, brk] of body(/\/Contents (\d+)/.exec(page)[1]).matchAll(/\/(F\d+) [\d.]+ Tf|<(\w+)> Tj|(\bTm\b|\bET\b)/g)) {
+    if (f) font = fonts[f] || {};
+    else if (hex) cur += (hex.toUpperCase().match(/.{4}/g) || []).map(x => font[x] || '').join('');
+    else if (brk && cur) { out.push(cur.trim()); cur = ''; }
+  }
+  return out.filter(Boolean);
 }
-const crude = async () => ({ crude: scale(await stocks('pet/hist/LeafHandler.ashx?n=PET&s=WCESTUS1&f=W'), .001, 1) });
-/* Gas also has a small feed with only the newest week, which is up right at release time */
+/* Table 1: stocks this week, a week ago and the difference, in millions of barrels. Further down, the stock change
+   per day in both weeks, in thousands. The two must agree, so that a new layout can't show a wrong number. */
+async function crude() {
+  const w = pdfText(await eia('wpsr/overview.pdf')), num = x => parseFloat(x.replace(/,/g, '')), three = i => w.slice(i + 1, i + 4).map(num);
+  const d = /Week Ending (\d+)\/(\d+)\/(\d{4})/.exec(w.join(' ')), i = w.findIndex(x => /^Commercial \(Excluding SPR\)/.test(x)), j = w.findIndex(x => /^Commercial Stock Change/.test(x));
+  if (!d || i < 0 || j < 0) throw new Error('EIA oil report has a new layout');
+  const per = `${d[3]}-${d[1].padStart(2, '0')}-${d[2].padStart(2, '0')}`, [a, b, diff] = three(/^\d$/.test(w[i + 1]) ? i + 1 : i) /* a lone digit is the footnote mark */, [day, before] = three(j), week = x => Number((x * 7 / 1000).toFixed(1)) + 0;
+  if (![a, b, diff, day, before].every(Number.isFinite) || Math.abs(a - b - diff) > .11 || Math.abs(week(day) - diff) > .11) throw new Error('EIA oil numbers do not add up');
+  return { crude: [[add(per, -7), week(before)], [per, diff]] };
+}
+
+/* Dates and one column of numbers from the first sheet of an old .xls file */
+function xlsColumn(b, column) {
+  const size = 1 << b.readUInt16LE(30), at = n => (n + 1) * size, fat = [];
+  for (let i = 0; i < Math.min(109, b.readUInt32LE(44)); i++) { const n = b.readUInt32LE(76 + i * 4); for (let k = 0; k < size; k += 4) fat.push(b.readUInt32LE(at(n) + k)); }
+  const chain = n => { const out = []; while (n < 0xfffffff0 && out.length <= fat.length) { out.push(b.subarray(at(n), at(n) + size)); n = fat[n]; } return Buffer.concat(out); };
+  const dir = chain(b.readUInt32LE(48));
+  let book = null;
+  for (let i = 0; i < dir.length; i += 128) if (/^(Workbook|Book)$/.test(dir.toString('utf16le', i, i + Math.max(0, dir.readUInt16LE(i + 64) - 2)))) book = chain(dir.readUInt32LE(i + 116));
+  if (!book) throw new Error('unreadable Excel file');
+  const rk = v => { const n = v & 2 ? v >> 2 : (() => { const f = Buffer.alloc(8); f.writeInt32LE(v & ~3, 4); return f.readDoubleLE(0); })(); return v & 1 ? n / 100 : n; };
+  const cells = {}, put = (r, c, v) => { (cells[r] = cells[r] || {})[c] = v; };
+  let depth = 0;
+  for (let p = 0; p + 4 <= book.length;) {
+    const type = book.readUInt16LE(p), len = book.readUInt16LE(p + 2), q = p + 4;
+    if (type === 0x809) depth++; /* the first part is the workbook itself, the second is the first sheet */
+    if (depth > 2) break;
+    if (depth === 2) {
+      if (type === 0x203) put(book.readUInt16LE(q), book.readUInt16LE(q + 2), book.readDoubleLE(q + 6));
+      if (type === 0x27e) put(book.readUInt16LE(q), book.readUInt16LE(q + 2), rk(book.readInt32LE(q + 6)));
+      if (type === 0xbd) for (let k = 0, c = book.readUInt16LE(q + 2); k < (len - 6) / 6; k++) put(book.readUInt16LE(q), c + k, rk(book.readInt32LE(q + 6 + k * 6)));
+    }
+    p = q + len;
+  }
+  return Object.keys(cells).map(Number).sort((x, y) => x - y).map(r => [cells[r][0], cells[r][column]]).filter(r => r[0] > 36000 && Number.isFinite(r[1])).map(r => [iso((r[0] - 25569) * DAY), r[1]]);
+}
 async function gas() {
-  const [h, j] = await Promise.allSettled([stocks('ng/hist/nw2_epg0_swo_r48_bcfw.htm'), get('https://ir.eia.gov/ngs/wngsr.json').then(r => r.text()).then(t => JSON.parse(t.replace(/^\uFEFF/, '')))]);
-  const rows = h.status === 'fulfilled' ? h.value : [], n = j.status === 'fulfilled' && j.value;
+  const [h, j] = await Promise.allSettled([eia('ngs/ngshistory.xls').then(b => xlsColumn(b, 9)), eia('ngs/wngsr.json').then(b => JSON.parse(b.toString('utf8').replace(/^\uFEFF/, '')))]);
+  if (h.status === 'rejected') console.error('gas history', h.reason.message);
+  const v = h.status === 'fulfilled' ? h.value : [], rows = v.map((r, i) => i ? [r[0], r[1] - v[i - 1][1]] : null).filter(Boolean);
+  const n = j.status === 'fulfilled' && j.value;
   if (n && !rows.some(r => r[0] === n.current_week)) rows.push([n.current_week, n.series[0].calculated.net_change]);
   if (!rows.length) throw new Error('EIA sent no gas stocks');
   return { gas: rows };
