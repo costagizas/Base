@@ -5,7 +5,8 @@
      day     300 five-minute points every 6 h       ~370
      hours   720 hourly points every 6 h            ~990
      days    365 daily points every 24 h            ~120
-     stables 2 coins x 29 points every 3 h          ~250   total ~10,600 */
+     stables 2 coins x 29 points every 3 h          ~250
+     mood    fear and greed + altcoin season, 1 h   ~1,460  total ~12,100 */
 const API = 'https://pro-api.coinmarketcap.com';
 const MIN = 60e3, HOUR = 60 * MIN;
 const mem = {};
@@ -46,6 +47,21 @@ async function stables() {
   return rows;
 }
 
+/* Crypto fear and greed, and the altcoin season index. Both run from 0 to 100. */
+async function mood() {
+  const [f, a] = await Promise.allSettled([cmc('/v3/fear-and-greed/latest'), cmc('/v1/altcoin-season-index/latest')]);
+  const read = (r, value, time) => {
+    if (r.status !== 'fulfilled') return console.error('mood', r.reason.message), null;
+    const d = Array.isArray(r.value) ? r.value[0] : r.value, v = d && d[value] != null ? Number(d[value]) : NaN;
+    if (!(v >= 0 && v <= 100)) return null;
+    const t = d[time], at = /^\d+$/.test(t) ? Number(t) * (String(t).length > 11 ? 1 : 1000) : Date.parse(t);
+    return { v: Math.round(v), at: at > 0 ? at : null };
+  };
+  const out = { at: Date.now(), fear: read(f, 'value', 'update_time'), alt: read(a, 'altcoin_index', 'snapshot_time') };
+  if (!out.fear && !out.alt) throw new Error('CoinMarketCap sent no fear and greed or altcoin season');
+  return out;
+}
+
 /* Ask CoinMarketCap at most once per period. If it fails, keep the last answer and wait before trying again. */
 function shared(name, ttl, load) {
   const m = mem[name] || (mem[name] = { at: 0, data: null, next: 0, busy: null });
@@ -59,7 +75,7 @@ function shared(name, ttl, load) {
 }
 
 module.exports = async (req, res) => {
-  const history = new URL(req.url, 'http://x').searchParams.get('part') === 'history';
+  const part = new URL(req.url, 'http://x').searchParams.get('part'), history = part === 'history';
   const send = (body, seconds) => {
     res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=${seconds}`);
     res.setHeader('Content-Type', 'application/json');
@@ -68,6 +84,7 @@ module.exports = async (req, res) => {
   };
   if (!process.env.CMC_API_KEY) return send({ ok: false, why: 'no key' }, 30);
   try {
+    if (part === 'mood') return send({ ok: true, ...(await shared('mood', HOUR - 5e3, mood)) }, 1800);
     if (!history) return send({ ok: true, recent: await shared('recent', 5 * MIN - 5e3, () => totals('5m', 100)) }, 120);
     const [day, hours, days, st] = await Promise.allSettled([
       shared('day', 6 * HOUR, () => totals('5m', 300)),
