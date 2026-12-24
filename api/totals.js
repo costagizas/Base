@@ -6,7 +6,8 @@
      hours   720 hourly points every 6 h            ~990
      days    365 daily points every 24 h            ~120
      stables 2 coins x 29 points every 3 h          ~250
-     mood    fear and greed + altcoin season, 1 h   ~1,460  total ~12,100 */
+     mood    fear and greed + altcoin season, 1 h   ~1,460
+     supply  coins in circulation, top 1,000, 12 h    ~300  total ~12,400 */
 const API = 'https://pro-api.coinmarketcap.com';
 const MIN = 60e3, HOUR = 60 * MIN;
 const mem = {};
@@ -62,6 +63,15 @@ async function mood() {
   return out;
 }
 
+/* Coins in circulation for the 1,000 biggest coins: [ticker, price, coins]. The price is there to tell apart coins that share a ticker. */
+async function supply() {
+  const data = await cmc('/v1/cryptocurrency/listings/latest?limit=1000');
+  const rows = (Array.isArray(data) ? data : []).map(c => [c.symbol, Number(usd(c).price), Number(c.circulating_supply)])
+    .filter(r => typeof r[0] === 'string' && r[1] > 0 && r[2] > 0).map(r => [r[0], Number(r[1].toPrecision(5)), Math.round(r[2])]);
+  if (rows.length < 100) throw new Error('CoinMarketCap sent no coin supplies');
+  return { at: Date.now(), rows };
+}
+
 /* Ask CoinMarketCap at most once per period. If it fails, keep the last answer and wait before trying again. */
 function shared(name, ttl, load) {
   const m = mem[name] || (mem[name] = { at: 0, data: null, next: 0, busy: null });
@@ -85,6 +95,7 @@ module.exports = async (req, res) => {
   if (!process.env.CMC_API_KEY) return send({ ok: false, why: 'no key' }, 30);
   try {
     if (part === 'mood') return send({ ok: true, ...(await shared('mood', HOUR - 5e3, mood)) }, 1800);
+    if (part === 'supply') return send({ ok: true, ...(await shared('supply', 12 * HOUR, supply)) }, 6 * 3600);
     if (!history) return send({ ok: true, recent: await shared('recent', 5 * MIN - 5e3, () => totals('5m', 100)) }, 120);
     const [day, hours, days, st] = await Promise.allSettled([
       shared('day', 6 * HOUR, () => totals('5m', 300)),
