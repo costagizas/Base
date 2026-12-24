@@ -1,0 +1,169 @@
+/* US economic data for the Macro page. Free government sources, no key needed.
+     /api/macro            daily 2-year and 10-year yields (US Treasury)
+     /api/macro?part=cal   report dates and actual results (Bureau of Labor Statistics)
+   BLS allows 25 calls a day without a key, and one call covers every report. So the calendar answer is
+   cached until the next report is due. A free key saved in Vercel as BLS_API_KEY raises that to 500. */
+const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
+const mem = {};
+
+/* ---- report dates, from www.bls.gov/schedule (read Dec 24, 2026). Month-day, Eastern time ----
+   bls.gov turns away automated readers, so the dates are kept here. They cover 2027: add 2028 when BLS
+   publishes it, and check them if a report is moved (a government shutdown can do that). */
+const TIMES = {
+  jobs: '08:30',
+  cpi: '08:30',
+  ppi: '08:30',
+  jolts: '10:00',
+  imp: '08:30',
+  eci: '08:30',
+  prod: '08:30'
+};
+const DATES = {
+  2026: {
+    jobs: '12-04', cpi: '12-10', ppi: '12-15', jolts: '12-01', imp: '12-17', prod: '12-08'
+  },
+  2027: {
+    jobs: '01-08 02-05 03-05 04-02 05-07 06-04 07-02 08-06 09-03 10-08 11-05 12-03',
+    cpi: '01-13 02-11 03-10 04-13 05-12 06-10 07-14 08-11 09-14 10-14 11-10 12-10',
+    ppi: '01-14 02-12 03-12 04-14 05-13 06-11 07-15 08-10 09-10 10-15 11-12 12-15',
+    jolts: '01-05 02-02 03-09 03-30 05-04 06-02 06-29 08-03 08-31 10-05 11-02 12-01',
+    imp: '01-15 02-17 03-17 04-16 05-14 06-16 07-16 08-13 09-17 10-19 11-16 12-16',
+    eci: '01-29 04-30 07-30 10-29',
+    prod: '02-04 03-04 05-06 06-03 08-05 09-02 11-04 12-07'
+  }
+};
+
+/* ---- the numbers: BLS series and how the headline figure is worked out ---- */
+const SERIES = {
+  payrolls: ['CES0000000001', 'diff', 0],
+  unemp: ['LNS14000000', 'level', 1],
+  ahe: ['CES0500000003', 'pct', 1],
+  cpi: ['CUSR0000SA0', 'pct', 1],
+  cpiy: ['CUUR0000SA0', 'year', 1],
+  core: ['CUSR0000SA0L1E', 'pct', 1],
+  corey: ['CUUR0000SA0L1E', 'year', 1],
+  ppi: ['WPSFD4', 'pct', 1],
+  ppicore: ['WPSFD49104', 'pct', 1],
+  jolts: ['JTS000000000000000JOL', 'thousands', 2],
+  imp: ['EIUIR', 'pct', 1],
+  eci: ['CIS1010000000000Q', 'level', 1],
+  prod: ['PRS85006092', 'level', 1],
+  ulc: ['PRS85006112', 'level', 1]
+};
+
+async function get(url, opt) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(9000), ...opt });
+  if (!r.ok) throw new Error(`${new URL(url).host} HTTP ${r.status}`);
+  return r;
+}
+
+/* An Eastern wall-clock time as a UTC timestamp */
+function eastern(date, time) {
+  const utc = Date.parse(`${date}T${time}:00Z`);
+  const wall = new Date(new Date(utc).toLocaleString('en-US', { timeZone: 'America/New_York' }) + ' UTC').getTime();
+  return utc + (utc - wall);
+}
+
+/* Which month or quarter a report covers: 'YYYY-MM' or 'YYYY-Q1' */
+function covers(id, date) {
+  let y = +date.slice(0, 4), m = +date.slice(5, 7);
+  if (id === 'eci' || id === 'prod') {
+    const q = Math.floor((m - 1) / 3);
+    return q ? `${y}-Q${q}` : `${y - 1}-Q4`;
+  }
+  /* Job openings run two months behind, but some reports come out in the last days of the month before */
+  m -= id === 'jolts' && +date.slice(8) < 25 ? 2 : 1;
+  if (m < 1) { m += 12; y--; }
+  return `${y}-${String(m).padStart(2, '0')}`;
+}
+
+const listed = () => Object.entries(DATES).flatMap(([y, ids]) => Object.entries(ids).flatMap(([id, days]) => days.split(' ').map(d => ({ id, date: `${y}-${d}`, time: TIMES[id] }))));
+
+const schedule = () => listed().map(e => ({ id: e.id, at: eastern(e.date, e.time), per: covers(e.id, e.date) })).sort((a, b) => a.at - b.at);
+
+/* The last 14 readings of every series: { cpi: [['2026-11', 0.3], ...] }, oldest first */
+async function results() {
+  const key = process.env.BLS_API_KEY, year = new Date().getUTCFullYear();
+  const r = await get(`https://api.bls.gov/publicAPI/${key ? 'v2' : 'v1'}/timeseries/data/`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ seriesid: Object.values(SERIES).map(s => s[0]), startyear: String(year - 3), endyear: String(year), ...(key ? { registrationkey: key } : {}) })
+  });
+  const j = await r.json();
+  if (j.status !== 'REQUEST_SUCCEEDED') throw new Error(`BLS: ${j.status} ${(j.message || []).join(' ')}`);
+  const raw = Object.fromEntries(j.Results.series.map(s => [s.seriesID, s.data])), out = {};
+  for (const [k, [id, how, digits]] of Object.entries(SERIES)) {
+    const v = new Map();
+    for (const d of raw[id] || []) {
+      const n = parseFloat(d.value), p = +d.period.slice(1);
+      if (Number.isFinite(n) && /^(M(0\d|1[0-2])|Q0[1-4])$/.test(d.period)) v.set(d.period[0] === 'Q' ? `${d.year}-Q${p}` : `${d.year}-${String(p).padStart(2, '0')}`, n);
+    }
+    const back = (per, n) => {
+      const t = new Date(Date.UTC(+per.slice(0, 4), +per.slice(5) - 1 - n, 1));
+      return v.get(t.toISOString().slice(0, 7));
+    };
+    const rows = [...v.keys()].sort().map(per => {
+      const x = v.get(per), b = how === 'pct' || how === 'diff' ? back(per, 1) : how === 'year' ? back(per, 12) : 1;
+      if (b === undefined) return null;
+      const y = how === 'diff' ? x - b : how === 'level' ? x : how === 'thousands' ? x / 1000 : (x / b - 1) * 100;
+      return [per, Number(y.toFixed(digits)) + 0];
+    }).filter(Boolean).slice(-14);
+    if (rows.length) out[k] = rows;
+  }
+  if (!out.cpi || !out.payrolls) throw new Error('BLS sent no numbers');
+  return { rows: out, at: Date.now() };
+}
+
+/* Daily closing yields for a bit over a year: [time, 2-year, 10-year], oldest first */
+async function yields() {
+  const y = new Date().getUTCFullYear();
+  const files = await Promise.all([y - 1, y].map(async n => (await get(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml?data=daily_treasury_yield_curve&field_tdr_date_value=${n}`)).text()));
+  const val = (e, tag) => { const m = new RegExp(`<d:${tag}[^>]*>([^<]+)<`).exec(e); return m ? m[1] : null; };
+  const rows = files.join('').split('<entry').slice(1).map(e => {
+    const d = val(e, 'NEW_DATE');
+    return d ? [eastern(d.slice(0, 10), '15:30'), parseFloat(val(e, 'BC_2YEAR')), parseFloat(val(e, 'BC_10YEAR'))] : [NaN];
+  }).filter(r => r.length === 3 && r.every(Number.isFinite)).sort((a, b) => a[0] - b[0]);
+  if (rows.length < 20) throw new Error('Treasury sent no yields');
+  return rows.slice(-280);
+}
+
+/* Ask a source at most once per period. If it fails, keep the last answer and wait before trying again. */
+function shared(name, ttl, load, retry = 10 * MIN) {
+  const m = mem[name] || (mem[name] = { data: null, next: 0, busy: null });
+  if (m.busy) return m.busy;
+  if (Date.now() < m.next) return m.data ? Promise.resolve(m.data) : Promise.reject(m.err);
+  m.busy = load().then(
+    d => { m.data = d; m.next = Date.now() + (typeof ttl === 'function' ? ttl(d) : ttl); return d; },
+    e => { console.error(name, e.message); m.err = e; m.next = Date.now() + retry; if (m.data) return m.data; throw e; }
+  ).finally(() => { m.busy = null; });
+  return m.busy;
+}
+
+const KEYS = { jobs: 'payrolls', cpi: 'cpi', ppi: 'ppi', jolts: 'jolts', imp: 'imp', eci: 'eci', prod: 'prod' };
+/* How long the numbers stay good: until just after the next report, or 10 minutes if one is out but not in yet */
+function fresh(dates, rows) {
+  const now = Date.now();
+  const late = dates.some(e => e.at < now && e.at > now - 6 * HOUR && !(rows[KEYS[e.id]] || []).some(r => r[0] === e.per));
+  const next = dates.find(e => e.at > now);
+  return late ? 10 * MIN : Math.max(MIN, Math.min(12 * HOUR, next ? next.at - now + 2 * MIN : 12 * HOUR));
+}
+
+module.exports = async (req, res) => {
+  const cal = new URL(req.url, 'http://x').searchParams.get('part') === 'cal';
+  const send = (body, ms) => {
+    const s = Math.round(ms / 1000);
+    res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${s}, stale-while-revalidate=60`);
+    res.setHeader('Content-Type', 'application/json');
+    res.statusCode = 200; /* failures are cached too, so they can't use up the daily calls */
+    res.end(JSON.stringify(body));
+  };
+  const settle = p => p.catch(() => null);
+  if (cal) {
+    const dates = schedule();
+    const got = await settle(shared('results', d => fresh(dates, d.rows), results, 30 * MIN));
+    const now = Date.now();
+    return send({ ok: true, dates: dates.filter(e => e.at > now - 60 * DAY && e.at < now + 90 * DAY), rows: got && got.rows, at: got && got.at }, got ? fresh(dates, got.rows) : 30 * MIN);
+  }
+  const y = await settle(shared('yields', 30 * MIN, yields));
+  return send({ ok: !!y, yields: y }, y ? 30 * MIN : 5 * MIN);
+};
