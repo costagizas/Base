@@ -1,13 +1,14 @@
 /* Coinalyze data for the Crypto page: buy/sell volume for the CVD chart, long/short ratio and liquidations.
    The key stays here (Vercel's settings) and every visitor shares the cached answers.
    The free plan allows 40 calls a minute, and every market asked for counts as one call:
-     ?coin=BTC   CVD: up to 7 markets every 2 min, long/short: up to 2 every 5 min, liquidations: up to 3 every 3 min
-     ?part=liq   liquidations of the biggest coins: 18 markets every 3 min */
+     ?coin=BTC            CVD: up to 7 markets every 2 min, long/short: up to 2 every 5 min
+     ?part=liq            liquidations of the biggest coins: 12 markets every 3 min
+     ?part=liq&coin=ADA   liquidations of one other coin: 3 markets every 3 min */
 const API = 'https://api.coinalyze.net/v1';
 const MIN = 60e3, HOUR = 60 * MIN, DAY = 24 * HOUR;
 const PERP = [['A', 'Binance'], ['6', 'Bybit'], ['3', 'OKX'], ['H', 'Hyperliquid']];
 const SPOT = [['A', 'Binance'], ['C', 'Coinbase'], ['6', 'Bybit']];
-const BIG = ['BTC', 'ETH', 'SOL', 'XRP', 'DOGE', 'HYPE'];
+const BIG = ['BTC', 'ETH', 'SOL', 'XRP'];
 const ALIAS = { GRAM: ['GRAM', 'TON'] }; /* Toncoin was renamed; some exchanges may still use the old ticker */
 const keyName = Object.keys(process.env).find(k => /^coinalyze.?api.?key$/i.test(k.trim()));
 const KEY = keyName ? process.env[keyName].trim() : '';
@@ -135,18 +136,19 @@ module.exports = async (req, res) => {
   };
   if (!KEY) return send({ ok: false, why: 'no key' }, 30);
   try {
-    if (q.get('part') === 'liq') return send({ ok: true, liq: await shared('liq', 3 * MIN - 5e3, () => liquidations(BIG)) }, 90);
+    const liq = q.get('part') === 'liq';
+    if (liq && !q.get('coin')) return send({ ok: true, liq: await shared('liq', 3 * MIN - 5e3, () => liquidations(BIG)) }, 90);
     const name = q.get('coin') || '', coin = /^[A-Za-z0-9]{1,16}$/.test(name) ? split(name)[0] : '';
     const M = await markets();
     if (!coin || !(coin + '|H' in M.perp)) return send({ ok: false, why: 'unknown coin' }, 3600);
-    const [c, r, l] = await Promise.allSettled([
+    if (liq) return send({ ok: true, liq: await shared('liq ' + coin, 3 * MIN - 5e3, () => liquidations([coin])) }, 90);
+    const [c, r] = await Promise.allSettled([
       shared('cvd ' + coin, 2 * MIN - 5e3, () => cvd(coin)),
-      shared('ratio ' + coin, 5 * MIN - 5e3, () => ratio(coin)),
-      BIG.includes(coin) ? null : shared('liq ' + coin, 3 * MIN - 5e3, () => liquidations([coin]))
+      shared('ratio ' + coin, 5 * MIN - 5e3, () => ratio(coin))
     ]);
     const v = x => (x.status === 'fulfilled' ? x.value : null);
-    if (!v(c) && !v(r) && !v(l)) return send({ ok: false, why: 'source' }, 30);
-    return send({ ok: true, cvd: v(c), ratio: v(r), liq: v(l) }, v(c) ? 60 : 30);
+    if (!v(c) && !v(r)) return send({ ok: false, why: 'source' }, 30);
+    return send({ ok: true, cvd: v(c), ratio: v(r) }, v(c) ? 60 : 30);
   } catch (e) {
     return send({ ok: false, why: 'source' }, 30);
   }
