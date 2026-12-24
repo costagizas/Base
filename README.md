@@ -7,3 +7,5 @@ The site is one file, index.html. `api/totals.js` is a small Vercel function tha
 `api/company.js` fetches company financials and filings from the SEC's free EDGAR data. The SEC asks automated tools for a contact address, so set `SEC_CONTACT` in Vercel's environment variables. Without it, the Research page stays on sample data.
 
 `api/macro.js` serves the report results and the yields. It needs no key, but BLS allows only 25 calls a day without one, shared with anyone on the same server address. A free BLS key saved in Vercel as `BLS_API_KEY` raises that to 500. The report dates are listed in the file through December 2027 and need a yearly update.
+
+`api/calendar.js` adds the rest of the US calendar from free official sources: BEA (GDP, PCE), Census Bureau (retail sales, housing, durable goods, trade), Federal Reserve (decisions, speeches, industrial production), EIA (oil and gas stocks) and TreasuryDirect (note and bond auctions). BEA, Fed speech and auction dates are read live; Census, Fed meeting and EIA holiday dates are listed in the file through 2027. Jobless claims numbers need a free FRED key saved in Vercel as `FRED_API_KEY`.
