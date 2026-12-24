@@ -49,7 +49,7 @@ textarea{resize:vertical;width:100%}
 .logo span{color:var(--mut);font-weight:500;font-size:13px}
 #sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
 .lvt{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;border-radius:4px;padding:3px 6px;flex:none;background:rgba(var(--fgr),.07);color:var(--dim);vertical-align:middle;letter-spacing:.1px;cursor:help}
-.lvt.live,.lvt.ltl,.lvt.hlc,.lvt.czc,.lvt.czq,.lvt.czq3,.lvt.czl,.lvt.cmc,.lvt.cmm,.lvt.cms{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.macp,.lvt.erp,.lvt.part,.lvt.cmpart,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.ltd,.lvt.cmold,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
+.lvt.dly,.lvt.bls,.lvt.blsd,.lvt.live,.lvt.ltl,.lvt.hlc,.lvt.czc,.lvt.czq,.lvt.czq3,.lvt.czl,.lvt.cmc,.lvt.cmm,.lvt.cms{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.macp,.lvt.typ,.lvt.erp,.lvt.part,.lvt.cmpart,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.ltd,.lvt.cmold,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
 .strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}.bdtt>b{display:inline-block}.bdtt>.lvt{vertical-align:3px}.xhr i.lvt{background:rgba(229,182,74,.13);width:auto;height:auto;border-radius:4px;opacity:1}@media(max-width:1500px){#ixLbl{display:none}.xhr{font-size:11.5px;column-gap:7px;padding:8px 10px}.bdh .lvt{padding:3px;font-size:10px}.bdh{gap:3px!important}.bdh .seg button{padding-left:5px;padding-right:5px}}.fdr .lvt{padding:2px 4px;font-size:9.5px;vertical-align:1px}
 .lvkey{display:inline-flex;flex-wrap:wrap;gap:4px 14px;margin-left:16px;font-size:12px;font-weight:400;color:var(--mut);vertical-align:middle;letter-spacing:0}.lvkey .lvt{margin:0 6px 0 0!important}
 /* never let sample candles pass for real ones while the real ones load */
@@ -366,13 +366,14 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .imp{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px}
 .calt td{padding-top:9px;padding-bottom:9px;vertical-align:middle}.calt tbody tr{cursor:pointer}.calt tbody tr:hover td{background:var(--p2)}
 .calt tr.cday td{background:var(--p2);color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;cursor:default}
-.calw{max-height:var(--calh,460px);overflow:auto}.calw thead th{position:sticky;top:0;z-index:1;background:var(--p1)}
+.calw{max-height:var(--calh,460px);overflow:auto}.calr{height:388px;max-height:388px}@media(max-width:1340px){.calr td,.calr th{padding-left:5px;padding-right:5px}.calr .cdp{margin-left:4px;padding:1px 5px}}.calr .cfs{color:var(--dim)!important;font-style:italic}.tile .lvt{padding:2px 4px;font-size:9.5px}
+.calw thead th{position:sticky;top:0;z-index:1;background:var(--p1)}
 .cvt{display:inline-flex;gap:5px;margin-left:10px;font-weight:400}.cvt .chip{font-size:12px;padding:2px 10px}
 .calt tr.cnext td{background:rgba(76,141,255,.08)}.calt tr.cnext td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .calt tr.cdone td{color:var(--mut)}.calt .cur{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px}
 .ib{display:inline-flex;gap:2px;vertical-align:middle}.ib i{width:5px;height:12px;border-radius:1px;background:var(--p3)}.ib.H i{background:var(--dn)}.ib.M i:nth-child(-n+2){background:#f08a4b}.ib.L i:first-child{background:var(--wa)}
 .cdp{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--p3);color:var(--ink);margin-left:6px}.cnext .cdp{background:var(--ac);color:#fff;font-weight:600}
-.calt .act b{font-size:14px}.calt .det{background:none;border:1px solid var(--ln2);border-radius:50%;width:22px;height:22px;color:var(--mut);cursor:pointer;font:600 12px/1 inherit;padding:0}.calt tr:hover .det{color:var(--ink);border-color:var(--ac)}
+.calt .act b{font-size:14px}.calt .act.u b,.evnums b.u,.evb p.u{color:var(--up)}.calt .act.d b,.evnums b.d,.evb p.d{color:var(--dn)}.calt .det{background:none;border:1px solid var(--ln2);border-radius:50%;width:22px;height:22px;color:var(--mut);cursor:pointer;font:600 12px/1 inherit;padding:0}.calt tr:hover .det{color:var(--ink);border-color:var(--ac)}
 #evm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#evm[hidden]{display:none}
 .evbox{width:min(760px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--p1);border:1px solid var(--ln2);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
 .evh{display:flex;align-items:flex-start;gap:12px;padding:16px 18px;border-bottom:1px solid var(--ln)}.evh h2{margin:0;font-size:19px;color:var(--ink)}
@@ -992,7 +993,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  </div>
  <div class="grid mac">
   <div class="grid">
-   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Only today's releases">1 day</button><button type="button" class="chip" data-v="w" title="Every release this week, Monday to Friday">1 week</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
+   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Today's reports. On a quiet day: the latest results and what comes next">1 day</button><button type="button" class="chip" data-v="w" title="This week's reports. In a quiet week: the latest results and what comes next">1 week</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast</th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
    <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
   </div>
   <div class="grid">
@@ -1279,7 +1280,7 @@ function stepAll(ts,dt,vm,live){
  const sq=Math.sqrt(dt),dG=Math.exp(-dt/240),dA=Math.exp(-dt/180),dV=Math.exp(-dt/45);
  for(const g in GD){GD[g]=GD[g]*dG+randn()*.003*sq;VR[g]=VR[g]*dV+randn()*.09*sq;if(rn()<dt/600)VR[g]+=.6+rn()*.6;VR[g]=clamp(VR[g],-.7,1.3);FZ[g]=randn();F[g]=FZ[g]}
  for(const a of AL){
-  if(a.cm)continue;
+  if(a.cm||a.ty)continue;
   if(a.live||(live&&lvIs(a))){if(live&&rn()<dt*2.5){const v=a.v;crStep(a,randn()*v,v,ts,1)}continue}
   a.drift=a.drift*dA+randn()*.0035*sq;
   const vx=Math.exp(VR[a.g]),sig=a.v*.42*vx,R=a.rnd||(a.rnd=RND(a)),near=Math.round(a.px/R)*R,dd=(a.px-near)/R;
@@ -1381,7 +1382,7 @@ function calc(K){
    rvol:(()=>{let a=0,b=0;for(let i=Math.max(0,z-4);i<=z;i++)a+=vs[i];for(let i=Math.max(0,z-60);i<=z;i++)b+=vs[i];return b?(a/5)/(b/Math.min(61,z+1)):1})(),
    cvdCh:cvd[z]-cvd[Math.max(0,z-12)],cvdsCh:cvds[z]-cvds[Math.max(0,z-12)],mom:c[z]-c[Math.max(0,z-12)]}};
 }
-function dayStats(a){let h=-Infinity,l=Infinity,v=0;const t0=a.live?Date.now()-864e5:SESS;for(const k of a.K)if(k.t>=t0){if(k.h>h)h=k.h;if(k.l<l)l=k.l;v+=k.v}return{h,l,v,ch:(a.last/a.PC-1)*100}}
+function dayStats(a){if(a.ty)return{h:a.last,l:a.last,v:0,ch:(a.last/a.PC-1)*100};let h=-Infinity,l=Infinity,v=0;const t0=a.live?Date.now()-864e5:SESS;for(const k of a.K)if(k.t>=t0){if(k.h>h)h=k.h;if(k.l<l)l=k.l;v+=k.v}return{h,l,v,ch:(a.last/a.PC-1)*100}}
 
 /* ---------- AI analysis ---------- */
 const HZ=[{n:'Scalp',m:1,d:'next few minutes'},
@@ -1391,7 +1392,7 @@ const HZ=[{n:'Scalp',m:1,d:'next few minutes'},
 /* Bars for a horizon. Swing and long-term come from the hourly history, cached for a few seconds because they are long */
 const HZC={};
 function hzBars(a,h){const z=HZ[h];if(!z.ms)return agg(a.K,z.m);if(z.ms<3600000)return barsFor(a,z.ms);const k=a.s+'|'+h,c=HZC[k],now=Date.now();if(c&&now-c.t<3000)return c.K;const K=barsFor(a,z.ms);HZC[k]={t:now,K};return K}
-function analyze(a,hz,K0){
+function analyze(a,hz,K0){if(a.ty)hz=3; /* one number a day, so only the daily view makes sense */
  const K=K0||hzBars(a,hz),I=calc(K),x=I.last,p=a.last,f=[],add=(k,pts,txt,easy)=>f.push({k,pts:Math.round(pts),txt,easy});
  const D=v=>fN(v,a.d),intra=hz<=1,lt=hz===3,zi=I.c.length-1,per=lt?'day':hz===2?'bar (4h)':'period',tf=lt?'daily':'4-hour';
  const s200=intra?null:sma(I.c,200)[zi];
@@ -1454,7 +1455,7 @@ const NEWS=[];
 function news(n){n.ts=Date.now();NEWS.unshift(n);if(NEWS.length>50)NEWS.pop();const b=$('#newsBody');if(b){const d=document.createElement('div');d.className='nw new';d.dataset.s=n.s||'';d.innerHTML=newsH(n);b.prepend(d);while(b.children.length>40)b.lastChild.remove()}}
 const newsH=n=>`<div class="t"><span>${hms(n.ts)}</span>${n.s?`<b class="${n.sent>0?'u':n.sent<0?'d':''}">${n.s}</b>`:''}<span>Sim wire</span></div>${esc(n.txt)}`;
 function genNews(){
- const a=A[pick(P.wl.concat(['US10Y','DXY','VIX']))],K=a.K,ch=(a.last/K[Math.max(0,K.length-12)].c-1)*100,up=ch>0,s=a.s;
+ const a=A[pick(P.wl.concat(['US10Y','DXY','VIX']).filter(s=>!A[s].ty))],K=a.K,ch=(a.last/K[Math.max(0,K.length-12)].c-1)*100,up=ch>0,s=a.s;
  const T=a.c==='mac'?[`${a.n} ${up?'rises':'falls'} to ${fN(a.last,a.d)}`,`${a.n} ${up?'firms':'eases'} as traders reposition`]:
   a.c==='cr'?[`${a.n} ${up?'pushes higher':'slips'}, ${pct(ch)} in the last few minutes`,`${s} funding ${CRY[s].fund>.02?'runs hot':'stays calm'} as open interest ${up?'builds':'drops'}`,`Whale ${up?'bid':'offer'} spotted on ${s} order books near ${fN(a.last,a.d)}`]:
   [`${a.n} ${up?'climbs':'drops'} ${Math.abs(ch).toFixed(2)}% in a fast move`,`${s} ${up?'buyers step in':'sellers lean'} near ${fN(a.last,a.d)}`,`Block trade crosses in ${s}, ${up?'buy':'sell'} side`,`${s} ${up?'reclaims':'loses'} intraday VWAP`];
@@ -1464,8 +1465,10 @@ function genNews(){
 /* ---------- econ calendar ---------- */
 const EVN=[['Initial jobless claims','H','eq',-1,'K',[215,232]],['ISM services PMI','H','eq',1,'',[51.2,53.8]],['Crude inventories (EIA)','M','cm',-1,'M',[-2.4,1.8]],['Fed governor speaks','M','rt',0,'',null],['10-year note auction','M','rt',1,'%',[4.18,4.26]],['Consumer sentiment','M','eq',1,'',[71.2,74.6]],['CPI m/m','H','rt',1,'%',[.2,.4]],['Retail sales m/m','H','eq',1,'%',[.2,.6]],['New home sales','L','eq',1,'K',[640,700]],['Natural gas storage','L','cm',-1,'B',[-60,-30]]];
 let CAL=[];
+/* Real report dates, results and Treasury yields, see "live macro data" below */
+const MCD={on:0,done:0,cal:null,at:0,busy:0,ty:0,timer:0};
 function mkEv(at){const e=pick(EVN),[lo,hi]=e[5]||[0,0],f=e[5]?+(lo+rn()*(hi-lo)).toFixed(e[4]==='%'?1:e[4]==='K'?0:1):null;return{at,name:e[0],imp:e[1],g:e[2],dir:e[3],u:e[4],f,prev:e[5]?+(f+(rn()-.5)*(hi-lo)*.6).toFixed(e[4]==='%'?1:e[4]==='K'?0:1):null,act:null}}
-function initCal(){const now=Date.now();CAL=[2.5,8,15,24,38,55,80].map(m=>mkEv(now+m*60000));CAL.unshift(Object.assign(mkEv(now-40*60000),{}));CAL[0].act=CAL[0].f}
+function initCal(){if(MCD.on)return;const now=Date.now();CAL=[2.5,8,15,24,38,55,80].map(m=>mkEv(now+m*60000));CAL.unshift(Object.assign(mkEv(now-40*60000),{}));CAL[0].act=CAL[0].f}
 /* A full Mon-Fri week of releases at normal US data times; today itself comes from the live CAL stream. */
 let WK=null;if(P.calv!=='w')P.calv='d';
 function calWeek(){const d=new Date();d.setHours(0,0,0,0);const dw=(d.getDay()+6)%7;d.setDate(d.getDate()-dw);const k=d.getTime();if(WK&&WK.k===k)return WK.ev;
@@ -1475,7 +1478,7 @@ function calWeek(){const d=new Date();d.setHours(0,0,0,0);const dw=(d.getDay()+6
    if(e.at<now){if(e.f==null)e.act='done';else{const u=e.u==='%'?1:e.u==='K'?0:1;e.act=+(e.f+(rn()-.5)*2*Math.abs(e.f||1)*.15).toFixed(u)}}ev.push(e)})}
  WK={k,ev};return ev}
 let CVL=[];
-function calTick(){
+function calTick(){if(MCD.on||!MCD.done)return;
  const now=Date.now();CAL.forEach(e=>{if(e.act==null&&now>=e.at){
   if(e.f==null){e.act='done';const hw=rn()<.5;GD.rt+=hw?.18:-.18;GD.eq+=hw?-.12:.12;VR.eq+=.6;VR.rt+=.6;news({txt:`Fed speaker sounds ${hw?'hawkish: rate cuts not urgent':'dovish: open to more cuts'}`,sent:hw?-1:1});toast(`<b>Fed speaker</b> sounds ${hw?'hawkish':'dovish'}. Markets react.`);return}
   const sur=(rn()-.5)*2,u=e.u==='%'?1:e.u==='K'?0:1;e.act=+(e.f+sur*Math.abs(e.f||1)*.15).toFixed(u);const hot=e.act>e.f,k=(hot?1:-1)*e.dir;
@@ -1501,7 +1504,7 @@ function drawCandles(cv,a,m,o){
  const pad=(hi-lo)*.07||a.t*5;hi+=pad;lo-=pad;const ph=bot-top-volH,y=p=>top+(hi-p)/(hi-lo)*ph;
  x.font='12px Inter,sans-serif';x.textBaseline='middle';
  for(let i=0;i<=5;i++){const p=lo+(hi-lo)*i/5,Y=y(p);x.strokeStyle=C.ln;x.lineWidth=1;x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.fillStyle=C.dim;x.fillText(fN(p,a.d),W-R+6,Y)}
- const step=Math.max(1,Math.round(90/cw));x.fillStyle=C.dim;x.textAlign='center';for(let i=s0;i<K.length;i+=step){const X=(i-s0+.5)*cw;if(X<30||X>W-R-30)continue;x.fillText(tlab(K[i].t,tms),X,H-9)}x.textAlign='left';
+ const step=Math.max(1,Math.round(90/cw));x.fillStyle=C.dim;x.textAlign='center';for(let i=s0;i<K.length;i+=step){const X=(i-s0+.5)*cw;if(X<30||X>W-R-30)continue;x.fillText(tlab(K[i].t,a.ty?864e5:tms),X,H-9)}x.textAlign='left';
  if(volH){let mv=0;for(let i=s0;i<K.length;i++)mv=Math.max(mv,K[i].v);for(let i=s0;i<K.length;i++){const k=K[i],hh=volH*.9*k.v/(mv||1);x.fillStyle=alpha(k.c>=k.o?C.up:C.dn,.35);x.fillRect((i-s0)*cw+cw*.15,bot-hh,Math.max(1,cw*.7),hh)}}
  if(o.prof){const B=48,bins=new Array(B).fill(0),S0=a.K.ss||SESS;for(const k of a.K){if(k.t<S0||!k.v)continue;const b0=Math.floor((k.l-lo)/(hi-lo)*B),b1=Math.floor((k.h-lo)/(hi-lo)*B),nb=b1-b0+1;for(let b=b0;b<=b1;b++)if(b>=0&&b<B)bins[b]+=k.v/nb}
   const mx=Math.max(...bins)||1,poc=bins.indexOf(mx),tot=bins.reduce((s,v)=>s+v,0);let lo2=poc,hi2=poc,acc=mx;while(acc<tot*.7&&(lo2>0||hi2<B-1)){const dn=lo2>0?bins[lo2-1]:-1,up=hi2<B-1?bins[hi2+1]:-1;if(up>=dn){hi2++;acc+=up}else{lo2--;acc+=dn}}
@@ -1567,7 +1570,7 @@ function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{
  const ses=!wk?'Weekend: crypto only':mins>=570&&mins<960?'US cash session open':mins>=240&&mins<570?'Pre-market':'Globex / overnight';
  const tf=new Intl.DateTimeFormat('en-US',Object.assign({hour:'numeric',minute:'2-digit',second:'2-digit',hour12:!!P.h12},P.tz==='loc'?{}:{timeZone:'America/New_York'})).format(now);
  $('#clock').innerHTML=`<b>${tf}</b> ${P.tz==='loc'?'Your time':'New York'}<small>${ses}</small>`;
- $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>${LT.on?`Liquidations: Lighter${CZ.on?' and Coinalyze':''}.<br>`:''}${CZ.on?`CVD and long/short: Coinalyze.<br>`:''}${CM.on?`Market totals: live from CoinMarketCap.<br>`:''}${Object.values(SX).some(s=>s.v)?`Company reports: live from the SEC.<br>`:''}Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
+ $('#sideFoot').innerHTML=LV.on?`Crypto: live from Hyperliquid.<br>${LT.on?`Liquidations: Lighter${CZ.on?' and Coinalyze':''}.<br>`:''}${CZ.on?`CVD and long/short: Coinalyze.<br>`:''}${CM.on?`Market totals: live from CoinMarketCap.<br>`:''}${Object.values(SX).some(s=>s.v)?`Company reports: live from the SEC.<br>`:''}${MCD.on?`Economic calendar: BLS.<br>`:''}${MCD.ty?`10Y and 2Y yields: US Treasury, daily.<br>`:''}Everything else is sample data.`:`Sample market, real-time pace.<br>No live data right now.`}
 
 /* ---------- watchlist ---------- */
 let WLF='all';const WLR={};
@@ -1663,7 +1666,7 @@ $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=
 $('#rsOr').onclick=()=>{const t=RS;if(!t)return;BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)};
 $('#bdAsk').onclick=()=>{BDS=P.sel;P.bds=BDS;saveP();setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 const LVORD=['PDH','PDL','VWAP','ONH','ONL','ORH','ORL','PDC','WO','MO','P','R1','S1','AU','AD'];
-function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.live&&a.pdc?a.pdc:a.PC};if(lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
+function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.live&&a.pdc?a.pdc:a.PC};if(!a.ty&&lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
  const nm=k=>k==='VWAP'?'VWAP':k==='PDC'?'Prior day close':LVN[k];
  $('#lvPx').textContent=fN(p,a.d);
  $('#lvBody').innerHTML=LVORD.filter(k=>L[k]!=null).map(k=>{const v=L[k];return`<div class="lv ${Math.abs(v-p)<atr*1.5?'near':''}"><span class="n">${k}</span><span class="m">${nm(k)}</span><span>${fN(v,a.d)}</span><span class="ds ${cls(v-p)}">${v>=p?'▲':'▼'} ${pct((v/p-1)*100).replace(/^[+-]/,'')}</span></div>`}).join('')+`<div class="bx" style="color:var(--mut);margin-top:5px;font-size:11.5px">Most-watched levels first. ▲ above price, ▼ below. Highlighted = close to price.</div>`}
@@ -1699,7 +1702,7 @@ function renderInd(force){if(indEdit&&!force)return;const a=A[P.sel],x=lastCalc.
  if(indEdit){const rest=Object.keys(IND).filter(k=>!P.ind.includes(k));
   b.innerHTML=`<p class="m" style="margin:0 0 6px;font-size:12px">Drag ⋮⋮ to reorder. ✕ removes. Add more at the bottom. Saves automatically.</p>`+P.ind.map(k=>`<div class="indE" draggable="true" data-k="${k}"><span class="hd">⋮⋮</span><span>${IND[k][0]}</span><button type="button" class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')+
   `<div class="indAdd">${rest.length?`<select id="indAddSel"><option value="">+ Add an indicator…</option>${rest.map(k=>`<option value="${k}">${IND[k][0]}</option>`).join('')}</select>`:'<span class="m">All indicators are shown.</span>'}<button type="button" class="btn" id="indReset">Reset to default</button></div>`;return}
- b.innerHTML=P.ind.filter(k=>!IND[k][3]||IND[k][3](a)).map(k=>{const[n,fn,e]=IND[k];let v,s,c;try{[v,[s,c]]=fn(x,a,D,I)}catch(err){v='–';s='–';c='m'}return`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`}).join('')||'<p class="m">No indicators. Click Edit to add some.</p>'}
+ b.innerHTML=P.ind.filter(k=>(!IND[k][3]||IND[k][3](a))&&!(a.ty&&k==='vwap')).map(k=>{const[n,fn,e]=IND[k];let v,s,c;try{[v,[s,c]]=fn(x,a,D,I)}catch(err){v='–';s='–';c='m'}return`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`}).join('')||'<p class="m">No indicators. Click Edit to add some.</p>'}
 $('#indEditBtn').onclick=()=>{indEdit=!indEdit;$('#indEditBtn').textContent=indEdit?'Done':'Edit';$('#indEditBtn').classList.toggle('pri',indEdit);renderInd(true)};
 $('#indBody').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){P.ind=P.ind.filter(k=>k!==r.dataset.rm);saveP();renderInd(true)}if(e.target.id==='indReset'){P.ind=INDDEF.slice();saveP();renderInd(true)}});
 $('#indBody').addEventListener('change',e=>{if(e.target.id==='indAddSel'&&e.target.value){P.ind.push(e.target.value);saveP();renderInd(true)}});
@@ -1864,8 +1867,8 @@ $('#newsBody').onclick=e=>{const n=e.target.closest('.nw');if(n&&n.dataset.s)sel
 
 /* ---------- macro ---------- */
 const MAC=[['US10Y','%','Rising 10-year yields usually pressure tech and growth stocks.'],['US02Y','%','Tracks where traders think the Fed is heading.'],['SPREAD','bp','2s10s curve. Negative (inverted) has preceded past recessions.'],['DXY','','A strong dollar weighs on stocks, gold and crypto.'],['VIX','','Fear gauge for stocks. Above 20 means nervous markets.'],['MOVE','','Fear gauge for bonds.'],['DVOL','','Fear gauge for bitcoin options.'],['GC','','Gold: safety trade and inflation hedge.'],['SI','','Silver: part metal, part industrial demand.'],['CL','','Oil: drives inflation and energy stocks.'],['HG','','Copper: "Dr. Copper", a read on global growth.']];
-function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD'){const v=(A.US10Y.last-A.US02Y.last)*100,K1=closes(A.US10Y,60),K2=closes(A.US02Y,60),sp=K1.map((x,i)=>(x-K2[i])*100);return`<div class="tile" data-s="SPREAD" title="Click for the deep dive"><div class="r"><b>2s10s spread</b><span class="m">bp</span></div><div class="v ${cls(v)}">${v.toFixed(1)}</div>${spark(sp,C.ac,200,34)}<div class="bx">${e}</div></div>`}
- const a=A[s],ch=(a.last/a.PC-1)*100,c=s==='VIX'||s==='MOVE'||s==='DVOL'?-ch:ch;return`<div class="tile" data-s="${s}" title="Click for the deep dive"><div class="r"><b>${s}</b><span class="m">${esc(a.n)}</span></div><div class="v">${fN(a.last,a.d)}${u}</div><div class="r"><span class="${cls(ch)}">${pct(ch)}</span></div>${spark(closes(a,60),c>=0?C.up:C.dn,200,34)}<div class="bx">${e}</div></div>`}).join('');
+function renderMac(){$('#macTiles').innerHTML=MAC.map(([s,u,e])=>{if(s==='SPREAD'){const v=(A.US10Y.last-A.US02Y.last)*100,K1=closes(A.US10Y,60),K2=closes(A.US02Y,60),sp=K1.map((x,i)=>(x-K2[i])*100);return`<div class="tile" data-s="SPREAD" title="Click for the deep dive"><div class="r"><b>2s10s spread</b><span class="m">bp${A.US10Y.ty?' · '+tyTag():''}</span></div><div class="v ${cls(v)}">${v.toFixed(1)}</div>${spark(sp,C.ac,200,34)}<div class="bx">${e}</div></div>`}
+ const a=A[s],ch=(a.last/a.PC-1)*100,c=s==='VIX'||s==='MOVE'||s==='DVOL'?-ch:ch;return`<div class="tile" data-s="${s}" title="Click for the deep dive"><div class="r"><b>${s}</b><span class="m">${esc(a.n)}</span></div><div class="v">${fN(a.last,a.d)}${u}</div><div class="r"><span class="${cls(ch)}">${a.ty?bpT((a.last-a.PC)*100):pct(ch)}</span>${a.ty?tyTag():''}</div>${spark(closes(a,60),c>=0?C.up:C.dn,200,34)}<div class="bx">${e}</div></div>`}).join('');
  const fg=fearGreed(),ang=Math.PI*(1-fg/100),lab=fg<25?'Extreme fear':fg<45?'Fear':fg<55?'Neutral':fg<75?'Greed':'Extreme greed';
  $('#fg').innerHTML=`<svg viewBox="0 0 220 125" style="width:100%;max-width:280px">${[0,1,2,3,4].map(i=>{const a0=Math.PI*(1-i/5),a1=Math.PI*(1-(i+1)/5)+.03,cs=[C.dn,'#f08a4b',C.mut,'#7fd18a',C.up];return`<path d="M${110+90*Math.cos(a0)} ${115-90*Math.sin(a0)} A90 90 0 0 1 ${110+90*Math.cos(a1)} ${115-90*Math.sin(a1)}" stroke="${cs[i]}" stroke-width="16" fill="none"/>`}).join('')}<line x1="110" y1="115" x2="${110+72*Math.cos(ang)}" y2="${115-72*Math.sin(ang)}" stroke="${C.ink}" stroke-width="3" stroke-linecap="round"/><circle cx="110" cy="115" r="6" fill="${C.ink}"/></svg><div class="big2">${fg} · ${lab}</div><div class="bx m" style="text-align:center;margin-top:4px">Built from the VIX, stock momentum and how many stocks are rising. Extreme fear has often been a better time to buy than extreme greed.</div>`;
  const secs=[['Technology',1.2],['Comm. services',1.1],['Consumer disc.',1.05],['Financials',.9],['Industrials',.85],['Materials',.8],['Energy',.5],['Health care',.6],['Real estate',.7],['Staples',.4],['Utilities',.3],['Semis (SMH)',1.6],['Reg. banks (KRE)',1.15],['Biotech (XBI)',1.3]],es=dayStats(A.ES).ch;
@@ -1884,7 +1887,7 @@ function macReadGen(fg,y,yc,dx,vx){MRT=Date.now();const cl=dayStats(A.CL).ch,gc=
  const ar=v=>v>0?'<small class="u">▲</small>':v<0?'<small class="d">▼</small>':'';
  const chips=[['10Y yield',y.last.toFixed(2)+'%',yc,(yc>=0?'+':'')+yc.toFixed(1)+'bp'],['Dollar (DXY)',A.DXY.last.toFixed(2),dx,pct(dx)],['VIX',vx.toFixed(2),dayStats(A.VIX).ch,pct(dayStats(A.VIX).ch)],['Crude oil',A.CL.last.toFixed(2),cl,pct(cl)]];
  const drv=[];
- drv.push(Math.abs(yc)>2?`<b>Yields ${yc>0?'up':'down'} ${Math.abs(yc).toFixed(1)}bp.</b> ${yc>0?'A headwind for tech and growth names.':'A tailwind for tech, growth and gold.'}`:`<b>Rates are flat.</b> The 10-year isn't driving today's moves.`);
+ drv.push(Math.abs(yc)>2?`<b>Yields ${yc>0?'up':'down'} ${Math.abs(yc).toFixed(1)}bp${y.ty?' on '+tyDay():''}.</b> ${yc>0?'A headwind for tech and growth names.':'A tailwind for tech, growth and gold.'}`:`<b>Rates are flat.</b> The 10-year isn't driving today's moves.`);
  drv.push(Math.abs(dx)>.15?`<b>Dollar ${dx>0?'firmer':'softer'} (${pct(dx)}).</b> ${dx>0?'That tends to cap crypto, gold and multinationals.':'That usually helps crypto, gold and commodities.'}`:`<b>Dollar steady.</b> No pressure from FX right now.`);
  drv.push(vx>20?`<b>VIX elevated at ${vx.toFixed(1)}.</b> Expect wider swings, so size down.`:vx<14?`<b>VIX very low at ${vx.toFixed(1)}.</b> Moves are compressed, so watch for a volatility pop.`:`<b>VIX normal at ${vx.toFixed(1)}.</b> Typical day-trading ranges.`);
  if(Math.abs(cl)>.8)drv.push(`<b>Oil ${cl>0?'up':'down'} ${Math.abs(cl).toFixed(1)}%.</b> ${cl>0?'Inflation worries can lift yields.':'Easing inflation pressure.'}`);
@@ -1893,14 +1896,14 @@ function macReadGen(fg,y,yc,dx,vx){MRT=Date.now();const cl=dayStats(A.CL).ch,gc=
  const imp=[['Stocks',Math.sign(sS),sS>0?`Leaning higher. NQ ${pct(nq)}, ES ${pct(es)}.`:sS<0?`Pressure on growth. Watch NQ vs ES.`:`Range day likely. Trade the levels.`],
   ['Crypto',Math.sign(sC),sC>0?`Supportive. BTC ${pct(bt)} with a ${dx<0?'soft':'steady'} dollar.`:sC<0?`A strong dollar is a drag. BTC ${pct(bt)}.`:`Following its own flows. BTC ${pct(bt)}.`],
   ['Futures',Math.sign(sF),sF>0?`Clean conditions for trend trades.`:sF<0?`Choppy, so use wider stops or smaller size.`:`Normal ranges. Respect VWAP and opening range.`]];
- const nx=CAL.find(e=>e.act==null&&e.imp==='H')||CAL.find(e=>e.act==null);
+ const up=e=>MCD.on?e.at>Date.now():e.act==null,nx=CAL.find(e=>up(e)&&e.imp==='H')||CAL.find(up);
  $('#macRead').innerHTML=`<div class="mrtop"><span class="mrb ${bias}">${bl}</span><span class="m" style="font-size:12px">Fear &amp; greed ${fg}</span></div>
  <div class="mrhd">${head}</div>
  <div class="mrchips">${chips.map(([l,v,c,t])=>`<div><span>${l}</span><b>${v}</b>${ar(c)}<small class="${cls(c)}">${t}</small></div>`).join('')}</div>
  <div class="mrsec">Key drivers</div><ul class="mrul">${drv.map(d=>`<li>${d}</li>`).join('')}</ul>
  <div class="mrsec">What it means</div><div class="mrimp">${imp.map(([k,v,t])=>`<div><b>${k}</b>${tag(v)}<span>${t}</span></div>`).join('')}</div>
- ${nx?`<div class="mrsec">Watch next</div><div class="mrw">⏱ <b>${esc(nx.name)}</b> at ${hm(nx.at)} (in ${fmtCd(nx.at-Date.now())}). ${nx.imp==='H'?'High impact: expect a fast move, and consider flattening before the release.':'Medium impact: it may nudge rates and the dollar.'}</div>`:''}
- <div class="mrft">Written by Oracle from rates, dollar, volatility, oil and the calendar. Refreshes every minute. Sample data, not financial advice.</div>`}
+ ${nx?`<div class="mrsec">Watch next</div><div class="mrw">⏱ <b>${esc(MCD.on?MCR[nx.rep].n:nx.name)}</b> ${MCD.on?'on '+new Date(nx.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+' ':''}at ${hm(nx.at)} (in ${fmtCd(nx.at-Date.now())}). ${nx.imp==='H'?'High impact: expect a fast move, and consider flattening before the release.':'Medium impact: it may nudge rates and the dollar.'}</div>`:''}
+ <div class="mrft">Written by Oracle from rates, dollar, volatility, oil and the calendar. Refreshes every minute. ${y.ty&&MCD.on?'Yields and report dates are real, the rest is sample data.':y.ty?'Yields are real, the rest is sample data.':MCD.on?'Report dates are real, the rest is sample data.':'Sample data.'} Not financial advice.</div>`}
 let SECN=new Array(14).fill(0);
 /* ---------- earnings ---------- */
 const mb32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
@@ -2045,31 +2048,31 @@ const EVI={
 'New home sales':{w:'The number of newly built single-family homes sold last month, at an annual rate.',why:'Housing is very sensitive to interest rates. It is a read on how mortgage rates are hitting buyers.',g:'Higher than expected: housing demand is holding up despite rates.',b:'Lower than expected: high rates are hurting housing.',fx:['Homebuilders move most','Small effect','Small effect','Small effect','None'],fq:'Monthly, 10:00 AM ET',src:'US Census Bureau',typ:'XHB ±1%'},
 'Natural gas storage':{w:'The weekly change in natural gas held in US underground storage, in billions of cubic feet.',why:'It moves natural gas prices, especially in winter when heating demand is high.',g:'A bigger withdrawal than expected: demand is strong, so gas prices rise.',b:'A smaller withdrawal or an injection: supply is ample, so gas prices fall.',fx:['Gas producers move','None','None','None','None'],fq:'Weekly, Thursday 10:30 AM ET',src:'US Energy Information Administration',typ:'NG ±2%'}};
 const EVH={};
-function evHist(e){if(EVH[e.name])return EVH[e.name];const d=EVN.find(x=>x[0]===e.name),L=[];if(d&&d[5]){const[lo,hi]=d[5],dg=e.u==='%'?1:e.u==='K'?0:1;for(let i=6;i>=1;i--){const f=+(lo+rn()*(hi-lo)).toFixed(dg),a=+(f+(rn()-.5)*(hi-lo)*.5).toFixed(dg);L.push({lab:e.name.includes('claims')||e.name.includes('inventor')||e.name.includes('storage')?i+'w ago':new Date(Date.now()-i*30*864e5).toLocaleDateString('en-US',{month:'short',year:'2-digit'}),a,f})}}return EVH[e.name]=L}
-const evCmp=e=>e.act==null||e.act==='done'||e.f==null?'':((e.act-e.f)*(e.dir||1)>0?'u':e.act===e.f?'':'d');
-function renderCal(){const now=Date.now(),nx=CAL.find(e=>e.act==null);let h='',lastD='';
- const pb=$('#calBody').closest('.pb'),wk=P.calv==='w';if(!wk&&pb.offsetHeight>150)pb.style.setProperty('--calh',pb.offsetHeight+'px');pb.classList.toggle('calw',wk);
- CVL=P.calv==='w'?calWeek().concat(CAL).sort((a,b)=>a.at-b.at):CAL;$$('#calV button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.calv));
+function evHist(e){if(e.real)return[];if(EVH[e.name])return EVH[e.name];const d=EVN.find(x=>x[0]===e.name),L=[];if(d&&d[5]){const[lo,hi]=d[5],dg=e.u==='%'?1:e.u==='K'?0:1;for(let i=6;i>=1;i--){const f=+(lo+rn()*(hi-lo)).toFixed(dg),a=+(f+(rn()-.5)*(hi-lo)*.5).toFixed(dg);L.push({lab:e.name.includes('claims')||e.name.includes('inventor')||e.name.includes('storage')?i+'w ago':new Date(Date.now()-i*30*864e5).toLocaleDateString('en-US',{month:'short',year:'2-digit'}),a,f})}}return EVH[e.name]=L}
+const evCmp=e=>e.real?(e.act==null||e.prev==null||!e.dir||e.act===e.prev?'':(e.act-e.prev)*e.dir>0?'u':'d'):e.act==null||e.act==='done'||e.f==null?'':((e.act-e.f)*(e.dir||1)>0?'u':e.act===e.f?'':'d');
+function renderCal(){const now=Date.now(),nx=CAL.find(e=>MCD.on?e.at>now:e.act==null);let h='',lastD='';
+ const pb=$('#calBody').closest('.pb'),wk=P.calv==='w';if(!MCD.on&&!wk&&pb.offsetHeight>150)pb.style.setProperty('--calh',pb.offsetHeight+'px');pb.classList.toggle('calw',wk||!!MCD.on);pb.classList.toggle('calr',!!MCD.on);
+ CVL=MCD.on?mcList(now):P.calv==='w'?calWeek().concat(CAL).sort((a,b)=>a.at-b.at):CAL;$$('#calV button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.calv));
  CVL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday${td?' ctoday':''}"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
-  const done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),nxt=e===nx;
-  h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${hm(e.at)}</b>${!done?`<span class="cdp">${nxt?'next · ':''}${e.at-now>=864e5?'in ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):''}</b></td><td class="n">${e.f==null?'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
- $('#calBody').innerHTML=h;$('#nextEv').textContent=nx?`Next: ${nx.name} in ${fmtCd(nx.at-now)}`:'';
+  const done=e.act!=null,late=!done&&e.at<=now,f=v=>mcF(e,v),cm=evCmp(e),nxt=MCD.on?nx&&e.at===nx.at:e===nx;
+  h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${hm(e.at)}</b>${!done&&!late?`<span class="cdp">${nxt?'next · ':''}${e.at-now>=864e5&&!e.real?'in ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):late?'–':''}</b></td><td class="n${e.real?' cfs':''}"${e.real?' title="Sample number. Real forecasts are not connected yet."':''}>${e.f==null?'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
+ $('#calBody').innerHTML=h;$('#nextEv').textContent=nx?`Next: ${MCD.on?MCR[nx.rep].n:nx.name} in ${fmtCd(nx.at-now)}`:'';
  if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
 $('#calV').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||P.calv===b.dataset.v)return;P.calv=b.dataset.v;saveP();renderCal();const pb=$('#calBody').closest('.pb');pb.scrollTop=0;if(P.calv==='w'){const t=$('#calBody tr.ctoday');if(t)pb.scrollTop=t.offsetTop-pb.querySelector('thead').offsetHeight}};
 let EVO=null;
-function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.name]||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>v==null?'–':v+e.u,cm=evCmp(e),H=evHist(e);
+function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.name]||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>mcF(e,v),cm=evCmp(e),H=evHist(e);
  const imp=e.imp==='H'?'High':e.imp==='M'?'Medium':'Low',ic=e.imp==='H'?'var(--dn)':e.imp==='M'?'#f08a4b':'var(--wa)';
- $('#evBox').innerHTML=`<div class="evh"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="cur" style="font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px">USD</span><span class="ib ${e.imp}"><i></i><i></i><i></i></span><span style="color:${ic};font-size:12px;font-weight:600">${imp} impact</span></div><h2>${esc(e.name)}</h2><div class="m" style="margin-top:3px">${hm(e.at)} · ${done?'Released':'In '+fmtCd(e.at-now)}</div></div><button class="btn" type="button" id="evX">✕ Close</button></div>
+ $('#evBox').innerHTML=`<div class="evh"><div style="flex:1"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px"><span class="cur" style="font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px">USD</span><span class="ib ${e.imp}"><i></i><i></i><i></i></span><span style="color:${ic};font-size:12px;font-weight:600">${imp} impact</span></div><h2>${esc(e.name)}</h2><div class="m" style="margin-top:3px">${e.real?new Date(e.at).toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'})+', ':''}${hm(e.at)} · ${done?'Released':e.at<=now?'Out now, waiting for the number':'In '+fmtCd(e.at-now)}${e.real?' · covers '+mcPer(e.per):''}</div></div><button class="btn" type="button" id="evX">✕ Close</button></div>
  <div class="evb">
-  ${e.f!=null?`<div class="evnums"><div><span>Actual</span><b class="${cm}">${done?f(e.act):'–'}</b></div><div><span>Forecast</span><b>${f(e.f)}</b></div><div><span>Previous</span><b>${f(e.prev)}</b></div></div>`:''}
-  ${done&&cm?`<p class="${cm}" style="font-weight:600">${cm==='u'?'Better than expected for the dollar.':'Worse than expected for the dollar.'}</p>`:''}
+  ${e.f!=null||e.real?`<div class="evnums"><div><span>Actual</span><b class="${cm}">${done?f(e.act):'–'}</b></div><div><span>Forecast${e.real?' '+lvTag('sample'):''}</span><b${e.real?' class="m"':''}>${f(e.f)}</b></div><div><span>Previous</span><b>${f(e.prev)}</b></div></div>`:''}
+  ${done&&cm?`<p class="${cm}" style="font-weight:600">${e.real?(e.act>e.prev?'Higher':'Lower')+' than last time. That usually '+(cm==='u'?'helps':'weighs on')+' the US dollar.':cm==='u'?'Better than expected for the dollar.':'Worse than expected for the dollar.'}</p>`:''}
   <div><h3>What it measures</h3><p>${I.w}</p></div>
   <div><h3>Why traders care</h3><p>${I.why}</p></div>
   <div class="evgb"><div class="g"><h3 style="color:var(--up)">Better than expected</h3><p>${I.g}</p></div><div class="evbad"><h3 style="color:var(--dn)">Worse than expected</h3><p>${I.b}</p></div></div>
   <div><h3>How markets usually react to a ${e.name.includes('Fed')?'hawkish':'higher'} reading</h3><table class="evfx">${['Stocks','US dollar','Yields','Gold','Crypto'].map((k,j)=>`<tr><td>${k}</td><td>${I.fx[j]}</td></tr>`).join('')}</table></div>
-  ${H.length?`<div><h3>Recent history</h3><table class="evfx"><tr><td></td><td class="m">Actual</td><td class="m">Forecast</td><td class="m"></td></tr>${H.map(x=>{const c=(x.a-x.f)*(e.dir||1)>0?'u':x.a===x.f?'m':'d';return`<tr><td>${x.lab}</td><td class="${c}"><b>${x.a}${e.u}</b></td><td>${x.f}${e.u}</td><td class="${c}" style="font-size:12px">${c==='u'?'Beat':c==='d'?'Miss':'In line'}</td></tr>`}).join('')}</table></div>`:''}
+  ${e.real?mcHist(e):H.length?`<div><h3>Recent history</h3><table class="evfx"><tr><td></td><td class="m">Actual</td><td class="m">Forecast</td><td class="m"></td></tr>${H.map(x=>{const c=(x.a-x.f)*(e.dir||1)>0?'u':x.a===x.f?'m':'d';return`<tr><td>${x.lab}</td><td class="${c}"><b>${x.a}${e.u}</b></td><td>${x.f}${e.u}</td><td class="${c}" style="font-size:12px">${c==='u'?'Beat':c==='d'?'Miss':'In line'}</td></tr>`}).join('')}</table></div>`:''}
   <div class="evmeta"><div><span>Frequency</span>${I.fq}</div><div><span>Source</span>${I.src}</div><div><span>Typical move</span>${I.typ}</div></div>
-  <p class="m" style="font-size:12px">Sample data for the prototype. Not financial advice.</p>
+  <p class="m" style="font-size:12px">${e.real?MCBY():'Sample data for the prototype. Not financial advice.'}</p>
  </div>`;
  $('#evX').onclick=evClose;if(!upd)$('#evm').hidden=false}
 const evClose=()=>{$('#evm').hidden=true;EVO=null};
@@ -2152,12 +2155,14 @@ const MXI={
   fx:['Usually up','Usually down','Often up together','Mixed'],typ:'1% to 1.5% a day',
   r:['Copper is near its 1-year high: global growth looks strong.','Copper is in the middle of its 1-year range.','Copper is near its 1-year low: global growth looks weak.'],th:1}
 };
+/* The two yields and the curve are real once the Treasury numbers are in: one closing number a day */
+const mxTy=s=>!!(s==='SPREAD'?A.US10Y.ty:A[s].ty);
 const MXR=[['1D','1 day'],['1W','1 week'],['1M','1 month'],['3M','3 months'],['1Y','1 year']];
 let MXO=null,MXH=null;if(!MXR.some(r=>r[0]===P.mxr))P.mxr='1M';
 function mxBars(s,r){if(s==='SPREAD'){const b1=mxBars('US10Y',r),b2=mxBars('US02Y',r),n=Math.min(b1.length,b2.length),o=[];for(let i=0;i<n;i++){const x=b1[b1.length-n+i],y=b2[b2.length-n+i],c=(x.c-y.c)*100;o.push({t:x.t,c,h:c,l:c})}return o}
- const a=A[s];if(r==='1D')return a.K.filter(k=>k.t>=SESS);const z={'1W':[3600000,168],'1M':[3600000,720],'3M':[14400000,540],'1Y':[86400000,365]}[r];return barsFor(a,z[0]).slice(-z[1])}
+ const a=A[s];if(a.ty){const t=a.K[a.K.length-1].t-({'1M':31,'3M':92,'1Y':365}[r]||7)*864e5-36e5;return a.K.filter(k=>k.t>=t)}if(r==='1D')return a.K.filter(k=>k.t>=SESS);const z={'1W':[3600000,168],'1M':[3600000,720],'3M':[14400000,540],'1Y':[86400000,365]}[r];return barsFor(a,z[0]).slice(-z[1])}
 const mxNow=s=>s==='SPREAD'?(A.US10Y.last-A.US02Y.last)*100:A[s].last,mxPC=s=>s==='SPREAD'?(A.US10Y.PC-A.US02Y.PC)*100:A[s].PC;
-const mxV=(s,v)=>{const I=MXI[s];return I.u==='y'?v.toFixed(3)+'%':I.u==='bp'?v.toFixed(1)+' bp':fN(v,A[s].d)};
+const mxV=(s,v)=>{const I=MXI[s];return I.u==='y'?v.toFixed(A[s].d)+'%':I.u==='bp'?v.toFixed(1)+' bp':fN(v,A[s].d)};
 /* change since x: bp for yields and the spread, % for everything else */
 const mxCh=(s,from)=>{const I=MXI[s],v=mxNow(s);if(I.u==='y')return{x:(v-from)*100,t:((v-from)*100>=0?'+':'')+((v-from)*100).toFixed(1)+' bp'};if(I.u==='bp')return{x:v-from,t:(v-from>=0?'+':'')+(v-from).toFixed(1)+' bp'};const p=(v/from-1)*100;return{x:p,t:pct(p)}};
 const mxT=(s,v)=>{const u=MXI[s].u;return(+v.toFixed(2))+(u==='y'?'%':u==='bp'?' bp':'')};
@@ -2169,6 +2174,7 @@ function mxMean(s,S){const I=MXI[s],z=mxZone(s,S.v);let t;
  if(z)t=`${s==='SPREAD'?'The curve':I.n.replace(/ futures$/,'')} is at <b>${mxV(s,S.v)}</b>, in the <b>${z[1]}</b> zone. ${z[3]}`;
  else t=S.pos>.85?I.r[0]:S.pos<.15?I.r[2]:I.r[1];
  const dx=I.u==='y'?S.d.x/100:S.d.x;t+=' '+(dx>=I.th?I.hi||`It is up ${S.d.t} today, a big move for ${s}.`:dx<=-I.th?I.lo||`It is down ${S.d.t} today, a big move for ${s}.`:'Not much change today.');
+ if(mxTy(s))t=t.replace(/ today/g,' on '+tyDay());
  return t.replace(/<b>([^<]*)<\/b>/,'<b>$1</b>')}
 function mxChart(s){const B=mxBars(s,P.mxr);if(B.length<2)return'<div class="m" style="padding:30px;text-align:center">Not enough history yet.</div>';
  const st=Math.max(1,Math.ceil(B.length/320)),pts=[];for(let i=0;i<B.length;i+=st)pts.push(B[i]);if(pts[pts.length-1]!==B[B.length-1])pts.push(B[B.length-1]);pts[pts.length-1]={...pts[pts.length-1],c:mxNow(s)};
@@ -2177,9 +2183,9 @@ function mxChart(s){const B=mxBars(s,P.mxr);if(B.length<2)return'<div class="m" 
  const line=pts.map((k,i)=>X(i).toFixed(1)+','+Y(k.c).toFixed(1)).join(' ');let g='';
  const lyy=Y(cs[cs.length-1]);for(let j=0;j<=3;j++){const v=mn+(mx-mn)*(j+.5)/4,y=Y(v);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="rgba(${C.fgr},.08)"/>`;if(Math.abs(y-lyy)>16)g+=`<text x="${W-pr+6}" y="${y+4}" class="mxax">${MXI[s].u==='y'?v.toFixed(2)+'%':mxV(s,v)}</text>`}
  (MXI[s].z||[]).forEach((z,j,Z)=>{if(Z[j+1]&&z[0]>mn&&z[0]<mx){const y=Y(z[0]);g+=`<line x1="${pl}" x2="${W-pr}" y1="${y}" y2="${y}" stroke="${C.wa}" stroke-opacity=".5" stroke-dasharray="4 4"/><text x="${pl+4}" y="${y-4}" class="mxax" style="fill:${C.wa}">${mxT(s,z[0])}: ${Z[j+1][1]} above</text>`}});
- const tf=t=>{const d=new Date(t);return P.mxr==='1D'?hm(t):d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+ const tf=t=>{const d=new Date(t);return P.mxr==='1D'&&!mxTy(s)?hm(t):d.toLocaleDateString('en-US',{month:'short',day:'numeric'})};
  [0,.5,1].forEach(f=>{const i=Math.round(f*(pts.length-1));g+=`<text x="${X(i)}" y="${H-6}" class="mxax" text-anchor="${f?f===1?'end':'middle':'start'}">${tf(pts[i].t)}</text>`});
- let hv='';if(MXH!=null){const i=Math.round(MXH*(pts.length-1)),k=pts[i],x=X(i),y=Y(k.c),lab=`${mxV(s,k.c)} · ${tf(k.t)}${P.mxr==='1D'||P.mxr==='1Y'?'':' '+hm(k.t)}`,tw=lab.length*6.6+14,tx=Math.min(Math.max(x-tw/2,pl),W-pr-tw);hv=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="rgba(${C.fgr},.35)"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><rect x="${tx}" y="${pt}" width="${tw}" height="20" rx="4" fill="${C.p3}" stroke="${C.ln2}"/><text x="${tx+7}" y="${pt+14}" class="mxax" style="fill:${C.ink}">${lab}</text>`}
+ let hv='';if(MXH!=null){const i=Math.round(MXH*(pts.length-1)),k=pts[i],x=X(i),y=Y(k.c),lab=`${mxV(s,k.c)} · ${tf(k.t)}${P.mxr==='1D'||P.mxr==='1Y'||mxTy(s)?'':' '+hm(k.t)}`,tw=lab.length*6.6+14,tx=Math.min(Math.max(x-tw/2,pl),W-pr-tw);hv=`<line x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}" stroke="rgba(${C.fgr},.35)"/><circle cx="${x}" cy="${y}" r="4" fill="${col}"/><rect x="${tx}" y="${pt}" width="${tw}" height="20" rx="4" fill="${C.p3}" stroke="${C.ln2}"/><text x="${tx+7}" y="${pt+14}" class="mxax" style="fill:${C.ink}">${lab}</text>`}
  const ly=Y(cs[cs.length-1]);let alg='',nu=0,nd=0;
  if(A[s])ALERTS.filter(al=>!al.done&&al.s===s).sort((q,w)=>w.px-q.px).forEach(al=>{const off=al.px>mx?1:al.px<mn?-1:0,yy=off>0?pt+30+20*nu++:off<0?H-pb-14-20*nd++:Y(al.px),t=off?(off>0?'▲ ':'▼ ')+'🔔 Alert '+mxV(s,al.px):'🔔 Alert',bw=t.length*6.4+30,bx=W-pr-bw-6;
   if(!off)alg+=`<line x1="${pl}" x2="${W-pr}" y1="${yy}" y2="${yy}" stroke="${ALC}" stroke-width="1.4" stroke-dasharray="7 4"/><rect x="${W-pr+2}" y="${yy-10}" width="${pr-4}" height="20" rx="4" fill="${ALC}"/><text x="${W-pr+6}" y="${yy+4}" class="mxax" style="fill:#14100a;font-weight:700">${mxV(s,al.px)}</text>`;
@@ -2191,14 +2197,14 @@ function mxScale(s,S){const I=MXI[s];
   return`<h3>Where it stands</h3><div class="mxzb">${seg}<i class="mxnow" style="left:${f(S.v)}%"><b>${mxV(s,S.v)}</b></i><i class="mxyr" style="left:${f(S.lo)}%;width:${Math.max(.5,f(S.hi)-f(S.lo))}%" title="1-year range"></i></div><div class="mxtk">${tk}</div><div class="m" style="font-size:12px;margin-top:6px">The thin white bar under the zones is the 1-year range: ${mxV(s,S.lo)} to ${mxV(s,S.hi)}.</div>`}
  return`<h3>Where it stands in its 1-year range</h3><div class="mxrg"><span>${mxV(s,S.lo)}<small>1-year low</small></span><div class="mxrb"><i style="width:${S.pos*100}%"></i><b style="left:${S.pos*100}%"></b></div><span style="text-align:right">${mxV(s,S.hi)}<small>1-year high</small></span></div>`}
 function mxLive(){if(!MXO)return;const s=MXO,I=MXI[s],S=mxStats(s),z=mxZone(s,S.v);
- $('#mxTop').innerHTML=`<span class="mxbig">${mxV(s,S.v)}</span><span class="${mxCls(s,S.d.x)} mxchg">${S.d.t} today</span>${z?`<span class="mxvz ${z[2]}">${z[1]}</span>`:`<span class="mxvz m">${S.pos>.85?'Near 1-year high':S.pos<.15?'Near 1-year low':'Mid-range'}</span>`}`;
+ $('#mxTop').innerHTML=`<span class="mxbig">${mxV(s,S.v)}</span><span class="${mxCls(s,S.d.x)} mxchg">${S.d.t} ${mxTy(s)?'on '+tyDay():'today'}</span>${mxTy(s)?tyTag():''}${z?`<span class="mxvz ${z[2]}">${z[1]}</span>`:`<span class="mxvz m">${S.pos>.85?'Near 1-year high':S.pos<.15?'Near 1-year low':'Mid-range'}</span>`}`;
  $('#mxCh').innerHTML=mxChart(s);
- $('#mxSt').innerHTML=[['Today',S.d,`Range ${mxV(s,S.dl)} – ${mxV(s,S.dh)}`],['1 week',S.w,''],['1 month',S.m,''],['1 year',S.y,`Low ${mxV(s,S.lo)} · High ${mxV(s,S.hi)}`]].map(([l,c,sub])=>`<div><span>${l}</span><b class="${mxCls(s,c.x)}">${c.t}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('');
+ $('#mxSt').innerHTML=[mxTy(s)?['Latest day',S.d,`Was ${mxV(s,mxPC(s))} the day before`]:['Today',S.d,`Range ${mxV(s,S.dl)} – ${mxV(s,S.dh)}`],['1 week',S.w,''],['1 month',S.m,''],['1 year',S.y,`Low ${mxV(s,S.lo)} · High ${mxV(s,S.hi)}`]].map(([l,c,sub])=>`<div><span>${l}</span><b class="${mxCls(s,c.x)}">${c.t}</b>${sub?`<small>${sub}</small>`:''}</div>`).join('');
  $('#mxZn').innerHTML=mxScale(s,S);$('#mxMean').innerHTML='<b>What it means:</b> '+mxMean(s,S)}
 function mxOpen(s){if(!MXI[s])return;MXO=s;MXH=null;const I=MXI[s],i=MAC.findIndex(m=>m[0]===s),pv=MAC[(i+MAC.length-1)%MAC.length][0],nx=MAC[(i+1)%MAC.length][0],nm=k=>k==='SPREAD'?'2s10s':k;
  $('#mxBox').innerHTML=`<div class="evh"><div style="flex:1;min-width:0"><div style="display:flex;gap:8px;align-items:center;margin-bottom:4px;flex-wrap:wrap"><span class="mxtag">${s==='SPREAD'?'2s10s':s}</span><span class="m" style="font-size:12px">${esc(I.src)}</span></div><h2>${esc(I.n)}</h2><div id="mxTop" class="mxtop"></div></div><div class="mxnav"><button class="btn" type="button" data-mx="${pv}" title="Previous box (←)">‹ ${nm(pv)}</button><button class="btn" type="button" data-mx="${nx}" title="Next box (→)">${nm(nx)} ›</button><button class="btn" type="button" id="mxX" title="Close (Esc)">✕ Close</button></div></div>
  <div class="evb">
-  <div><div class="mxrng">${MXR.map(([k,l])=>`<button type="button" class="chip ${P.mxr===k?'on':''}" data-r="${k}" title="${l}">${k}</button>`).join('')}</div><div id="mxCh" class="mxch"></div></div>
+  <div><div class="mxrng">${MXR.filter(([k])=>k!=='1D'||!mxTy(s)).map(([k,l])=>`<button type="button" class="chip ${P.mxr===k||(k==='1W'&&P.mxr==='1D'&&mxTy(s))?'on':''}" data-r="${k}" title="${l}">${k}</button>`).join('')}</div><div id="mxCh" class="mxch"></div></div>
   <div id="mxSt" class="mxst"></div>
   <div id="mxZn"></div>
   <div class="fdt mxmean" id="mxMean"></div>
@@ -2206,8 +2212,8 @@ function mxOpen(s){if(!MXI[s])return;MXO=s;MXH=null;const I=MXI[s],i=MAC.findInd
   <div><h3>Why traders care</h3><p>${I.why}</p></div>
   <div class="mxud"><div><h3>▲ When it rises</h3><p>${I.up}</p></div><div><h3>▼ When it falls</h3><p>${I.dn}</p></div></div>
   <div><h3>What usually happens when it rises</h3><table class="evfx">${['Stocks','US dollar','Gold','Crypto'].map((k,j)=>`<tr><td>${k}</td><td>${s==='DXY'&&j===1?'This is the dollar':I.fx[j]}</td></tr>`).join('')}</table></div>
-  <div class="evmeta"><div><span>Typical move</span>${I.typ}</div><div><span>Trades</span>${I.hrs}</div><div><span>Source</span>${esc(I.src)}</div></div>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${s==='SPREAD'?'':`<button class="btn" type="button" id="mxWs">Open ${s} on the Workstation ›</button>`}<span class="m" style="font-size:12px">Sample data for the prototype. Not financial advice.</span></div>
+  <div class="evmeta"><div><span>Typical move</span>${I.typ}</div><div><span>${mxTy(s)?'Updates':'Trades'}</span>${mxTy(s)?'Once each business day, after about 3:30 PM ET':I.hrs}</div><div><span>Source</span>${mxTy(s)?TYBY:esc(I.src)}</div></div>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${s==='SPREAD'?'':`<button class="btn" type="button" id="mxWs">Open ${s} on the Workstation ›</button>`}<span class="m" style="font-size:12px">${mxTy(s)?'Real closing yields, one number a day. Not live.':'Sample data for the prototype.'} Not financial advice.</span></div>
  </div>`;
  mxLive();$('#mxm').hidden=false;$('#mxBox').scrollTop=0}
 const mxClose=()=>{$('#mxm').hidden=true;MXO=null};
@@ -3624,7 +3630,7 @@ function orTalk(a,k,lq,fine,plan){const s=a.s,ch=dayStats(a).ch,nm=RU[s]?RU[s].n
 /* "More on this stock" button: opens the Research page with the stock loaded (stocks only) */
 const orRs=t=>CRY[t]&&!CRIDX(t)&&A[t]?`<button type="button" class="orrs" data-cr="${t}"><span>🪙</span><span><b>Open ${t} on the Crypto desk</b><small>Liquidation map, funding, spot vs perp CVD and market structure</small></span><em>Open ›</em></button>`:RU[t]?`<button type="button" class="orrs" data-rs="${t}"><span>📊</span><span><b>Research ${t} in depth</b><small>Financials, earnings, valuation, analysts and news</small></span><em>Open ›</em></button>`:'';
 $('#chat').addEventListener('click',e=>{const n=e.target.closest('[data-ask]');if(n){ask(n.dataset.ask);return}const c=e.target.closest('[data-cr]');if(c){const k=c.dataset.cr;if(CRY[k]){CS=k;LQC={};location.hash='#crypto'}return}const b=e.target.closest('[data-rs]');if(!b)return;const t=b.dataset.rs;if(!RU[t])return;RS=t;P.rs=t;saveP();if(location.hash==='#research')buildRs();else location.hash='#research'});
-function answer(q,lq,syms,s,hz){const la=A[s||syms[0]],fine=`<p class="fine">${lvIs(la)?`${la.s} price, candles, funding and open interest are live from Hyperliquid. Long/short, liquidation levels and crowd scores are sample data.`:la.cm?`${la.s==='BTCD'?'BTC.D':la.s} is live, updated every 5 minutes. ${CMBY}`:'Built from sample data in this prototype.'} Not financial advice: you make the call.</p>`;
+function answer(q,lq,syms,s,hz){const la=A[s||syms[0]],fine=`<p class="fine">${lvIs(la)?`${la.s} price, candles, funding and open interest are live from Hyperliquid. Long/short, liquidation levels and crowd scores are sample data.`:la&&la.cm?`${la.s==='BTCD'?'BTC.D':la.s} is live, updated every 5 minutes. ${CMBY}`:la&&la.ty?`${la.n} is the real daily close from the US Treasury (${tyDay()}), not live.`:'Built from sample data in this prototype.'} Not financial advice: you make the call.</p>`;
  const gk=Object.keys(GK).find(k=>lq.includes(k)),gl=gk?GK[gk]:Object.keys(GLO).find(k=>new RegExp('\\b'+k).test(lq));
  const isDef=/explain|define|definition|meaning|\bmean\b|how does .* work|what('s| is| are) (an? )?(vwap|ema|rsi|macd|atr|adx|tsi|cvd|poc|delta|funding|open interest|basis|squeeze|bollinger|keltner|pivot|liquidation|quant|conviction|dominance|acd|globex|volume profile|order flow|market profile|value area|relative volume|opening range|move index|the vix|vix|dxy|\$?tick)s?\??\s*$/.test(lq);
  if(gl&&(isDef||!s)&&!/should|buy|sell|long|short/.test(lq)&&!(syms.length&&A[syms[0]]&&orTopics(lq,A[syms[0]]).length>1)){const a=s?A[s]:null,I=a?calc(hzBars(a,Math.max(1,hz))).last:{};let live='';
@@ -3635,7 +3641,7 @@ function answer(q,lq,syms,s,hz){const la=A[s||syms[0]],fine=`<p class="fine">${l
   const vx=v<15?'implied volatility is subdued':v<20?'implied volatility is moderate':v<28?'implied volatility is elevated':'implied volatility signals stress';
   const p1=md==='risk-on'?`The tape is ${b('risk-on')}. Fear and greed stands at ${b(fg)}, in greed territory, and with the VIX at ${v.toFixed(1)}, ${vx}.`:md==='risk-off'?`The tape is ${b('risk-off')}. Fear and greed has fallen to ${b(fg)}, in fear territory, and with the VIX at ${v.toFixed(1)}, ${vx}.`:`The market is ${b('mixed')}, without a clear directional bias. Fear and greed is neutral at ${b(fg)}, and with the VIX at ${v.toFixed(1)}, ${vx}.`;
   const rt=yc<-.5&&dxy<0?'a modest tailwind for equities':yc>.5&&dxy>0?'a modest headwind for equities':'so rates and the dollar are not a meaningful factor today';
-  const cm=orCrowd('ES').sc,p2=`Breadth is ${ta>200?'positive':ta<-200?'negative':'neutral'}, with $TICK averaging ${b(ta.toFixed(0))}${ta>200?', indicating broad-based buying':ta<-200?', indicating broad-based selling':''}. The 10-year yield is ${yc>=0?'up':'down'} ${Math.abs(yc).toFixed(1)} bp and the dollar is ${pct(dxy)}, ${rt}. BTC funding of ${fd.toFixed(4)}% ${fd>.03?'points to crowded crypto longs':'shows no excess leverage in crypto'}. Retail sentiment on the S&P 500 is ${cm>=55?'bullish':cm<=45?'bearish':'neutral'} at ${cm}/100${cm<=25?', a level that has often preceded contrarian rebounds':cm>=75?', a level that often warns of complacency':''}.`;
+  const cm=orCrowd('ES').sc,p2=`Breadth is ${ta>200?'positive':ta<-200?'negative':'neutral'}, with $TICK averaging ${b(ta.toFixed(0))}${ta>200?', indicating broad-based buying':ta<-200?', indicating broad-based selling':''}. The 10-year yield ${y.ty?'moved':'is'} ${yc>=0?'up':'down'} ${Math.abs(yc).toFixed(1)} bp${y.ty?' on '+tyDay():''} and the dollar is ${pct(dxy)}, ${rt}. BTC funding of ${fd.toFixed(4)}% ${fd>.03?'points to crowded crypto longs':'shows no excess leverage in crypto'}. Retail sentiment on the S&P 500 is ${cm>=55?'bullish':cm<=45?'bearish':'neutral'} at ${cm}/100${cm<=25?', a level that has often preceded contrarian rebounds':cm>=75?', a level that often warns of complacency':''}.`;
   const sc=(fg-50)/10+ta/200+(nl-ns)/Math.max(1,L.length)*2,wl=nl>ns?'leans long':ns>nl?'leans short':'is split',dis=(nl>ns&&ta<-100)||(ns>nl&&ta>100);
   const p3=`Across your watchlist (${HZ[hz].n.toLowerCase()} view), signals are ${b(nl+' long')}, ${b(ns+' short')} and ${nw} neutral, so it ${wl}. `+(dis?`Breadth does not confirm that tilt, so I would keep position sizes reduced until the two align.`:sc>1?`Taken together, the backdrop favors selectively adding long exposure in quality setups, while monitoring breadth for signs of fatigue.`:sc<-1?`Taken together, the backdrop favors caution: I would avoid buying weakness and keep exposure light until breadth improves.`:`Taken together, there is no broad edge, so I would focus on individual setups with well-defined levels rather than taking a view on the index.`);
   if(orStyle(lq)==='list'){const vd=sc>1?'Buyers have the edge: lean toward buying good setups.':sc<-1?'Sellers have the edge: be careful buying dips.':'No strong edge: stick to individual setups with clean levels.';
@@ -4427,24 +4433,24 @@ function lvFlip(a,h,bias){const K=hzBars(a,h),n=K.length,lim=Math.max(40,n-60);l
 /* Buy/sell pressure before the page was opened is estimated from candle shapes; trades since then are counted */
 const lvEst=a=>a.live&&Date.now()-a.since<HRMS?' (partly estimated)':'';
 /* An alert only counts on the kind of price it was set on: live or sample */
-const lvReal=a=>lvIs(a)||!!(a&&a.cm);
-const lvAl=al=>!(LVMAP[al.s]||CMF[al.s])||!!al.lv===lvReal(A[al.s]);
+const lvReal=a=>lvIs(a)||!!(a&&(a.cm||a.ty));
+const lvAl=al=>!(LVMAP[al.s]||CMF[al.s]||TYF[al.s])||!!al.lv===lvReal(A[al.s]);
 /* Posts and ideas saved while prices were made up would show impossible entries next to a real price */
 function lvOldFeed(){if(!LV.on||!FEED)return false;return['wl','ideas'].some(k=>(FEED[k]||[]).some(p=>!p.mine&&A[p.sym]&&A[p.sym].hl&&+p.entry>0&&Math.abs(p.entry/A[p.sym].last-1)>.2))}
 
 /* Live / Sample tags. Every panel says which one it is. */
-const LVT={live:['● Live','Live from Hyperliquid'],ltl:['● Live · Lighter only','Real liquidations from one exchange, Lighter, as they happen. The whole market is bigger than this.'],czc:['● Live · Coinalyze','Real trades from up to 4 futures and 3 spot exchanges, through Coinalyze. Updates about every 2 minutes.'],czq:['● Live · 4 exchanges','Lighter as it happens, plus minute totals from Binance, Bybit and OKX through Coinalyze, a few minutes behind.'],czq3:['● Live · 3 exchanges','Minute totals from Binance, Bybit and OKX through Coinalyze, a few minutes behind.'],czl:['● Live','Accounts that are long for every account that is short, averaged over Binance and Bybit, through Coinalyze. Above 1 means more longs.'],hlc:['● Live · Hyperliquid only','Real trades on one exchange, Hyperliquid, counted since you opened the page. The whole market is bigger than this.'],ltd:['Paused','The Lighter feed dropped. The last real liquidations stay on screen until it is back.'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.'],cmc:['● Live','Live from CoinMarketCap, updated every 5 minutes'],cms:['● Live','Live price times the coins in circulation. The number of coins comes from CoinMarketCap, twice a day.'],cmm:['● Live','From CoinMarketCap, for the whole crypto market. Updated about once an hour.'],cmold:['Delayed','No new market totals for a while. The last real numbers stay on screen.'],cmpart:['Part live','Market totals are live from CoinMarketCap, updated every 5 minutes. ETF flows are sample data.'],part:['Part live','Some rows are real and some are made up. Crypto rows from Hyperliquid are the real ones.'],posts:['Sample posts','Made-up traders and posts. Real accounts are not connected yet.'],allsmp:['Everything on this page is sample data','Made-up numbers. This page is not connected to real data yet.']};
-const lvState=a=>a.cm?cmState():!lvIs(a)?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':a.live?'live':'load';
+const LVT={live:['● Live','Live from Hyperliquid'],ltl:['● Live · Lighter only','Real liquidations from one exchange, Lighter, as they happen. The whole market is bigger than this.'],czc:['● Live · Coinalyze','Real trades from up to 4 futures and 3 spot exchanges, through Coinalyze. Updates about every 2 minutes.'],czq:['● Live · 4 exchanges','Lighter as it happens, plus minute totals from Binance, Bybit and OKX through Coinalyze, a few minutes behind.'],czq3:['● Live · 3 exchanges','Minute totals from Binance, Bybit and OKX through Coinalyze, a few minutes behind.'],czl:['● Live','Accounts that are long for every account that is short, averaged over Binance and Bybit, through Coinalyze. Above 1 means more longs.'],hlc:['● Live · Hyperliquid only','Real trades on one exchange, Hyperliquid, counted since you opened the page. The whole market is bigger than this.'],ltd:['Paused','The Lighter feed dropped. The last real liquidations stay on screen until it is back.'],load:['Loading','The price is live. Candles are still loading, so the chart shows sample data for a moment.'],slow:['Delayed','No new data for a few seconds. The last real price stays on screen.'],down:['Paused','The live feed dropped. The last real price stays on screen until it is back.'],sample:['Sample','Made-up numbers. Not connected to real data yet.'],mix:['Crypto live · rest sample','Crypto prices are real. Everything else here is made up for now.'],cmc:['● Live','Live from CoinMarketCap, updated every 5 minutes'],cms:['● Live','Live price times the coins in circulation. The number of coins comes from CoinMarketCap, twice a day.'],cmm:['● Live','From CoinMarketCap, for the whole crypto market. Updated about once an hour.'],cmold:['Delayed','No new market totals for a while. The last real numbers stay on screen.'],cmpart:['Part live','Market totals are live from CoinMarketCap, updated every 5 minutes. ETF flows are sample data.'],part:['Part live','Some rows are real and some are made up. Crypto rows from Hyperliquid are the real ones.'],posts:['Sample posts','Made-up traders and posts. Real accounts are not connected yet.'],dly:['● Daily','Real closing yields from the US Treasury. One number each business day, not live.'],typ:['Part live','The 10-year, the 2-year and the 2s10s spread are real daily closes from the US Treasury, not live. The other boxes are sample data.'],bls:['● Real dates and results','Dates and results are real, from the Bureau of Labor Statistics. Forecasts are sample numbers. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.'],blsd:['● Real dates','Report dates are real, from the Bureau of Labor Statistics. The results could not be loaded right now. Forecasts are sample numbers.'],macp:['Part live','The economic calendar and the Treasury yields are real. Each box says what is real and what is sample.'],allsmp:['Everything on this page is sample data','Made-up numbers. This page is not connected to real data yet.']};
+const lvState=a=>a.ty?'dly':a.cm?cmState():!lvIs(a)?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':a.live?'live':'load';
 /* The price, 24h change, funding and open interest are real right away; only the candles take a moment */
 const lvNow=a=>{const k=lvState(a);return k==='load'?'live':k};
 const lvMix=()=>!LV.on?'sample':LV.st==='down'?'down':LV.st==='slow'?'slow':'mix';
 const lvTag=k=>`<i class="lvt ${k}" title="${LVT[k][1]}">${LVT[k][0]}</i>`;
 const LVS=()=>lvReal(A[P.sel])?lvState(A[P.sel]):'sample';
 /* An index has no trades or order book, so those panels get no tag */
-const LVTR=()=>A[P.sel].cm?'':LVS();
+const LVTR=()=>A[P.sel].cm||A[P.sel].ty?'':LVS();
 const lvPart=()=>{const k=lvMix();return k==='mix'?'part':k};
-const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',LVS],['.strip>.pn:nth-child(3)>.ph',LVTR],['.strip>.pn:nth-child(4)>.ph',LVTR],
- ['#pg-macro>h1',()=>'allsmp'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>sxTag('secpg','allsmp')],['#crStPh',()=>!CM.on?'sample':cmState()==='cmc'?'cmpart':'cmold'],['.cvp>.ph',()=>{const a=A[CS];if(czOn(a))return'czc';if(!cvOn(a))return'sample';const k=lvNow(a);return k==='live'?'hlc':k}],...['fund','prem'].map(k=>[`.fhp[data-k="${k}"]>.ph`,()=>CRIDX(CS)?'':lvIs(A[CS])?lvNow(A[CS]):'sample']),['.lsp>.ph',()=>lsTag()],['.fdp>.ph',()=>{if(A[CS].cm)return'sample';const k=lvState(A[CS]);return k==='load'?'live':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
+const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['#intTitle',()=>A[P.sel].ty?'sample':LVS()],['.strip>.pn:nth-child(3)>.ph',LVTR],['.strip>.pn:nth-child(4)>.ph',LVTR],
+ ['#pg-macro>h1',()=>MCD.on||A.US10Y.ty?'macp':'allsmp'],['#pg-macro .ph:has(>#calV)',()=>!MCD.on?'sample':mcVals()?'bls':'blsd'],['#pg-macro .pn:has(>#macTiles)>.ph',()=>A.US10Y.ty?'typ':'sample'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>sxTag('secpg','allsmp')],['#crStPh',()=>!CM.on?'sample':cmState()==='cmc'?'cmpart':'cmold'],['.cvp>.ph',()=>{const a=A[CS];if(czOn(a))return'czc';if(!cvOn(a))return'sample';const k=lvNow(a);return k==='live'?'hlc':k}],...['fund','prem'].map(k=>[`.fhp[data-k="${k}"]>.ph`,()=>CRIDX(CS)?'':lvIs(A[CS])?lvNow(A[CS]):'sample']),['.lsp>.ph',()=>lsTag()],['.fdp>.ph',()=>{if(A[CS].cm)return'sample';const k=lvState(A[CS]);return k==='load'?'live':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
 /* Every other panel with a title is sample data, and says so. Settings and the profile hold no market data. */
 const lvRest=()=>{$$('.page:not(#pg-prefs) .pn>.ph:not(.bdttl),#pg-feed .xbox>h3').forEach(h=>{if(!h.lvt&&!h.querySelector('.lvt')&&!h.closest('.pgrid')&&!(h.nextElementSibling&&h.nextElementSibling.id==='xWho'))lvPut1(h,'sample')})};
 function lvPut1(h,s,after){let t=h.lvt;
@@ -4458,11 +4464,11 @@ function lvKeyLine(){const h=$('#pg-crypto>h1');let e=h.querySelector('.lvkey');
 function lvUI(){
  const n=Object.values(LV.by).length,el=$('.sim'),k=!LV.on?(LV.st==='off'?'sample':'load'):lvMix();
  const tx=k==='mix'?'<b>●</b> Crypto '+(sxV(RS)?'and filings ':'')+'live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
- el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''}${CM.on?' Market totals are live from CoinMarketCap.':''}${LT.on?' Liquidations are live from Lighter.':''}${CZ.on?' CVD, long/short and more liquidations come from Coinalyze.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
+ el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''}${CM.on?' Market totals are live from CoinMarketCap.':''}${LT.on?' Liquidations are live from Lighter.':''}${CZ.on?' CVD, long/short and more liquidations come from Coinalyze.':''}${MCD.on?' Economic calendar dates and results come from the US Bureau of Labor Statistics.':''}${MCD.ty?' 10-year and 2-year yields are daily closes from the US Treasury.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
  for(const[q,f,after]of LVP){const h=$(q);if(h)lvPut1(h,f(),after)}
  lvRest();lvKeyLine();
  $('.ws').classList.toggle('lvw',LV.on&&LVS()==='load');
- const wl=lvMix();for(const s in WLR){const c=A[s].cm?(cmState()==='cmc'?'live':'slow'):lvIs(A[s])?(wl==='mix'?'live':wl):'';if(WLR[s].lk!==c){WLR[s].lk=c;WLR[s].r.classList.toggle('lvr',c==='live');WLR[s].r.classList.toggle('lvx',c==='slow'||c==='down')}}}
+ const wl=lvMix();for(const s in WLR){const c=A[s].ty?'live':A[s].cm?(cmState()==='cmc'?'live':'slow'):lvIs(A[s])?(wl==='mix'?'live':wl):'';if(WLR[s].lk!==c){WLR[s].lk=c;WLR[s].r.classList.toggle('lvr',c==='live');WLR[s].r.classList.toggle('lvx',c==='slow'||c==='down')}}}
 async function lvBoot(){const px=LS.get('lvpx',{});for(const s in px)if(A[s]&&LVMAP[s]&&+px[s]>0){const a=A[s];a.p0=a.px=a.last=+px[s];a.t=lvTick(a.p0,0);a.d=Math.max(0,Math.round(-Math.log10(a.t)));a.b=25000/a.p0}
  let up;const go=lvFirst().then(()=>{up=1;$('#symlist').insertAdjacentHTML('beforeend',Object.values(LV.all).map(e=>`<option value="${esc(e.s)}">${esc(e.nm)}</option>`).join(''))},()=>{LV.st='off'});await Promise.race([go,new Promise(r=>setTimeout(r,1500))]);
  const start=()=>{for(const n in LV.by){const a=LV.by[n];if(a.live)continue;a.last=a.px=a.p0;const c=CRY[a.s];c.liq=[];for(let j=0;j<16;j++)c.liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}
@@ -4662,12 +4668,76 @@ function sxFlRows(L){const out=[],by={};L.forEach(x=>{const nm=x.title+(x.per?`,
   else out.push([x.form,x.k,t,x.note,sxD(x.date),x.url])});return out}
 const sxFoot=(v,fl)=>FDT==='st'?(v?`From the company’s reports to the SEC${v.src?`, latest ${v.src.form} filed ${sxD(v.src.filed)}`:''}. A dash means it does not report that line.`:'Sample numbers for now.'):FDT==='fl'?(fl?'Real filings from the SEC. Every link opens the document on sec.gov.':'Sample list for now. SEC links open the real filings on sec.gov.'):v?'Shares outstanding and buybacks are from SEC filings. Float, holders, short interest and dividend yield are sample numbers.':'Sample numbers for now.';
 
+/* ---------- live macro data (BLS and US Treasury, through our own /api/macro) ----------
+   Calendar: real report dates and results from the Bureau of Labor Statistics. Forecasts are not part of that
+   data, so they are sample numbers: they are greyed out and never decide a color. Green and red compare the
+   result with the one before. Yields: one real closing number a day, so a.ty assets don't tick. */
+const MCR={jobs:{n:'Jobs report'},cpi:{n:'CPI inflation'},ppi:{n:'PPI inflation'},jolts:{n:'Job openings (JOLTS)'},imp:{n:'Import prices'},eci:{n:'Employment cost index'},prod:{n:'Productivity and costs'}};
+/* key: report, name, impact, group, good-for-the-dollar direction, unit, decimals, size of a sample forecast miss */
+const MCE={payrolls:['jobs','Nonfarm payrolls','H','eq',1,'K',0,40],unemp:['jobs','Unemployment rate','H','eq',-1,'%',1,.1],ahe:['jobs','Hourly earnings m/m','M','rt',1,'%',1,.1],
+ cpi:['cpi','CPI m/m','H','rt',1,'%',1,.1],cpiy:['cpi','CPI y/y','H','rt',1,'%',1,.1],core:['cpi','Core CPI m/m','H','rt',1,'%',1,.1],corey:['cpi','Core CPI y/y','H','rt',1,'%',1,.1],
+ ppi:['ppi','PPI m/m','M','rt',1,'%',1,.1],ppicore:['ppi','Core PPI m/m','M','rt',1,'%',1,.1],jolts:['jolts','Job openings (JOLTS)','M','eq',1,'M',2,.1],imp:['imp','Import prices m/m','L','rt',1,'%',1,.1],
+ eci:['eci','Employment costs q/q','M','rt',1,'%',1,.1],prod:['prod','Productivity q/q','L','eq',1,'%',1,.3],ulc:['prod','Unit labor costs q/q','M','rt',1,'%',1,.3]};
+const mcF=(e,v)=>v==null?'–':(e.dg!=null?(+v).toFixed(e.dg):v)+e.u;
+const mcPer=p=>p.includes('Q')?p.slice(5)+' '+p.slice(0,4):new Date(+p.slice(0,4),+p.slice(5)-1,1).toLocaleDateString('en-US',{month:'short',year:'numeric'});
+const mcVals=()=>!!(MCD.cal&&MCD.cal.rows);
+const MCBY=()=>`Dates and results: <a class="lnk" href="https://www.bls.gov" target="_blank" rel="noopener">US Bureau of Labor Statistics</a>${mcVals()?', retrieved '+new Date(MCD.cal.at).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}):''}. BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov. Forecasts are sample numbers. Not financial advice.`;
+function mcBuild(){const{dates,rows}=MCD.cal,ev=[];
+ for(const d of dates)for(const k in MCE){const[rep,name,imp,g,dir,u,dg,mis]=MCE[k];if(rep!==d.id)continue;
+  const R=(rows&&rows[k])||[],i=R.findIndex(r=>r[0]===d.per),out=d.at<=Date.now(),act=out&&i>=0?R[i][1]:null,b=i>=0?R[i-1]:R[R.length-1],prev=b&&b[0]<d.per?b[1]:null,j=Math.abs(hsh(k+d.per))%3-1;
+  ev.push({real:1,rep,k,per:d.per,at:d.at,name,imp,g,dir,u,dg,act,prev,pper:prev==null?'':b[0],f:prev==null?null:+(prev+j*mis).toFixed(dg)})}
+ return ev}
+/* The day or week you picked, then the latest results before it and the next reports after it until the box is full */
+function mcList(now){const d=new Date(now);d.setHours(0,0,0,0);if(P.calv==='w')d.setDate(d.getDate()-(d.getDay()+6)%7);const a=d.getTime(),b=a+(P.calv==='w'?7:1)*864e5+36e5,In=CAL.filter(e=>e.at>=a&&e.at<b),before=CAL.filter(e=>e.at<a),after=CAL.filter(e=>e.at>=b);
+ const back=n=>{const o=[];while(before.length&&o.length<n){const t=before[before.length-1].at;while(before.length&&before[before.length-1].at===t)o.unshift(before.pop())}return o};
+ return In.length>=8?In:[...back(In.length?2:3),...In,...after.slice(0,P.calv==='w'?16:8)]}
+function mcHist(e){const R=(MCD.cal.rows&&MCD.cal.rows[e.k]||[]).filter(r=>r[0]<=e.per);if(R.length<2)return'';
+ return`<div><h3>Recent history</h3><table class="evfx"><tr><td class="m">Period</td><td class="m">Actual</td><td class="m">Change</td></tr>${R.slice(-7).map((r,i,L)=>{if(!i)return'';const c=r[1]-L[i-1][1],q=c*e.dir;return`<tr><td>${mcPer(r[0])}</td><td><b>${mcF(e,r[1])}</b></td><td class="${Math.abs(c)<1e-9?'m':q>0?'u':'d'}">${Math.abs(c)<1e-9?'No change':(c>0?'+':'')+mcF(e,c)}</td></tr>`}).slice(1).reverse().join('')}</table><div class="m" style="font-size:12px;margin-top:6px">Latest revised numbers. A period is left out when BLS did not publish it.</div></div>`}
+Object.assign(EVI,(()=>{const S='US Bureau of Labor Statistics',hot=['Hot is bearish','Hot is stronger','Hot is higher','Hot is lower','Hot is lower'],job=['Mixed. Strong jobs help earnings, but can delay rate cuts','Stronger','Higher','Lower','Lower'],
+ J='Monthly, usually the first Friday, 8:30 AM ET',C='Monthly, about the 10th–15th, 8:30 AM ET',Q='Every quarter, 8:30 AM ET',
+ cg='Lower than expected (cooler inflation): rate cuts get closer, which is usually bullish for stocks and crypto.',cb='Higher than expected (hot inflation): rates stay high for longer. Yields and the dollar jump, and stocks often drop.';
+ return{
+ 'Nonfarm payrolls':{w:'How many jobs US employers added or cut last month, not counting farm work.',why:'It is the biggest read on the job market, and the Fed watches it closely. It often moves every market within seconds.',g:'More jobs than expected: the economy is holding up. That supports the dollar and yields.',b:'Fewer jobs than expected: the economy may be slowing. That raises the odds of Fed rate cuts.',fx:job,fq:J,src:S,typ:'Large, one of the biggest of the month'},
+ 'Unemployment rate':{w:'The share of people who want a job and are looking for one, but do not have one.',why:'The Fed has two goals: low inflation and plenty of jobs. A rising rate is a warning that the economy is weakening.',g:'Lower than expected: the job market is tight, which supports the dollar.',b:'Higher than expected: the job market is weakening, so rate cuts look more likely.',fx:['A rising rate is usually bearish','Weaker','Lower','Higher','Mixed'],fq:J,src:S,typ:'Large, it comes out with payrolls'},
+ 'Hourly earnings m/m':{w:'How much average hourly pay changed from the month before.',why:'Fast pay growth can keep inflation high, because companies pass the cost on in their prices.',g:'Slower pay growth than expected: less inflation pressure, so rate cuts get closer.',b:'Faster pay growth than expected: inflation could stay sticky, so yields often rise.',fx:hot,fq:J,src:S,typ:'Medium to large'},
+ 'CPI y/y':{w:'How much prices paid by consumers have changed over the last 12 months.',why:'This is the inflation number in the headlines. The Fed wants inflation near 2% a year.',g:cg,b:cb,fx:hot,fq:C,src:S,typ:'Large, one of the biggest of the month'},
+ 'Core CPI m/m':{w:'The monthly change in consumer prices without food and energy, which jump around a lot.',why:'It shows the real trend in inflation, so traders often react to this number more than to the headline.',g:cg,b:cb,fx:hot,fq:C,src:S,typ:'Large, often the number that moves markets'},
+ 'Core CPI y/y':{w:'The change in consumer prices over 12 months without food and energy.',why:'It is the cleanest view of whether inflation is really coming down.',g:cg,b:cb,fx:hot,fq:C,src:S,typ:'Large'},
+ 'PPI m/m':{w:'The monthly change in the prices US producers get for their goods and services.',why:'Higher costs for producers often reach shoppers later, so it can hint at where CPI goes next.',g:cg,b:cb,fx:hot,fq:'Monthly, about the 10th–15th, 8:30 AM ET',src:S,typ:'Medium'},
+ 'Core PPI m/m':{w:'The monthly change in producer prices without food and energy.',why:'It strips out the jumpy parts, so it shows the trend in business costs.',g:cg,b:cb,fx:hot,fq:'Monthly, about the 10th–15th, 8:30 AM ET',src:S,typ:'Medium'},
+ 'Job openings (JOLTS)':{w:'How many jobs US employers were trying to fill at the end of the month. It runs about two months behind.',why:'It shows how badly companies need workers. Fewer openings usually come before slower hiring.',g:'More openings than expected: demand for workers is strong, which supports the dollar.',b:'Fewer openings than expected: the job market is cooling, so rate cuts look more likely.',fx:job,fq:'Monthly, 10:00 AM ET',src:S,typ:'Medium'},
+ 'Import prices m/m':{w:'The monthly change in the prices the US pays for goods from other countries.',why:'It shows inflation coming from abroad, for example through oil, tariffs or a weaker dollar.',g:'Lower than expected: less inflation pressure from abroad.',b:'Higher than expected: imported inflation is picking up.',fx:hot,fq:'Monthly, 8:30 AM ET',src:S,typ:'Small'},
+ 'Employment costs q/q':{w:'How much it costs companies to employ people, in pay and benefits, compared with the quarter before.',why:'It is one of the Fed\'s favorite measures of wage inflation.',g:'Lower than expected: wage pressure is easing, so rate cuts get closer.',b:'Higher than expected: wage pressure is sticky, so rates may stay high.',fx:hot,fq:Q,src:S,typ:'Medium'},
+ 'Productivity q/q':{w:'How much more workers produce per hour than in the quarter before, as a yearly rate.',why:'When workers produce more per hour, companies can raise pay without raising prices.',g:'Higher than expected: the economy can grow without more inflation.',b:'Lower than expected: growth is less efficient, which can add to inflation.',fx:['Usually up','Slightly stronger','Mixed','Small effect','Small effect'],fq:Q,src:S,typ:'Small'},
+ 'Unit labor costs q/q':{w:'What companies pay in wages for each unit they produce, as a yearly rate.',why:'If it rises fast, companies either raise prices or earn less.',g:'Lower than expected: less inflation pressure.',b:'Higher than expected: companies may raise prices.',fx:hot,fq:Q,src:S,typ:'Small to medium'}}})());
+/* Yields: rows are [time, 2-year, 10-year] */
+const TYF={US10Y:2,US02Y:1},TYBY='<a class="lnk" href="https://home.treasury.gov/policy-issues/financing-the-government/interest-rate-statistics" target="_blank" rel="noopener">US Treasury</a>, daily par yield curve';
+const tyDay=()=>new Date(MCD.ty).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'America/New_York'});
+const tyTag=()=>`<i class="lvt dly" title="${LVT.dly[1]}">Daily · ${tyDay()}</i>`;
+const bpT=v=>(v>0?'+':'')+(Math.abs(v)<.05?0:v).toFixed(1)+' bp';
+function tyApply(R){if(!R||R.length<2)return;const L=R[R.length-1],pv=R[R.length-2],first=!MCD.ty,wk=new Date(L[0]);wk.setUTCDate(wk.getUTCDate()-(wk.getUTCDay()+6)%7);wk.setUTCHours(0,0,0,0);const mo=Date.UTC(new Date(L[0]).getUTCFullYear(),new Date(L[0]).getUTCMonth(),1);if(MCD.ty===L[0])return;MCD.ty=L[0];
+ for(const s in TYF){const a=A[s],c=TYF[s],at=t=>(R.filter(r=>r[0]<t).pop()||R[0])[c];a.K=R.map((r,i)=>{const v=r[c],o=i?R[i-1][c]:v;return{t:r[0],o,h:Math.max(o,v),l:Math.min(o,v),c:v,v:0,dp:0,ds:0}});
+  a.H=null;a.ty=a.live=1;a.t=.01;a.d=2;a.p0=a.px=a.last=L[c];a.PC=pv[c];a.b=0;a.prints=[];a.L={PDC:pv[c],WO:at(wk.getTime()),MO:at(mo)};a.SO=pv[c];a.K.ss=L[0];
+  [0,1,2,3].forEach(h=>{if(first)delete SIG[s+h];delete HZC[s+'|'+h]});if(first){for(let i=LOG.length-1;i>=0;i--)if(LOG[i].s===s)LOG.splice(i,1);logN=null}}}
+async function mcGet(q){const r=await fetch('/api/macro'+q,{signal:AbortSignal.timeout(15000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error('no data');return j}
+function mcApply(j){const old=MCD.cal||LS.get('ecal',null);if(!j.rows&&old&&old.rows){j.rows=old.rows;j.at=old.at}
+ const was=MCD.on&&mcVals()?CAL:null;MCD.cal=j;CAL=mcBuild();MCD.on=1;if(j.rows)LS.set('ecal',{rows:j.rows,at:j.at});
+ if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)){const t=`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;news({txt:t,sent:0});toast(`<b>Data out</b> ${esc(t)}`)}});
+ $('#pg-macro .explain').innerHTML='Click any event for what it measures and how it moves markets. <span class="u">Green</span> = good for the US dollar compared with last time, <span class="d">red</span> = bad. Results come from the US Bureau of Labor Statistics. Forecasts in <i>grey</i> are sample numbers.';
+ /* Look again two and a half minutes after the next report, and every 10 minutes while a result is missing */
+ clearTimeout(MCD.timer);const n=Date.now(),nx=CAL.find(e=>e.at>n),w=nx?nx.at-n+15e4:0;if(w&&w<864e5)MCD.timer=setTimeout(()=>{MCD.at=0;mcLoad()},w)}
+async function mcLoad(){const n=Date.now(),late=MCD.on&&CAL.some(e=>e.act==null&&e.at<n&&e.at>n-216e5);if(MCD.busy||document.hidden||n-MCD.at<(late?54e4:174e4))return;MCD.busy=1;MCD.at=n;
+ const[c,y]=await Promise.allSettled([mcGet('?part=cal'),mcGet('')]);
+ try{if(c.status==='fulfilled')mcApply(c.value);if(y.status==='fulfilled')tyApply(y.value.yields);if(!MCD.on||!MCD.ty)MCD.at=n-12e5;MRT=0;dirty=1;lvUI();if(PG==='macro'){renderMac();renderCal()}}
+ catch(e){console.info('macro data:',e.message)}finally{MCD.busy=0;MCD.done=1}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)mcLoad()});
+
 /* ---------- boot ---------- */
 lvBoot().then(liveGo=>{
 seed();initCal();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();setBig(P.bigc);renderMF();
 for(let i=0;i<4;i++)genNews();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);
+evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);
 });
 addEventListener('resize',()=>dirty=1);
 }
