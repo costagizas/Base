@@ -5,6 +5,9 @@
    That address is private, so it lives in Vercel's settings as SEC_CONTACT and never in this public code.
    Every visitor shares the cached answers, so the SEC sees very few requests. */
 const API = 'https://data.sec.gov';
+/* Accept small differences in how the setting was typed, such as sec_contact or a stray space */
+const contactName = Object.keys(process.env).find(k => /^sec.?contact$/i.test(k.trim()));
+const CONTACT = contactName ? process.env[contactName].trim() : '';
 const MIN = 60e3, DAY = 864e5;
 const CIK = {
   MSFT: 789019, AAPL: 320193, NVDA: 1045810, AVGO: 1730168, ORCL: 1341439, CRM: 1108524, AMD: 2488, ADBE: 796343, CSCO: 858877, ACN: 1467373,
@@ -33,7 +36,7 @@ async function sec(path) {
   const now = Date.now(), at = slot = Math.max(now, slot + 130);
   if (at > now) await new Promise(r => setTimeout(r, at - now));
   const r = await fetch(API + path, {
-    headers: { 'User-Agent': `ZentraMarkets ${process.env.SEC_CONTACT}`, Accept: 'application/json' },
+    headers: { 'User-Agent': `ZentraMarkets ${CONTACT}`, Accept: 'application/json' },
     signal: AbortSignal.timeout(20000)
   });
   if (!r.ok) throw new Error(`SEC ${r.status} for ${path}`);
@@ -225,7 +228,7 @@ module.exports = async (req, res) => {
     res.end(JSON.stringify(body));
   };
   if (!Object.hasOwn(CIK, t)) return send({ ok: false, why: 'unknown company' }, 86400);
-  if (!process.env.SEC_CONTACT) return send({ ok: false, why: 'no contact' }, 30);
+  if (!CONTACT) return send({ ok: false, why: 'no contact' }, 30);
   try {
     if (fil) return send({ ok: true, cik: CIK[t], ...await shared('f' + t, 50e3, async () => {
       const get = c => sec(`/submissions/CIK${String(c).padStart(10, '0')}.json`).then(j => listFilings(c, j)), a = await get(CIK[t]);
