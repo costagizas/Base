@@ -880,7 +880,10 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 .sbr.L::before{background:var(--up)}.sbr.S::before{background:var(--dn)}
 .sbhd{white-space:nowrap;cursor:default;padding-top:5px;padding-bottom:5px;font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;color:var(--dim);font-weight:600;background:var(--p1)}
 .sbl{padding:0;overflow-y:auto;flex:1 1 auto;min-height:0}
-.sbsy b{font-size:13.5px;letter-spacing:.2px}.sbsy small,.sbpx small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
+.sbsy b{font-size:13.5px;letter-spacing:.2px}
+.sblv{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 0 2px var(--upbg);margin-left:6px;vertical-align:2px}
+.sbbr{flex-wrap:nowrap}.sbbr>span{white-space:nowrap}@media(max-width:1300px){.sbbar{width:90px!important}.sbbr{gap:7px}}
+.sbkey{margin-left:auto;font-size:11.5px;color:var(--mut);white-space:nowrap}.sbkey .sblv{margin:0 6px 0 0}.sbsy small,.sbpx small{display:block;font-size:11px;color:var(--mut);white-space:nowrap}
 .sbsy .ask{display:inline-block;font-size:9.5px;font-weight:700;color:var(--ac);border:1px solid var(--ac);border-radius:3px;padding:0 4px;margin-left:5px;vertical-align:2px;text-transform:uppercase}
 .sbpx{text-align:left}.sbpx b{font-weight:600}.sbpx small.u{color:var(--up)}.sbpx small.d{color:var(--dn)}
 .sbsp svg{width:70px;height:26px;display:block}
@@ -2589,8 +2592,8 @@ function cvUI(){$$('#cvW button').forEach(b=>b.classList.toggle('on',b.dataset.w
 /* The "?" cards. t: title, w: what you are looking at, y: why it helps, r: how to read it [label, meaning, color], tip, src */
 const QH={
  sigb:{t:'Signal board',w:'Every symbol on your watchlist, scored by Oracle from 0 to 100.',y:'You see the strongest setups in seconds, without opening every chart.',
-  r:[['64 or more','Leans long. More checks point up than down.','up'],['37 to 63','Wait. The checks disagree.',''],['36 or less','Leans short. More checks point down.','dn'],['Conviction','How strongly the checks agree. If it is low, trade smaller or skip it.','ac']],
-  tip:'Pick the view that matches how long you hold: Day, Swing or Long-term. Click a row for every check, plus the entry, stop and target.'},
+  r:[['64 or more','Leans long. More checks point up than down.','up'],['37 to 63','Wait. The checks disagree.',''],['36 or less','Leans short. More checks point down.','dn'],['Conviction','How strongly the checks agree. If it is low, trade smaller or skip it.','ac'],['Green dot','Live signal from real prices and candles. Rows without it use sample data.','up']],
+  tip:'Pick the view that matches how long you hold: Day, Swing or Long-term. Live rows are listed first. Click a row for every check, plus the entry, stop and target.',src:'Crypto: live candles from Hyperliquid. Stocks, futures and commodities: sample data.'},
  siglog:{t:'Signal log',w:'A record of every time Oracle changed its mind, such as from Wait to Long.',y:'A fresh change is often the moment to look at a chart.',
   r:[['Flip price','The price when the signal changed.',''],['Since flip','How far price has moved since. Green means it went the way the signal said.','up'],['Driver','The check that mattered most in the change.','ac']],
   tip:'A symbol that keeps flipping back and forth is choppy, so trust its signals less. Long-term flips are rare and deserve a closer look.'},
@@ -4024,11 +4027,13 @@ const SBNM=s=>(A[s].n||'').replace(' E-mini','').replace('Meta Platforms','Meta'
 const sbAge=ms=>{const m=Math.floor(ms/60000);return m<1?'under 1m':m<60?m+'m':m<1440?Math.floor(m/60)+'h '+(m%60)+'m':Math.floor(m/1440)+'d'};
 const sbLbl=b=>b==='L'?'▲ Long':b==='S'?'▼ Short':'● Wait';
 function sbTop(r){const z=r.f.filter(o=>o.pts&&(r.score===0||Math.sign(o.pts)===Math.sign(r.score))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];return z?{k:z.k,t:P.mode==='beg'?z.easy:z.txt.replace(/ \(gap [^)]*\)/,'')}:null}
+const sbLive=s=>{const a=A[s];return!!(a&&a.live&&lvReal(a))};
+const sbDot=s=>sbLive(s)?'<i class="sblv" title="Live: real prices and candles, so this signal is real"></i>':'';
 function sbList(){const L=[],t=BDS,now=Date.now();
  P.wl.forEach(s=>{const o=SIG[s+SBH];if(o)L.push({s,r:o.r,b:o.bias,since:o.since})});return L}
 function sbRow(o,now){const a=A[o.s],r=o.r,b=o.b,D=v=>v==null?'–':fN(v,a.d),q=r.q,w=Math.abs(q-50),col=q>=50?'var(--up)':'var(--dn)',cv=r.conv==='High'?3:r.conv==='Medium'?2:1,tp=sbTop(r);
  return`<div class="sbr ${b}${o.s===BDS?' on':''}" data-s="${o.s}">
-  <div class="sbsy"><b>${o.s}</b>${o.ask?'<span class="ask">asked</span>':''}<small>${esc(SBNM(o.s))}</small></div>
+  <div class="sbsy"><b>${o.s}</b>${sbDot(o.s)}${o.ask?'<span class="ask">asked</span>':''}<small>${esc(SBNM(o.s))}</small></div>
   <div class="sbpx"><b>${fN(a.last,a.d)}</b><small class="${cls(r.cw)}">${pct(r.cw)}</small></div>
   <div class="sbsp">${spark(r.sp,r.sp[r.sp.length-1]>=r.sp[0]?C.up:C.dn,70,26)}</div>
   <div><span class="sbpill ${b}">${sbLbl(b)}</span></div>
@@ -4040,11 +4045,11 @@ function renderSB(){const Z=HZ[SBH],now=Date.now();
   $('#sbCw').textContent='Price · '+Z.cw;
  let L=sbList();const W=L.filter(o=>!o.ask),n=W.length,cL=W.filter(o=>o.b==='L').length,cS=W.filter(o=>o.b==='S').length,cW=n-cL-cS,avg=n?W.reduce((s,o)=>s+o.r.score,0)/n:0;
  const lean=cL-cS>=Math.max(2,n*.2)&&avg>8?'L':cS-cL>=Math.max(2,n*.2)&&avg<-8?'S':'W';
-  $('#sbBr').innerHTML=`<div class="sbbar">${cL?`<i class="L" style="flex:${cL}"></i>`:''}${cW?`<i class="W" style="flex:${cW}"></i>`:''}${cS?`<i class="S" style="flex:${cS}"></i>`:''}</div><span><b class="u">${cL} long</b> · ${cW} wait · <b class="d">${cS} short</b></span><span class="sbvd ${lean}">${lean==='L'?'Bullish tilt':lean==='S'?'Bearish tilt':'Mixed'}</span>`;
- L.sort((x,y)=>(y.ask||0)-(x.ask||0)||Math.abs(y.r.score)-Math.abs(x.r.score));
+  $('#sbBr').innerHTML=`<div class="sbbar">${cL?`<i class="L" style="flex:${cL}"></i>`:''}${cW?`<i class="W" style="flex:${cW}"></i>`:''}${cS?`<i class="S" style="flex:${cS}"></i>`:''}</div><span><b class="u">${cL} long</b> · ${cW} wait · <b class="d">${cS} short</b></span><span class="sbvd ${lean}">${lean==='L'?'Bullish tilt':lean==='S'?'Bearish tilt':'Mixed'}</span>${W.some(o=>sbLive(o.s))?`<span class="sbkey" title="Rows with a green dot run on real prices and candles. ${W.some(o=>!sbLive(o.s))?'The others are sample data.':''}"><i class="sblv"></i>Live</span>`:''}`;
+ L.sort((x,y)=>sbLive(y.s)-sbLive(x.s)||Math.abs(y.r.score)-Math.abs(x.r.score));
  $('#sbBody').innerHTML=L.map(o=>sbRow(o,now)).join('')||'<div class="sbemp">Your watchlist is empty. Add symbols to it on the Workstation and they will show up here.</div>';
  const best=W.filter(o=>o.b!=='W').sort((x,y)=>Math.abs(y.r.score)-Math.abs(x.r.score))[0];
- $('#sbMean').innerHTML=`<b>What it means:</b> the ${Z.n.toLowerCase()} picture is ${lean==='L'?'<b class="u">bullish</b>':lean==='S'?'<b class="d">bearish</b>':'<b>mixed</b>'}. ${best?`Best setup: <b>${best.s}</b> (${best.b==='L'?'long':'short'}). `:''}Click any row and Oracle explains why, with entry, stop and target.`}
+ $('#sbMean').innerHTML=`<b>What it means:</b> the ${Z.n.toLowerCase()} picture is ${lean==='L'?'<b class="u">bullish</b>':lean==='S'?'<b class="d">bearish</b>':'<b>mixed</b>'}. ${best?`Best setup: <b>${best.s}</b> (${best.b==='L'?'long':'short'}${sbLive(best.s)?', live data':', sample data'}). `:''}Click any row and Oracle explains why, with entry, stop and target.`}
 $('#sbHz').onclick=e=>{const b=e.target.closest('button');if(b){SBH=+b.dataset.h;P.sbh=SBH;saveP();renderSB();renderLog()}};
 $('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.dataset.s;if(P.wl.includes(s)){P.sel=s;saveP();buildQuote()}BDS=s;P.bds=BDS;saveP();buildQP();ask(`Should I ${bdVerb(s)} ${s} ${['','today','for a swing','for the long term'][SBH]}?`)}};
 const agoS=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return s<60?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
@@ -4060,7 +4065,7 @@ let logN='';function renderLog(){const all=(P.sblg||'hz')==='all',now=Date.now()
  const nL=L.filter(e=>e.to==='L').length,nS=L.filter(e=>e.to==='S').length;
  $('#logN').innerHTML=L.length?`<b class="u">${nL} to long</b> · <b class="d">${nS} to short</b>`:'';
  $('#logBody').innerHTML=L.length?`<div class="lgr lghd"><span>When</span><span>Symbol</span><span>Signal change</span><span class="n">Flip price</span><span class="n">Since flip</span><span>Driver</span></div>${L.map(e=>{const a=A[e.s],mv=(a.last/e.p-1)*100,good=e.to==='L'?mv>=0:e.to==='S'?mv<=0:null,c=good==null?'m':good?'u':'d';
-   return`<div class="lgr" data-s="${e.s}" title="${esc(e.why)}"><span class="lgt" title="${hms(e.ts)}">${agoK(now-e.ts)}</span><b>${e.s}</b><span class="lgx">${lgPill(e.from)}<i>→</i>${lgPill(e.to)}${all?`<em>${HZ[e.h].n}</em>`:''}</span><span class="n">${fN(e.p,a.d)}</span><span class="n ${c}">${pct(mv)}</span><span class="lgk">${esc(e.k||'–')}</span></div>`}).join('')}`
+   return`<div class="lgr" data-s="${e.s}" title="${esc(e.why)}"><span class="lgt" title="${hms(e.ts)}">${agoK(now-e.ts)}</span><b>${e.s}${sbDot(e.s)}</b><span class="lgx">${lgPill(e.from)}<i>→</i>${lgPill(e.to)}${all?`<em>${HZ[e.h].n}</em>`:''}</span><span class="n">${fN(e.p,a.d)}</span><span class="n ${c}">${pct(mv)}</span><span class="lgk">${esc(e.k||'–')}</span></div>`}).join('')}`
   :`<div class="sbemp">No signal has changed on the ${all?'':HZ[SBH].n.toLowerCase()+' '}view yet. Each flip shows up here with the price and the reason.</div>`;bdSnap()}
 $('#logF').onclick=e=>{const b=e.target.closest('button');if(b){P.sblg=b.dataset.v;saveP();renderLog()}};
 $('#logBody').onclick=e=>{const n=e.target.closest('[data-s]');if(n)select(n.dataset.s,'#workstation')};
