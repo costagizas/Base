@@ -1,6 +1,7 @@
 /* US economic data for the Macro page. Free government sources, no key needed.
      /api/macro            daily 2-year and 10-year yields (US Treasury)
-     /api/macro?part=mood  our own stock fear and greed index, worked out from the Office of Financial Research's daily stress readings
+     /api/macro?part=mood  stock fear and greed: SentiSense's Market Mood (same day, needs a free key saved in Vercel as SENTISENSE_API_KEY).
+                           Without it, our own index from the Office of Financial Research's daily stress readings (two business days behind)
      /api/macro?part=cal   report dates and actual results (Bureau of Labor Statistics)
    BLS allows 25 calls a day without a key, and one call covers every report. So the calendar answer is
    cached until the next report is due. A free key saved in Vercel as BLS_API_KEY raises that to 500. */
@@ -167,6 +168,26 @@ async function stress() {
   return { rows: mood(rows), at: Date.now() };
 }
 
+/* SentiSense Market Mood, 0 (fear) to 100 (greed), worked out several times per trading day. The free plan allows 1,000 calls a month
+   and only covers a site that does not charge or carry ads. Hourly around US trading and every 6 hours otherwise is about 350 calls.
+   Its terms do not allow passing on raw data, so only what the page shows is sent. */
+const ssName = Object.keys(process.env).find(k => /^senti.?sense.?api.?key$/i.test(k.trim()));
+const ssKey = ssName ? process.env[ssName].trim() : '';
+const ssWait = () => {
+  const ny = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })), h = ny.getHours(), d = ny.getDay();
+  return d > 0 && d < 6 && h >= 8 && h < 22 ? HOUR : 6 * HOUR;
+};
+async function sentisense() {
+  if (!ssKey) throw new Error('no SentiSense key saved');
+  const m = (await (await get('https://app.sentisense.ai/api/v2/market-mood?days=60', { headers: { 'X-SentiSense-API-Key': ssKey } })).json()).market || {};
+  const h = (m.history || []).filter(d => /^\d{4}-\d\d-\d\d$/.test(d.date) && Number.isFinite(d.score)).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const last = h[h.length - 1];
+  if (!last || !Number.isFinite(m.currentScore)) throw new Error('SentiSense sent no score');
+  const ago = n => { const t = new Date(Date.parse(last.date) - n * DAY).toISOString().slice(0, 10), d = h.filter(x => x.date <= t).pop(); return d ? Math.round(d.score) : null; };
+  const parts = (m.signals || []).filter(x => typeof x.key === 'string' && Number.isFinite(x.value)).map(x => [x.key, Math.round(x.value)]);
+  return { date: last.date, score: Math.round(m.currentScore), day: ago(1), week: ago(7), month: ago(30), parts, at: Date.now() };
+}
+
 /* Ask a source at most once per period. If it fails, keep the last answer and wait before trying again. */
 function shared(name, ttl, load, retry = 10 * MIN) {
   const m = mem[name] || (mem[name] = { data: null, next: 0, busy: null });
@@ -205,7 +226,10 @@ module.exports = async (req, res) => {
     return send({ ok: true, dates: dates.filter(e => e.at > now - 60 * DAY && e.at < now + 90 * DAY), rows: got && got.rows, at: got && got.at }, got ? fresh(dates, got.rows) : 30 * MIN);
   }
   if (part === 'mood') {
-    const m = await settle(shared('stress', 3 * HOUR, stress));
+    const [s, m] = await Promise.all([ssKey ? settle(shared('sentisense', ssWait, sentisense, 30 * MIN)) : null, settle(shared('stress', 3 * HOUR, stress))]);
+    /* SentiSense only counts while its score is for a newer day than our own */
+    if (s && Date.parse(s.date) > (m ? m.rows[m.rows.length - 1][0] : Date.now() - 6 * DAY)) return send({ ok: true, now: s }, 30 * MIN);
+    if (ssKey) return send({ ok: !!m, ...m }, 10 * MIN);
     return send({ ok: !!m, ...m }, m ? 3 * HOUR : 5 * MIN);
   }
   const y = await settle(shared('yields', 30 * MIN, yields));
