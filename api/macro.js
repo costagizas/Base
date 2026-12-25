@@ -1,6 +1,6 @@
 /* US economic data for the Macro page. Free government sources, no key needed.
      /api/macro            daily 2-year and 10-year yields (US Treasury)
-     /api/macro?part=mood  daily market stress readings (Office of Financial Research), for the stock fear and greed index
+     /api/macro?part=mood  our own stock fear and greed index, worked out from the Office of Financial Research's daily stress readings
      /api/macro?part=cal   report dates and actual results (Bureau of Labor Statistics)
    BLS allows 25 calls a day without a key, and one call covers every report. So the calendar answer is
    cached until the next report is due. A free key saved in Vercel as BLS_API_KEY raises that to 500. */
@@ -131,7 +131,32 @@ async function yields() {
 
 /* The Office of Financial Research, part of the US Treasury, scores stress in world markets after every trading day and
    publishes it two business days later. Above 0 is more stress than usual. Free to reuse with credit.
-   Rows, oldest first: [time, stock prices, volatility, credit, safe assets] */
+   Our index is the average of four parts, each 0 (fear) to 100 (greed): how unusual today's reading is against the year
+   before it. Stock valuations are first compared with their own 125-day average, so that part follows the trend.
+   SOFT keeps one odd week from pushing a part straight to 0 or 100. */
+const YEAR = 252, TREND = 125, SOFT = 1.25;
+const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+/* Share of a bell curve below z, 0 to 100 (Abramowitz and Stegun 26.2.17) */
+function bell(z) {
+  const t = 1 / (1 + .2316419 * Math.abs(z));
+  const p = Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) * t * (.31938153 + t * (-.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return 100 * (z > 0 ? 1 - p : p);
+}
+function mood(rows) {
+  const cols = [1, 2, 3, 4].map(k => rows.map(r => r[k]));
+  cols[0] = cols[0].map((x, i, a) => x - mean(a.slice(Math.max(0, i - TREND + 1), i + 1)));
+  const score = (c, i) => {
+    const w = c.slice(i - YEAR + 1, i + 1), m = mean(w), sd = Math.sqrt(mean(w.map(x => (x - m) ** 2)));
+    return bell(sd > 1e-6 ? (m - c[i]) / sd / SOFT : 0);
+  };
+  const out = [];
+  for (let i = Math.max(YEAR + TREND, rows.length - 260); i < rows.length; i++) {
+    const parts = cols.map(c => score(c, i));
+    out.push([rows[i][0], Math.round(mean(parts)), ...parts.map(Math.round)]);
+  }
+  return out;
+}
+/* Rows, oldest first: [time, index, stock valuations, volatility, credit, safe havens] */
 async function stress() {
   const text = await (await get('https://www.financialresearch.gov/financial-stress-index/data/fsi.csv')).text();
   const lines = text.trim().split(/\r?\n/).map(l => l.split(',').map(c => c.replace(/"/g, '').trim()));
@@ -139,7 +164,7 @@ async function stress() {
   if (col.some(i => i < 0)) throw new Error(`OFR columns changed: ${lines[0].join(' | ').slice(0, 200)}`);
   const rows = lines.slice(1).map(l => [Date.parse(l[col[0]]), ...col.slice(1).map(i => parseFloat(l[i]))]).filter(r => r.every(Number.isFinite)).sort((a, b) => a[0] - b[0]);
   if (rows.length < 600) throw new Error('OFR sent no readings');
-  return { rows: rows.slice(-1800), at: Date.now() };
+  return { rows: mood(rows), at: Date.now() };
 }
 
 /* Ask a source at most once per period. If it fails, keep the last answer and wait before trying again. */
