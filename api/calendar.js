@@ -48,15 +48,22 @@ function unzip(b, name) {
   return (b.readUInt16LE(p + 10) ? zlib.inflateRawSync(raw) : raw).toString('latin1').replace(/\r\n/g, '\n');
 }
 
+/* The rows of one sheet in an .xlsx file, as { A: ..., B: ... } */
+function sheet(b, name) {
+  const words = [...unzip(b, 'xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => text([...m[1].matchAll(/<t[^>]*>([^<]*)</g)].map(x => x[1]).join('')));
+  return [...unzip(b, name).matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)].map(([, row]) => {
+    const c = {};
+    for (const [, col, a, v] of row.matchAll(/<c r="([A-Z]+)\d+"([^>]*)>(?:<f[^>]*>[^<]*<\/f>|<f[^>]*\/>)?<v>([^<]*)<\/v>/g)) c[col] = /t="s"/.test(a) ? words[+v] : v;
+    return c;
+  });
+}
+
 /* Every GDP estimate as it was first published: { '2026-Q3': [['2026-12-23', 4.3, 'Third'], ['2026-11-25', 4.3, 'Second'], ...] }, newest first */
 async function gdpEstimates() {
   const b = Buffer.from(await (await get('https://apps.bea.gov/national/xls/gdp-gdi-vintage-history.xlsx', { signal: AbortSignal.timeout(15000) })).arrayBuffer());
-  const words = [...unzip(b, 'xl/sharedStrings.xml').matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => text([...m[1].matchAll(/<t[^>]*>([^<]*)</g)].map(x => x[1]).join('')));
   const out = {};
   let q = null;
-  for (const [, row] of unzip(b, 'xl/worksheets/sheet2.xml').matchAll(/<row [^>]*>([\s\S]*?)<\/row>/g)) {
-    const c = {};
-    for (const [, col, a, v] of row.matchAll(/<c r="([A-Z]+)\d+"([^>]*)><v>([^<]*)<\/v>/g)) c[col] = /t="s"/.test(a) ? words[+v] : v;
+  for (const c of sheet(b, 'xl/worksheets/sheet2.xml')) {
     const m = /^(\d{4})\s*Q(\d)/.exec(c.A || ''), d = /^([A-Z][a-z]{2})[a-z]*\.? (\d+), (\d{4})/.exec(c.G || ''), n = parseFloat(c.E);
     if (m) out[q = `${m[1]}-Q${m[2]}`] = [];
     else if (q && d && Number.isFinite(n)) out[q].push([`${d[3]}-${String(MON.indexOf(d[1]) + 1).padStart(2, '0')}-${d[2].padStart(2, '0')}`, n, c.B]);
@@ -317,6 +324,35 @@ async function firsts() {
   return { prod, ulc };
 }
 
+/* ---- estimates by two regional Fed banks, shown as Forecast. They are not Wall Street's consensus, so the page names the bank ---- */
+/* New York Fed Staff Nowcast: one GDP estimate a week per quarter. Its terms allow business use with credit */
+async function newYork() {
+  const b = Buffer.from(await (await get('https://www.newyorkfed.org/medialibrary/Research/Interactives/Data/NowCast/Downloads/New-York-Fed-Staff-Nowcast_download_data.xlsx', { signal: AbortSignal.timeout(15000) })).arrayBuffer());
+  const all = sheet(b, 'xl/worksheets/sheet2.xml'), [head, ...rows] = all.slice(all.findIndex(r => r.A === 'Forecast Date')), out = {};
+  for (const r of rows) for (const c in head) {
+    const q = /^(\d{4})Q(\d)$/.exec(head[c]), v = parseFloat(r[c]);
+    if (q && +r.A > 40000 && Number.isFinite(v)) (out[`${q[1]}-Q${q[2]}`] = out[`${q[1]}-Q${q[2]}`] || []).push([iso((r.A - 25569) * DAY), v]);
+  }
+  if (!Object.keys(out).length) throw new Error('New York Fed file has a new layout');
+  return out;
+}
+/* Cleveland Fed inflation nowcast: CPI and PCE, every business day. NONCOMMERCIAL USE ONLY.
+   Before the site charges anyone, get the bank's written permission or set this to false */
+const CLEVELAND = true;
+async function cleveland() {
+  const NAMES = { 'CPI Inflation': 'cpi', 'Core CPI Inflation': 'core', 'PCE Inflation': 'pcem', 'Core PCE Inflation': 'cpcem' }, YEAR = { cpi: 'cpiy', core: 'corey', pcem: 'pcey', cpcem: 'cpcey' }, out = {};
+  await Promise.all(['month', 'year'].map(async p => {
+    const j = await (await get(`https://www.clevelandfed.org/-/media/files/webcharts/inflationnowcasting/nowcast_${p}.json?sc_lang=en`, { signal: AbortSignal.timeout(20000) })).json();
+    for (const c of j.slice(-6)) for (const d of c.dataset) {
+      /* The line stops the day before the real number comes out, so its last point is the final estimate */
+      const [y, m] = c.chart.subcaption.split('-'), k = NAMES[d.seriesname], v = parseFloat((d.data.filter(x => x.value).pop() || {}).value);
+      if (k && Number.isFinite(v)) (out[p === 'year' ? YEAR[k] : k] = out[p === 'year' ? YEAR[k] : k] || []).push([`${y}-${m.padStart(2, '0')}`, Number(v.toFixed(1)) + 0]);
+    }
+  }));
+  if (Object.keys(out).length < 8) throw new Error('Cleveland Fed file has a new layout');
+  return out;
+}
+
 /* ---- put together ---- */
 function fixed(now) {
   const out = [], a = now - 70 * DAY, b = now + 100 * DAY;
@@ -346,14 +382,18 @@ async function load() {
   const own = (ids, key) => d => wait(d.dates, ids, key)(d);
   const jobs = [src('bea', d => Math.min(own(['gdp'])(d), own(['pce'], 'pcem')(d)), () => bea(Date.now())), src('fed', d => Math.min(own(['ip'])(d), own(['fomc'])(d), 3 * HOUR), () => fed(Date.now())), src('auctions', d => Math.min(3 * HOUR, wait(d.dates, [...new Set(d.dates.map(e => e.id))])(d)), auctions)];
   const nums = [...Object.keys(SURVEYS).map(k => src(k, wait(base, [k]), SURVEYS[k])), src('crude', wait(base, ['crude']), crude), src('gas', wait(base, ['gas']), gas)];
-  const whole = await Promise.all(jobs), flat = await Promise.all(nums);
+  const banks = Promise.all([src('newyork', 3 * HOUR, newYork), CLEVELAND ? src('cleveland', 3 * HOUR, cleveland) : null]);
+  const whole = await Promise.all(jobs), flat = await Promise.all(nums), [ny, cle] = await banks;
   const dates = [...base, ...whole.filter(Boolean).flatMap(w => w.dates)].filter(e => e.at > now - 60 * DAY && e.at < now + 90 * DAY).sort((a, b) => a.at - b.at);
   const rows = {};
   for (const r of [...whole.filter(Boolean).map(w => w.rows), ...flat.filter(Boolean)]) for (const k in r) rows[k] = r[k].slice(-14);
   /* The full wholesale report follows the advance estimate of the same month */
   for (const e of dates) if (e.id === 'whole') { const a = (rows.wholeadv || []).find(r => r[0] === e.per); if (a) { e.prev = a[1]; e.est = 1; } else if (e.at < now) e.rev = 1; }
   delete rows.wholeadv;
-  return { ok: Object.keys(rows).length > 0, dates, rows, off, at: now };
+  /* GDP: the last weekly estimate before the quarter's first report */
+  const fc = { ...(cle || {}) };
+  for (const e of dates) if (e.id === 'gdp' && e.nth === 'Advance') { const v = ((ny || {})[e.per] || []).filter(r => r[0] < iso(e.at)).pop(); if (v) (fc.gdp = fc.gdp || []).push([e.per, Number(v[1].toFixed(1)) + 0]); }
+  return { ok: Object.keys(rows).length > 0, dates, rows, fc, off, at: now };
 }
 /* How long the whole answer may be shared: until just after the next report, at most half an hour, less while a result is missing */
 const KEY = { pce: 'pcem' };
