@@ -1,5 +1,6 @@
 /* US economic data for the Macro page. Free government sources, no key needed.
      /api/macro            daily 2-year and 10-year yields (US Treasury)
+     /api/macro?part=mood  daily market stress readings (Office of Financial Research), for the stock fear and greed index
      /api/macro?part=cal   report dates and actual results (Bureau of Labor Statistics)
    BLS allows 25 calls a day without a key, and one call covers every report. So the calendar answer is
    cached until the next report is due. A free key saved in Vercel as BLS_API_KEY raises that to 500. */
@@ -128,6 +129,19 @@ async function yields() {
   return rows.slice(-280);
 }
 
+/* The Office of Financial Research, part of the US Treasury, scores stress in world markets after every trading day and
+   publishes it two business days later. Above 0 is more stress than usual. Free to reuse with credit.
+   Rows, oldest first: [time, stock prices, volatility, credit, safe assets] */
+async function stress() {
+  const text = await (await get('https://www.financialresearch.gov/financial-stress-index/data/fsi.csv')).text();
+  const lines = text.trim().split(/\r?\n/).map(l => l.split(',').map(c => c.replace(/"/g, '').trim()));
+  const col = [/^date/i, /equity/i, /volatil/i, /credit/i, /safe/i].map(re => lines[0].findIndex(h => re.test(h)));
+  if (col.some(i => i < 0)) throw new Error(`OFR columns changed: ${lines[0].join(' | ').slice(0, 200)}`);
+  const rows = lines.slice(1).map(l => [Date.parse(l[col[0]]), ...col.slice(1).map(i => parseFloat(l[i]))]).filter(r => r.every(Number.isFinite)).sort((a, b) => a[0] - b[0]);
+  if (rows.length < 600) throw new Error('OFR sent no readings');
+  return { rows: rows.slice(-1800), at: Date.now() };
+}
+
 /* Ask a source at most once per period. If it fails, keep the last answer and wait before trying again. */
 function shared(name, ttl, load, retry = 10 * MIN) {
   const m = mem[name] || (mem[name] = { data: null, next: 0, busy: null });
@@ -150,7 +164,7 @@ function fresh(dates, rows) {
 }
 
 module.exports = async (req, res) => {
-  const cal = new URL(req.url, 'http://x').searchParams.get('part') === 'cal';
+  const part = new URL(req.url, 'http://x').searchParams.get('part'), cal = part === 'cal';
   const send = (body, ms) => {
     const s = Math.round(ms / 1000);
     res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${s}, stale-while-revalidate=60`);
@@ -164,6 +178,10 @@ module.exports = async (req, res) => {
     const got = await settle(shared('results', d => fresh(dates, d.rows), results, 30 * MIN));
     const now = Date.now();
     return send({ ok: true, dates: dates.filter(e => e.at > now - 60 * DAY && e.at < now + 90 * DAY), rows: got && got.rows, at: got && got.at }, got ? fresh(dates, got.rows) : 30 * MIN);
+  }
+  if (part === 'mood') {
+    const m = await settle(shared('stress', 3 * HOUR, stress));
+    return send({ ok: !!m, ...m }, m ? 3 * HOUR : 5 * MIN);
   }
   const y = await settle(shared('yields', 30 * MIN, yields));
   return send({ ok: !!y, yields: y }, y ? 30 * MIN : 5 * MIN);
