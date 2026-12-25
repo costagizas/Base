@@ -1,5 +1,6 @@
 name: News headlines
 # Collects real headlines every 15 minutes and stores them as a file on the "news" release, which api/news.js reads.
+# GitHub often starts scheduled runs late or skips them, so each run keeps going for about an hour and the next one takes over.
 # It does not touch the code, so it never starts a new deployment of the site.
 on:
   schedule:
@@ -12,23 +13,29 @@ permissions:
   contents: write
 concurrency:
   group: news
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
-      - name: Collect headlines
+      - name: Collect and store headlines
         run: |
           mkdir -p out
           # Read old headlines again after a change to the script, so new rules apply to all of them
           if [ "${{ github.event_name }}" != "push" ]; then gh release download news -p news.json -O out/old.json || true; fi
-          python3 .github/scripts/news.py out/old.json out/news.json
-      - name: Store them
-        run: |
           gh release view news >/dev/null 2>&1 || gh release create news --prerelease --title "News headlines (data)" --notes "Headlines for the site, refreshed by the News headlines workflow. Source: the GDELT Project, https://www.gdeltproject.org/"
-          gh release upload news out/news.json --clobber
+          ok=0
+          for pass in 1 2 3 4 5; do
+            if [ $pass -gt 1 ]; then sleep 870; fi
+            if python3 .github/scripts/news.py out/old.json out/news.json && gh release upload news out/news.json --clobber; then
+              cp out/news.json out/old.json; ok=1
+            else
+              echo "::warning::pass $pass failed, trying again in 15 minutes"
+            fi
+          done
+          [ $ok = 1 ]
