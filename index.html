@@ -2595,7 +2595,7 @@ const QH={
   tip:'The number is small on big coins, so watch how it changes more than its size.',src:'Hyperliquid futures against an average spot price from several big exchanges.'},
  lstream:{t:'Liquidations stream',w:'Trades that exchanges closed by force because the trader ran out of margin.',y:'They push price further the same way, and a big wave often comes near the end of a move.',
   r:[['LONG ▼','A long was closed, which means forced selling. When the wave dries up, watch for a bounce.','dn'],['SHORT ▲','A short was closed, which means forced buying. When it slows, the rise may fade.','up'],['🐋','$5M or more. Big enough to move price on its own.','']],
-  src:'Rows with an exchange name add up one minute on that exchange, a few minutes behind. Rows with a price are single trades on Lighter as they happen. All coins means BTC, ETH, SOL and XRP on the big exchanges, plus every coin on Lighter. Real totals are higher, because exchanges do not publish every one.'},
+  src:'Rows with an exchange name are one-minute totals, a few minutes behind. Rows with a price are single trades on Lighter, as they happen. All coins covers BTC, ETH, SOL and XRP, plus every coin on Lighter. Real totals are higher, because exchanges do not publish every one.'},
  struct:{t:'Market structure',w:'Where money is moving inside crypto: into Bitcoin, into other coins (alts), or out altogether.',y:'Coins rarely move alone, so this helps you choose what to trade and how much risk to take.',
   r:[['BTC dominance','Bitcoin’s share of the whole market. When it rises, alts usually lag.','#f7a84a'],['Alts beating BTC','Traders are taking more risk, and alts can outrun Bitcoin.','up'],['Stablecoins','Crypto’s cash. Rising supply means more money ready to buy.','ac'],['ETF flows','Money going in means funds are buying real Bitcoin.','']],
   tip:'The BTC to Alts bar shows who has led over the last 90 days: 75 or more is altcoin season, 25 or less is Bitcoin season.',src:'Market totals and the season index come from CoinMarketCap. Stablecoins adds up USDT and USDC, the two biggest.'},
@@ -2638,17 +2638,20 @@ const QH={
   r:[['Blue band','The expected move, up or down.','ac'],['White ticks','The stock’s average move after its last 8 reports.',''],['Bigger than usual','Traders are braced for a surprise. More risk, and options cost more.','#ffc14d'],['Smaller than usual','Traders expect a calmer report than normal.','']],
   tip:'If you hold through earnings, trade smaller when the expected move is big.'}};
 let QK=null;
-let QHV=null,QHT=0;
+let QHV=null,QHT=0,QY=0; /* QY: page scroll when the card opened */
 function qClose(){$('#qpop').hidden=true;QK=null;QHV=null;clearTimeout(QHT);$$('.fdq.on').forEach(b=>b.classList.remove('on'))}
 function qOpen(btn){const k=btn.dataset.q,h=k==='rsfin'&&sxV(RS)?QH.rsfinSec:QH[k];if(!h)return;if(QK===k){qClose();return}qClose();QK=k;btn.classList.add('on');
  const p=$('#qpop'),qc=c=>c?` style="color:${c[0]==='#'?c:`var(--${c})`}"`:'';p.innerHTML=`<button class="qx" aria-label="Close">✕</button><h4>${h.t}</h4><p class="qpw">${h.w}</p><p class="qpy">${h.y}</p><h5>How to read it</h5><dl>${h.r.map(([l,m,c])=>`<dt${qc(c)}>${l}</dt><dd>${m}</dd>`).join('')}</dl>${h.tip?`<p class="qpt"><b>Tip:</b> ${h.tip}</p>`:''}${h.src?`<p class="qps">${h.src}</p>`:''}`;p.hidden=false;
- const r=btn.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight;let L=Math.min(Math.max(10,r.left-20),innerWidth-w-10),T=r.bottom+8;if(T+hh>innerHeight-10)T=Math.max(10,r.top-hh-8);p.style.left=L+'px';p.style.top=T+'px'}
+ const r=btn.getBoundingClientRect(),w=p.offsetWidth,hh=p.offsetHeight;QY=scrollY;let L=Math.min(Math.max(10,r.left-20),innerWidth-w-10),T=r.bottom+8;if(T+hh>innerHeight-10)T=Math.max(10,Math.min(r.top,innerHeight-2)-hh-8);p.style.left=L+'px';p.style.top=T+'px'}
 document.addEventListener('click',e=>{const b=e.target.closest('.fdq[data-q]');if(b&&QHV&&QHV===b.dataset.q&&QK===QHV){e.preventDefault();e.stopPropagation();QHV=null;clearTimeout(QHT);return}if(b){e.preventDefault();e.stopPropagation();qOpen(b);return}if(e.target.closest('.qx')||!e.target.closest('#qpop'))qClose()},true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&QK)qClose()});
 const qHvOut=()=>{clearTimeout(QHT);QHT=setTimeout(()=>{if(QHV&&QK===QHV)qClose()},220)};
 $('#pg-research').addEventListener('mouseover',e=>{const b=e.target.closest('.fdq[data-q]');if(!b||!matchMedia('(hover:hover)').matches)return;clearTimeout(QHT);if(QK===b.dataset.q)return;if(QK&&!QHV)return;qOpen(b);QHV=b.dataset.q});
 $('#pg-research').addEventListener('mouseout',e=>{const b=e.target.closest('.fdq[data-q]');if(b&&QHV&&!(e.relatedTarget&&(b.contains(e.relatedTarget)||e.relatedTarget.closest('#qpop'))))qHvOut()});
-document.addEventListener('mouseover',e=>{if(QHV&&e.target.closest&&e.target.closest('#qpop'))clearTimeout(QHT)});document.addEventListener('mouseout',e=>{if(QHV&&e.target.closest&&e.target.closest('#qpop')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#qpop')))qHvOut()});addEventListener('scroll',e=>{if(QK&&e.target!==$('#qpop'))qClose()},true);
+document.addEventListener('mouseover',e=>{if(QHV&&e.target.closest&&e.target.closest('#qpop'))clearTimeout(QHT)});document.addEventListener('mouseout',e=>{if(QHV&&e.target.closest&&e.target.closest('#qpop')&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('#qpop')))qHvOut()});
+/* close when the reader scrolls away; live updates also shift the page a little, and those must not close the card */
+['wheel','touchmove'].forEach(t=>addEventListener(t,e=>{if(QK&&!(e.target.closest&&e.target.closest('#qpop')))qClose()},{capture:true,passive:true}));
+addEventListener('scroll',()=>{if(QK&&Math.abs(scrollY-QY)>150)qClose()});
 $('#cCvd').addEventListener('mousemove',e=>{const r=e.target.getBoundingClientRect();CVH={x:e.clientX-r.left};drawCvd()});
 $('#cCvd').addEventListener('mouseleave',()=>{CVH=null;drawCvd()});
 $('#cvW').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.cvw=b.dataset.w;saveP();cvUI();drawCvd()};cvUI();
