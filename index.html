@@ -368,7 +368,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .calt tr.cday td{background:var(--p2);color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 10px;cursor:default}
 .calw{max-height:var(--calh,460px);overflow:auto}.calr{height:388px;min-height:388px;max-height:388px}.cfl{margin-left:6px;padding:2px 4px;font-size:9.5px}@media(max-width:1400px){.cfl{display:none}}@media(max-width:1500px){.calr td,.calr th{padding-left:7px;padding-right:7px}}@media(max-width:1340px){.calr td,.calr th{padding-left:5px;padding-right:5px}.calr .cdp{margin-left:4px;padding:1px 5px}}.tile .lvt{padding:2px 4px;font-size:9.5px}
 .calw thead th{position:sticky;top:0;z-index:1;background:var(--p1)}
-.cvt{display:inline-flex;gap:5px;margin-left:10px;font-weight:400}.cvt .chip{font-size:12px;padding:2px 10px}
+.cvt{display:inline-flex;gap:5px;margin-left:10px;font-weight:400}.cvt .chip{font-size:12px;padding:2px 10px;white-space:nowrap;flex:none}#nextEv{white-space:nowrap}@media(max-width:1700px){.nxn{display:none}}@media(max-width:1400px){.cvt{gap:3px;margin-left:6px}.cvt .chip{padding:2px 7px}}
 .calt tr.cnext td{background:rgba(76,141,255,.08)}.calt tr.cnext td:first-child{box-shadow:inset 3px 0 0 var(--ac)}
 .calt tr.cdone td{color:var(--mut)}.calt .cur{font-size:11px;font-weight:700;color:var(--mut);border:1px solid var(--ln2);border-radius:4px;padding:1px 5px}
 .ib{display:inline-flex;gap:2px;vertical-align:middle}.ib i{width:5px;height:12px;border-radius:1px;background:var(--p3)}.ib.H i{background:var(--dn)}.ib.M i:nth-child(-n+2){background:#f08a4b}.ib.L i:first-child{background:var(--wa)}
@@ -993,7 +993,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  </div>
  <div class="grid mac">
   <div class="grid">
-   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Everything today, then what comes next">1 day</button><button type="button" class="chip" data-v="w" title="Everything this week, Monday to Sunday">1 week</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast<i class="lvt cfl" title="Real estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). They are not Wall Street's average forecast. Other reports show a dash.">Fed</i></th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
+   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Everything today, then what comes next">Today</button><button type="button" class="chip" data-v="w" title="Everything this week, Monday to Sunday">This week</button><button type="button" class="chip" data-v="n" title="Everything next week, Monday to Sunday">Week ahead</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast<i class="lvt cfl" title="Real estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). They are not Wall Street's average forecast. Other reports show a dash.">Fed</i></th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
    <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
   </div>
   <div class="grid">
@@ -1466,7 +1466,7 @@ function genNews(){
 let CAL=[];
 /* Real report dates, results and Treasury yields, see "live macro data" below */
 const MCD={on:0,done:0,cal:null,at:0,busy:0,ty:0,timer:0};
-if(P.calv!=='w')P.calv='d';
+if(!/^[wn]$/.test(P.calv))P.calv='d';
 let CVL=[];
 /* ---------- canvas helpers ---------- */
 function prep(cv){const r=cv.getBoundingClientRect();if(r.width<10||r.height<10)return null;const d=window.devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,W:r.width,H:r.height}}
@@ -2037,7 +2037,7 @@ function renderCal(){const now=Date.now(),nx=CAL.find(e=>MCD.on?e.at>now&&!e.hol
  CVL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday${td?' ctoday':''}"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
   const done=e.act!=null,late=!done&&e.at<=now,f=v=>mcF(e,v),cm=evCmp(e),nxt=MCD.on?nx&&e.at===nx.at:e===nx;
   h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${e.hol?'All day':hm(e.at)}</b>${!done&&!late?`<span class="cdp">${nxt?'next · ':''}${e.at-now>=864e5&&!e.real?'in ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?e.dn||'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):late?'–':''}</b></td><td class="n"${e.real&&e.f!=null?` title="${mcFcN(e)} estimate, not Wall Street’s average forecast"`:''}>${e.f==null?e.real&&!e.t?'<span class="m">–</span>':'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
- $('#calBody').innerHTML=h||`<tr><td colspan="8" class="m" style="padding:24px 12px;cursor:default">${mcWait('report dates')}</td></tr>`;$('#nextEv').textContent=nx?`Next: ${MCD.on?MCR[nx.rep].n:nx.name} in ${fmtCd(nx.at-now)}`:'';
+ $('#calBody').innerHTML=h||`<tr><td colspan="8" class="m" style="padding:24px 12px;cursor:default">${mcWait('report dates')}</td></tr>`;$('#nextEv').innerHTML=nx?`Next<span class="nxn">: ${esc(MCD.on?MCR[nx.rep].n:nx.name)}</span> in ${fmtCd(nx.at-now)}`:'';
  if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
 $('#calV').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||P.calv===b.dataset.v)return;P.calv=b.dataset.v;saveP();renderCal();const pb=$('#calBody').closest('.pb');pb.scrollTop=0;if(P.calv==='w'){const t=$('#calBody tr.ctoday');if(t)pb.scrollTop=t.offsetTop-pb.querySelector('thead').offsetHeight}};
 let EVO=null;
@@ -4692,9 +4692,9 @@ function mcBuild(){const{dates,rows}=MCD.cal,ev=[],now=Date.now();
   const R=(rows&&rows[k])||[],i=R.findIndex(r=>r[0]===per),out=d.at<=now&&!d.wait,act=out?(d.act!=null?d.act:i>=0?R[i][1]:null):null,b=i>=0?R[i-1]:R[R.length-1],prev=d.rev?(i=>i?i[1]:null)(((MCD.first||{})[k]||[]).find(r=>r[0]===per)):'prev'in d?d.prev:b&&b[0]<per?b[1]:null,fc=k==='gdp'&&d.nth!=='Advance'?null:((MCD.cal.fc||{})[k]||[]).find(r=>r[0]===per);
   ev.push({real:1,rep,k,per,at:d.at,name:d.nth?`${name} (${d.nth})`:name,nth:d.nth,rev:d.rev,est:d.est||d.nth&&d.nth!=='Advance'||d.rev,imp,g,dir,u,dg,act,prev,pper:prev==null||!b?'':d.est||d.rev||d.nth&&d.nth!=='Advance'?per:b[0],f:fc?fc[1]:null,btc:d.btc,size:d.size})}}
  const I={H:0,M:1,L:2};return ev.sort((a,b)=>a.at-b.at||(a.at<=now)*((a.act==null)-(b.act==null))||I[a.imp]-I[b.imp])}
-/* 1 day: everything today. Until today's first result is out, the last day with reports stays on top of it.
-   1 week: everything from Monday to Sunday. Quiet days and weeks fill up with what comes next */
-function mcList(now){const w=P.calv==='w',d=new Date(now);d.setHours(0,0,0,0);if(w)d.setDate(d.getDate()-(d.getDay()+6)%7);const a=d.getTime();d.setDate(d.getDate()+(w?7:1));const b=d.getTime(),In=CAL.filter(e=>e.at>=a&&e.at<b),before=CAL.filter(e=>e.at<a&&!e.hol),after=CAL.filter(e=>e.at>=b);
+/* Today: everything today. Until today's first result is out, the last day with reports stays on top of it.
+   This week: everything from Monday to Sunday. Week ahead: the same for next week, and nothing else. Quiet days and weeks fill up with what comes next */
+function mcList(now){const nw=P.calv==='n',w=nw||P.calv==='w',d=new Date(now);d.setHours(0,0,0,0);if(w)d.setDate(d.getDate()-(d.getDay()+6)%7+(nw?7:0));const a=d.getTime();d.setDate(d.getDate()+(w?7:1));const b=d.getTime(),In=CAL.filter(e=>e.at>=a&&e.at<b),before=CAL.filter(e=>e.at<a&&!e.hol),after=CAL.filter(e=>e.at>=b);if(nw)return In;
  let back=[];if(before.length&&!In.some(e=>e.act!=null&&!e.hol)){const l=new Date(before[before.length-1].at).toDateString();back=before.filter(e=>new Date(e.at).toDateString()===l)}
  return[...back,...In,...(In.length>=8?[]:after.slice(0,w?16:8))]}
 function mcHist(e){const R=(MCD.cal.rows&&MCD.cal.rows[e.k]||[]).filter(r=>r[0]<=e.per);if(R.length<2)return'';
