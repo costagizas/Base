@@ -447,7 +447,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .anlh{display:flex;justify-content:space-between;font-size:12px;white-space:nowrap}.anlh div:last-child{text-align:right}.anlh small{display:block;font-size:11px;color:var(--mut)}.anlh b{font-weight:600;margin-right:4px}
 #fdm{position:fixed;inset:0;z-index:60;background:rgba(5,8,12,.72);display:flex;align-items:center;justify-content:center;padding:20px}#fdm[hidden]{display:none}
 .fdbtn{flex:none;font-size:13px;padding:0 14px;align-self:stretch}
-#sideFoot a{display:inline;padding:0;margin:0}.lvt.sec,.lvt.nws{background:rgba(31,199,126,.13);color:var(--up)}.lvt.nww,.lvt.secv,.lvt.secq,.lvt.secc,.lvt.secpg,.lvt.secw,.lvt.secow,.lvt.secold{background:rgba(76,141,255,.15);color:var(--acl)}
+#nwFx:empty{display:none}#sideFoot a{display:inline;padding:0;margin:0}.lvt.sec,.lvt.nws{background:rgba(31,199,126,.13);color:var(--up)}.lvt.nww,.lvt.secv,.lvt.secq,.lvt.secc,.lvt.secpg,.lvt.secw,.lvt.secow,.lvt.secold{background:rgba(76,141,255,.15);color:var(--acl)}
 .sxw #rsFst,.sxw #rsFch,.sxw #rsVal,.sxw #rsPeers .sxv{opacity:.25}.erk span .lvt{display:inline-block;margin-left:6px;padding:2px 5px;font-size:10px}.vlt em.smp{color:var(--wa)}
 .fdsub{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.fdsub .sp{flex:1}
 .fdt2{width:100%;font-size:13px}.fdt2 th,.fdt2 td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}.fdt2 th:first-child,.fdt2 td:first-child{text-align:left}
@@ -3097,7 +3097,7 @@ const RNC={co:'Company news',an:'Analyst news',in:'Industry',zm:'Market update'}
 const nwCol=p=>NWC[Math.abs(hsh(p))%NWC.length],nwIni=n=>n.replace(/^The /,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
 const nwTag=x=>x.zm?'<span class="nwsrc zm"><i>✦</i>ZentraMarkets</span>':`<span class="nwsrc"><i style="background:${nwCol(x.p)}">${esc(nwIni(x.p))}</i>${esc(x.p)}</span>`;
 const nwSn=x=>x.sent?`<span class="sn ${x.sent>0?'u':'d'}" title="Read from the words in the headline">${x.sent>0?'▲ Positive':'▼ Negative'}</span>`:x.zm?'':'<span class="sn n" title="Read from the words in the headline">Neutral</span>';
-const nwCat=x=>x.zm?{up:'News roundup',rc:'Earnings recap',mk:'Market update',cr:'Crypto update'}[x.zm]:x.cat==='co'&&x.w?'Press release':RNC[x.cat]||'';
+const nwCat=x=>x.zm?{up:'News roundup',rc:'Earnings recap',mk:'Market update',cr:'Crypto update'}[x.zm]:x.cat==='co'&&x.w?'Press release':x.cat==='co'&&!x.s.some(k=>RU[k])?(x.c||x.s.some(k=>CRY[k])?'Crypto news':'Market news'):RNC[x.cat]||'';
 function rnList(t){const s=NW.by[t],L=s&&s.L||[],Z=['up','rc'].map(k=>nwZm(k,t)).filter(Boolean);return[...Z,...L]}
 /* No more than n stories per publisher, so one busy outlet can't fill the list */
 const nwMix=(L,n,k=99)=>{const c={};let r=0;return L.filter(x=>!x.p||(c[x.p]||0)<n&&(x.cat!=='in'||r++<k)&&(c[x.p]=(c[x.p]||0)+1))};
@@ -3210,8 +3210,8 @@ function nwOpen(x,L,t){NWL=L=L.filter(y=>!y.ev);NWT=t||null;const z=x.zm?nwZm(x.
  else{const y=nwWhy(x),host=new URL(x.u).hostname.replace(/^www\./,'');main=`<div class="nwby"><span class="nwav" style="background:${nwCol(x.p)}">${esc(nwIni(x.p))}</span><div><b>${esc(x.p)}</b><div class="m">${new Date(x.ts).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})} · ${rnAge(x.ts)} · ${esc(host)}</div></div></div>
   ${x.w?'<p class="m" style="margin:0">This is a press release, written by a company and not by a newsroom.</p>':''}
   <div class="fdt mxmean"><b>Why this kind of news matters (${y[1].toLowerCase()}):</b> ${y[2]}</div>
-  <div id="nwFx">${nwFacts(x,st)}</div>${more}
   <div class="nwout"><div><b>Read the full story on ${esc(x.p)}</b><span class="m">The article belongs to ${esc(x.p)}, so it opens on their site in a new tab. Some publishers ask for a subscription.</span></div><a class="btn pri" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">Read the full article ↗</a></div>
+  <div id="nwFx">${nwFacts(x,st)}</div>${more}
   <p class="m" style="font-size:11.5px;margin:0">Headline and link found through the ${GDL}. Positive or negative is read from the words in the headline. Not financial advice.</p>`}
  $('#nwBox').innerHTML=`<div class="evh"><div style="flex:1;min-width:0"><div class="nwmt">${nwTag(x)}<span class="m">${nwCat(x)}</span>${nwSn(x)}${x.s.map(s=>`<span class="mxtag">${s}</span>`).join('')}</div><h2 style="font-size:21px;line-height:1.3;margin-top:8px">${esc(x.h)}</h2></div><button class="btn" type="button" id="nwX" title="Close (Esc)">✕ Close</button></div><div class="evb">${main}</div>`;
  $('#nwm').hidden=false;$('#nwBox').scrollTop=0;if(PG==='research')rnRender()}
