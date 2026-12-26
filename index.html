@@ -4325,7 +4325,12 @@ $('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.da
 const agoS=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return s<60?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
 const LGW={L:'Long',S:'Short',W:'Wait'};
 /* Trim the Signal board and Signal log lists to whole rows so no row is ever cut in half at the bottom */
-function bdSnap(){if(PG!=='buddy')return;[['#logBody','.lgr'],['#pg-buddy .sbl','.sbr:not(.sbhd)']].forEach(([sel,rs])=>{const el=$(sel);if(!el)return;el.style.maxHeight='';const H=el.clientHeight,top=el.getBoundingClientRect().top-el.scrollTop;let fit=0;for(const r of el.querySelectorAll(rs)){const b=r.getBoundingClientRect().bottom-top;if(b<=H+1)fit=b;else break}if(fit>0&&fit<H-1)el.style.maxHeight=Math.ceil(fit)+'px'})}
+function bdSnap(){if(PG!=='buddy')return;const col=$('#pg-buddy .sbcol'),pn=$('#pg-buddy .sbp'),mean=$('#sbMean');
+ const trim=(sel,rs)=>{const el=$(sel);if(!el)return;el.style.maxHeight='';const H=el.clientHeight,top=el.getBoundingClientRect().top-el.scrollTop;let fit=0;for(const r of el.querySelectorAll(rs)){const b=r.getBoundingClientRect().bottom-top;if(b<=H+1)fit=b;else break}if(fit>0&&fit<H-1)el.style.maxHeight=Math.ceil(fit)+'px'};
+ /* The board shows whole rows only; the space left under "What it means" goes to the Signal log instead of sitting empty */
+ if(col)col.style.gridTemplateRows='';trim('#pg-buddy .sbl','.sbr:not(.sbhd)');
+ if(col&&pn&&mean&&getComputedStyle(col).display==='grid'){const gap=pn.getBoundingClientRect().bottom-mean.getBoundingClientRect().bottom-1;if(gap>2)col.style.gridTemplateRows=`${Math.floor(pn.offsetHeight-gap)}px minmax(0,1fr)`}
+ trim('#logBody','.lgr')}
 addEventListener('resize',()=>{clearTimeout(bdSnap.t);bdSnap.t=setTimeout(bdSnap,80)});
 const agoK=ms=>{const m=Math.floor(ms/60000);return m<1?'now':m<60?m+'m':m<1440?Math.floor(m/60)+'h':Math.floor(m/1440)+'d'};
 const lgPill=b=>`<span class="lgp ${b}">${b==='L'?'▲ Long':b==='S'?'▼ Short':'Wait'}</span>`;
