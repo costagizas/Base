@@ -1,7 +1,8 @@
 /* Coinalyze data for the Crypto page: buy/sell volume for the CVD chart, long/short ratio and liquidations.
    The key stays here (Vercel's settings) and every visitor shares the cached answers.
    The free plan allows 40 calls a minute, and every market asked for counts as one call:
-     ?coin=BTC            CVD: up to 7 markets every 2 min, long/short: up to 2 every 5 min
+     ?coin=BTC            CVD: up to 7 markets every 2 min, long/short: up to 2 every 5 min,
+                          open interest: up to 4 every 10 min
      ?part=liq            liquidations of the biggest coins: 12 markets every 3 min
      ?part=liq&coin=ADA   liquidations of one other coin: 3 markets every 3 min */
 const API = 'https://api.coinalyze.net/v1';
@@ -113,6 +114,23 @@ async function ratio(coin) {
   return { long: +now.toFixed(2), day: +day.toFixed(2), ex: got.map(m => m.name) };
 }
 
+/* 7 days of open interest every 30 minutes, in coins, added up over the exchanges: [time in ms, coins].
+   Only the exchanges whose price already matched this coin in the CVD are counted. */
+async function openInterest(coin, names) {
+  const M = await markets(), list = pick(M.perp, PERP, coin).filter(m => names.includes(m.name));
+  if (!list.length) return null;
+  const all = await history('open-interest-history', list, '30min', 7 * 86400), longest = Math.max(0, ...all.map(m => m.h.length));
+  const got = all.filter(m => m.h.length > longest * 0.8 && Date.now() / 1000 - m.h[m.h.length - 1].t < 2 * 3600);
+  if (!got.length) return null;
+  const from = Math.max(...got.map(m => m.h[0].t)), last = got.map(() => 0), at = got.map(m => new Map(m.h.map(b => [b.t, b.c * m.unit])));
+  const times = [...new Set(got.flatMap(m => m.h.map(b => b.t)))].sort((a, b) => a - b), rows = [];
+  for (const t of times) {
+    at.forEach((x, i) => { if (x.has(t)) last[i] = x.get(t); }); /* an exchange that skips a step keeps its last number */
+    if (t >= from) rows.push([Math.min((t + 1800) * 1000, Date.now()), +last.reduce((a, b) => a + b, 0).toPrecision(7)]);
+  }
+  return { at: Date.now(), ex: got.map(m => m.name), rows };
+}
+
 /* One-minute totals of forced closes over the last 2 hours: [time, coin, 'L' or 'S', dollars, exchange] */
 async function liquidations(coins) {
   const M = await markets();
@@ -148,7 +166,9 @@ module.exports = async (req, res) => {
     ]);
     const v = x => (x.status === 'fulfilled' ? x.value : null);
     if (!v(c) && !v(r)) return send({ ok: false, why: 'source' }, 30);
-    return send({ ok: true, cvd: v(c), ratio: v(r) }, v(c) ? 60 : 30);
+    /* Asked last, so when calls run short it is the open interest that waits */
+    const oi = v(c) && v(c).perp.length ? await shared('oi ' + coin, 10 * MIN - 5e3, () => openInterest(coin, v(c).perp)).catch(() => null) : null;
+    return send({ ok: true, cvd: v(c), ratio: v(r), oi }, v(c) ? 60 : 30);
   } catch (e) {
     return send({ ok: false, why: 'source' }, 30);
   }
