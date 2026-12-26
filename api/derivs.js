@@ -114,19 +114,24 @@ async function ratio(coin) {
   return { long: +now.toFixed(2), day: +day.toFixed(2), ex: got.map(m => m.name) };
 }
 
-/* 7 days of open interest every 30 minutes, in coins, added up over the exchanges: [time in ms, coins].
+/* 16 days of open interest in 30-minute candles, in coins, added up over the exchanges: [start in ms, open, high, low, close].
    Only the exchanges whose price already matched this coin in the CVD are counted. */
 async function openInterest(coin, names) {
   const M = await markets(), list = pick(M.perp, PERP, coin).filter(m => names.includes(m.name));
   if (!list.length) return null;
-  const all = await history('open-interest-history', list, '30min', 7 * 86400), longest = Math.max(0, ...all.map(m => m.h.length));
+  const all = await history('open-interest-history', list, '30min', 16 * 86400), longest = Math.max(0, ...all.map(m => m.h.length));
   const got = all.filter(m => m.h.length > longest * 0.8 && Date.now() / 1000 - m.h[m.h.length - 1].t < 2 * 3600);
   if (!got.length) return null;
-  const from = Math.max(...got.map(m => m.h[0].t)), last = got.map(() => 0), at = got.map(m => new Map(m.h.map(b => [b.t, b.c * m.unit])));
+  const from = Math.max(...got.map(m => m.h[0].t)), last = got.map(() => 0), at = got.map(m => new Map(m.h.map(b => [b.t, b])));
   const times = [...new Set(got.flatMap(m => m.h.map(b => b.t)))].sort((a, b) => a - b), rows = [];
   for (const t of times) {
-    at.forEach((x, i) => { if (x.has(t)) last[i] = x.get(t); }); /* an exchange that skips a step keeps its last number */
-    if (t >= from) rows.push([Math.min((t + 1800) * 1000, Date.now()), +last.reduce((a, b) => a + b, 0).toPrecision(7)]);
+    const sum = [0, 0, 0, 0];
+    got.forEach((m, i) => {
+      const b = at[i].get(t); /* an exchange that skips a step keeps its last number */
+      (b ? [b.o, b.h, b.l, b.c] : Array(4).fill(last[i])).forEach((v, k) => { sum[k] += v * m.unit; });
+      if (b) last[i] = b.c;
+    });
+    if (t >= from) rows.push([t * 1000, ...sum.map(v => +v.toPrecision(6))]);
   }
   return { at: Date.now(), ex: got.map(m => m.name), rows };
 }
