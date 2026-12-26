@@ -50,6 +50,26 @@ function busiest(d) {
   const day = count(24);
   return day.length >= 8 ? { h: 24, top: day } : { h: 48, top: count(48) };
 }
+/* Top stories for the News page: real news first, opinion and clickbait last. Picked by rules, from the headline alone */
+const BIG = /^(CNBC|Reuters|Bloomberg|The Wall Street Journal|Financial Times|MarketWatch|Barron's|AP News|The New York Times|The Washington Post|CNN|CBS News|NBC News|ABC News|NPR|BBC|The Guardian|Axios|Business Insider|Fortune|Forbes|Fox Business|Investor's Business Daily|Morningstar|Yahoo Finance|Marketplace|investingLive|Kitco|CoinDesk|Cointelegraph|The Block|Decrypt|TechCrunch|The Verge|Tom's Hardware)$/;
+const BAIT = /\?|^\d+ |here'?s (?:why|what|how|who|the)|prediction|\bpredict|could be|should you|you'd|you need|better buy|best .* stocks?|stocks? to |forget |history says|this is |attractive|millionaire|only \d|worth \$|is it (?:still|too)|buy now|my |^(?:why|how|what|when) |valuation|chart of the day|for the week|\bdeals (?:at|on)\b|boxing day|price drops|401\(k\)|^(?:he|she|i|my) |live charts|favorite|\bvs\.|buffett|trillion or|: (?:buy|sell|hold)\b/i;
+const EVENT = /\b(?:says?|said|report(?:s|ed)?|announc\w+|launch\w*|cuts?|rais\w+|hits?|falls?|fell|ris(?:e|es)|rose|jumps?|surges?|slides?|drops?|plung\w+|wins?|sues?|approv\w+|agree\w*|acquir\w+|buys?|sells?|settle\w*|plans?|warns?|ban(?:s|ned)?|delay\w*|tops?|beats?|miss(?:es)?|record|deal|data|earnings|billion|rate)\b/i;
+function lead(L, at) {
+  const near = L.filter(x => at - x.t * 1e3 < 48 * 36e5).slice(0, 400), pool = near.length >= 8 ? near : L.slice(0, 40), c = {};
+  for (const x of pool) for (const s of x.s) c[s] = (c[s] || 0) + 1;
+  const score = x => (BIG.test(x.p) ? 3 : 0) - (BAIT.test(x.h) ? 8 : 0) + (EVENT.test(x.h) ? 2 : 0) + (x.m ? 1 : 0) + Math.min(2, x.s.length ? (c[x.s[0]] - 1) / 3 : 0) - (at - x.t * 1e3) / 36e5 / 10 - (x.w ? 9 : 0);
+  const out = [], pub = {}, sub = {};
+  for (const [x] of pool.map(x => [x, score(x)]).sort((a, b) => b[1] - a[1])) {
+    const s = x.s[0];
+    if (pub[x.p] || s && sub[s]) continue;
+    pub[x.p] = 1; if (s) sub[s] = 1;
+    out.push(x);
+    if (out.length === 5) return out;
+  }
+  /* One company's page: every story has the same subject, so only the publisher has to differ */
+  for (const [x] of pool.map(x => [x, score(x)]).sort((a, b) => b[1] - a[1])) if (!out.includes(x) && !pub[x.p] && out.length < 5) { pub[x.p] = 1; out.push(x); }
+  return out;
+}
 function page(d, v, syms, q, from) {
   const set = new Set(syms), words = q.toLowerCase().split(/\s+/).filter(Boolean), news = d.items.filter(x => !x.w);
   const L = v === 'stocks' ? mix(news.filter(x => x.s.some(s => !COINS.has(s) && !FUTURES.has(s))))
@@ -59,7 +79,7 @@ function page(d, v, syms, q, from) {
     : v === 'sym' ? d.items.filter(x => x.s.some(s => set.has(s)))
     : v === 'find' ? (words.length ? d.items.filter(x => { const h = (x.h + ' ' + x.p).toLowerCase(); return words.every(w => h.includes(w)); }) : [])
     : mix(news);
-  return { ok: true, at: d.at, n: L.length, items: L.slice(from, from + PAGE), ...(from ? {} : { busy: busiest(d) }) };
+  return { ok: true, at: d.at, n: L.length, items: L.slice(from, from + PAGE), ...(from ? {} : { busy: busiest(d), lead: v === 'find' ? [] : lead(L, d.at) }) };
 }
 
 module.exports = async (req, res) => {
