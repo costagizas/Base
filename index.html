@@ -2497,7 +2497,7 @@ function pxDraw(){const box=$('#pxC');if(box.clientWidth<40)return;const a=A[CS]
  put($('#pxS'),kv(c.idx?'Value':'Price',pct(pc),cls(pc))+(has?kv('Open interest',pct(oc),cls(oc)):'')+`<span class="k">last ${dy===1?'24h':dy+' days'}</span>`+(v?`<b class="ch" style="background:${v[1]};color:${v[2]}">${v[0]}</b>`:''));
  /* a price move alone changes open interest in dollars, so say it when the coins tell another story */
  const gap=has&&Math.abs(oc-co)>1.5&&(Math.sign(oc)!==Math.sign(co)||Math.abs(co)<{1:1,5:2,16:4}[dy])?` The ${pct(oc)} in dollars comes mostly from the price change. Counted in ${nm}, open interest moved ${pct(co)}.`:'';
- put($('#pxT'),v?`<b>What it means:</b> ${v[3]}${gap}${lvIs(a)?' '+CZBY:''}`:c.idx?`<b>What it means:</b> This is a total for the whole market, so it has no open interest, funding or liquidations. Pick a coin to see those.`:`Open interest history for ${esc(CS)} isn't available right now, so this shows price only.`);
+ put($('#pxT'),v?`<b>What it means:</b> ${v[3]}${gap}${lvIs(a)?' '+CZBY:''}`:c.idx?`<b>What it means:</b> This is a total for the whole market, so it has no open interest, funding or liquidations. Pick a coin to see those.`:`${oiWait(CS)?`Open interest for ${esc(nm)} is loading. The price is live already.`:`The exchanges we use don't share past open interest for ${esc(nm)}, so this chart shows price only.`}`);
  if(PX.st!=='ok')return pxLoad();if(!PX.ch)pxMake();$('#pxM').hidden=true;
  const ch=PX.ch,look=C.p1+C.ink+C.ac,nc=PX.coin!==CS;if(PX.look!==look){PX.look=look;ch.applyOptions(pxLook());PX.ps.applyOptions(pxCandle());if(PX.os)PX.os.applyOptions(pxCandle())}
  if(nc){if(PX.coin&&PX.tm)pxKeep();$$('.pxin').forEach(q=>q.remove());PX.coin=CS;PX.undo=[];if(PX.tool)pxArm('')}
@@ -2515,7 +2515,7 @@ function pxDraw(){const box=$('#pxC');if(box.clientWidth<40)return;const a=A[CS]
 /* The label row of each pane follows the mouse, like on a trading chart */
 function pxLeg(){if(!PX.rows||!PX.ch)return;const a=A[CS],k=PX.hov&&PX.rows.find(q=>q.t===PX.hov)||PX.rows[PX.rows.length-1],nm=esc(CS.replace(/\.X$/,'')),w=$('#pxC').clientWidth>560,cl=k.e>=k.o?'u':'d',put=(e,h)=>{if(e.dataset.h!==h){e.dataset.h=h;e.innerHTML=h}},s=(t,c)=>`<span class="${c}">${t}</span>`;
  put($('#pxLa'),`<b>${nm} ${CRY[CS].idx?'value':'price'}</b><span>${PX.iv}</span>`+(w?s('O '+fN(k.o,a.d),cl)+s('H '+fN(k.h,a.d),cl)+s('L '+fN(k.l,a.d),cl)+s('C '+fN(k.e,a.d),cl):s(fN(k.e,a.d),cl))+s(pct((k.e/k.o-1)*100),cl));
- if(!PX.os)return put($('#pxLb'),'');$('#pxLb').style.top=PX.ch.panes()[0].getHeight()+4+'px';const q=k.q,qc=q&&q.c>=q.o?'u':'d';
+ if(!PX.os){$('#pxLb').style.top='26px';return put($('#pxLb'),CRY[CS].idx?'':`<b>Open interest</b><span>${oiWait(CS)?'loading…':'no history for '+nm+', price only'}</span>`)}$('#pxLb').style.top=PX.ch.panes()[0].getHeight()+4+'px';const q=k.q,qc=q&&q.c>=q.o?'u':'d';
  put($('#pxLb'),`<b>Open interest</b>`+(q?s(pxUsd(q.c),qc)+s(pct((q.c/q.o-1)*100),qc)+(w?`<span>${fN(q.cc,q.cc<1e4?1:0)} ${nm}</span>`:''):'<span>starts 16 days back</span>'))}
 $('#pxW').onclick=e=>{const b=e.target.closest('button');if(b){P.pxi=b.dataset.w;saveP();pxDraw()}};
 /* Full screen: the box covers the page, and the browser goes full screen too where it can (iPhones can't) */
@@ -5110,8 +5110,8 @@ function ltWatch(){const n=Date.now();if(!LV.on)return;
 /* ---------- CVD history, long/short and more liquidations (Coinalyze, through our own /api/derivs) ----------
    The server adds the exchanges up and shares one cached answer, so the key never reaches the browser.
    If it can't be reached, CVD goes back to counting Hyperliquid trades and long/short goes back to sample. */
-const CZ={on:0,c:{},lq:{}},CZBY='<a class="lnk" href="https://coinalyze.net" target="_blank" rel="noopener">Data: Coinalyze</a>',CZOLD=18e5,CZBIG=['BTC','ETH','SOL','XRP'];
-async function czGet(q){const r=await fetch('/api/derivs'+q,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why);CZ.on=1;return j}
+const CZ={on:0,c:{},lq:{},oi:{}},CZBY='<a class="lnk" href="https://coinalyze.net" target="_blank" rel="noopener">Data: Coinalyze</a>',CZOLD=18e5,CZBIG=['BTC','ETH','SOL','XRP'];
+async function czGet(q){const r=await fetch('/api/derivs'+q,{signal:AbortSignal.timeout(12000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw Object.assign(new Error(j.why),{wait:j.wait});CZ.on=1;return j}
 const czOn=a=>lvIs(a)&&a.live&&!!a.cz&&Date.now()-a.cz.cvd.at<CZOLD;
 /* The minute rows, with the coin's own price from its candles */
 function czF(a){const z=a.cz,k=a.K[a.K.length-1].t;if(z.k!==k){z.k=k;const m=new Map(a.K.map(b=>[b.t,b.c]));z.F.forEach(f=>{f.c=m.get(f.t)||0})}return z.F}
@@ -5121,8 +5121,13 @@ async function czCoin(s){const a=A[s],w=CZ.c[s]||(CZ.c[s]={nx:0});if(Date.now()<
  try{const j=await czGet('?coin='+encodeURIComponent(a.hl)),c=CRY[s];
   if(j.cvd&&j.cvd.perp.length&&j.cvd.rows.length>1)a.cz={cvd:j.cvd,F:j.cvd.rows.map(([t,p,pv,q,sv])=>({t:t*1e3,c:0,p,pv,s:q,sv}))};
   if(j.ratio){const x=v=>v/(100-v);c.lsr=x(j.ratio.long);c.lsx={at:Date.now(),day:x(j.ratio.day)};LQC={}}
-  if(j.oi&&j.oi.rows.length>4)a.oi=j.oi;
-  if(j.cvd&&j.ratio)w.nx=Date.now()+12e4;dirty=1;lvUI()}catch(e){if(e.message==='unknown coin')w.nx=Date.now()+36e5}}
+  if(j.cvd&&j.ratio)w.nx=Date.now()+12e4;dirty=1;lvUI()}catch(e){if(e.message==='unknown coin')w.nx=Date.now()+36e5;else if(e.wait)w.nx=Date.now()+e.wait*1e3}}
+/* Open interest for the price chart. It is asked for before everything else, so going through many coins quickly still works.
+   w.no: none of the exchanges publishes it for this coin. */
+async function czOi(s,pre){const a=A[s],w=CZ.oi[s]||(CZ.oi[s]={nx:0});if(Date.now()<w.nx)return;w.nx=Date.now()+15e3;
+ try{const{oi}=await czGet('?part=oi&coin='+encodeURIComponent(a.hl)+(pre?'&pre=1':''));w.no=oi.rows.length<5;if(!w.no)a.oi=oi;w.ok=1;w.nx=Date.now()+(w.no?36e5:Date.now()-oi.at>9e5?1e4:6e5)}
+ catch(e){if(e.message==='unknown coin'){w.no=1;w.nx=Date.now()+36e5}else w.nx=Date.now()+(e.wait?e.wait*1e3+Math.random()*2e3:15e3)}w.pre=pre&&!w.ok;dirty=1}
+const oiWait=s=>LV.on&&!(CZ.oi[s]&&CZ.oi[s].no);
 async function czLq(s){const w=CZ.lq[s]||(CZ.lq[s]={nx:0});if(Date.now()<w.nx)return;w.nx=Date.now()+4e4;
  try{const{liq}=await czGet('?part=liq'+(s?'&coin='+encodeURIComponent(A[s].hl):''));w.nx=Date.now()+12e4;w.at=liq.at;w.ex=liq.ex;
   w.rows=liq.rows.map(([t,n,side,usd,ex])=>{const y=s||n;return{ts:Math.min(t*1e3+6e4,liq.at),s:y,side,usd,ex,k:t+y+side+ex}});dirty=1;lvUI()}catch(e){if(e.message==='unknown coin')w.nx=Date.now()+36e5}}
@@ -5130,7 +5135,11 @@ const czLiq=one=>{const w=CZ.lq[one&&!CZBIG.includes(CS)?CS:''];return w&&w.rows
 const lsTag=()=>{const z=czLiq(LSF==='one'),t=LT.on?ltState():'sample';return!z?t:t==='ltl'?'czq':'czq3'};
 function czWatch(){if(!LV.on||document.hidden)return;const s=PG==='crypto'?CS:PG==='workstation'?P.sel:null,n=Date.now();
  for(const k in CZ.c){const c=CRY[k];if(c&&c.lsx&&n-c.lsx.at>36e5){delete c.lsx;c.lsr=1.05}}
- if(s&&CRY[s]&&A[s].hl&&lvIs(A[s]))czCoin(s);
+ if(CZ.s!==s){CZ.s=s;CZ.t=n;const w=CZ.oi[s];if(w&&w.pre)w.nx=0}
+ /* the other data waits until someone stays on a coin, so it doesn't use up the calls the chart needs */
+ if(s&&CRY[s]&&A[s].hl&&lvIs(A[s])){if(PG!=='crypto')czCoin(s);else{czOi(s);const w=CZ.oi[s];if(w.no||w.ok&&n-CZ.t>2500||n-CZ.t>2e4)czCoin(s);
+  /* someone who stays on a coin for a while gets their saved coins loaded one by one, so those open at once */
+  if(w.ok&&n-CZ.t>2e4&&n>(CZ.p||0)){CZ.p=n+15e3;const k=P.crFav.find(k=>k!==s&&CRY[k]&&!CRY[k].idx&&A[k]&&A[k].hl&&lvIs(A[k])&&!(CZ.oi[k]&&CZ.oi[k].ok)&&!(CZ.oi[k]&&n<CZ.oi[k].nx));if(k)czOi(k,1)}}}
  if(PG==='crypto'){const one=LSF==='one'&&A[CS].hl&&!CZBIG.includes(CS);czLq(one?CS:'')}}
 /* ---------- live market totals (CoinMarketCap, through our own /api/totals) ----------
    Rows are [time, total $B, BTC %, ETH %, 24h volume $B]. An index with a.cm is real: no made-up ticks,
