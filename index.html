@@ -47,7 +47,7 @@ textarea{resize:vertical;width:100%}
 #top{height:50px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--ln);background:var(--p1);position:sticky;top:0;z-index:20}
 .logo{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:700;font-size:16px;flex:none}
 .logo span{color:var(--mut);font-weight:500;font-size:13px}
-#sf{flex:1;max-width:340px}body[data-pg=research] #sf{visibility:hidden}#q{width:100%}
+#sf{flex:1;max-width:340px}body[data-pg=research] #sf,body[data-pg=news] #sf{visibility:hidden}#q{width:100%}
 .lvt{font:600 10.5px/1 Inter,system-ui,sans-serif;font-style:normal;white-space:nowrap;border-radius:4px;padding:3px 6px;flex:none;background:rgba(var(--fgr),.07);color:var(--dim);vertical-align:middle;letter-spacing:.1px;cursor:help}
 .lvt.dly,.lvt.sfg,.lvt.bls,.lvt.blsd,.lvt.live,.lvt.ltl,.lvt.hlc,.lvt.czc,.lvt.czq,.lvt.czq3,.lvt.czl,.lvt.cmc,.lvt.cmm,.lvt.cms{background:rgba(31,199,126,.13);color:var(--up)}.lvt.sample,.lvt.posts,.lvt.allsmp{background:rgba(229,182,74,.13);color:var(--wa)}.lvt.mix,.lvt.macp,.lvt.typ,.lvt.mrp,.lvt.mcl,.lvt.erp,.lvt.part,.lvt.cmpart,.lvt.load{background:rgba(76,141,255,.15);color:var(--acl)}.lvt.slow,.lvt.ltd,.lvt.cmold,.lvt.down{background:rgba(240,70,90,.15);color:var(--dn)}
 .strip .ph{gap:6px}.xbox h3 .lvt{margin-left:8px}
@@ -461,6 +461,23 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--p2)}
 .nebtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:inline-flex;align-items:baseline;gap:8px;min-height:0}
 .nebtn:hover{color:var(--acl)}.neq{font-style:normal;font-size:11px;font-weight:600;color:var(--acl);background:rgba(76,141,255,.14);border:1px solid rgba(76,141,255,.45);border-radius:4px;padding:0 6px;margin-left:6px;cursor:pointer;white-space:nowrap}.neq:hover{background:rgba(76,141,255,.3)}
 .newt{margin:0;padding:0;list-style:none;display:grid;gap:8px}.newt li{display:flex;gap:10px;align-items:flex-start;background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;line-height:1.5}.newt li>b{flex:none;width:22px;height:22px;border-radius:50%;background:rgba(76,141,255,.18);color:var(--acl2);display:grid;place-items:center;font-size:12px}.newt li span b{color:var(--ink)}
+.nphd{display:flex;align-items:center;gap:18px;margin:4px 2px 6px}.nphd h1{margin:0;font-size:26px}.npsrch{flex:0 1 460px}.npdd{width:100%}
+.nptabs{display:flex;gap:4px;border-bottom:1px solid var(--ln2);margin-bottom:10px;overflow-x:auto;scrollbar-width:none}.nptabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font-size:14.5px;font-weight:600;color:var(--mut);cursor:pointer;white-space:nowrap}.nptabs button:hover{color:var(--ink)}.nptabs button.on{color:var(--ink);border-bottom-color:var(--ac)}
+.npsel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--p1);border:1px solid var(--ln);border-radius:7px;padding:10px 14px;margin-bottom:10px;font-size:14px}.npsel[hidden],.nphero[hidden]{display:none}.npsel b{font-size:16px}.npsel .sp{flex:1}
+.nplg{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;letter-spacing:.01em;flex:none}.nplg.s{width:30px;height:30px;border-radius:8px;font-size:9px}.nplg.l{font-size:10.5px}.nplg.s.l{font-size:7.5px}.nplg svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8}
+.nphero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--p1);border:1px solid var(--ln);border-radius:7px;margin-bottom:10px;overflow:hidden}.nphero.one{grid-template-columns:minmax(0,1fr)}
+.nplead,.npsub button{background:none;border:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;width:100%}.nplead{padding:20px 22px;border-left:4px solid var(--ac)}.nplead h2{font-size:25px;line-height:1.25;margin:10px 0;font-weight:700;letter-spacing:-.01em;color:var(--ink)}.nplead p{margin:0;font-size:14.5px;line-height:1.6;color:var(--mut)}.nplead p b{color:inherit;font-weight:600}.nplead:hover h2,.npsub button:hover h3,.npst:hover h3{color:var(--ac)}
+.npsub{border-left:1px solid var(--ln);display:flex;flex-direction:column}.npsub button{padding:14px 18px;flex:1}.npsub button+button{border-top:1px solid var(--ln)}.npsub h3{font-size:15.5px;line-height:1.35;margin:6px 0 0;font-weight:600;color:var(--ink)}.npm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.npgrid{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:10px;align-items:start}.nprail{display:flex;flex-direction:column;gap:10px}.npup{font-weight:400;font-size:12px}
+.npday{padding:9px 16px 7px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);background:var(--p2);border-bottom:1px solid var(--ln)}
+.npst{display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;padding:14px 16px;border-bottom:1px solid var(--ln);cursor:pointer;align-items:start}.npst:hover{background:var(--p2)}.npst:focus-visible{outline:2px solid var(--ac);outline-offset:-2px}.npst h3{margin:0 0 7px;font-size:16.5px;line-height:1.35;font-weight:600;color:var(--ink)}
+.npm .sn{font-weight:600;font-size:11.5px}.npm .sn.u{color:var(--up)}.npm .sn.d{color:var(--dn)}.nptk{background:rgba(76,141,255,.12);border:1px solid rgba(76,141,255,.35);color:var(--ac);border-radius:99px;padding:1px 9px;font-size:12px;font-weight:600;cursor:pointer}.nptk:hover{background:rgba(76,141,255,.28)}
+.npmore{display:block;margin:14px auto;padding:8px 22px}.npmsg{padding:22px 16px;margin:0;color:var(--mut);line-height:1.6}
+.npbz{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--ln);padding:8px 12px;font:inherit;color:var(--ink);text-align:left;cursor:pointer}.npbz:hover{background:var(--p2)}.npbz b{display:block;font-size:13.5px}.npbz small{display:block;font-size:12px;color:var(--mut);line-height:1.3}.npbz em{font-style:normal;font-size:12.5px;color:var(--mut);white-space:nowrap}
+.npcl{padding:9px 12px;border-bottom:1px solid var(--ln);font-size:13px;line-height:1.4}.npcl b{display:block;color:var(--ink)}.npcl span{color:var(--mut);font-size:12px}.npall{display:block;padding:10px 12px;font-weight:600;font-size:13px}
+.npdd .npo{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:8px 12px;cursor:pointer;font-size:13.5px}.npdd .npo:hover,.npdd .npo.hi{background:var(--p2)}
+@media(max-width:1000px){.npgrid{grid-template-columns:minmax(0,1fr)}.nphero{grid-template-columns:minmax(0,1fr)}.npsub{border-left:0;border-top:1px solid var(--ln)}}
+@media(max-width:620px){.nphd{flex-wrap:wrap;gap:8px}.npsrch{flex:1 1 100%}.nplead{padding:16px}.nplead h2{font-size:20px}.npst{grid-template-columns:36px minmax(0,1fr);gap:11px;padding:12px}.nplg{width:36px;height:36px;border-radius:10px;font-size:10px}.npst h3{font-size:15.5px}.nptabs button{padding:9px 10px}}
 .rsnp{margin-top:8px}.rsnp .seg button{min-height:24px;padding:2px 10px;font-size:12px}
 .rsnw{column-count:2;column-gap:22px;padding:4px 14px 8px}.rsnw .rnw{break-inside:avoid}
 .rnw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 10px;padding:10px 4px;border-bottom:1px solid var(--ln);cursor:pointer;border-radius:4px;align-content:start}.rnw:hover{background:var(--p2)}
@@ -926,6 +943,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 <nav id="side">
  <button id="sideTg" type="button"></button>
  <a href="#workstation" data-p="workstation"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 13l3-3 3 2 4-5M8 21h8"/></svg>Workstation</a>
+ <a href="#news" data-p="news"><svg viewBox="0 0 24 24"><path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg>News</a>
  <a href="#macro" data-p="macro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Macro</a>
  <a href="#earnings" data-p="earnings"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15h2M14 15h2"/></svg>Earnings</a>
  <a href="#crypto" data-p="crypto"><svg viewBox="0 0 24 24"><path d="M12 2l8 5v10l-8 5-8-5V7z"/><path d="M12 7v10M9 9.5h4.5a1.8 1.8 0 010 3.5H9h5a1.8 1.8 0 010 3.5H9"/></svg>Crypto</a>
@@ -937,6 +955,20 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <div class="foot"><img src="assets/logo-full.png" alt="ZentraMarkets · Trade smarter" style="width:110px;display:block;margin:0 auto 10px;opacity:.9"><div id="sideFoot"></div></div>
 </nav>
 <main>
+<!-- NEWS -->
+<section class="page" id="pg-news">
+ <div class="nphd"><h1>News</h1><div class="crsrch npsrch"><span class="crsi">⌕</span><input id="npQ" type="text" autocomplete="off" spellcheck="false" placeholder="Search a ticker, company, coin or topic" aria-label="Search the news"><div class="crdd npdd" id="npDd" hidden></div></div></div>
+ <div class="nptabs" id="npTabs"><button type="button" data-v="all">All</button><button type="button" data-v="watch">My watchlist</button><button type="button" data-v="stocks">Stocks</button><button type="button" data-v="crypto">Crypto</button><button type="button" data-v="macro">Macro</button></div>
+ <div class="npsel" id="npSel" hidden></div>
+ <div class="nphero" id="npHero" hidden></div>
+ <div class="npgrid">
+  <div class="pn"><div class="ph" id="npLH"><span id="npLT">Latest news</span><button type="button" class="fdq" data-q="newspg" aria-label="What is this?">?</button><span class="sp"></span><span class="m npup" id="npUp"></span></div><div id="npList"></div></div>
+  <aside class="nprail">
+   <div class="pn"><div class="ph" id="npBH">Most in the news</div><div id="npBusy"></div></div>
+   <div class="pn"><div class="ph" id="npCH">Coming up</div><div id="npCal"></div></div>
+  </aside>
+ </div>
+</section>
 <!-- WORKSTATION -->
 <section class="page" id="pg-workstation">
 <div class="ws">
@@ -1170,7 +1202,7 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
  <section class="stc" id="st-trade">
   <div class="stch"><h2>Trading</h2><p>How the terminal talks to you and where it starts.</p></div>
   <div class="strow"><div>Experience level<small>Beginner adds a plain-English line under every panel</small></div><div class="seg" id="sMode"><button data-v="beg">Beginner</button><button data-v="pro">Pro</button></div></div>
-  <div class="strow"><div>Open on this page<small>The page you see when you open the site</small></div><select id="sHome"><option value="workstation">Workstation</option><option value="macro">Macro</option><option value="earnings">Earnings</option><option value="crypto">Crypto</option><option value="research">Research</option><option value="buddy">Oracle</option><option value="feed">Feed</option></select></div>
+  <div class="strow"><div>Open on this page<small>The page you see when you open the site</small></div><select id="sHome"><option value="workstation">Workstation</option><option value="news">News</option><option value="macro">Macro</option><option value="earnings">Earnings</option><option value="crypto">Crypto</option><option value="research">Research</option><option value="buddy">Oracle</option><option value="feed">Feed</option></select></div>
   <div class="strow"><div>Clock<small>Market sessions always follow New York time</small></div><div class="seg" id="sTz"><button data-v="ny">New York time</button><button data-v="loc">My time</button></div></div>
   <div class="strow"><div>Time format</div><div class="seg" id="sH12"><button data-v="0">24-hour</button><button data-v="1">12-hour</button></div></div>
   <div class="strow"><div>Oracle signal pop-ups<small>A note when Oracle changes its mind on the chart you're viewing</small></div><button type="button" class="sw2" id="sSig" role="switch"></button></div>
@@ -1518,9 +1550,9 @@ function drawSub(cv,a,m,kind,cw0){
 function toast(h,fn){const d=document.createElement('div');d.className='toast';d.innerHTML=h;d.onclick=()=>{fn&&fn();d.remove()};$('#toasts').prepend(d);setTimeout(()=>d.remove(),6500);while($('#toasts').children.length>4)$('#toasts').lastChild.remove()}
 
 /* ---------- routing / mode ---------- */
-const PAGES=['workstation','macro','earnings','crypto','research','buddy','feed','prefs'];let PG='workstation';
+const PAGES=['workstation','news','macro','earnings','crypto','research','buddy','feed','prefs'];let PG='workstation';
 function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const hp=location.hash.slice(1).split('/'),h=hp[0],was=PG;PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
- if(PG==='feed'){if(was!=='feed'||!$('#xList').children.length)renderFeed();xRoute(hp)}else xPvOff();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();dirty=1}
+ if(PG==='feed'){if(was!=='feed'||!$('#xList').children.length)renderFeed();xRoute(hp)}else xPvOff();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();if(PG==='news')npGo();dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
 function sidePeek(on){const s=$('#side');if(on){const t=Math.max(0,$('#app').getBoundingClientRect().top);s.style.top=t+'px';s.style.height=(innerHeight-t)+'px'}s.classList.toggle('peek',on)}
@@ -1537,7 +1569,7 @@ function select(s,pg){if(!A[s])return;P.sel=s;lvWant(s);saveP();buildQuote();mar
 /* ---------- search ---------- */
 const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;if(LV.all[q]||(LV.all[q+'.X']&&!A[q]))return lvFind(q);const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:lvFind(q)};
 $('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
-addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):PG==='buddy'?$('#askIn'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):PG==='news'?$('#npQ'):PG==='buddy'?$('#askIn'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
 /* ---------- tape & clock ---------- */
 function buildTape(){const syms=['ES','NQ','YM','RTY','VIX','US10Y','US02Y','DXY','GC','SI','CL','HG','BTC','ETH','SOL','XRP','DOGE','MOVE','DVOL'];const h=syms.map(s=>`<span data-s="${s}"><b>${s}</b><span class="tp"></span> <span class="tc"></span></span>`).join('');$('#tapeIn').innerHTML=h+h}
@@ -2639,6 +2671,9 @@ const QH={
  rsnews:{t:'Latest news',w:'Real headlines about this stock and its closest competitors, from the last 12 days.',y:'News is often the reason a stock is moving today.',
   r:[['ZentraMarkets','Our own articles, put together from real SEC numbers and real headlines.','ac'],['Other names','Outside publishers. The button in the pop-up opens the full article on their site.',''],['Industry','A story about a close competitor.',''],['Positive / Negative','Read from the words in the headline, so treat it as a hint.','']],
   tip:'A story that several publishers carry usually matters more than one that stands alone.',src:'Headlines and links found through the GDELT Project, checked every few minutes.'},
+ newspg:{t:'Latest news',w:'Real headlines from outside publishers, newest first, from the last 12 days.',y:'You can catch up on the whole market in one place instead of opening tab after tab.',
+  r:[['Tabs','My watchlist shows only the stocks and coins you follow.','ac'],['Search','Type a ticker, a company or any word, like “tariffs”.',''],['Ticker tags','Click one to see every story about it.',''],['▲ Positive / ▼ Negative','Read from the words in the headline, so treat it as a hint.','']],
+  tip:'Some big names, like Reuters and Bloomberg, rarely show up, because our free news source seldom carries them.',src:'Headlines and links found through the GDELT Project, checked every few minutes.'},
  rscall:{t:'Last earnings call',w:'The main points from the company’s latest call, where its leaders explain the results and take questions from analysts.',y:'Results show what happened. The call explains why and what comes next, which can move the stock more.',
   r:[['Tone','How confident management sounded.',''],['Guidance','What they expect next. Raised is good, lowered is a warning.','ac'],['Results','Whether they beat what analysts expected.','']],
   tip:'Open “Read the call” for key quotes, the full transcript with search, and a PDF.'},
@@ -3091,7 +3126,7 @@ async function nwLoad(t,q){const s=t?NW.by[t]||(NW.by[t]={}):NW.mk||(NW.mk={});i
  try{const r=await fetch('/api/news'+(q?'?'+q:''),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');
   const had=s.L&&new Set(s.L.map(x=>x.u));s.L=j.items.map(x=>({ts:x.t*1e3,h:x.h,u:x.u,p:x.p,s:x.s,sent:x.v||0,cat:x.r?'in':x.a?'an':'co',m:x.m,c:x.c,w:x.w,fresh:had&&!had.has(x.u)?Date.now():0}));s.got=j.at}
  catch(e){console.info('news:',e.message)}finally{s.busy=0;s.done=1}
- if(t&&t===RS&&PG==='research')rnRender();if(!t)nbRender();lvUI()}
+ if(t&&t===RS&&PG==='research')rnRender();if(!t)nbRender();if(PG==='news')npHero();lvUI()}
 const rnAge=ts=>{const m=(Date.now()-ts)/6e4;return m<1?'Just now':m<60?Math.floor(m)+'m ago':m<1440?Math.floor(m/60)+'h ago':m<2880?'Yesterday':Math.floor(m/1440)+'d ago'};
 const RNC={co:'Company news',an:'Analyst news',in:'Industry',zm:'Market update'},NWC=['#2f6fd6','#0f8a6a','#b4462e','#7a4fd0','#a07012','#2a8aa8','#5d6b7d'];
 const nwCol=p=>NWC[Math.abs(hsh(p))%NWC.length],nwIni=n=>n.replace(/^The /,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
@@ -3109,13 +3144,70 @@ function rnRender(){const t=RS,s=NW.by[t]||{},L=rnList(t),V=nwMix(L.filter(x=>RN
 $('#rsNwF').onclick=e=>{const b=e.target.closest('button');if(!b)return;RNF=b.dataset.v;rnRender()};
 const nwId=x=>x.zm?'zm:'+x.zm+(x.t||''):x.u;
 $('#rsNews').onclick=e=>{const r=e.target.closest('.rnw'),L=rnList(RS),x=r&&L.find(y=>nwId(y)===r.dataset.n);if(x)nwOpen(x,L,RS)};
-setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation'){nwLoad();nbRender()}},30000);
+setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation'){nwLoad();nbRender()}if(PG==='news')npTick()},30000);
 /* Workstation News box: the market, crypto, and whatever is on the watchlist */
 function nbList(){const w=new Set([P.sel,...P.wl]),L=(NW.mk&&NW.mk.L||[]).filter(x=>x.m||x.c||x.s.some(s=>w.has(s)));return[...['mk','cr'].map(k=>nwZm(k)).filter(Boolean),...NEWS.map(n=>({ev:1,ts:n.ts,h:n.txt,s:[]})),...nwMix(L,10)].slice(0,60)}
 let NBH='';function nbRender(){const b=$('#newsBody');if(!b)return;const L=nbList(),s=NW.mk||{};
  const h=L.map(x=>`<div class="nw" data-n="${esc(x.ev?'ev':nwId(x))}"><div class="t"><span>${rnAge(x.ts)}</span>${x.s&&x.s[0]?`<b class="${x.sent>0?'u':x.sent<0?'d':''}">${x.s[0]}</b>`:''}<span>${x.ev?'Data release':x.zm?'✦ ZentraMarkets':esc(x.p)}</span></div>${esc(x.h)}</div>`).join('')+(s.L?'':`<p class="m" style="padding:8px 2px">${s.done?'Headlines could not be loaded right now. Trying again shortly.':'Loading real headlines…'}</p>`);
  if(h!==NBH){NBH=h;const y=b.scrollTop;b.innerHTML=h;b.scrollTop=y}}
 const ECC={};
+/* ---------- News page ----------
+   Our own articles on top, then every real headline newest first, in tabs, by ticker or by word. Lists come from /api/news?v=.
+   Stock prices are still sample data, so no price change is shown next to a story. */
+const NP={v:'all',s:null,q:'',L:null,n:0,busy:null,key:'',at:0,ld:0,err:0,got:0},npCoins=()=>Object.keys(CRY).filter(k=>!CRIDX(k)&&A[k]);
+const npNm=t=>t==='CL'?'Crude oil':t==='GC'?'Gold':t==='SI'?'Silver':RU[t]?RU[t].full:A[t]?A[t].n:t;
+const npUrl=o=>NP.s?`v=sym&s=${encodeURIComponent(NP.s)}&o=${o}`:NP.q?`v=find&q=${encodeURIComponent(NP.q)}&o=${o}`:NP.v==='watch'?`v=watch&s=${encodeURIComponent(P.wl.join(','))}&o=${o}`:`v=${NP.v}&o=${o}`;
+const npRow=x=>({ts:x.t*1e3,h:x.h,u:x.u,p:x.p,s:x.s,sent:x.v||0,cat:x.a?'an':'co',m:x.m,c:x.c,w:x.w});
+/* more=1 adds the next 40 to the list. Without it the list is refreshed, and stories that were already opened up stay */
+async function npLoad(more){const key=npUrl(0),same=key===NP.key;if(more&&(NP.ld||!same))return;if(!same){NP.key=key;NP.L=null;NP.err=0;NP.n=0}
+ const o=more?NP.o:0,id=NP.ld=(NP.id=(NP.id||0)+1);NP.at=Date.now();npList();
+ try{const r=await fetch('/api/news?'+npUrl(o),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');if(NP.id!==id)return;
+  const N=j.items.map(npRow),old=NP.L||[],seen=new Set((more?old:N).map(x=>x.u));
+  NP.L=more?[...old,...N.filter(x=>!seen.has(x.u))]:[...N,...old.filter(x=>!seen.has(x.u)&&N.length&&x.ts<=N[N.length-1].ts)];
+  NP.o=more?o+N.length:Math.max(N.length,NP.L.length);NP.n=j.n;NP.got=j.at;NP.err=0;if(j.busy)NP.busy=j.busy}
+ catch(e){console.info('news page:',e.message);if(NP.id===id)NP.err=1}
+ if(NP.id!==id)return;NP.ld=0;npList();npRail();npWant();npHero();lvUI()}
+/* Which of our own articles go on top of this tab */
+function npOwn(){if(NP.q)return[];const T=(NP.busy&&NP.busy.top||[]).map(e=>e[0]).filter(t=>RU[t]),up=(L,n)=>L.slice(0,n).map(t=>['up',t]);
+ if(NP.s)return RU[NP.s]?[['up',NP.s],['rc',NP.s]]:['BTC','ETH','SOL'].includes(NP.s)?[['cr']]:[];
+ return NP.v==='crypto'?[['cr']]:NP.v==='macro'?[['mk']]:NP.v==='stocks'?up(T,4):NP.v==='watch'?up(T.filter(t=>P.wl.includes(t)),4):[['mk'],['cr'],...up(T,2)]}
+/* An article about a company needs that company's headlines and filings */
+function npWant(){npOwn().forEach(([,t])=>{if(!t)return;if(!(NW.by[t]&&NW.by[t].L))nwLoad(t,'t='+encodeURIComponent(t));if(!sxV(t))Promise.resolve(sxLoad(t)).then(()=>{if(PG==='news')npHero()},()=>{})})}
+const npZ=()=>npOwn().map(([k,t])=>nwZm(k,t)).filter(Boolean);
+let NPH='';function npHero(){const Z=npZ(),z=Z[0],f=z&&nwZm(z.zm,z.t,1),el=$('#npHero'),mt=x=>`<div class="npm">${nwTag(x)}<span>${nwCat(x)}</span><span>${rnAge(x.ts)}</span></div>`;
+ const h=!f?'':`<button type="button" class="nplead" data-n="${esc(nwId(z))}">${mt(z)}<h2>${esc(z.h)}</h2><p>${f.B[0][1].replace(/<(?!\/?b\b)[^>]*>/g,'')}</p></button>${Z.length>1?`<div class="npsub">${Z.slice(1).map(x=>`<button type="button" data-n="${esc(nwId(x))}">${mt(x)}<h3>${esc(x.h)}</h3></button>`).join('')}</div>`:''}`;
+ if(h===NPH)return;NPH=h;el.hidden=!h;el.classList.toggle('one',Z.length<2);el.innerHTML=h}
+const npIc={m:'<svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>',n:'<svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8M15 6h5v5"/></svg>'};
+const npLg=(t,c='')=>`<span class="nplg ${c}${t.length>4?' l':''}" style="background:linear-gradient(145deg,${erCol(t)},${alpha(erCol(t),.55)})">${esc(t.slice(0,5))}</span>`;
+const npPic=x=>x.s[0]?npLg(x.s[0]):x.c?`<span class="nplg" style="background:linear-gradient(145deg,#b06a12,#7a4a10)">${npIc.n}</span>`:`<span class="nplg" style="background:linear-gradient(145deg,#33506f,#22364c)">${x.m?npIc.m:npIc.n}</span>`;
+const npDay=ts=>{const f=d=>new Date(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),d=f(ts);return d===f(Date.now())?'Today':d===f(Date.now()-864e5)?'Yesterday':d};
+let NPLH='';function npList(){$$('#npTabs button').forEach(b=>b.classList.toggle('on',!NP.s&&!NP.q&&b.dataset.v===NP.v));
+ const sel=$('#npSel');sel.hidden=!NP.s&&!NP.q;sel.innerHTML=NP.s?`${npLg(NP.s,'s')}<span><b>${esc(npNm(NP.s))}</b> <span class="m">${NP.s}</span></span><span class="sp"></span>${RU[NP.s]||npCoins().includes(NP.s)?`<button type="button" class="btn" data-go="${NP.s}">${RU[NP.s]?'Open in Research':'Open on the Crypto desk'} ›</button>`:''}<button type="button" class="btn" data-clr>✕ Show all news</button>`:NP.q?`<span>Headlines with <b>“${esc(NP.q)}”</b></span><span class="sp"></span><button type="button" class="btn" data-clr>✕ Show all news</button>`:'';
+ $('#npLT').textContent=NP.s?`${NP.s} news`:NP.q?'Search results':{all:'Latest news',watch:'Your watchlist',stocks:'Stock news',crypto:'Crypto news',macro:'Economy and markets'}[NP.v];$('#npUp').textContent=NP.got?'Updated '+rnAge(NP.got).toLowerCase():'';
+ let day='',h='';const L=NP.L;
+ if(!L)h=`<p class="npmsg">${NP.err?'Headlines could not be loaded right now. Trying again shortly.':'Loading real headlines…'}</p>`;
+ else if(!L.length)h=`<p class="npmsg">${NP.s?`No headlines about ${esc(npNm(NP.s))} in the last 12 days from the publishers we follow.`:NP.q?`No headlines with “${esc(NP.q)}” in the last 12 days. Try a shorter word, or a ticker like AMD.`:NP.v==='watch'?'No headlines about your watchlist in the last 12 days. Add stocks or coins to your watchlist on the Workstation.':'No headlines here in the last 12 days.'}</p>`;
+ else{h=L.map(x=>{const d=npDay(x.ts),hd=d!==day?`<div class="npday">${day=d}</div>`:'';return`${hd}<article class="npst" tabindex="0" data-n="${esc(x.u)}">${npPic(x)}<div><h3>${esc(x.h)}</h3><div class="npm">${nwTag(x)}<span>${rnAge(x.ts)}</span>${x.w?'<span>Press release</span>':''}${x.s.slice(0,4).map(s=>`<button type="button" class="nptk" data-tk="${s}" title="See all news about ${esc(npNm(s))}">${s}</button>`).join('')}${x.sent?nwSn(x):''}</div></div></article>`}).join('');
+  if(NP.o<NP.n)h+=`<button type="button" class="btn npmore" id="npMore">${NP.ld?'Loading…':'Show more news'}</button>`}
+ if(h!==NPLH){NPLH=h;$('#npList').innerHTML=h}}
+function npRail(){const b=NP.busy;$('#npBusy').innerHTML=(b?b.top.slice(0,8).map(([t,n])=>`<button type="button" class="npbz" data-tk="${t}">${npLg(t,'s')}<span><b>${t}</b><small>${esc(npNm(t))}</small></span><em>${n} stories</em></button>`).join('')+`<p class="npmsg" style="padding:9px 12px;font-size:12px">Stories in the last ${b.h} hours. Click one to read them.</p>`:`<p class="npmsg" style="padding:12px">${NP.err?'Not available right now.':'Loading…'}</p>`);
+ const N=[],seen=new Set();if(MCD.on)for(const e of CAL){if(e.at<=Date.now()||e.imp!=='H'||e.hol||seen.has(e.rep+e.at))continue;seen.add(e.rep+e.at);N.push(e);if(N.length===4)break}
+ $('#npCal').innerHTML=N.map(e=>`<div class="npcl"><b>${esc((MCR[e.rep]||{}).n||e.name)}</b><span>${nwWhen(e)}, ${new Date(e.at).toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})} ET</span></div>`).join('')+(N.length?'':`<p class="npmsg" style="padding:12px">${MCD.on?'No big US reports are scheduled soon.':'The report dates have not loaded yet.'}</p>`)+'<a class="npall" href="#macro">Full economic calendar ›</a>'}
+function npGo(){nwLoad();if(NP.key!==npUrl(0)||Date.now()-NP.at>24e4)npLoad();else npList();npRail();npWant();npHero()}
+function npTick(){nwLoad();if(!NP.ld&&Date.now()-NP.at>(NP.err?3e4:24e4))npLoad();else npList();npRail();npWant();npHero()}
+/* What the page shows: a tab, one symbol or a search */
+function npSet(o){NP.s=o.s||null;NP.q=o.q||'';if(o.v)NP.v=o.v;$('#npQ').value='';$('#npDd').hidden=true;$('#npQ').blur();npGo();const t=$('#npTabs').getBoundingClientRect().top;if(t<0)scrollBy(0,t-90)}
+$('#npTabs').onclick=e=>{const b=e.target.closest('button');if(b)npSet({v:b.dataset.v})};
+$('#npSel').onclick=e=>{const g=e.target.closest('[data-go]');if(e.target.closest('[data-clr]'))return npSet({v:'all'});if(!g)return;const t=g.dataset.go;if(RU[t]){RS=t;P.rs=t;saveP();location.hash='#research'}else{CS=t;LQC={};location.hash='#crypto'}};
+$('#npHero').onclick=e=>{const b=e.target.closest('[data-n]'),Z=npZ(),x=b&&Z.find(y=>nwId(y)===b.dataset.n);if(x)nwOpen(x,[...Z,...(x.t?NW.by[x.t].L||[]:NP.L||[])],x.t)};
+const npStory=e=>{const tk=e.target.closest('[data-tk]');if(tk)return npSet({s:tk.dataset.tk});if(e.target.closest('#npMore'))return npLoad(1);const r=e.target.closest('.npst'),x=r&&NP.L.find(y=>y.u===r.dataset.n);if(x)nwOpen(x,NP.L,NP.s)};
+$('#npList').onclick=npStory;$('#npBusy').onclick=npStory;$('#npList').onkeydown=e=>{if(e.key==='Enter'&&e.target.classList.contains('npst'))npStory(e)};
+/* Search: suggests stocks and coins, and any other text looks through the headlines */
+let NPI=0;function npOpt(){const q=$('#npQ').value.trim(),ql=q.toLowerCase();if(!q)return[];const c=npCoins().filter(k=>k.toLowerCase().startsWith(ql)||A[k].n.toLowerCase().startsWith(ql)).slice(0,4),s=(rsList(q)||[]).slice(0,6),S=[...c,...s].sort((a,b)=>(b.toLowerCase()===ql)-(a.toLowerCase()===ql)),hit=S.length&&(S[0].toLowerCase()===ql||q.length>2&&npNm(S[0]).toLowerCase().startsWith(ql));const T=S.map(t=>({s:t}));return hit?[...T,{q}]:[{q},...T]}
+function npDd(){const L=npOpt(),d=$('#npDd');NPI=Math.max(0,Math.min(NPI,L.length-1));d.hidden=!L.length;d.innerHTML=L.map((o,i)=>`<div class="npo${i===NPI?' hi':''}" data-i="${i}">${o.s?`<b>${o.s}</b><span>${esc(npNm(o.s))}</span>`:`<span class="m">Search</span><span>Headlines with “${esc(o.q)}”</span>`}</div>`).join('')}
+$('#npQ').oninput=()=>{NPI=0;npDd()};$('#npQ').onfocus=npDd;$('#npQ').onblur=()=>setTimeout(()=>{$('#npDd').hidden=true},120);
+$('#npQ').onkeydown=e=>{const L=npOpt();if(e.key==='ArrowDown'||e.key==='ArrowUp'){NPI+=e.key==='ArrowDown'?1:-1;npDd();e.preventDefault()}else if(e.key==='Enter'){e.preventDefault();if(L[NPI])npSet(L[NPI])}else if(e.key==='Escape'){$('#npDd').hidden=true;$('#npQ').blur()}};
+$('#npDd').onmousedown=e=>e.preventDefault();$('#npDd').onclick=e=>{const r=e.target.closest('[data-i]'),o=r&&npOpt()[+r.dataset.i];if(o)npSet(o)};
 /* ---------- ZentraMarkets articles, in the voice of costa's wall-street-analyst skill: number first, a view, bull and bear points, a verdict.
    Every sentence needs a real number behind it. If the data has not loaded, the sentence or the whole article is left out. ---------- */
 const nwP=v=>Math.abs(Math.round(v*100))+'%',nwUD=v=>Math.abs(v)<.005?'about flat':`${v>=0?'up':'down'} ${nwP(v)}`,nwNm=t=>(A[t]&&A[t].n)||RU[t].full||RU[t].n;
@@ -3154,7 +3246,7 @@ function nwZm(k,t,full){const B=[];
   const NN=nwOwn(t).filter(x=>/earnings|revenue|profits?\b|results|guidance|quarter/i.test(x.h));if(NN.length)B.push(['What publishers wrote about it',nwUl(nwPick(NN,3).map(nwLnk))]);
   B.push(['Bottom line',`${NWV[b.w]} There is no price target here, because live stock prices and analyst estimates are not connected yet.`]);
   return{...o,B,mins:3,src:`the company’s ${v.src?`${v.src.form} filed with the SEC on ${sxD(v.src.filed)}`:'SEC filings'}${NN.length?' and headlines found through the '+GDL:''}${v.old?'. These are the newest numbers in the SEC data, and they are more than five months old':''}`,biz:1}}
- if(k==='up'){const N=RU[t]?nwOwn(t):[];if(N.length<3)return null;const nm=nwNm(t),pb=new Set(N.map(x=>x.p)).size,g=N.filter(x=>x.sent>0).length,d=N.filter(x=>x.sent<0).length,days=Math.max(1,Math.ceil((Date.now()-N[N.length-1].ts)/864e5)),ln=g>d*1.5&&g-d>1?'mostly positive':d>g*1.5&&d-g>1?'mostly negative':'mixed';
+ if(k==='up'){const N=RU[t]?nwOwn(t):[];if(N.length<3)return null;const nm=nwNm(t),pb=new Set(N.map(x=>x.p)).size,g=N.filter(x=>x.sent>0).length,d=N.filter(x=>x.sent<0).length,days=Math.max(1,Math.ceil((Date.now()-N[N.length-1].ts)/864e5)),ln=g+d<N.length*.25?'mostly neutral':g>d*1.5&&g-d>1?'mostly positive':d>g*1.5&&d-g>1?'mostly negative':'mixed';
   const o={zm:k,cat:'zm',t,s:[t],sent:ln==='mostly positive'?1:ln==='mostly negative'?-1:0,ts:N[0].ts,h:`${nm} news roundup: ${N.length>=30?N.length+' newest':N.length} stories from ${pb} publisher${pb>1?'s':''}, tone ${ln}`};if(!full)return o;
   const top=nwPick(N.filter(x=>x.cat!=='an'),5),an=nwPick(N.filter(x=>x.cat==='an'),3),pe=(NW.by[t].L||[]).filter(x=>x.cat==='in'),v=sxV(t);if(v)v.t=t;const b=v&&v.last&&v.last.rv!=null?nwBiz(v):null,nx=nwNext(3);
   B.push(['',`We went through the ${N.length>=30?'':'only '}<b>${N.length}${N.length>=30?' newest':''} stories</b> about ${esc(nm)} from the last ${days>1?days+' days':'24 hours'}, by ${pb} publisher${pb>1?'s':''}. Going by their headlines, <b class="u">${g}</b> lean positive, <b class="d">${d}</b> lean negative and ${N.length-g-d} are neutral, so the tone is <b>${ln}</b>.`]);
@@ -4725,7 +4817,7 @@ function lvKeyLine(){const h=$('#pg-crypto>h1');let e=h.querySelector('.lvkey');
  if(e.dataset.h!==x){e.dataset.h=x;e.innerHTML=x}}
 function lvUI(){
  const n=Object.values(LV.by).length,el=$('.sim'),k=!LV.on?(LV.st==='off'?'sample':'load'):lvMix();
- const mc=PG==='macro'&&(MCD.on||MCD.ty)?(MCD.on&&MCD.ty?'Calendar and yields':MCD.on?'Calendar':'Yields')+' real · rest is sample':'';
+ const mc=PG==='news'?(NP.L?'News real · stock prices are sample':''):PG==='macro'&&(MCD.on||MCD.ty)?(MCD.on&&MCD.ty?'Calendar and yields':MCD.on?'Calendar':'Yields')+' real · rest is sample':'';
  const tx=mc?'<b>●</b> '+mc:k==='mix'?'<b>●</b> Crypto '+(sxV(RS)?'and filings ':'')+'live · rest is sample':k==='slow'?'<b>●</b> Crypto delayed · last update '+hms(LV.rx):k==='down'?'<b>●</b> Crypto reconnecting · last update '+hms(LV.rx):LV.st==='off'?'Sample data · live crypto not reachable':'Connecting to live crypto…';
  el.className='sim '+k;if(el.dataset.h!==tx){el.dataset.h=tx;el.innerHTML=tx}el.title=LV.on?`All coins are live from Hyperliquid. Search for any of ${n+Object.keys(LV.all).length}.${LV.missing.length?' Not available there, so still sample: '+LV.missing.join(', ')+'.':''}${CM.on?' Market totals are live from CoinMarketCap.':''}${LT.on?' Liquidations are live from Lighter.':''}${CZ.on?' CVD, long/short and more liquidations come from Coinalyze.':''}${MCD.on?' Economic calendar dates and results come from the US Bureau of Labor Statistics.':''}${MCD.ty?' 10-year and 2-year yields are daily closes from the US Treasury.':''} Everything else on the site is sample data for now.`:'Every number is sample data right now.';
  for(const[q,f,after]of LVP){const h=$(q);if(h)lvPut1(h,f(),after)}
@@ -4852,7 +4944,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
    Each company loads when it is opened, then its peers, then the rest of its sector for the medians.
    If the SEC can't be reached, everything stays on sample data and the tags say so. */
 Object.assign(LVT,{sec:['● Live · SEC filings','Taken from the reports the company files with the SEC. A new report shows up within minutes of being filed.'],secv:['Part live','Growth, margins, EPS and cash or debt come from SEC filings. P/E, PEG and the Price verdict use sample prices.'],secq:['Part live','Revenue growth and operating margin come from SEC filings. Prices, market cap, P/E and the Oracle call are sample data.'],secc:['Part live','Revenue and sales growth come from SEC filings. The other facts are approximate and typed in by hand.'],secpg:['Part live','Financials and filings on this page are real, from the SEC. Stock prices, analyst ratings, the earnings call and news are still sample data.'],secow:['Part live','Shares outstanding and buybacks come from SEC filings. The rest of this tab is sample data.'],secold:['Delayed','The SEC data feed for this company is behind, so the newest numbers are older than usual. The quarter labels show their dates. The filings list is up to date.'],secw:['Loading','Getting the real numbers from the SEC. This takes a second or two.']});
-LVP.push(['.nwp>.ph',()=>NW.mk&&NW.mk.L?'nws':'nww'],['.rsnp>.ph',()=>NW.by[RS]&&NW.by[RS].L?'nws':'nww'],['#pg-research .pn>.ph:has([data-q="rsfin"])',()=>sxTag('sec','sample')],['#pg-research .pn>.ph:has([data-q="rsval"])',()=>sxTag('secv','sample')],['#pg-research .pn>.ph:has([data-q="rspeer"])',()=>rsPeerList().some(sxV)?'secq':'sample'],['#pg-research .pn>.ph:has([data-q="rsprof"])',()=>sxV(RS)?'secc':'sample']);
+LVP.push(['#npLH',()=>NP.L?'nws':'nww'],['#npBH',()=>NP.busy?'nws':'nww'],['#npCH',()=>MCD.on?'bls':'mcl'],['.nwp>.ph',()=>NW.mk&&NW.mk.L?'nws':'nww'],['.rsnp>.ph',()=>NW.by[RS]&&NW.by[RS].L?'nws':'nww'],['#pg-research .pn>.ph:has([data-q="rsfin"])',()=>sxTag('sec','sample')],['#pg-research .pn>.ph:has([data-q="rsval"])',()=>sxTag('secv','sample')],['#pg-research .pn>.ph:has([data-q="rspeer"])',()=>rsPeerList().some(sxV)?'secq':'sample'],['#pg-research .pn>.ph:has([data-q="rsprof"])',()=>sxV(RS)?'secc':'sample']);
 const sxGet=async q=>{const r=await fetch('/api/company?'+q,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');return j};
 const sxLab=e=>{const d=new Date(Date.parse(e)-6*864e5);return d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})+" '"+String(d.getUTCFullYear()).slice(2)};
 const sxD=e=>new Date(e+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
