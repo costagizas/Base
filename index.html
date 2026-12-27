@@ -31,7 +31,7 @@ body.roomy{font-size:14.5px}
 a{color:var(--ac);text-decoration:none}
 button,input,select,textarea{font:inherit;color:inherit}
 .u{color:var(--up)}.d{color:var(--dn)}.m{color:var(--mut)}.w{color:var(--wa)}
-.bx{display:none}body.beg .bx{display:block}body.beg .pro{display:none!important}
+.bx{display:none}body.beg .bx{display:block}body.beg .pro{display:none!important}#top .seg[hidden]{display:none}@media(max-width:820px){#wvSeg button{padding-left:6px;padding-right:6px}}
 .btn{background:var(--p3);border:1px solid var(--ln2);border-radius:5px;padding:5px 10px;cursor:pointer;min-height:30px;white-space:nowrap}
 .btn:hover{border-color:var(--ac)}.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
 .btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
@@ -961,10 +961,14 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 @media(max-width:1150px){.mac,.cr,.rs,.bd,.fd{grid-template-columns:minmax(0,1fr)}.bd{height:auto}}
 @media(max-width:820px){#app{grid-template-columns:minmax(0,1fr)}#side{flex-direction:row;overflow-x:auto;position:sticky;top:50px;z-index:15;border-right:0;border-bottom:1px solid var(--ln);padding:6px}#side a{flex:none}#side .foot{display:none}
 .logo span,.sim{display:none}.case{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#intNd,.itb i,.itb s{transition:none}#tapeIn{animation:none}.toast,.nw.new{animation:none}}
+</style>
+<!-- The Workstation has two views, Focus and Detailed. Each has its own sheet, and only the one in use is on (wsMount). -->
+<style id="wsF">
 /* ---------- Workstation layout: market band, then watchlist beside the symbol bar and two rows of three equal boxes, then the trader feed ---------- */
 .ws{--wr:clamp(330px,calc((100vh - 262px)/2),430px);display:grid;gap:10px;grid-template-columns:244px repeat(6,minmax(0,1fr));grid-template-rows:auto auto var(--wr) var(--wr) auto}
 .ws .pn{border-radius:10px;min-width:0}.strip{display:contents}.chp{display:none}
-.wsst,.mf{grid-column:1/-1}.wl{grid-column:1;grid-row:2/5}.syb{grid-column:2/-1;grid-row:2}
+.wsst,.mf{grid-column:1/-1}.wl{grid-column:1;grid-row:2/5;height:0;min-height:100%}.syb{grid-column:2/-1;grid-row:2}
 .ixp,.orp,.strip>.pn{grid-column-end:span 2}.ixp,.strip>.pn:nth-child(2){grid-column-start:2}.ixp,.orp,.strip>.pn:nth-child(1){grid-row:3}.strip>.pn:nth-child(n+2){grid-row:4}
 body.beg .strip>.pn:nth-child(n+2){grid-column-end:span 3}
 .ws .ph{min-height:42px;padding:6px 12px;gap:6px;white-space:nowrap;color:var(--ink)}.ws .ph .m{font-weight:400;font-size:12px}.ws .ph .btn{min-height:26px;padding:3px 10px;font-size:12px}.ws .seg button{padding:3px 9px;font-size:12px;min-height:24px}.ws .fdq{flex:none;margin-left:0}.ws .ph .lnk{font-size:12.5px;margin-left:6px}
@@ -1014,15 +1018,55 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
 @media(max-width:1270px){.ws{--wr:340px;grid-template-columns:228px repeat(2,minmax(0,1fr));grid-template-rows:auto auto var(--wr) var(--wr) var(--wr) auto}.wl{grid-row:2/6}.ixp,.orp,.strip>.pn,body.beg .strip>.pn:nth-child(n+2){grid-column-end:span 1}.ixp,.strip>.pn:nth-child(1),.strip>.pn:nth-child(3){grid-column-start:2}.strip>.pn:nth-child(2),.strip>.pn:nth-child(4){grid-column-start:3}.ixp,.orp{grid-row:3}.strip>.pn:nth-child(-n+2){grid-row:4}.strip>.pn:nth-child(n+3){grid-row:5}body.beg .strip>.pn:nth-child(4){grid-column:2/-1}
  #intBody{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.nog #intBody{grid-template-columns:repeat(4,minmax(0,1fr))}.ws .qh #qCh{font-size:12px}.wsl{gap:10px;font-size:12px}}
 @media(min-width:821px) and (max-width:1180px){.ws .qh{flex-wrap:wrap}.syb .wsl{order:9;width:100%;gap:18px}.syb .qvu,.syb .qrg u{display:inline-block}}
-@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto}.ws>.pn,.ws .strip>.pn,body.beg .ws .strip>.pn:nth-child(n){grid-column:1;grid-row:auto}.ixp,.orp,.strip>.pn{height:350px}.ws .wl{max-height:470px;order:1}.strip>.pn{order:2}.mf{order:3}
+@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto}.ws>.pn,.ws .strip>.pn,body.beg .ws .strip>.pn:nth-child(n){grid-column:1;grid-row:auto}.ixp,.orp,.strip>.pn{height:350px}.ws .wl{height:auto;min-height:0;max-height:470px;order:1}.strip>.pn{order:2}.mf{order:3}
  .wsst{flex-direction:column;align-items:stretch}#intBody,.nog #intBody{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 6px 8px}.ws .qh{flex-wrap:wrap}.syb .wsl{order:9;width:100%;flex-wrap:wrap;gap:4px 14px}.syb .qvu{display:inline}#mfList{grid-template-columns:minmax(0,1fr)}.mfc+.mfc{border-left:0;border-top:1px solid var(--ln)}.mf .ph,#mfComp{flex-wrap:wrap}#mfComp textarea{flex:1 0 100%}}
-@media(prefers-reduced-motion:reduce){#intNd,.itb i,.itb s{transition:none}#tapeIn{animation:none}.toast,.nw.new{animation:none}}
+</style>
+<style id="wsD" media="not all">
+.ws.lvw .chp .cv,.ws.lvw #bdCard,.ws.lvw #lvBody,.ws.lvw #indBody,.ws.lvw .chp .st{opacity:.12;pointer-events:none}
+/* workstation */
+#pg-workstation{margin:-8px}
+.ws{display:grid;gap:1px;background:var(--ln);border-bottom:1px solid var(--ln);grid-template-columns:248px minmax(0,1fr) 300px 310px;grid-template-rows:270px minmax(300px,calc(100vh - 680px)) 330px;grid-template-areas:"wl ix rc fd" "wl nw rc fd" "st st st st"}
+.ws.bigc{grid-template-areas:"wl ch rc fd" "wl ch rc fd" "nw st st st"}
+.ws:not(.bigc) .chp,.ws.bigc .ixp{display:none}
+.ixp{grid-area:ix}.ixq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.ixq button{background:none;border:0;border-right:1px solid var(--ln);color:var(--ink);text-align:left;padding:6px 10px;cursor:pointer;font:inherit;min-width:0}.ixq button:last-child{border-right:0}.ixq button:hover,.ixq button.sel{background:var(--p2)}
+.ixq .n{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ixq b{font-size:15px;font-weight:600;margin-right:6px}.ixq i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.ixp .cv{min-height:0}
+.ws .pn{border:0;border-radius:0}
+.wl{grid-area:wl}.chp{grid-area:ch}.nwp{grid-area:nw}.mf{grid-area:fd}.rcol{grid-area:rc;display:flex;flex-direction:column;gap:1px;background:var(--ln);min-height:0}.strip{grid-area:st;display:grid;gap:1px;background:var(--ln);grid-template-columns:repeat(4,minmax(0,1fr));min-height:0}
+.mf .tabs button{flex:1;font-size:12px;padding:4px 2px}
+#mfComp{display:flex;flex-direction:column;gap:6px;padding:8px;border-bottom:1px solid var(--ln)}
+#mfComp textarea{min-height:52px}
+#mfList .post{border:0;border-bottom:1px solid var(--ln);border-radius:0;margin:0;padding:9px 10px}
+#mfList .post p{margin:4px 0 0!important}
+#mfList .post:not(.removed){cursor:pointer}#mfList .post:not(.removed):hover{background:rgba(var(--fgr),.035)}#mfList [data-u]{cursor:pointer}#mfList .hd b[data-u]:hover{text-decoration:underline}
+#wlTabs{flex-wrap:nowrap}#wlTabs button{padding:4px 6px;font-size:12.5px}
+.wr{display:grid;grid-template-columns:8px minmax(64px,1fr) auto 38px 16px;grid-template-rows:auto auto;column-gap:7px;align-items:center;padding:6px 8px;border-radius:5px;cursor:pointer;border:1px solid transparent}
+.wr:hover{background:var(--p2)}.wr.sel{background:var(--p3);border-color:var(--ln2)}
+.wr .dot{width:7px;height:7px;border-radius:50%;background:var(--dim);grid-row:1/3}
+.wr b{font-weight:600}.wr .nm{grid-column:2;color:var(--dim);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wr .px{text-align:right;font-weight:500;border-radius:3px;padding:0 3px;margin-left:6px}.wr .ch{grid-column:3;text-align:right;font-size:12px}
+.wr .spk{grid-column:4;grid-row:1/3;height:26px}.wr .spk svg{width:38px;height:26px;display:block}
+.wr .x{grid-column:5;grid-row:1/3;background:none;border:0;color:var(--dim);cursor:pointer;opacity:0;padding:0}
+.wr:hover .x{opacity:1}
+.itg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(3,minmax(0,1fr));gap:1px;background:var(--ln);height:100%;min-height:100%}
+.itv{grid-column:1/-1;background:var(--p2);padding:5px 9px;display:flex;gap:8px;align-items:baseline;font-size:12px;white-space:nowrap;overflow:hidden}.itv b{font-size:13px}
+.it{background:var(--p1);padding:6px 9px;display:flex;flex-direction:column;gap:2px;min-width:0;overflow:hidden;cursor:pointer;transition:background .12s}.it:hover{background:var(--p2)}
+.it .l{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:6px;white-space:nowrap}.it .iw{font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.it .iw.m{color:var(--mut)}
+.it .v{font-size:19px;font-weight:700;line-height:1.15;white-space:nowrap}.it .v small{font-size:12px;font-weight:600}
+.it svg{width:100%;height:16px;display:block;margin-top:auto}
+.gg{position:relative;height:6px;border-radius:3px;margin:auto 0 4px;background:linear-gradient(90deg,var(--dn),var(--p3) 50%,var(--up))}
+.gg b{position:absolute;top:-2px;bottom:-2px;width:1px;background:var(--mut);opacity:.6}.gg i{position:absolute;top:-4px;width:4px;height:14px;background:var(--ink);border-radius:2px;transform:translateX(-50%);box-shadow:0 0 0 1px var(--p1)}
+.lvsel{flex:none;padding:7px 10px 6px;border-bottom:1px solid var(--ln)}.lvsym{display:inline-flex;gap:6px;align-items:baseline;min-width:0;overflow:hidden;white-space:nowrap}.lvsym b{background:var(--ac);color:#fff;padding:1px 7px;border-radius:4px;font-size:13px}.lvsym span{color:var(--mut);font-weight:400;font-size:12px;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1500px){.ws{grid-template-columns:233px minmax(0,1fr) 290px 290px}.bigc #tsView button{padding:3px 4px;font-size:11px}.bigc .strip>.pn:nth-child(3)>.ph{gap:4px;padding-left:8px;padding-right:8px}.bigc #tsBar>div:first-child{font-size:11px!important;gap:4px!important}.bigc #tsBar{padding-left:6px;padding-right:6px}}
+@media(max-width:1150px){.ws{grid-template-columns:228px minmax(0,1fr);grid-template-rows:280px 420px auto auto 480px;grid-template-areas:"ix ix" "wl nw" "rc rc" "st st" "fd fd"}.ws.bigc{grid-template-rows:560px auto 320px auto 480px;grid-template-areas:"wl ch" "rc rc" "nw nw" "st st" "fd fd"}.rcol{display:grid;grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .pn{height:300px}}
+@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr);grid-template-rows:280px auto 420px 320px auto 480px;grid-template-areas:"ix" "rc" "wl" "nw" "st" "fd"}.ws.bigc{grid-template-rows:560px auto 420px 320px auto 480px;grid-template-areas:"ch" "rc" "wl" "nw" "st" "fd"}.rcol{grid-template-columns:minmax(0,1fr)}.strip{grid-template-columns:minmax(0,1fr)}}
 </style></head><body class="">
 <header id="top">
  <a class="logo" href="#workstation"><img src="assets/logo-mark.png" alt="" width="15" height="26" style="height:26px;width:auto;display:block">ZentraMarkets<span>trading terminal</span></a>
  <form id="sf" autocomplete="off"><input id="q" placeholder="Search a symbol, e.g. NVDA or BTC   ( / )" list="symlist" aria-label="Search symbol"></form>
  <datalist id="symlist"></datalist>
- <div class="seg" id="modeSeg" title="Beginner adds plain-English explanations everywhere"><button data-m="beg">Beginner</button><button data-m="pro">Pro</button></div>
+ <div class="seg" id="modeSeg" title="Beginner adds plain-English explanations everywhere"><button data-m="beg">Beginner</button><button data-m="pro">Pro</button></div><div class="seg" id="wvSeg" title="Two layouts of the Workstation with the same data" hidden><button type="button" data-v="foc">Focus</button><button type="button" data-v="det">Detailed</button></div>
  <span class="sim load">Connecting to live crypto…</span>
  <div id="clock"></div>
 </header>
@@ -1060,7 +1104,7 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
 </section>
 <!-- WORKSTATION: market band, watchlist, symbol bar, six boxes (indexes, Oracle, key levels / indicators, order book, time and sales), trader feed -->
 <section class="page" id="pg-workstation">
-<div class="ws">
+<div class="ws wsf">
  <div class="pn wsst"><div class="wsov"><svg viewBox="0 0 88 51" aria-hidden="true"><path class="g0" d="M8 44A36 36 0 0 1 24 14"/><path class="g1" d="M35 9.1A36 36 0 0 1 53 9.1"/><path class="g2" d="M64 14A36 36 0 0 1 80 44"/><line id="intNd" x1="44" y1="44" x2="44" y2="19"/><circle cx="44" cy="44" r="4.5"/></svg><div><div id="intTitle"><span id="intNm">Market internals</span><button type="button" class="fdq" data-q="wsint" aria-label="What is this?">?</button></div><b id="intOv"></b><small id="intOs"></small></div></div><div id="intBody"></div></div>
  <div class="pn wl">
   <div class="ph">Watchlist<span class="sp"></span><button class="btn" id="wlAddBtn" type="button">+ Add</button></div>
@@ -1101,6 +1145,58 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
   <div id="mfList"></div>
  </div>
 </div>
+<!-- The Detailed view: put in place of the block above when picked -->
+<template id="wsDet">
+<div class="ws wsd">
+ <div class="pn wl">
+  <div class="ph">Watchlist<span class="sp"></span><button class="btn" id="wlAddBtn" type="button">+ Add</button></div>
+  <div class="tabs" id="wlTabs"><button data-f="all" class="on">All</button><button data-f="stk">Stocks</button><button data-f="cr">Crypto</button><button data-f="fut">Futures</button></div>
+  <form id="wlAdd" hidden style="display:flex;gap:6px;padding:6px 8px;border-bottom:1px solid var(--ln)"><input id="wlAddIn" placeholder="Symbol, e.g. VIX" list="symlist" style="flex:1"><button class="btn pri">Add</button></form>
+  <div class="pb" id="wlBody" style="padding:4px"></div>
+ </div>
+ <div class="pn ixp">
+  <div class="ph">Major indexes<span class="m" id="ixLbl" style="font-weight:400;font-size:12px">% change today</span><span class="sp"></span><button class="btn" id="bigcBtn" type="button" title="Bring back the big candle chart">Show big chart</button></div>
+  <div class="tb" id="ixTf" style="padding:5px 10px;gap:6px"></div>
+  <div class="ixq" id="ixQ"></div>
+  <div class="cv"><canvas id="cIdx"></canvas></div>
+  <div class="explain bx">The three main US stock indexes on one chart. Above the dashed line means higher than yesterday's close. Click one to load it into Oracle.</div>
+ </div>
+ <div class="pn chp">
+  <div class="qh" id="qh"><span class="sym" id="qSym"></span><span class="nm" id="qNm"></span><span class="big" id="qPx"></span><span id="qCh"></span>
+   <div class="st"><span>High <b id="qH"></b></span><span>Low <b id="qL"></b></span><span>Vol <b id="qV"></b></span><span>Rel vol <b id="qR"></b></span></div></div>
+  <div class="tb">
+   <span id="tfSeg" style="display:inline-flex;gap:6px"></span><span class="sep"></span>
+   <details class="ovd"><summary class="btn">Overlays ▾</summary><span id="ovChips"></span></details><details class="ovd" id="lvd"><summary class="btn">Levels ▾</summary><span class="lvm" id="lvMenu"></span></details><span class="sep"></span>
+   <div class="seg" id="subSeg"><button data-s="rsi">RSI</button><button data-s="macd">MACD</button><button data-s="delta">Delta / CVD</button></div>
+   <span style="flex:1"></span><button class="btn" id="alBtn" type="button">Set alert</button><button class="btn" id="ixBtn" type="button" title="Swap the big chart for the small index chart">Index view</button>
+   <form class="pop" id="alPop" hidden><span>Alert me when <b id="alSym"></b> crosses</span><input id="alPx" inputmode="decimal" style="width:110px"><button class="btn pri">Set</button><button class="btn" type="button" id="alX">Cancel</button></form>
+  </div>
+  <div class="cv"><canvas id="cMain"></canvas></div>
+  <div class="cv sub"><canvas id="cSub"></canvas></div>
+  <div class="explain bx">Each candle is one slice of time: green closed higher than it opened, red closed lower. <i style="background:var(--wa)"></i>VWAP is the average price everyone paid today; buyers are in control above it. <i style="background:var(--ac)"></i>EMA 9 and <i style="background:var(--pu)"></i>EMA 21 show the short trend: 9 above 21 means up. Dashed lines are key levels where price often reacts.</div>
+ </div>
+ <div class="rcol">
+  <div class="pn" style="flex:1.75"><div class="ph bdh"><span style="flex:none">Oracle</span><span class="sp"></span><span class="seg bdv" id="bdView"><button data-v="clean">Clean</button><button data-v="det">Detailed</button></span><a class="lnk" href="#buddy" id="bdAsk">Ask Oracle ›</a></div><div class="pb" id="bdCard"></div><div class="bdf">Showing <span id="bdSym"></span></div></div>
+  <div class="pn" style="flex:1"><div class="ph"><span style="white-space:nowrap">Key levels</span><span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">most watched first</span></div><div class="lvsel"><span class="lvsym" id="lvSym"></span><b id="lvPx" style="float:right;font-size:13px"></b></div><div class="pb" id="lvBody"></div></div>
+ </div>
+ <div class="strip">
+  <div class="pn"><div class="ph">Indicators<span class="sp"></span><button class="btn" id="indEditBtn" type="button" style="min-height:24px;padding:2px 9px;font-size:12px">Edit</button></div><div class="pb" id="indBody"></div></div>
+  <div class="pn"><div class="ph" id="intTitle">Market internals</div><div class="pb" id="intBody"></div></div>
+  <div class="pn"><div class="ph">Time and sales<span class="sp"></span><div class="seg" id="tsView"><button data-v="list">List</button><button data-v="bub">Bubbles</button></div></div>
+  <div class="tsbar" id="tsBar"></div>
+  <div class="tsh"><select id="tsMin" title="Minimum trade size"><option value="0">All sizes</option><option value="1.5">Above average</option><option value="3.2">Big prints only</option></select><span class="sp" style="flex:1"></span><span class="m" title="Green: buyer hit the ask. Red: seller hit the bid."><span class="u">■</span> Ask buy <span class="d">■</span> Bid sell</span></div>
+  <div class="pb" id="tsBody" style="padding:4px 6px"></div><div id="tsCv" hidden><canvas id="cTs"></canvas></div></div>
+  <div class="pn pro"><div class="ph">Order book</div><div class="tb obtf" id="obTf"></div><div class="pb" id="domBody" style="padding:4px 6px"></div></div>
+ </div>
+ <div class="pn nwp"><div class="ph">News<span class="sp"></span><span class="m" style="font-weight:400;font-size:12px">click to open</span></div><div class="pb" id="newsBody"></div></div>
+ <div class="pn mf">
+  <div class="ph">Trader feed<span class="sp"></span><a class="lnk" href="#feed">See full feed ›</a></div>
+  <div class="tabs" id="mfTabs"><button data-t="chat" class="on">Market chat</button><button data-t="wl">Wins/losses</button><button data-t="ideas">Ideas</button></div>
+  <form id="mfComp"><textarea id="mfT" maxlength="280" placeholder="Share what you see in the market…"></textarea><div style="display:flex;gap:6px;align-items:center"><span class="m" id="mfHint" style="flex:1;font-size:12px"></span><button class="btn pri">Post</button></div></form>
+  <div class="pb" id="mfList" style="padding:0"></div>
+ </div>
+</div>
+</template>
 </section>
 <!-- MACRO -->
 <section class="page" id="pg-macro">
@@ -1287,7 +1383,7 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
  </section>
  <section class="stc" id="st-trade">
   <div class="stch"><h2>Trading</h2><p>How the terminal talks to you and where it starts.</p></div>
-  <div class="strow"><div>Experience level<small>Beginner adds a plain-English line under every panel</small></div><div class="seg" id="sMode"><button data-v="beg">Beginner</button><button data-v="pro">Pro</button></div></div>
+  <div class="strow"><div>Experience level<small>Beginner adds a plain-English line under the panels. The Workstation has its own Focus and Detailed views instead</small></div><div class="seg" id="sMode"><button data-v="beg">Beginner</button><button data-v="pro">Pro</button></div></div>
   <div class="strow"><div>Open on this page<small>The page you see when you open the site</small></div><select id="sHome"><option value="workstation">Workstation</option><option value="news">News</option><option value="macro">Macro</option><option value="earnings">Earnings</option><option value="crypto">Crypto</option><option value="research">Research</option><option value="buddy">Oracle</option><option value="feed">Feed</option></select></div>
   <div class="strow"><div>Clock<small>Market sessions always follow New York time</small></div><div class="seg" id="sTz"><button data-v="ny">New York time</button><button data-v="loc">My time</button></div></div>
   <div class="strow"><div>Time format</div><div class="seg" id="sH12"><button data-v="0">24-hour</button><button data-v="1">12-hour</button></div></div>
@@ -1323,7 +1419,9 @@ const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',ixg:'day',ixk:'5m',crFav:['BTC','ETH','SOL','XRP','DOGE'],hz:1,sel:'NQ',wl:null,th:'blue',home:'workstation',tz:'ny',h12:0,snd:1},LS.get('prefs',{}));
 let PR=Object.assign({name:'',bio:'',pic:'',assets:[],styles:[],following:['deltaneutral','tapereader_mo','orb_queen','vwap_vince','ticktock_trader'],followers:['wickhunter','mag7maxi','scalpgod_not','pivotpete','fundingfarmer','slowandsteady','chartwizard','swingsmith','nightowl_fx']},LS.get('profile',{}));
-const saveP=()=>LS.set('prefs',P);if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
+const saveP=()=>LS.set('prefs',P);let WSD=0; /* 1 while the Workstation shows its Detailed view */
+if(P.wsv===2){P.bigc=0;if(String(P.lvOff)==='PDC,ORH,ORL,WO,MO,P,R1,S1,AU,AD')delete P.lvOff;P.wsv=3;saveP()}
+if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
 const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Tiny prices use the usual crypto shorthand: 0.0₅3245 means five zeros after the point, then 3245 */
@@ -1558,6 +1656,11 @@ function analyze(a,hz,K0){if(a.ty)hz=3; /* one number a day, so only the daily v
 const BN={L:'Long bias',S:'Short bias',W:'Wait'};
 const SIG={},LOG=[];
 function pxAt(a,ts){const L=a.K&&a.K.length&&ts>=a.K[0].t?a.K:a.H||a.K;let k=L[0];for(const b of L){if(b.t>ts)break;k=b}return k?k.c:a.last}
+/* ---------- News box on the Workstation: real headlines, our own articles and fresh data releases. Loading and pop-up are in "real news" below ---------- */
+const NEWS=[];
+/* A report result that just came out (official numbers) */
+function news(n){n.ts=Date.now();NEWS.unshift(n);if(NEWS.length>20)NEWS.pop();WD.nbRender()}
+
 function evalSignals(){
  const now=Date.now();let seedL=0;
  P.wl.forEach(s=>{const a=A[s];if(lvIs(a)&&LV.st!=='live')return;[0,1,2,3].forEach(h=>{const r=analyze(a,h),k=s+h,o=SIG[k];
@@ -1586,7 +1689,7 @@ const closes=(a,n)=>a.K.slice(-n).map(k=>k.c);
 const HOV={};
 function drawCandles(cv,a,m,o){
  const g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);
- const tms=CP*m;if(tms>=3600000)o={...o,vwap:0,prof:0};const K=barsFor(a,tms),I=calc(K),R=cv.id==='cMain'?74:66,top=12,volH=o.vol&&a.b?H*.15:0,bot=H-20;
+ const tms=CP*m;if(tms>=3600000)o={...o,vwap:0,prof:0};const K=barsFor(a,tms),I=calc(K),R=66,top=12,volH=o.vol&&a.b?H*.15:0,bot=H-20;
  const n=Math.min(K.length,Math.max(30,Math.floor((W-R)/(o.cw||7)))),s0=K.length-n,cw=(W-R)/n;
  let hi=-Infinity,lo=Infinity;for(let i=s0;i<K.length;i++){hi=Math.max(hi,K[i].h);lo=Math.min(lo,K[i].l)}
  const inc=arr=>{for(let i=s0;i<arr.length;i++){const v=arr[i];if(v!=null){hi=Math.max(hi,v);lo=Math.min(lo,v)}}};
@@ -1607,20 +1710,19 @@ function drawCandles(cv,a,m,o){
  if(o.vwap)line(x,I.vwap,s0,cw,y,C.wa,1.8);
  if(o.lv&&a.L){const off=[],on=[],LO=P.lvOff||[];Object.entries(a.L).filter(([k])=>!LO.includes(k)).forEach(([k,v])=>{if(v<lo||v>hi){off.push([k,v]);return}on.push([k,v,y(v)])});on.sort((q,w)=>q[2]-w[2]);
   const grp=[];on.forEach(o2=>{const g2=grp[grp.length-1];if(g2&&o2[2]-g2.y<15){g2.t+='  ·  '+o2[0]+' '+fN(o2[1],a.d)}else grp.push({y:o2[2],t:o2[0]+' '+fN(o2[1],a.d)})});
-  on.forEach(([k,v,Y])=>{x.strokeStyle=alpha(C.wa,cv.id==='cMain'?.32:.5);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.setLineDash([])});
-  const ws=cv.id==='cMain';if(ws)grp.forEach(g2=>{g2.t=g2.t.replace(/ [\d,.]+(?=  ·|$)/g,'');g2.y=Math.max(g2.y,top+26)});
+  on.forEach(([k,v,Y])=>{x.strokeStyle=alpha(C.wa,.5);x.setLineDash([5,4]);x.beginPath();x.moveTo(0,Y);x.lineTo(W-R,Y);x.stroke();x.setLineDash([])});
   grp.forEach(g2=>{const tw=x.measureText(g2.t).width+8;x.fillStyle=alpha(C.bg,.88);x.fillRect(4,g2.y-8,tw,16);x.fillStyle=C.wa;x.fillText(g2.t,8,g2.y)})
-  const ab=off.filter(q=>q[1]>hi).sort((q,w)=>q[1]-w[1])[0],be=off.filter(q=>q[1]<lo).sort((q,w)=>w[1]-q[1])[0];x.fillStyle=C.dim;if(ab&&!ws)x.fillText(`▲ ${ab[0]} ${fN(ab[1],a.d)}`,W-R-130,top+8);if(be&&!ws)x.fillText(`▼ ${be[0]} ${fN(be[1],a.d)}`,W-R-130,bot-volH-8)}
+  const ab=off.filter(q=>q[1]>hi).sort((q,w)=>q[1]-w[1])[0],be=off.filter(q=>q[1]<lo).sort((q,w)=>w[1]-q[1])[0];x.fillStyle=C.dim;if(ab)x.fillText(`▲ ${ab[0]} ${fN(ab[1],a.d)}`,W-R-130,top+8);if(be)x.fillText(`▼ ${be[0]} ${fN(be[1],a.d)}`,W-R-130,bot-volH-8)}
  alDraw(x,cv.id,a,y,lo,hi,0,W-R,R,top,bot-volH);
  const lp=K[K.length-1].c,LY=y(lp),up=lp>=a.PC;x.strokeStyle=alpha(up?C.up:C.dn,.6);x.setLineDash([2,2]);x.beginPath();x.moveTo(0,LY);x.lineTo(W-R,LY);x.stroke();x.setLineDash([]);x.fillStyle=up?C.up:C.dn;x.fillRect(W-R+1,LY-9,R-2,18);x.fillStyle='#fff';x.font='600 12px Inter,sans-serif';x.fillText(fN(lp,a.d),W-R+5,LY);x.font='12px Inter,sans-serif';
  let lg=[];if(o.vwap&&I.last.vwap!=null)lg.push([C.wa,'VWAP '+fN(I.last.vwap,a.d)]);if(o.ema)lg.push([C.ac,'EMA9 '+fN(I.last.e9,a.d)],[C.pu,'EMA21 '+fN(I.last.e21,a.d)]);if(o.ma&&I.last.m50!=null)lg.push([o.rs?C.wa:C.mut,'MA50 '+fN(I.last.m50,a.d)]);if(m200&&m200[m200.length-1]!=null)lg.push([C.dn,'MA200 '+fN(m200[m200.length-1],a.d)]);
  const h=HOV[cv.id];if(h&&h.x<W-R){const i=s0+Math.floor(h.x/cw);if(K[i]){const k=K[i];x.strokeStyle=alpha(C.ink,.3);x.beginPath();x.moveTo((i-s0+.5)*cw,top);x.lineTo((i-s0+.5)*cw,bot);x.moveTo(0,h.y);x.lineTo(W-R,h.y);x.stroke();
   lg=[[C.ink,`${tms>=86400000?new Date(k.t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'2-digit'}):hms(k.t)}  O ${fN(k.o,a.d)}  H ${fN(k.h,a.d)}  L ${fN(k.l,a.d)}  C ${fN(k.c,a.d)}${a.b?'  V '+kfmt(k.v):''}`]];const pv=hi-(h.y-top)/ph*(hi-lo);if(h.y<top+ph){x.fillStyle=C.p3;x.fillRect(W-R+1,h.y-9,R-2,18);x.fillStyle=C.ink;x.fillText(fN(pv,a.d),W-R+5,h.y)}}}
- let lx=8;if(cv.id==='cMain'&&lg.length){x.fillStyle=C.p1;x.fillRect(0,top-5,lg.reduce((w,q)=>w+x.measureText(q[1]).width+14,4),21)}if(!o.noLegend)lg.forEach(([c,t])=>{x.fillStyle=c;x.fillText(t,lx,top+6);lx+=x.measureText(t).width+14});
+ let lx=8;if(!o.noLegend)lg.forEach(([c,t])=>{x.fillStyle=c;x.fillText(t,lx,top+6);lx+=x.measureText(t).width+14});
  return{K,I,s0,cw,R,m200};
 }
 function drawSub(cv,a,m,kind,cw0){
- const g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);const K=barsFor(a,CP*m),I=calc(K),R=cv.id==='cSub'?74:66,n=Math.min(K.length,Math.max(30,Math.floor((W-R)/(cw0||7)))),s0=K.length-n,cw=(W-R)/n,t=14,b=H-6;
+ const g=prep(cv);if(!g)return;const{x,W,H}=g;x.fillStyle=C.p1;x.fillRect(0,0,W,H);const K=barsFor(a,CP*m),I=calc(K),R=66,n=Math.min(K.length,Math.max(30,Math.floor((W-R)/(cw0||7)))),s0=K.length-n,cw=(W-R)/n,t=14,b=H-6;
  x.font='12px Inter,sans-serif';x.textBaseline='middle';
  const rng=(arrs)=>{let h=-Infinity,l=Infinity;arrs.forEach(r=>{for(let i=s0;i<r.length;i++)if(r[i]!=null){h=Math.max(h,r[i]);l=Math.min(l,r[i])}});if(h===l){h+=1;l-=1}return[h,l]};
  if(kind==='rsi'){const y=v=>t+(100-v)/100*(b-t);x.fillStyle=alpha(C.ac,.07);x.fillRect(0,y(70),W-R,y(30)-y(70));[30,50,70].forEach(v=>{x.strokeStyle=C.ln;x.beginPath();x.moveTo(0,y(v));x.lineTo(W-R,y(v));x.stroke();x.fillStyle=C.dim;x.fillText(v,W-R+6,y(v))});line(x,I.rsi,s0,cw,y,C.pu,1.6);x.fillStyle=C.pu;x.fillText('RSI 14  '+I.last.rsi.toFixed(1),8,7)}
@@ -1633,7 +1735,7 @@ function toast(h,fn){const d=document.createElement('div');d.className='toast';d
 
 /* ---------- routing / mode ---------- */
 const PAGES=['workstation','news','macro','earnings','crypto','research','buddy','feed','prefs'];let PG='workstation';
-function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const hp=location.hash.slice(1).split('/'),h=hp[0],was=PG;PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
+function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const hp=location.hash.slice(1).split('/'),h=hp[0],was=PG;PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;modeUI();$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));
  if(PG==='feed'){if(was!=='feed'||!$('#xList').children.length)renderFeed();xRoute(hp)}else xPvOff();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();if(PG==='news')npGo();else document.body.classList.remove('npfix');dirty=1}
 addEventListener('hashchange',go);
 function sideUI(){const h=!!P.sideH;$('#app').classList.toggle('sh',h);$('#sideTg').innerHTML=h?'📌 Keep menu open':'« Hide menu';$('#sideTg').title=h?'Pin the menu so it stays open':'Hide the menu. Hover the left edge to bring it back.';}
@@ -1643,7 +1745,9 @@ $('#sideEdge').onmouseenter=()=>sidePeek(true);
 $('#side').onmouseleave=()=>{if(P.sideH)sidePeek(false)};
 $('#side').addEventListener('click',e=>{if(P.sideH&&e.target.closest('a'))sidePeek(false)});
 sideUI();
-function applyP(){const de=document.documentElement;de.classList.toggle('th-w',P.th==='white');de.classList.toggle('th-k',P.th==='black');document.body.classList.toggle('beg',P.mode==='beg');document.body.classList.toggle('cb',!!P.cb);document.body.classList.toggle('roomy',!!P.roomy);document.body.classList.toggle('notape',!P.tape);document.body.classList.toggle('noflash',!P.flash);
+/* The Workstation has the Focus / Detailed switch, every other page has Beginner / Pro */
+function modeUI(){const w=PG==='workstation';document.body.classList.toggle('beg',P.mode==='beg'&&!w);$('#modeSeg').hidden=w;$('#wvSeg').hidden=!w;$$('#wvSeg button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='det')===!!WSD))}
+function applyP(){const de=document.documentElement;de.classList.toggle('th-w',P.th==='white');de.classList.toggle('th-k',P.th==='black');modeUI();document.body.classList.toggle('cb',!!P.cb);document.body.classList.toggle('roomy',!!P.roomy);document.body.classList.toggle('notape',!P.tape);document.body.classList.toggle('noflash',!P.flash);
  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===P.mode));readC();dirty=1}
 $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.mode=b.dataset.m;saveP();applyP();if(PG==='prefs')renderPrefs();toast(P.mode==='beg'?'<b>Beginner mode</b> Plain-English explanations are on under every panel.':'<b>Pro mode</b> Explanations hidden, order book shown.')};
 function select(s,pg){if(!A[s])return;P.sel=s;lvWant(s);saveP();buildQuote();markWl();if(pg)location.hash=pg;dirty=1}
@@ -1665,14 +1769,14 @@ function renderClock(){const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{
 
 /* ---------- watchlist ---------- */
 let WLF='all';const WLR={};
-function buildWl(){const b=$('#wlBody'),grp={stk:'Stocks · Mag 7',cr:'Crypto',fut:'Futures',mac:'Macro'};let h='',last='';
+function buildWl(){if(WSD)return WD.buildWl();const b=$('#wlBody'),grp={stk:'Stocks · Mag 7',cr:'Crypto',fut:'Futures',mac:'Macro'};let h='',last='';
  P.wl.filter(s=>WLF==='all'||A[s].c===WLF).forEach(s=>{const a=A[s];if(WLF==='all'&&a.c!==last){h+=`<div class="grp">${grp[a.c]}</div>`;last=a.c}
   h+=`<div class="wr" data-s="${s}" tabindex="0" title="${esc(a.n)}"><b>${s}</b><span class="px"></span><span class="ch"></span><button class="x" data-x="${s}" title="Remove from watchlist" aria-label="Remove ${s}">×</button></div>`});
  b.innerHTML=h||'<p class="m" style="padding:8px">Nothing here yet. Use + Add.</p>';
  for(const k in WLR)delete WLR[k];$$('#wlBody .wr').forEach(r=>{WLR[r.dataset.s]={r,px:r.querySelector('.px'),ch:r.querySelector('.ch'),lp:null,f:0}});markWl()}
 const sortWl=()=>{const o={stk:0,cr:1,fut:2,mac:3};P.wl.sort((a,b)=>o[A[a].c]-o[A[b].c])};
 function markWl(){for(const s in WLR)WLR[s].r.classList.toggle('sel',s===P.sel)}
-function renderWl(){for(const s in WLR){const w=WLR[s],a=A[s],ch=(a.last/a.PC-1)*100;
+function renderWl(){if(WSD)return WD.renderWl();for(const s in WLR){const w=WLR[s],a=A[s],ch=(a.last/a.PC-1)*100;
  if(w.lp!==a.last){w.px.textContent=fN(a.last,a.d);if(w.lp!=null){w.f^=1;w.px.className='px '+(a.last>w.lp?(w.f?'f1':'f2'):(w.f?'g1':'g2'))}w.lp=a.last}
  w.ch.textContent=pct(ch);w.ch.className='ch '+cls(ch)}}
 $('#wlBody').onclick=e=>{const x=e.target.closest('[data-x]');if(x){P.wl=P.wl.filter(s=>s!==x.dataset.x);saveP();buildWl();return}const r=e.target.closest('.wr');if(r)select(r.dataset.s)};
@@ -1683,12 +1787,12 @@ $('#wlAdd').onsubmit=e=>{e.preventDefault();const s=findSym($('#wlAddIn').value)
 
 /* ---------- workstation ---------- */
 const OVL=[['vwap','VWAP','var(--wa)'],['ema','EMA 9/21','var(--ac)'],['ma','MA 50','var(--mut)'],['bands','Bollinger + Keltner','var(--te)'],['lv','Levels','var(--wa)'],['prof','Volume profile','var(--ac)'],['vol','Volume','var(--dim)']];
-const tfHtml=(G,Kk)=>`<div class="seg">${[['day','Day<span class="gt"> traders</span>'],['swing','Swing<span class="gt"> traders</span>']].map(([g,n])=>`<button data-g="${g}" class="${P[G]===g?'on':''}">${n}</button>`).join('')}</div><div class="seg">${TFG[P[G]].map(([k])=>`<button data-k="${k}" class="${P[Kk]===k?'on':''}">${k}</button>`).join('')}</div>`;
+const tfHtml=(G,Kk)=>`<div class="seg">${[['day','Day traders'],['swing','Swing traders']].map(([g,n])=>`<button data-g="${g}" class="${P[G]===g?'on':''}">${n}</button>`).join('')}</div><div class="seg">${TFG[P[G]].map(([k])=>`<button data-k="${k}" class="${P[Kk]===k?'on':''}">${k}</button>`).join('')}</div>`;
 const tfPick=(G,Kk,after)=>e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.g){P[G]=b.dataset.g;P[Kk]=TFG[P[G]][1][0]}else P[Kk]=b.dataset.k;saveP();buildToolbar();dirty=1;after&&after()};
 function buildLvMenu(){const LO=P.lvOff||[],ks=Object.keys(LVN).filter(k=>k!=='PDC');$('#lvMenu').innerHTML=`<div class="q"><button type="button" class="btn" data-all="1">All</button><button type="button" class="btn" data-all="0">None</button></div>`+ks.map(k=>`<label><input type="checkbox" data-lv="${k}" ${LO.includes(k)?'':'checked'}><b>${k}</b><span>${LVN[k]}</span></label>`).join('')}
 const tfOpts=v=>[['day','Day traders'],['swing','Swing traders']].map(([g,n])=>`<optgroup label="${n}">${TFG[g].map(([k])=>`<option${v===k?' selected':''}>${k}</option>`).join('')}</optgroup>`).join('');
 const tfSel=(G,Kk)=>e=>{P[Kk]=e.target.value;P[G]=TFG.day.some(q=>q[0]===P[Kk])?'day':'swing';saveP();buildToolbar();dirty=1};
-function buildToolbar(){buildLvMenu();$('#indTf').innerHTML=tfOpts(P.tfk);$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfOpts(P.ixk);$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obSel').innerHTML=tfOpts(P.obk);
+function buildToolbar(){if(WSD)return WD.buildToolbar();buildLvMenu();$('#indTf').innerHTML=tfOpts(P.tfk);$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfOpts(P.ixk);$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obSel').innerHTML=tfOpts(P.obk);
  $('#ovChips').innerHTML=OVL.map(([k,n,c])=>`<button class="chip ${P.ov[k]?'on':''} ${k==='prof'||k==='bands'?'pro':''}" data-k="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
  $('#subSel').value=P.sub;$('.chp .cv.sub').hidden=P.sub==='off'}
 $('#tfSeg').onclick=tfPick('tfg','tfk');$('#obSel').onchange=e=>{P.obk=e.target.value;P.obg=TFG.day.some(q=>q[0]===P.obk)?'day':'swing';saveP();renderDOM()};$('#ixTf').onchange=tfSel('ixg','ixk');$('#indTf').onchange=tfSel('tfg','tfk');
@@ -1721,14 +1825,14 @@ function delAlert(id){const al=ALERTS.find(q=>q.id==id);if(!al)return;ALERTS=ALE
 ['cMain','cRs','cHeat','cPx'].forEach(id=>{const c=$(id==='cPx'?'#pxC':'#'+id);c.addEventListener('mousemove',e=>{const h=alHitAt(id,e);c.style.cursor=h?'pointer':'';c.title=h?'Delete this alert':''});
  c.addEventListener('click',e=>{const h=alHitAt(id,e);if(h){e.stopPropagation();delAlert(h.id)}},true)});
 function checkAlerts(){let ch=0;ALERTS.forEach(al=>{if(al.done)return;const a=A[al.s];if(!a||!lvAl(al))return;if((al.dir==='above'&&a.last>=al.px)||(al.dir==='below'&&a.last<=al.px)){al.done=Date.now();ch=1;alSnd();toast(`<b>Alert hit: ${al.s}</b> ${al.dir==='above'?'rose to':'fell to'} ${fN(al.px,a.d)}. Click to open.`,()=>select(al.s,'#workstation'))}});if(ch){LS.set('alerts',ALERTS);if(PG==='prefs')renderAlerts()}}
-function buildQuote(){if(P.fav)buildFav();const a=A[P.sel];$('#qSym').textContent=a.s;$('#qNm').textContent=a.n;const go=RU[a.s]?'Research':CRY[a.s]?'Crypto':'',gl=$('#qGo');gl.hidden=!go;gl.href='#'+go.toLowerCase();gl.textContent=go+' page ›';gl.title=go?`Open ${a.s} on the ${go} page`:'';$('#tsMean').innerHTML=$('#obMean').innerHTML='';TSbar=0;$('#tsBody').innerHTML='';TSlast=0;$('#bdAsk').href='#buddy'}
+function buildQuote(){if(WSD)return WD.buildQuote();if(P.fav)buildFav();const a=A[P.sel];$('#qSym').textContent=a.s;$('#qNm').textContent=a.n;const go=RU[a.s]?'Research':CRY[a.s]?'Crypto':'',gl=$('#qGo');gl.hidden=!go;gl.href='#'+go.toLowerCase();gl.textContent=go+' page ›';gl.title=go?`Open ${a.s} on the ${go} page`:'';$('#tsMean').innerHTML=$('#obMean').innerHTML='';TSbar=0;$('#tsBody').innerHTML='';TSlast=0;$('#bdAsk').href='#buddy'}
 $('#qGo').addEventListener('click',()=>{const s=P.sel;if(RU[s]){RS=s;P.rs=s;saveP()}else if(CRY[s]){CS=s;LQC={}}});
 let qLast=null,qf=0;
 function renderQuote(){const a=A[P.sel],d=dayStats(a),el=$('#qPx');if(qLast!==a.last){el.textContent=fN(a.last,a.d);if(qLast!=null){qf^=1;el.className='big '+(a.last>qLast?(qf?'f1':'f2'):(qf?'g1':'g2'))}qLast=a.last}
- $('#qCh').innerHTML=`<span class="${cls(d.ch)}">${(a.last-a.PC>=0?'+':'')+fN(a.last-a.PC,a.d)} (${pct(d.ch)})</span>`;$('#qRg').style.left=(d.h>d.l?clamp((a.last-d.l)/(d.h-d.l),0,1)*100:50)+'%';$('#qH').textContent=fN(d.h,a.d);$('#qL').textContent=fN(d.l,a.d);$('#qV').textContent=a.b?kfmt(d.v):'–';const rv=lastCalc?lastCalc.last.rvol:1;$('#qR').textContent=a.b?rv.toFixed(2)+'x':'–'}
+ $('#qCh').innerHTML=`<span class="${cls(d.ch)}">${(a.last-a.PC>=0?'+':'')+fN(a.last-a.PC,a.d)} (${pct(d.ch)})</span>`;if(!WSD)$('#qRg').style.left=(d.h>d.l?clamp((a.last-d.l)/(d.h-d.l),0,1)*100:50)+'%';$('#qH').textContent=fN(d.h,a.d);$('#qL').textContent=fN(d.l,a.d);$('#qV').textContent=a.b?kfmt(d.v):'–';const rv=lastCalc?lastCalc.last.rvol:1;$('#qR').textContent=a.b?rv.toFixed(2)+'x':'–'}
 let lastCalc=null;
 let bdOpen=false;
-function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.hz),b=o?o.bias:r.bias,D=v=>v==null?'–':fN(v,a.d);
+function renderBuddyCard(){if(WSD)return WD.renderBuddyCard();const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.hz),b=o?o.bias:r.bias,D=v=>v==null?'–':fN(v,a.d);
  const det=$('#bdCard details');if(det)bdOpen=det.open;
   const hz=[0,1,2].map(h=>{const s=SIG[a.s+h],bb=s?s.bias:analyze(a,h).bias;return`<button data-h="${h}" class="${h===P.hz?'on':''}"><i style="background:${bb==='L'?C.up:bb==='S'?C.dn:C.dim}"></i>${HZ[h].n}</button>`}).join('');
   const at=r.atr||a.t*8,sd=b==='S'?1:-1,pE=r.entry??a.last,rT=x=>Math.round(x/a.t)*a.t,pS=rT(r.stop??pE+sd*Math.max(at*1.6,a.t*4)),pT=rT(r.t2??pE-sd*at*3.8);
@@ -1751,7 +1855,7 @@ $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=
 $('#rsOr').onclick=()=>{const t=RS;if(!t)return;BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)};
 $('#bdAsk').onclick=()=>{BDS=P.sel;P.bds=BDS;saveP();setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
 const LVORD=['PDH','PDL','VWAP','ONH','ONL','ORH','ORL','PDC','WO','MO','P','R1','S1','AU','AD'];
-function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.live&&a.pdc?a.pdc:a.PC};if(!a.ty&&lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
+function renderLevels(){if(WSD)return WD.renderLevels();const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.live&&a.pdc?a.pdc:a.PC};if(!a.ty&&lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
  const nm=k=>k==='VWAP'?'VWAP':k==='PDC'?'Prior day close':LVN[k];
  const V=LVORD.filter(k=>L[k]!=null).slice(0,10).map(k=>[k,L[k]]),up=V.filter(q=>q[1]>p).sort((q,w)=>q[1]-w[1])[0],dn=V.filter(q=>q[1]<=p).sort((q,w)=>w[1]-q[1])[0],lt=q=>`<b>${q[0]} ${fN(q[1],a.d)}</b>`;
  $('#lvMean').innerHTML='<b>What it means:</b> '+(up&&dn?`${lt(up)} is the next level above, ${lt(dn)} the next below.`:up?`Price is under all of these. ${lt(up)} is the first one above.`:dn?`Price is over all of these. ${lt(dn)} is the first one below.`:'No levels for this symbol yet.');
@@ -1784,7 +1888,7 @@ const IND={
 const INDDEF=['vwap','ema921','rsi','rvol','macd','ma50','ma200','atr','flow','squeeze','adx','tsi'];
 if(!Array.isArray(P.ind))P.ind=INDDEF.slice();P.ind=P.ind.filter(k=>IND[k]);
 let indEdit=false,indDrag=null;
-function renderInd(force){if(indEdit&&!force)return;const a=A[P.sel],x=lastCalc.last,I=lastCalc,D=v=>fN(v,a.d),b=$('#indBody');
+function renderInd(force){if(WSD)return WD.renderInd(force);if(indEdit&&!force)return;const a=A[P.sel],x=lastCalc.last,I=lastCalc,D=v=>fN(v,a.d),b=$('#indBody');
  if(indEdit){const rest=Object.keys(IND).filter(k=>!P.ind.includes(k));
   b.innerHTML=`<p class="m" style="margin:0 0 6px;font-size:12px">Drag ⋮⋮ to reorder. ✕ removes. Add more at the bottom. Saves automatically.</p>`+P.ind.map(k=>`<div class="indE" draggable="true" data-k="${k}"><span class="hd">⋮⋮</span><span>${IND[k][0]}</span><button type="button" class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')+
   `<div class="indAdd">${rest.length?`<select id="indAddSel"><option value="">+ Add an indicator…</option>${rest.map(k=>`<option value="${k}">${IND[k][0]}</option>`).join('')}</select>`:'<span class="m">All indicators are shown.</span>'}<button type="button" class="btn" id="indReset">Reset to default</button></div>`;return}
@@ -1805,7 +1909,7 @@ function itDraw(ov,oc,os,g,L){const B=$('.wsst');B.classList.toggle('mu',g!=null
  if(key!==ITK){ITK=key;$('#intBody').innerHTML=L.map(q=>`<div class="it"${q.k?` data-ik="${q.k}" title="Click for the deep dive"`:q.t?` title="${q.t}"`:''}><div class="ith"><small>${q.l}</small><b></b></div>${q.p==null?'':'<div class="itb"><i></i><s></s></div>'}<em></em></div>`).join('')}
  [...$('#intBody').children].forEach((e,i)=>{const q=L[i],b=e.querySelector('.ith b'),w=e.querySelector('em'),t=e.querySelector('.itb');b.textContent=q.v;b.className=q.vc||'';w.innerHTML=(q.w||'')+(q.tag||'');w.className=q.wc||'';w.hidden=!q.w;
   if(t){const p=clamp(q.p||0,-.94,.94)*50+50;t.className='itb '+(q.wc||'');t.children[0].style.left=Math.min(p,50)+'%';t.children[0].style.width=Math.abs(p-50)+'%';t.children[1].style.left=p+'%'}})}
-function renderInt(){const a=A[P.sel],q=$('#intTitle .fdq'),nm=a.cm?'Market total':a.c==='cr'?a.s+' positioning':'Market internals';if($('#intNm').textContent!==nm){$('#intNm').textContent=nm;q.dataset.q=a.c==='cr'?'wscry':'wsint';q.hidden=!!a.cm}
+function renderInt(){if(WSD)return WD.renderInt();const a=A[P.sel],q=$('#intTitle .fdq'),nm=a.cm?'Market total':a.c==='cr'?a.s+' positioning':'Market internals';if($('#intNm').textContent!==nm){$('#intNm').textContent=nm;q.dataset.q=a.c==='cr'?'wscry':'wsint';q.hidden=!!a.cm}
  if(a.cm)return itDraw(a.s,'',CMBY,null,cmStats(a).map(([l,v,vc])=>({l,v,vc})));
  if(a.c==='cr'){const c=CRY[a.s],l=LIQ.find(q=>q.s===a.s),f=c.fund,oc=(c.oi/c.oi0-1)*100,pr=crPrem(c),dv=(A.DVOL.last/A.DVOL.PC-1)*100,sm=c.lv?lvTag('sample'):'';
   const ov=f>.03?['Longs crowded','d']:f<-.01?['Shorts crowded','u']:['Normal','m'];
@@ -1921,7 +2025,7 @@ addEventListener('keydown',e=>{if(!INO||$('#inm').hidden)return;if(e.key==='Esca
 $('#intBody').addEventListener('pointerdown',e=>{if(e.button)return;const t=e.target.closest('.it[data-ik]');if(t)inOpen(t.dataset.ik)});
 let TSlast=0,TSbar=0;
 function tsUI(){const v=P.tsv||'list';$$('#tsView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#tsBody').hidden=v!=='list';$('#tsCv').hidden=v==='list';$('#tsMin').value=String(P.tsm||0)}
-function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';$('#tsBar').innerHTML='';$('#tsMean').innerHTML='';return}
+function renderTS(){if(WSD)return WD.renderTS();const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';$('#tsBar').innerHTML='';$('#tsMean').innerHTML='';return}
  const tn=Date.now(),mn=(P.tsm||0)*a.b,fz=v=>a.c==='cr'?(v>=1e4?kfmt(v):(+v).toFixed(v>=100?1:v<.001?5:a.s==='BTC'?3:2)):fN(v,0);
  if(tn-TSbar>500){TSbar=tn;let bu=0,se=0;for(const p of a.prints)if(p.ts>tn-60000){if(p.side)bu+=p.sz;else se+=p.sz}const t=bu+se||1,bp=Math.round(bu/t*100);
   $('#tsBar').innerHTML=`<span class="u">Buy ${bp}%</span><div class="bb"><i style="width:${bp}%;background:var(--up)"></i><i style="width:${100-bp}%;background:var(--dn)"></i></div><span class="d">Sell ${100-bp}%</span>`;
@@ -1941,7 +2045,7 @@ $('#tsMin').onchange=e=>{P.tsm=+e.target.value;saveP();$('#tsBody').innerHTML=''
 tsUI();
 /* bp: share of waiting orders on the buy side. byp: share of trades that were buys over bw. */
 function obM(bp,vol,tf,byp,bw){$('#obMean').innerHTML=`<b>What it means:</b> ${bp>=55?'More orders waiting to buy':bp<=45?'More orders waiting to sell':'Waiting orders are balanced'}. ${tf} volume ${vol}, <span title="Share of trades in the last ${bw} that were buys">${byp}% buying</span>.`}
-function renderDOM(){const a=A[P.sel];if(lvIs(a))return lvDom(a);if(!a.b){$('#domBody').innerHTML='<p class="m">No order book for this instrument.</p>';$('#obMean').innerHTML='';return}const p=a.last,t=a.t*(a.c==='stk'?1:a.c==='cr'?Math.max(1,Math.round(a.last*.00005/a.t)):1),now=Date.now()/900;
+function renderDOM(){if(WSD)return WD.renderDOM();const a=A[P.sel];if(lvIs(a))return lvDom(a);if(!a.b){$('#domBody').innerHTML='<p class="m">No order book for this instrument.</p>';$('#obMean').innerHTML='';return}const p=a.last,t=a.t*(a.c==='stk'?1:a.c==='cr'?Math.max(1,Math.round(a.last*.00005/a.t)):1),now=Date.now()/900;
  const sz=(px,side)=>{const h=Math.abs(Math.sin(px*12.9898/a.t)*43758.5453)%1,rnd=Math.abs(px/(t*20)-Math.round(px/(t*20)))<.01?3.5:1;return a.b*(1.5+h*5)*rnd*(1+.35*Math.sin(now+h*9+(side?1:2)))};
  const N=10,asks=[],bids=[];for(let i=1;i<=N;i++)asks.push([p+i*t,sz(p+i*t,0)]);for(let i=0;i<N;i++)bids.push([p-i*t,sz(p-i*t,1)]);
  const mx=Math.max(...asks.map(q=>q[1]),...bids.map(q=>q[1])),ta=asks.reduce((s,q)=>s+q[1],0),tb=bids.reduce((s,q)=>s+q[1],0),f=v=>a.c==='cr'?v.toFixed(2):fN(v,0),bp=Math.round(tb/(ta+tb)*100),big=v=>v>mx*.75?' big':'';
@@ -3356,7 +3460,7 @@ async function nwLoad(t,q){const s=t?NW.by[t]||(NW.by[t]={}):NW.mk||(NW.mk={});i
  try{const r=await fetch('/api/news'+(q?'?'+q:''),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');
   const had=s.L&&new Set(s.L.map(x=>x.u));s.L=j.items.map(x=>({ts:x.t*1e3,h:x.h,u:x.u,p:x.p,s:x.s,sent:x.v||0,cat:x.r?'in':x.a?'an':'co',m:x.m,c:x.c,w:x.w,fresh:had&&!had.has(x.u)?Date.now():0}));s.got=j.at}
  catch(e){console.info('news:',e.message)}finally{s.busy=0;s.done=1}
- if(t&&t===RS&&PG==='research')rnRender();if(PG==='news')npHero();lvUI()}
+ if(t&&t===RS&&PG==='research')rnRender();if(!t)WD.nbRender();if(PG==='news')npHero();lvUI()}
 const rnAge=ts=>{const m=(Date.now()-ts)/6e4;return m<1?'Just now':m<60?Math.floor(m)+'m ago':m<1440?Math.floor(m/60)+'h ago':m<2880?'Yesterday':Math.floor(m/1440)+'d ago'};
 const RNC={co:'Company news',an:'Analyst news',in:'Industry',zm:'Market update'},NWC=['#2f6fd6','#0f8a6a','#b4462e','#7a4fd0','#a07012','#2a8aa8','#5d6b7d'];
 const nwCol=p=>NWC[Math.abs(hsh(p))%NWC.length],nwIni=n=>n.replace(/^The /,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
@@ -3374,7 +3478,7 @@ function rnRender(){const t=RS,s=NW.by[t]||{},L=rnList(t),V=nwMix(L.filter(x=>RN
 $('#rsNwF').onclick=e=>{const b=e.target.closest('button');if(!b)return;RNF=b.dataset.v;rnRender()};
 const nwId=x=>x.zm?'zm:'+x.zm+(x.t||''):x.u;
 $('#rsNews').onclick=e=>{const r=e.target.closest('.rnw'),L=rnList(RS),x=r&&L.find(y=>nwId(y)===r.dataset.n);if(x)nwOpen(x,L,RS)};
-setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation')nwLoad();if(PG==='news')npTick()},30000);
+setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation'){nwLoad();WD.nbRender()}if(PG==='news')npTick()},30000);
 const ECC={};
 /* ---------- News page ----------
    Our own articles on top, then every real headline newest first, in tabs, by ticker or by word. Lists come from /api/news?v=.
@@ -4447,7 +4551,7 @@ const BAD=/(guarantee|100x|1000x|10x guaranteed|dm me|can'?t lose|free signals|p
 const CT=[s=>`${s} holding VWAP so far, watching for a push into the highs`,s=>`Anyone see that print on ${s}? Size at ${fN(A[s].last,A[s].d)}`,s=>`${s} looks heavy under the opening range low`,()=>`$TICK printing ${INT.tick>0?'+':''}${INT.tick}, ${INT.tick>0?'dip buyers active':'sellers pressing'}`,s=>`Took partials on ${s}, stop to break-even`,s=>`${s} squeeze about to fire? Bands are tight`,s=>`Quiet tape on ${s}, sitting on my hands`,()=>`VIX ${A.VIX.last>A.VIX.PC?'creeping up':'fading'} at ${A.VIX.last.toFixed(2)}, ${A.VIX.last>A.VIX.PC?'careful with longs':'supportive for longs'}`,s=>`Who's watching ${s} into the prior day high?`,s=>`${s} reclaimed EMA 21, first long of the day for me`,s=>`Stopped on ${s}. Sized right so no stress, next`,s=>`${s} relative volume ${(calc(A[s].K).last.rvol).toFixed(1)}x right now`];
 const CU=['deltaneutral','mag7maxi','tapereader_mo','wickhunter','orb_queen','scalpgod_not','vwap_vince','fundingfarmer','ticktock_trader','pivotpete','slowandsteady'];
 function chatTick(){const s=pick(P.wl),u=pick(CU),bad=rn()<.08;const p={id:'c'+Date.now(),u,sym:s,text:bad?`${s} 100x guaranteed, DM me for my VIP signals`:pick(CT)(s),...xEng(4),sent:bad?null:rn()<.4?'bull':rn()<.5?'bear':null,ts:Date.now()};if(bad)p.removed='guaranteed-profit claims and signal selling are not allowed';if(!p.text.includes(s))p.sym='';FEED.chat.unshift(p);if(FEED.chat.length>150)FEED.chat.pop();
- xIncoming(p,'chat');}
+ xIncoming(p,'chat');if(WSD)WD.chatAdd(p)}
 /* mini feed on workstation: the newest of each kind. New posts wait behind a button, so nothing moves while someone reads. */
 let MFT='chat',MFAT=0;
 const MFC=[['ideas','Trade ideas'],['wl','Wins and losses'],['chat','Market chat']],mfOk=p=>!p.removed&&!p.mod;
@@ -4456,8 +4560,8 @@ function mfP(p,t){const a=A[p.sym],L=p.dir==='L',w=p.res==='win',s=esc(p.sym||''
  return`<article class="mfp" data-id="${p.id}">${xAv(p)}<div class="xpb"><div class="xph"><span class="nm" data-u="${esc(p.mine?xme():p.u)}">${esc(xdn(p))}</span><span class="dt">· <span data-ts="${p.ts}">${ago(p.ts)}</span></span>${b}</div><p>${xTx(p.text,p.sym)}</p>
  ${t==='ideas'&&a?`<div class="mfl"><span>Entry <b>${fN(p.entry,a.d)}</b></span><span>Stop <b class="d">${fN(p.stop,a.d)}</b></span><span>Target <b class="u">${fN(p.target,a.d)}</b></span><span>Now <b data-live="${p.id}"></b></span></div>`:''}${t==='wl'&&p.lesson?`<p class="ls"><b>Lesson:</b> ${esc(p.lesson)}</p>`:''}
  <div class="mfa"><button type="button" data-like="${p.id}" class="${p.liked?'on':''}" title="Like">${xic('lk')}<span>${xK(p.likes||0)}</span></button><span title="Replies">${xic('rp')}${xK(p.rp||0)}</span></div></div></article>`}
-function renderMF(){MFAT=Date.now();$('#mfNew').hidden=true;$('#mfList').innerHTML=MFC.map(([k,n])=>`<section class="mfc"><h3>${n}</h3>${FEED[k].filter(mfOk).slice(0,k==='chat'?3:2).map(p=>mfP(p,k)).join('')||'<p class="m" style="margin:4px 10px">No posts yet.</p>'}</section>`).join('');renderIdeasLive()}
-function mfLive(){if(PG!=='workstation')return;$$('#mfList [data-cc]').forEach(e=>{const c=dayStats(A[e.dataset.cc]).ch;e.textContent=pct(c);e.className=cls(c)});$$('#mfList [data-ts]').forEach(e=>e.textContent=ago(+e.dataset.ts));
+function renderMF(){if(WSD)return WD.renderMF();MFAT=Date.now();$('#mfNew').hidden=true;$('#mfList').innerHTML=MFC.map(([k,n])=>`<section class="mfc"><h3>${n}</h3>${FEED[k].filter(mfOk).slice(0,k==='chat'?3:2).map(p=>mfP(p,k)).join('')||'<p class="m" style="margin:4px 10px">No posts yet.</p>'}</section>`).join('');renderIdeasLive()}
+function mfLive(){if(PG!=='workstation')return;if(WSD)return renderIdeasLive();$$('#mfList [data-cc]').forEach(e=>{const c=dayStats(A[e.dataset.cc]).ch;e.textContent=pct(c);e.className=cls(c)});$$('#mfList [data-ts]').forEach(e=>e.textContent=ago(+e.dataset.ts));
  const n=MFC.reduce((t,[k])=>t+FEED[k].filter(p=>mfOk(p)&&p.ts>MFAT).length,0),b=$('#mfNew');b.hidden=!n;b.textContent=n+(n===1?' new post':' new posts');renderIdeasLive()}
 function mfTy(){MFT=$('#mfTy').value;$('#mfT').placeholder=MFT==='chat'?'Share what you see in the market':MFT==='wl'?'Took NQ long at VWAP, +$300. Lesson: wait for the reclaim':`Your ${P.sel} idea: what do the technicals show? Oracle's plan is added to it`}
 $('#mfTy').onchange=mfTy;$('#mfNew').onclick=renderMF;
@@ -4471,9 +4575,10 @@ $('#mfComp').onsubmit=e=>{e.preventDefault();const T=$('#mfT').value.trim();if(!
  if(MFT==='chat')FEED.chat.unshift(base);
  else if(MFT==='wl'){const m=T.split(/lesson:/i);if(m.length<2||!m[1].trim()){toast('Add the lesson: end your post with "Lesson: …". Every win or loss needs one.');return}const pn=(m[0].match(/[+\-−]\$?[\d,.]+R?/)||[''])[0],loss=/(loss|lost|stopped)/i.test(m[0])||/^[-−]/.test(pn);FEED.wl.unshift({...base,text:m[0].trim(),lesson:m[1].trim(),res:loss?'loss':'win',pnl:pn})}
  else{const a=A[s],r=analyze(a,P.hz),d=r.bias==='S'?'S':'L',at=r.atr;FEED.ideas.unshift({...base,dir:d,entry:a.last,stop:r.stop||a.last-(d==='L'?1:-1)*at*1.6,target:r.t2||a.last+(d==='L'?1:-1)*at*3.8,tags:r.f.filter(z=>z.pts).slice(0,4).map(z=>z.k)})}
- $('#mfT').value='';$('#mfWr').click();saveFeed();renderMF();toast('<b>Posted.</b>')};
+ $('#mfT').value='';if(!WSD)$('#mfWr').click();saveFeed();renderMF();toast('<b>Posted.</b>')};
 function renderIdeasLive(){FEED.ideas.forEach(p=>{const els=$$(`[data-live="${p.id}"]`);if(!els.length)return;const a=A[p.sym],pl=(a.last/p.entry-1)*100*(p.dir==='L'?1:-1),hitT=p.dir==='L'?a.last>=p.target:a.last<=p.target,hitS=p.dir==='L'?a.last<=p.stop:a.last>=p.stop;
- if(hitT&&!p.status)p.status='Target hit';if(hitS&&!p.status)p.status='Stopped out';const h=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>${p.status?` <span class="pill ${p.status==='Target hit'?'u':'d'}">${p.status}</span>`:''}`;els.forEach(el=>el.innerHTML=h)})}
+ if(hitT&&!p.status)p.status='Target hit';if(hitS&&!p.status)p.status='Stopped out';const h=`${fN(a.last,a.d)} <span class="${cls(pl)}">${pct(pl)}</span>${p.status?` <span class="pill ${p.status==='Target hit'?'u':'d'}">${p.status}</span>`:''}`;els.forEach(el=>el.innerHTML=h);
+ const lo=Math.min(p.stop,p.target),hi=Math.max(p.stop,p.target);let f=(a.last-lo)/(hi-lo);if(p.dir==='S')f=1-f;$$(`[data-prog="${p.id}"]`).forEach(pr=>pr.style.left=clamp(f,0,1)*100+'%')})}
 /* ---------- feed page: X-style timeline + Stocktwits-style tickers ----
    The feed column scrolls on its own (XSC); the rest of the page scrolls normally. */
 const XSC=document.querySelector('.xfc');
@@ -4829,14 +4934,14 @@ function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now
   if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}if(MXO)mxLive();if(INO)inLive();mfLive();xLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
  if(PG==='research')rsDraw();
- if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=drawCandles($('#cMain'),a,m,P.mode==='beg'?{...P.ov,prof:0,bands:0}:P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));if(P.sub!=='off')drawSub($('#cSub'),a,m,P.sub);
-  drawIdx();renderIxQ();renderWl();renderQuote();renderTS();
-  if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderFav();renderInd();renderInt();if(P.mode!=='beg')renderDOM()}}
+ if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=WSD&&drawCandles($('#cMain'),a,m,P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));if(WSD)drawSub($('#cSub'),a,m,P.sub==='off'?'rsi':P.sub);
+  if(!WSD||!P.bigc){drawIdx();renderIxQ()}renderWl();renderQuote();renderTS();
+  if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderFav();renderInd();renderInt();renderDOM()}}
  if(PG==='crypto')renderCr()}
 
 /* ---------- key level favorites ---------- */
 if(!Array.isArray(P.fav))P.fav=['ES','NQ','YM','BTC','NVDA'];P.fav=P.fav.filter(s=>A[s]);
-function buildFav(){const a=A[P.sel];
+function buildFav(){const a=A[P.sel],l=$('#lvSym');if(l)l.innerHTML=`<b>${a.s}</b><span>${esc(a.n)}</span>`;
  }
 function renderFav(){$$('#lvFav button').forEach(b=>{const a=A[b.dataset.s],ch=(a.last/a.PC-1)*100,c=b.children[1];c.textContent=pct(ch);c.className=cls(ch)})}
 
@@ -5064,7 +5169,8 @@ const LVS=()=>lvReal(A[P.sel])?lvState(A[P.sel]):'sample';
 /* An index has no trades or order book, so those panels get no tag */
 const LVTR=()=>A[P.sel].cm||A[P.sel].ty?'':LVS();
 const lvPart=()=>{const k=lvMix();return k==='mix'?'part':k};
-const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.bdh',LVS],['.strip>.pn:nth-child(1)>.ph',LVS],['.strip>.pn:nth-child(2)>.ph',LVS],['#intTitle',()=>A[P.sel].ty?'sample':LVS()],['.strip>.pn:nth-child(3)>.ph',LVTR],['.strip>.pn:nth-child(4)>.ph',LVTR],
+const LVP=[['.wl>.ph',lvPart],['.qh .nm',LVS,1],['.wsf .bdh',LVS],['.wsf .strip>.pn:nth-child(1)>.ph',LVS],['.wsf .strip>.pn:nth-child(2)>.ph',LVS],['#intTitle',()=>A[P.sel].ty?'sample':LVS()],['.wsf .strip>.pn:nth-child(3)>.ph',LVTR],['.strip>.pn:nth-child(4)>.ph',LVTR],
+ ['.wsd .bdh>span',LVS],['.rcol>.pn:nth-child(2)>.ph>span',LVS],['.wsd .strip>.pn:nth-child(1)>.ph',LVS],['.wsd .strip>.pn:nth-child(3)>.ph',LVTR],['.nwp>.ph',()=>NW.mk&&NW.mk.L?'nws':'nww'],
  ['#pg-macro>h1',()=>MCD.on||A.US10Y.ty?'macp':'allsmp'],['#pg-macro .ph:has(>#calV)',()=>!MCD.on?'mcl':mcVals()?'bls':'blsd'],['#pg-macro .pn:has(>#macTiles)>.ph',()=>A.US10Y.ty?'typ':'sample'],['#fgH',()=>sfgOn()?'sfg':''],['#pg-macro .mrh',()=>A.US10Y.ty?'mrp':'sample'],['#pg-earnings>h1',()=>'allsmp'],['#pg-research>.rsrow',()=>sxTag('secpg','allsmp')],['#pg-crypto>h1',()=>LV.on||CM.on?'crpg':'sample'],['.pxp>.ph',()=>{const a=A[CS];if(a.cm)return cmState();const k=lvState(a);return k==='live'?(oiOn(a)?'oic':'live'):k}],['#crStPh',()=>!CM.on?'sample':cmState()],['.cvp>.ph',()=>{const a=A[CS];if(czOn(a))return'czc';if(!cvOn(a))return'sample';const k=lvNow(a);return k==='live'?'hlc':k}],['.fhp[data-k="prem"]>.ph',()=>CRIDX(CS)?'':lvIs(A[CS])?lvNow(A[CS]):'sample'],['.lsp>.ph',()=>lsTag()],['.fdp>.ph',()=>{if(CRIDX(CS))return'';const k=lvState(A[CS]);return k==='load'?'live':k}],['.bdttl .bdtt>b',lvMix,1],['.sbtl',lvPart,1],['.sblgn',lvPart,1],['.xhr>b',()=>'posts',2]];
 /* Every other panel with a title is sample data, and says so. Settings and the profile hold no market data. */
 const lvRest=()=>{$$('.page:not(#pg-prefs) .pn>.ph:not(.bdttl),#pg-feed .xbox>h3').forEach(h=>{if(!h.lvt&&!h.querySelector('.lvt')&&!h.closest('.pgrid')&&!(h.nextElementSibling&&h.nextElementSibling.id==='xWho'))lvPut1(h,'sample')})};
@@ -5398,7 +5504,7 @@ function mcJoin(a,b){const old=MCD.cal||LS.get('ecal',null)||{dates:[]},od=old.d
  dates.sort((x,y)=>x.at-y.at);return{ok:true,part:(!a&&!od.some(mcOwn))||(!b&&!od.some(d=>!mcOwn(d)))||!!(b&&b.off&&b.off.some(x=>/^(bea|fed|auctions)$/.test(x)))?1:0,dates,rows:Object.keys(rows).length?rows:null,fc:{...(old.fc||{}),...(b&&b.fc||{})},at:Math.max(a&&a.at||0,b&&b.at||0)||old.at}}
 function mcApply(j){
  const was=MCD.on&&mcVals()?CAL:null;MCD.cal=j;CAL=mcBuild();MCD.on=1;if(j.rows){const{claims,contin,...keep}=j.rows;LS.set('ecal',{...j,rows:keep})} /* FRED does not allow stored copies */
- if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)&&Date.now()-e.at<36e5){const t=e.t?e.name:`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;toast(`<b>Data out</b> ${esc(t)}`)}});
+ if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)&&Date.now()-e.at<36e5){const t=e.t?e.name:`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;news({txt:t,sent:0});toast(`<b>Data out</b> ${esc(t)}`)}});
  $('#pg-macro .explain').innerHTML='Click any event for what it measures and how it moves markets. <span class="u">Green</span> = good for the US dollar compared with last time, <span class="d">red</span> = bad. Dates and results come from the US government agencies that publish them. Forecasts are estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). A dash means that a real forecast is not connected yet.';
  /* Look again two and a half minutes after the next report, and every 10 minutes while a result is missing */
  clearTimeout(MCD.timer);const n=Date.now(),nx=CAL.find(e=>e.at>n&&!e.hol),w=nx?nx.at-n+15e4:0;if(w&&w<864e5)MCD.timer=setTimeout(()=>{MCD.at=0;mcLoad()},w)}
@@ -5415,11 +5521,156 @@ async function mcLoad(){sfgLoad();const n=Date.now(),late=MCD.on&&CAL.some(e=>e.
  catch(e){console.info('macro data:',e.message)}finally{MCD.busy=0;MCD.done=1;if(PG==='macro')renderCal();lvUI()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mcLoad()});
 
+/* ---------- Workstation views ----------
+   Focus is in the page, Detailed is in <template id="wsDet"> with its own drawing code in WD. Only one is in the page at a time, so both
+   can use the same ids and the rest of the site does not need to know which one is showing. Watchlist, alerts, symbol and data are shared. */
+const WD=(()=>{
+function buildWl(){const b=$('#wlBody'),grp={stk:'Stocks · Mag 7',cr:'Crypto',fut:'Futures',mac:'Macro'};let h='',last='';
+ P.wl.filter(s=>WLF==='all'||A[s].c===WLF).forEach(s=>{const a=A[s];if(WLF==='all'&&a.c!==last){h+=`<div class="grp">${grp[a.c]}</div>`;last=a.c}
+  h+=`<div class="wr" data-s="${s}" tabindex="0"><i class="dot"></i><b>${s}</b><span class="px"></span><span class="spk"></span><button class="x" data-x="${s}" title="Remove" aria-label="Remove ${s}">×</button><span class="nm">${esc(a.n.replace(/ E-mini$/,'').replace('Meta Platforms','Meta'))}</span><span class="ch"></span></div>`});
+ b.innerHTML=h||'<p class="m" style="padding:8px">Nothing here yet. Use + Add.</p>';
+ for(const k in WLR)delete WLR[k];$$('#wlBody .wr').forEach(r=>{WLR[r.dataset.s]={r,px:r.querySelector('.px'),ch:r.querySelector('.ch'),sp:r.querySelector('.spk'),dot:r.querySelector('.dot'),lp:null,f:0}});markWl()}
+let spT=0;
+function renderWl(){const sp=Date.now()-spT>1000;if(sp)spT=Date.now();for(const s in WLR){const w=WLR[s],a=A[s],ch=(a.last/a.PC-1)*100;
+ if(w.lp!==a.last){w.px.textContent=fN(a.last,a.d);if(w.lp!=null){w.f^=1;w.px.className='px '+(a.last>w.lp?(w.f?'f1':'f2'):(w.f?'g1':'g2'))}w.lp=a.last}
+ w.ch.textContent=pct(ch);w.ch.className='ch '+cls(ch);
+ if(sp){w.sp.innerHTML=spark(closes(a,40),ch>=0?C.up:C.dn);const o=SIG[s+P.hz];w.dot.style.background=o?o.bias==='L'?C.up:o.bias==='S'?C.dn:C.dim:C.dim;w.dot.title=o?BN[o.bias]+' ('+HZ[P.hz].n+')':''}}}
+function buildToolbar(){buildLvMenu();$('#tfSeg').innerHTML=tfHtml('tfg','tfk');$('#ixTf').innerHTML=tfHtml('ixg','ixk');$('#ixLbl').textContent=TFMIN(P.ixk)<60?'% change today':'% change over view';$('#obTf').innerHTML=tfHtml('obg','obk');
+ $('#ovChips').innerHTML=OVL.map(([k,n,c])=>`<button class="chip ${P.ov[k]?'on':''} ${k==='prof'||k==='bands'?'pro':''}" data-k="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
+ $$('#subSeg button').forEach(b=>b.classList.toggle('on',b.dataset.s===(P.sub==='off'?'rsi':P.sub)))}
+function buildQuote(){if(P.fav)buildFav();const a=A[P.sel];$('#qSym').textContent=a.s;$('#qNm').textContent=a.n;$('#bdSym').innerHTML=`<b>${a.s}</b> ${esc(a.n)} · ${HZ[P.hz].n} view`;$('#intTitle').textContent=a.c==='cr'?'Crypto positioning':'Market internals';$('#tsBody').innerHTML='';TSlast=0;$('#bdAsk').href='#buddy'}
+function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.hz),b=o?o.bias:r.bias,D=v=>v==null?'–':fN(v,a.d);
+ $$('#bdView button').forEach(x=>x.classList.toggle('on',x.dataset.v===(P.bdv||'clean')));
+ if((P.bdv||'clean')==='clean'){const det=$('#bdCard details');if(det)bdOpen=det.open;
+  const hz=[0,1,2].map(h=>{const s=SIG[a.s+h],bb=s?s.bias:analyze(a,h).bias;return`<button data-h="${h}" class="${h===P.hz?'on':''}"><i style="background:${bb==='L'?C.up:bb==='S'?C.dn:C.dim}"></i>${HZ[h].n}</button>`}).join('');
+  const at=r.atr||a.t*8,sd=b==='S'?1:-1,pE=r.entry??a.last,rT=x=>Math.round(x/a.t)*a.t,pS=rT(r.stop??pE+sd*Math.max(at*1.6,a.t*4)),pT=rT(r.t2??pE-sd*at*3.8);
+  const word={L:'LONG',S:'SHORT',W:'WAIT'}[b],cp=r.tot?Math.round(r.agree/r.tot*100):0,cc=r.conv==='High'?C.up:r.conv==='Medium'?C.wa:C.dim;
+  const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===(b==='L'?1:b==='S'?-1:Math.sign(z.pts))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,3);
+  const all=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts));
+  $('#bdCard').innerHTML=`<div class="chz">${hz}</div>
+  <div class="call"><span class="tag ${b}">${word}</span><div class="cf"><b>${r.conv} confidence</b> · ${r.agree} of ${r.tot} signals agree<div class="cfb"><i style="width:${cp}%;background:${cc}"></i></div></div></div>
+  ${b!=='W'?`<div class="cplan"><div><small>Entry</small><b>${D(pE)}</b></div><div><small>Stop</small><b class="d">${D(pS)}</b></div><div><small>Target</small><b class="u">${D(pT)}</b></div></div>`:`<div class="cplan" style="grid-template-columns:1fr 1fr"><div><small>Long above</small><b class="u">${r.ab?D(r.ab.v):'–'}</b></div><div><small>Short below</small><b class="d">${r.be?D(r.be.v):'–'}</b></div></div>`}
+  <ul class="cwhy">${top.map(z=>`<li><span class="ar ${cls(z.pts)}">${z.pts>0?'▲':'▼'}</span><span>${esc(z.txt)}</span></li>`).join('')||'<li><span class="m">Signals are split. No clear edge.</span></li>'}</ul>
+  <details class="full"${bdOpen?' open':''}><summary>Why? Full reasoning</summary>
+   <div class="qpsec"><span>Bearish</span><span>Quant score <b style="color:var(--ink)">${r.q}</b>/100</span><span>Bullish</span></div><div class="meter"><i style="left:${r.q}%"></i></div>
+   <ul class="why">${all.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
+   ${b!=='W'?`<p class="m" style="margin:6px 0">Reward to risk: <b style="color:var(--ink)">${r.rr!=null?r.rr.toFixed(1):'–'}</b> · first target ${D(r.t1)}</p>`:''}
+   <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p></details>`;return}
+ const hz=[0,1,2].map(h=>{const s=SIG[a.s+h];const bb=s?s.bias:analyze(a,h).bias;const q=s?s.r.q:'';return`<button data-h="${h}" class="${h===P.hz?'on':''}"><small>${HZ[h].n}</small><b class="${bb==='L'?'u':bb==='S'?'d':'m'}">${BN[bb]}</b><small>score ${q}</small></button>`}).join('');
+ const top=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,5);
+ $('#bdCard').innerHTML=`<div class="hz">${hz}</div>
+ <div class="bias"><span class="tag ${b}">${BN[b]}</span><span><b>${r.conv}</b> conviction<br><span class="m">${r.agree} of ${r.tot} signals agree</span></span></div>
+ <div class="qpsec"><span>Bearish</span><span>Quant score <b style="color:var(--ink)">${r.q}</b>/100</span><span>Bullish</span></div><div class="meter"><i style="left:${r.q}%"></i></div>
+ <ul class="why">${top.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
+ ${b!=='W'?`<div class="plan"><div><small>Entry</small>${D(r.entry)}</div><div><small>Stop</small><span class="d">${D(r.stop)}</span></div><div><small>Target</small><span class="u">${D(r.t2)}</span></div><div><small>Reward:risk</small>${r.rr!=null?r.rr.toFixed(1):'–'}</div></div>`:`<p class="m" style="margin:8px 0">No clean edge for the ${HZ[P.hz].d}. Waiting is a position too.</p>`}
+ <p class="flip"><b style="color:var(--ink)">Would change my mind:</b> ${esc(r.flip)}</p>`;}
+function renderLevels(){const a=A[P.sel],p=a.last,atr=lastCalc?lastCalc.last.atr:a.t,L={...a.L,PDC:a.live&&a.pdc?a.pdc:a.PC};if(!a.ty&&lastCalc&&lastCalc.last.vwap!=null)L.VWAP=lastCalc.last.vwap;
+ const nm=k=>k==='VWAP'?'VWAP':k==='PDC'?'Prior day close':LVN[k];
+ $('#lvPx').textContent=fN(p,a.d);
+ $('#lvBody').innerHTML=LVORD.filter(k=>L[k]!=null).map(k=>{const v=L[k];return`<div class="lv ${Math.abs(v-p)<atr*1.5?'near':''}"><span class="n">${k}</span><span class="m">${nm(k)}</span><span>${fN(v,a.d)}</span><span class="ds ${cls(v-p)}">${v>=p?'▲':'▼'} ${pct((v/p-1)*100).replace(/^[+-]/,'')}</span></div>`}).join('')+`<div class="bx" style="color:var(--mut);margin-top:5px;font-size:11.5px">Most-watched levels first. ▲ above price, ▼ below. Highlighted = close to price.</div>`}
+function renderInd(force){if(indEdit&&!force)return;const a=A[P.sel],x=lastCalc.last,I=lastCalc,D=v=>fN(v,a.d),b=$('#indBody');
+ if(indEdit){const rest=Object.keys(IND).filter(k=>!P.ind.includes(k));
+  b.innerHTML=`<p class="m" style="margin:0 0 6px;font-size:12px">Drag ⋮⋮ to reorder. ✕ removes. Add more at the bottom. Saves automatically.</p>`+P.ind.map(k=>`<div class="indE" draggable="true" data-k="${k}"><span class="hd">⋮⋮</span><span>${IND[k][0]}</span><button type="button" class="x" data-rm="${k}" title="Remove">✕</button></div>`).join('')+
+  `<div class="indAdd">${rest.length?`<select id="indAddSel"><option value="">+ Add an indicator…</option>${rest.map(k=>`<option value="${k}">${IND[k][0]}</option>`).join('')}</select>`:'<span class="m">All indicators are shown.</span>'}<button type="button" class="btn" id="indReset">Reset to default</button></div>`;return}
+ b.innerHTML=P.ind.filter(k=>(!IND[k][3]||IND[k][3](a))&&!(a.ty&&k==='vwap')).map(k=>{const[n,fn,e]=IND[k];let v,s,c;try{[v,[s,c]]=fn(x,a,D,I)}catch(err){v='–';s='–';c='m'}return`<div class="ind"><div class="r"><span style="width:84px;color:var(--mut)">${n}</span><b>${v}</b><span class="pill ${c}">${s}</span></div><div class="bx">${e}</div></div>`}).join('')||'<p class="m">No indicators. Click Edit to add some.</p>'}
+function renderInt(){const a=A[P.sel];if(a.cm){$('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv">${cmStats(a).map(([k,v,c])=>`<span>${k}</span><span class="${c||''}">${v}</span><span></span>`).join('')}</div><div class="bx" style="color:var(--mut);margin:6px 0">This is a market total, not a coin, so it has no funding, open interest or liquidations.</div><p class="m" style="margin:0">${CMBY}</p>`;return}
+ if(a.c==='cr'){const c=CRY[a.s],K=a.K;const lq=LIQ.filter(l=>l.s===a.s).slice(0,6);
+  $('#intBody').style.padding='';$('#intBody').innerHTML=`<div class="kv"><span>Funding (8h)</span><span class="${c.fund>.03?'d':c.fund<0?'u':''}">${c.fund.toFixed(4)}%</span><span class="m">${(c.fund*3*365).toFixed(1)}% /yr</span>
+  <span>Open interest</span><span>${usd(c.oi)}</span><span class="${cls(c.oi-c.oi0)}"${c.lv?' title="Change since you opened the page"':''}>${pct((c.oi/c.oi0-1)*100)}</span>
+  <span>Long / short${c.lsx?lvTag('czl'):c.lv?lvTag('sample'):''}</span><span>${c.lsr.toFixed(2)}</span><span class="m">${(c.lsr/(1+c.lsr)*100).toFixed(0)}% long</span>
+  <span>Futures premium</span><span>${fhF('prem',crPrem(c))}</span><span class="m">${Math.abs(crPrem(c))<.005?'same as spot':crPrem(c)>0?'above spot':'below spot'}</span>
+  <span>DVOL${c.lv?lvTag('sample'):''}</span><span>${A.DVOL.last.toFixed(1)}</span><span class="${cls(A.DVOL.last-A.DVOL.PC)}">${pct((A.DVOL.last/A.DVOL.PC-1)*100)}</span></div>
+  <div class="bx" style="color:var(--mut);margin:6px 0">High funding plus rising open interest means lots of leveraged longs: risky if price dips.</div>
+  <div style="margin-top:8px;color:var(--mut);font-weight:600">Recent liquidations ${LT.on?lvTag(ltState()):c.lv?lvTag('sample'):''}</div>${lq.map(l=>`<div class="ts"><span class="m">${hms(l.ts)}</span><span class="${l.side==='L'?'d':'u'}">${l.side==='L'?'Longs':'Shorts'} @ ${fN(l.p,a.d)}</span><span>${usd(l.usd)}</span></div>`).join('')||`<p class="m">${LT.on?'None on Lighter in the last 24 hours':'None yet'}</p>`}`;return}
+ $('#intBody').style.padding='0';const t=INT.tick,vx=A.VIX,vch=(vx.last/vx.PC-1)*100,es=dayStats(A.ES).ch,nq=dayStats(A.NQ).ch,sp=(arr,c)=>spark(arr.length>1?arr:[0,0],c,120,16);
+ const tw=t>800?['Strong buying','u']:t>200?['Buying','u']:t<-800?['Strong selling','d']:t<-200?['Selling','d']:['Balanced','m'];
+ const votes=[t>200?1:t<-200?-1:0,Math.sign(INT.add),Math.sign(INT.vold),INT.trin<.95?1:INT.trin>1.05?-1:0,vch<0?1:vch>0?-1:0,nq>es?1:-1],bu=votes.filter(v=>v>0).length,be=votes.filter(v=>v<0).length,ov=bu>=be+2?['Bullish','u']:be>=bu+2?['Bearish','d']:['Mixed','m'];
+ const tile=(l,v,vc,w,wc,viz,tip)=>`<div class="it" data-ik="${{'$TICK':'TICK',Tech:'TECH'}[l.split(' ')[0]]||l.split(' ')[0]}"><div class="l"><span>${l}</span></div><div class="v ${vc}">${v}</div><div class="iw ${wc}">${w}</div>${viz}</div>`;
+ const gauge=(x,lo,hi,marks)=>`<div class="gg">${marks.map(m=>`<b style="left:${(m-lo)/(hi-lo)*100}%"></b>`).join('')}<i style="left:${clamp((x-lo)/(hi-lo),0,1)*100}%"></i></div>`;
+ $('#intBody').innerHTML=`<div class="itg"><div class="itv"><span>Overall</span><b class="${ov[1]}">${ov[0]}</b><span class="m">${bu} of 6 bullish · ${be} bearish</span></div>
+ ${tile('$TICK',(t>0?'+':'')+t,cls(t),tw[0],tw[1],gauge(t,-1500,1500,[-800,0,800]),'NYSE stocks ticking up minus ticking down. Above +800 is a wave of buying, below −800 a wave of selling.')}
+ ${tile('ADD · breadth',(INT.add>0?'+':'')+INT.add.toFixed(0),cls(INT.add),INT.add>0?'More stocks up':'More stocks down',cls(INT.add),sp(INT.ah||[],INT.add>=0?C.up:C.dn),'Advancing minus declining stocks. Positive and rising means most of the market is joining the move.')}
+ ${tile('VOLD · volume',(INT.vold>0?'+':'')+(INT.vold/1e6).toFixed(1)+'M',cls(INT.vold),INT.vold>0?'Buyers heavier':'Sellers heavier',cls(INT.vold),sp(INT.vh||[],INT.vold>=0?C.up:C.dn),'Volume in rising stocks minus volume in falling stocks.')}
+ ${tile('TRIN',INT.trin.toFixed(2),INT.trin<1?'u':'d',INT.trin<.95?'Buyers in control':INT.trin>1.05?'Sellers in control':'Neutral',INT.trin<.95?'u':INT.trin>1.05?'d':'m',gauge(2-INT.trin,0,2,[1]),'Arms index. Below 1 means buying pressure, above 1 selling pressure.')}
+ ${tile('VIX · fear',vx.last.toFixed(2)+' <small class="'+cls(-vch)+'">'+pct(vch)+'</small>','',vch>0?'Fear rising':'Fear easing',cls(-vch),sp(closes(vx,90),vch>0?C.dn:C.up),'Volatility index. Rising VIX usually means stocks are under pressure.')}
+ ${tile('Tech vs S&P','NQ '+pct(nq),cls(nq),nq>es?'Tech leading':'Tech lagging',nq>es?'u':'d','<div class="l" style="margin-top:auto"><span>S&P (ES) '+pct(es)+'</span></div>','Nasdaq (tech) vs S&P 500 today. Tech leading is usually a healthy sign for the rally.')}
+ </div>`}
+function renderTS(){const a=A[P.sel],b=$('#tsBody');if(!a.b){b.innerHTML='<p class="m">No trades on an index level. Pick a stock, future or coin.</p>';$('#tsBar').innerHTML='';return}
+ const tn=Date.now(),mn=(P.tsm||0)*a.b,fz=v=>a.c==='cr'?(v>=1e4?kfmt(v):(+v).toFixed(v>=100?1:v<.001?5:a.s==='BTC'?3:2)):fN(v,0);
+ if(tn-TSbar>500){TSbar=tn;let bu=0,se=0;for(const p of a.prints)if(p.ts>tn-60000){if(p.side)bu+=p.sz;else se+=p.sz}const t=bu+se||1,bp=Math.round(bu/t*100);
+  $('#tsBar').innerHTML=`<div style="display:flex;gap:8px;white-space:nowrap;font-size:12px"><span class="m">Last 60s</span><span class="u">Buy ${fz(bu)} · ${bp}%</span><span class="sp" style="flex:1"></span><span class="d">Sell ${fz(se)} · ${100-bp}%</span></div><div class="bb"><i style="width:${bp}%;background:var(--up)"></i><i style="width:${100-bp}%;background:var(--dn)"></i></div>`}
+ if((P.tsv||'list')==='bub'){drawTsB(a,mn);return}
+ const nw=a.prints.filter(p=>p.ts>TSlast);if(!nw.length)return;TSlast=a.prints[a.prints.length-1].ts;
+ const fr=document.createDocumentFragment();nw.forEach(p=>{if(p.sz<mn)return;const d=document.createElement('div');d.className='ts '+(p.side?'b':'s')+(p.big?' big':'');d.innerHTML=`<span class="m">${hms(p.ts)}</span><span>${fN(p.p,a.d)}</span><span>${fz(p.sz)}</span><span class="sd">${p.side?'ASK':'BID'}</span>`;fr.prepend(d)});b.prepend(fr);while(b.children.length>70)b.lastChild.remove()}
+function renderDOM(){const a=A[P.sel];if(lvIs(a))return lvDom(a);if(!a.b){$('#domBody').innerHTML='<p class="m">No order book for this instrument.</p>';return}const p=a.last,t=a.t*(a.c==='stk'?1:a.c==='cr'?Math.max(1,Math.round(a.last*.00005/a.t)):1),now=Date.now()/900;
+ const sz=(px,side)=>{const h=Math.abs(Math.sin(px*12.9898/a.t)*43758.5453)%1,rnd=Math.abs(px/(t*20)-Math.round(px/(t*20)))<.01?3.5:1;return a.b*(1.5+h*5)*rnd*(1+.35*Math.sin(now+h*9+(side?1:2)))};
+ const N=14,asks=[],bids=[];for(let i=1;i<=N;i++)asks.push([p+i*t,sz(p+i*t,0)]);for(let i=0;i<N;i++)bids.push([p-i*t,sz(p-i*t,1)]);
+ const mx=Math.max(...asks.map(q=>q[1]),...bids.map(q=>q[1])),ta=asks.reduce((s,q)=>s+q[1],0),tb=bids.reduce((s,q)=>s+q[1],0),f=v=>a.c==='cr'?v.toFixed(2):fN(v,0),bp=Math.round(tb/(ta+tb)*100),big=v=>v>mx*.75?' big':'';
+ const ms=TFMIN(P.obk)*60000,tn=Date.now(),src=ms<=8*3600000?a.K:barsFor(a,3600000),WB=src.filter(k=>k.t>=tn-ms),lo=bids[N-1][0],NT=2*N,va=new Array(NT).fill(0);let tv=0,td=0;
+ for(const k of WB){tv+=k.v;td+=k.dp;const nt=Math.max(1,Math.round((k.h-k.l)/t)+1),pv=k.v/nt;for(let q=Math.max(k.l,lo);q<=Math.min(k.h,lo+(NT-1)*t)+t/2;q+=t){const j=Math.round((q-lo)/t);if(j>=0&&j<NT)va[j]+=pv}}
+ const vat=px=>va[Math.round((px-lo)/t)]||0,vmx=Math.max(...va,1e-9),byp=tv?Math.round(clamp((tv+td)/2/tv,0,1)*100):50;
+ let h=`<div class="obv"><span>${P.obk} vol <b>${kfmt(tv)}</b></span><span>Buy <b class="u">${byp}%</b></span><span>Sell <b class="d">${100-byp}%</b></span></div><div class="obh"><span>Spread <b>${fN(t,a.d)}</b></span><b class="u" title="Share of resting size on the bid side">${bp}%</b><span class="obbar"><i style="width:${bp}%"></i><em></em></span><b class="d" title="Share of resting size on the ask side">${100-bp}%</b></div><div class="ob"><span class="hd bs">Size</span><span class="hd bp">Bid</span><span class="hd ap">Ask</span><span class="hd as">Size</span>`;
+ for(let i=0;i<N;i++){const[b1,b2]=bids[i],[a1,a2]=asks[i],tp=i?'':' top';h+=`<span class="bs${tp}${big(b2)}"><i style="width:${b2/mx*100}%"></i>${f(b2)}</span><span class="bp${tp}" title="${kfmt(vat(b1))} traded here in the last ${P.obk}"><i style="width:${vat(b1)/vmx*100}%"></i>${fN(b1,a.d)}</span><span class="ap${tp}" title="${kfmt(vat(a1))} traded here in the last ${P.obk}"><i style="width:${vat(a1)/vmx*100}%"></i>${fN(a1,a.d)}</span><span class="as${tp}${big(a2)}"><i style="width:${a2/mx*100}%"></i>${f(a2)}</span>`}
+ $('#domBody').innerHTML=h+`</div><div class="bx" style="color:var(--mut);margin-top:6px;font-size:12px">Colored bars: orders waiting now. Gray shading on a price: how much traded there in the last ${P.obk}.</div>`}
+/* Real order book: resting orders from Hyperliquid, traded volume from real one-minute candles */
+function lvDom(a){const B=LV.book;if(!B||B.s!==a.s||!B.b.length||!B.a.length){$('#domBody').innerHTML=`<p class="m">${LV.st==='down'||LV.st==='slow'?'The live order book dropped. Reconnecting…':'Loading the live order book…'}</p>`;return}
+ const N=Math.min(14,B.b.length,B.a.length),bids=B.b.slice(0,N),asks=B.a.slice(0,N),all=bids.concat(asks),sum=L=>L.reduce((s,q)=>s+q[1],0),tb=sum(bids),ta=sum(asks),mx=Math.max(...all.map(q=>q[1])),bp=Math.round(tb/(ta+tb)*100);
+ const f=v=>v>=1000?kfmt(v):v>=100?v.toFixed(1):v.toFixed(a.p0>20000?3:2),big=v=>v>mx*.75?' big':'',tn=Date.now(),ms=TFMIN(P.obk)*60000,WB=!a.live?[]:(ms<=8*3600000?a.K:barsFor(a,3600000)).filter(k=>k.t>=tn-ms),tv=WB.reduce((s,k)=>s+k.v,0);
+ const vat=px=>{let v=0;for(const k of WB)if(px>=k.l-a.t/2&&px<=k.h+a.t/2)v+=k.v*a.t/(k.h-k.l+a.t);return v},vb=bids.map(q=>vat(q[0])),va=asks.map(q=>vat(q[0])),vmx=Math.max(...vb,...va,1e-12);
+ let bu=0,se=0,t0=tn;for(const p of a.prints)if(p.ts>=tn-ms){if(p.ts<t0)t0=p.ts;if(p.side)bu+=p.sz;else se+=p.sz}const tt=bu+se,byp=tt?Math.round(bu/tt*100):50,cov=Math.max(1,Math.round((tn-t0)/60000)),lab=cov*60000>=ms*.9?P.obk:cov+'m';
+ let h=`<div class="obv"><span>${P.obk} vol <b>${a.live?kfmt(tv):'…'}</b></span><span title="Real trades, last ${lab}">Buy <b class="u">${byp}%</b></span><span title="Real trades, last ${lab}">Sell <b class="d">${100-byp}%</b></span></div><div class="obh"><span>Spread <b>${fN(asks[0][0]-bids[0][0],a.d)}</b></span><b class="u" title="Share of resting size on the bid side">${bp}%</b><span class="obbar"><i style="width:${bp}%"></i><em></em></span><b class="d" title="Share of resting size on the ask side">${100-bp}%</b></div><div class="ob"><span class="hd bs">Size</span><span class="hd bp">Bid</span><span class="hd ap">Ask</span><span class="hd as">Size</span>`;
+ for(let i=0;i<N;i++){const[b1,b2]=bids[i],[a1,a2]=asks[i],tp=i?'':' top';h+=`<span class="bs${tp}${big(b2)}"><i style="width:${b2/mx*100}%"></i>${f(b2)}</span><span class="bp${tp}" title="About ${kfmt(vb[i])} traded here in the last ${P.obk}"><i style="width:${vb[i]/vmx*100}%"></i>${fN(b1,a.d)}</span><span class="ap${tp}" title="About ${kfmt(va[i])} traded here in the last ${P.obk}"><i style="width:${va[i]/vmx*100}%"></i>${fN(a1,a.d)}</span><span class="as${tp}${big(a2)}"><i style="width:${a2/mx*100}%"></i>${f(a2)}</span>`}
+ $('#domBody').innerHTML=h+`</div><div class="bx" style="color:var(--mut);margin-top:6px;font-size:12px">Hyperliquid's own order book. Buy and sell % count real trades from the last ${lab}. Gray shading: how much traded at that price in the last ${P.obk}.</div>`}
+
+/* Workstation News box: the market, crypto, and whatever is on the watchlist */
+function nbList(){const w=new Set([P.sel,...P.wl]),L=(NW.mk&&NW.mk.L||[]).filter(x=>x.m||x.c||x.s.some(s=>w.has(s)));return[...['mk','cr'].map(k=>nwZm(k)).filter(Boolean),...NEWS.map(n=>({ev:1,ts:n.ts,h:n.txt,s:[]})),...nwMix(L,10)].slice(0,60)}
+let NBH='';function nbRender(){const b=$('#newsBody');if(!b)return;const L=nbList(),s=NW.mk||{};
+ const h=L.map(x=>`<div class="nw" data-n="${esc(x.ev?'ev':nwId(x))}"><div class="t"><span>${rnAge(x.ts)}</span>${x.s&&x.s[0]?`<b class="${x.sent>0?'u':x.sent<0?'d':''}">${x.s[0]}</b>`:''}<span>${x.ev?'Data release':x.zm?'✦ ZentraMarkets':esc(x.p)}</span></div>${esc(x.h)}</div>`).join('')+(s.L?'':`<p class="m" style="padding:8px 2px">${s.done?'Headlines could not be loaded right now. Trying again shortly.':'Loading real headlines…'}</p>`);
+ if(h!==NBH){NBH=h;const y=b.scrollTop;b.innerHTML=h;b.scrollTop=y}}
+function postH(p,t){const du=p.mod?'':` data-u="${esc(p.mine?(P.handle||'you'):p.u)}" title="See ${esc(p.mine?'your':'@'+p.u+"'s")} profile"`;const hd=`<div class="hd">${p.mine&&PR.pic?`<img class="avi" src="${PR.pic}" alt=""${du}>`:`<span class="av" style="background:${avc(p.u)}"${du}>${esc(p.u.slice(0,2).toUpperCase())}</span>`}<b${du}>${esc(p.u)}</b>${p.mod?'<span class="pill m">moderator</span>':''}<small>· ${ago(p.ts)}</small>${p.sym?`<a href="#workstation" data-open="${esc(p.sym)}" style="margin-left:auto">$${esc(p.sym)}</a>`:''}</div>`;
+ if(p.removed)return`<div class="post removed" data-id="${p.id}">Removed by moderator: ${esc(p.removed)}</div>`;
+ const act=`<div class="act"><button data-like="${p.id}" class="${p.liked?'on':''}">♥ ${p.likes||0}</button><button data-reply="${esc(p.u)}">Reply</button>${p.sym?`<button data-askb="${esc(p.sym)}">Ask Oracle about $${esc(p.sym)}</button>`:''}</div>`;
+ if(t==='wl')return`<div class="post" data-id="${p.id}">${hd}<span class="pill ${p.res==='win'?'u':'d'}">${p.res==='win'?'Win':'Loss'}</span> <b class="${p.res==='win'?'u':'d'}">${esc(p.pnl||'')}</b><p style="margin:6px 0 0">${esc(p.text)}</p><div class="lesson"><b>Lesson:</b> ${esc(p.lesson)}</div>${act}</div>`;
+ if(t==='ideas'){const a=A[p.sym];return`<div class="post idea" data-id="${p.id}">${hd}<span class="pill ${p.dir==='L'?'u':'d'}">${p.dir==='L'?'Long':'Short'} ${esc(p.sym)}</span> <span class="m">${(p.tags||[]).map(esc).join(' · ')}</span><div class="lvls"><span>Entry <b>${fN(p.entry,a.d)}</b></span><span>Stop <b class="d">${fN(p.stop,a.d)}</b></span><span>Target <b class="u">${fN(p.target,a.d)}</b></span><span>R:R <b>${(Math.abs(p.target-p.entry)/Math.abs(p.entry-p.stop)).toFixed(1)}</b></span><span>Now <b data-live="${p.id}"></b></span></div><div class="prog"><i data-prog="${p.id}"></i></div><p style="margin:4px 0 0">${esc(p.text)}</p>${act}</div>`}
+ return`<div class="post" data-id="${p.id}">${hd}<p style="margin:0">${esc(p.text)}</p>${act}</div>`}
+
+function nbReset(){NBH=''}
+function chatAdd(p){if(MFT!=='chat')return;const d=document.createElement('div');d.innerHTML=postH(p,'chat');const n=d.firstChild;n.classList.add('nw','new');$('#mfList').prepend(n);while($('#mfList').children.length>60)$('#mfList').lastChild.remove()}
+function renderMF(){$$('#mfTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===MFT));
+ $('#mfHint').innerHTML=MFT==='chat'?`Posting to market chat as <b>${esc(P.handle)}</b>`:MFT==='wl'?'Write what you traded, then "Lesson: …"':`Posts a $${P.sel} idea using Oracle's plan`;
+ $('#mfT').placeholder=MFT==='chat'?'Share what you see in the market…':MFT==='wl'?'Took NQ long at VWAP, +$300. Lesson: wait for the reclaim':'Your thesis: what do the technicals show?';
+ $('#mfList').innerHTML=FEED[MFT].slice(0,60).map(p=>postH(p,MFT)).join('');renderIdeasLive()}
+function setBig(v){P.bigc=v?1:0;saveP();$('.ws').classList.toggle('bigc',!!v);dirty=1}
+/* Handlers for the controls only this view has */
+function bind(){$('#ixTf').onclick=tfPick('ixg','ixk');$('#obTf').onclick=tfPick('obg','obk',()=>renderDOM());
+$('#subSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.sub=b.dataset.s;saveP();buildToolbar();dirty=1};
+$('#bdView').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.bdv=b.dataset.v;saveP();renderBuddyCard()};
+$('#bigcBtn').onclick=()=>setBig(1);$('#ixBtn').onclick=()=>setBig(0);
+$('#newsBody').onclick=e=>{const n=e.target.closest('.nw');if(!n||e.target.closest('a'))return;if(n.dataset.n==='ev'){location.hash='#macro';return}const L=nbList(),x=L.find(y=>!y.ev&&nwId(y)===n.dataset.n);if(x)nwOpen(x,L)};
+$('#mfTabs').onclick=e=>{const b=e.target.closest('button');if(b){MFT=b.dataset.t;renderMF()}};
+$('#mfList').onclick=e=>{const l=e.target.closest('[data-like]');if(l){const p=FEED[MFT].find(x=>x.id===l.dataset.like);if(p){p.liked=!p.liked;p.likes=(p.likes||0)+(p.liked?1:-1);l.className=p.liked?'on':'';l.textContent='♥ '+p.likes;saveFeed()}return}
+ const rp=e.target.closest('[data-reply]');if(rp){$('#mfT').value='@'+rp.dataset.reply+' ';$('#mfT').focus();return}
+ const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
+ const op=e.target.closest('[data-open]');if(op){e.preventDefault();select(op.dataset.open);return}
+ const un=e.target.closest('[data-u]');if(un){xGoUser(un.dataset.u);return}
+ const po=e.target.closest('.post[data-id]');if(po&&!po.classList.contains('removed')&&!e.target.closest('button,a,input,textarea')&&!getSelection().toString()&&xFindAny(po.dataset.id))xGoPost(po.dataset.id)};}
+return{buildWl,renderWl,buildToolbar,buildQuote,renderBuddyCard,renderLevels,renderInd,renderInt,renderTS,renderDOM,nbRender,nbReset,chatAdd,renderMF,setBig,bind}})();
+/* These boxes are filled by the drawing code, so the same element moves between the views and keeps its handlers */
+const WSM=['wlBody','ixQ','cIdx','tfSeg','ovChips','lvMenu','cMain','cSub','bdCard','lvBody','indBody','intBody','domBody','tsBody','cTs'],WSV={};
+function wsMount(v,draw){const d=v==='det'?1:0;if(d===WSD)return;const cur=$('.ws');WSV[WSD]=cur;const first=!WSV[d];if(first)WSV[d]=$('#wsDet').content.firstElementChild.cloneNode(true);const nx=WSV[d];
+ if(first){nx.querySelector('#wlAdd').style.display='none';nx.querySelectorAll('[id]').forEach(e=>{const c=cur.querySelector('#'+e.id);if(c)['onclick','onchange','onsubmit'].forEach(k=>{if(c[k])e[k]=c[k]})})}
+ WSM.forEach(id=>{const a=cur.querySelector('#'+id),b=nx.querySelector('#'+id),t=document.createComment(''),sa=a.getAttribute('style')||'',sb=b.getAttribute('style')||'';a.style.cssText=sb;b.style.cssText=sa;[a.className,b.className]=[b.className,a.className];a.replaceWith(t);b.replaceWith(a);t.replaceWith(b)});
+ cur.replaceWith(nx);WSD=d;$('#wsF').media=d?'not all':'all';$('#wsD').media=d?'all':'not all';if(first)WD.bind();
+ indEdit=false;$('#indEditBtn').textContent='Edit';$('#indEditBtn').classList.remove('pri');$('#alPop').hidden=true;ITK='';WD.nbReset();$$('#wlTabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===WLF));$('.ws').classList.toggle('bigc',!!(d&&P.bigc));modeUI();
+ if(draw){tsUI();buildToolbar();buildWl();buildQuote();renderMF();if(d){nwLoad();WD.nbRender()}lvUI();slow2=0;dirty=1}}
+$('#wvSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.wv=b.dataset.v;saveP();wsMount(P.wv,1)};
+if(P.wv==='det')wsMount('det');
+
 /* ---------- boot ---------- */
 lvBoot().then(liveGo=>{
 seed();mcSaved();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();renderMF();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();
+evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();WD.nbRender();tsUI();
 });
 addEventListener('resize',()=>dirty=1);
 }
