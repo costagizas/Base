@@ -1732,7 +1732,7 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
   const hz=[0,1,2].map(h=>{const s=SIG[a.s+h],bb=s?s.bias:analyze(a,h).bias;return`<button data-h="${h}" class="${h===P.hz?'on':''}"><i style="background:${bb==='L'?C.up:bb==='S'?C.dn:C.dim}"></i>${HZ[h].n}</button>`}).join('');
   const at=r.atr||a.t*8,sd=b==='S'?1:-1,pE=r.entry??a.last,rT=x=>Math.round(x/a.t)*a.t,pS=rT(r.stop??pE+sd*Math.max(at*1.6,a.t*4)),pT=rT(r.t2??pE-sd*at*3.8);
   const word={L:'LONG',S:'SHORT',W:'WAIT'}[b],cp=r.tot?Math.round(r.agree/r.tot*100):0,cc=r.conv==='High'?C.up:r.conv==='Medium'?C.wa:C.dim;
-  const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===(b==='L'?1:b==='S'?-1:Math.sign(z.pts))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,clamp(Math.floor(($('#bdCard').clientHeight-(b==='W'?226:262))/36),3,8));
+  const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===(b==='L'?1:b==='S'?-1:Math.sign(z.pts))).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts)).slice(0,clamp(Math.floor(($('#bdCard').clientHeight-200)/30),3,8));
   const all=r.f.filter(z=>z.pts).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts));
   $('#bdCard').innerHTML=`<div class="chz">${hz}</div>
   <div class="call"><span class="tag ${b}">${word}</span><div class="cf"><b>${r.conv} confidence</b> · ${r.agree} of ${r.tot} signals agree<div class="cfb"><i style="width:${cp}%;background:${cc}"></i></div></div></div>
@@ -1742,7 +1742,9 @@ function renderBuddyCard(){const a=A[P.sel],o=SIG[a.s+P.hz],r=o?o.r:analyze(a,P.
   <details class="full"${bdOpen?' open':''}><summary>Why? Full reasoning</summary>
    <div class="qpsec"><span>Bearish</span><span>Quant score <b style="color:var(--ink)">${r.q}</b>/100</span><span>Bullish</span></div><div class="meter"><i style="left:${r.q}%"></i></div>
    <ul class="why">${all.map(z=>`<li><span>${esc(z.txt)}</span><b class="${cls(z.pts)}">${z.pts>0?'+':''}${z.pts}</b><span class="e">${esc(z.easy)}</span></li>`).join('')}</ul>
-   ${b!=='W'?`<p class="m" style="margin:6px 0">Reward to risk: <b style="color:var(--ink)">${r.rr!=null?r.rr.toFixed(1):'–'}</b> · first target ${D(r.t1)}</p>`:''}</details>`}
+   ${b!=='W'?`<p class="m" style="margin:6px 0">Reward to risk: <b style="color:var(--ink)">${r.rr!=null?r.rr.toFixed(1):'–'}</b> · first target ${D(r.t1)}</p>`:''}</details>`;
+ /* as many reasons as fit without cutting off the last line */
+ const bc=$('#bdCard'),wl=bc.querySelector('.cwhy');while(!bdOpen&&wl.children.length>2&&bc.scrollHeight>bc.clientHeight)wl.lastElementChild.remove()}
 $('#bdCard').onclick=e=>{const b=e.target.closest('[data-h]');if(!b)return;P.hz=+b.dataset.h;saveP();buildQuote();renderBuddyCard();renderWl()};
 $('#rsOr').onclick=()=>{const t=RS;if(!t)return;BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)};
 $('#bdAsk').onclick=()=>{BDS=P.sel;P.bds=BDS;saveP();setTimeout(()=>ask(`Should I trade ${P.sel} right now?`),50)};
