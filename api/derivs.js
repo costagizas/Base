@@ -105,8 +105,11 @@ async function cvd(coin) {
     r[m.side] += (2 * b.bv - b.v) * usd;
     r[m.side + 1] += b.v * usd;
   }
+  /* This ticker is something else on these exchanges: count the open interest again without them */
+  const off = ref.name === 'Hyperliquid' ? got.filter(m => m.side === 1 && !good.includes(m)).map(m => m.name) : [], o = mem.get('oi ' + coin);
+  if (o && o.data && o.data.ex.some(n => off.includes(n))) mem.delete('oi ' + coin);
   const names = s => good.filter(m => m.side === s).map(m => m.name);
-  return { at: Date.now(), perp: names(1), spot: names(3), rows: [...rows.values()].sort((a, b) => a[0] - b[0]).map(r => r.map(v => Math.round(v))) };
+  return { at: Date.now(), perp: names(1), spot: names(3), off, rows: [...rows.values()].sort((a, b) => a[0] - b[0]).map(r => r.map(v => Math.round(v))) };
 }
 
 /* Share of accounts that are long, averaged over the exchanges that publish it, now and over the last 24 hours */
@@ -122,11 +125,12 @@ async function ratio(coin) {
 }
 
 /* 16 days of open interest in 30-minute candles, in coins, added up over the exchanges: [start in ms, open, high, low, close].
-   Once the CVD has compared prices, only the exchanges whose price matched this coin are counted. */
+   Once the CVD has compared prices, an exchange where the ticker is another coin or a stock is left out. Without a
+   Hyperliquid market there is nothing to compare with (PURR is a stock elsewhere), so those coins get none. */
 async function openInterest(coin) {
-  const M = await markets(), c = mem.get('cvd ' + coin), names = c && c.data && c.data.perp;
-  const list = pick(M.perp, PERP, coin).filter(m => !names || !names.length || names.includes(m.name)), none = { at: Date.now(), ex: [], rows: [] };
-  if (!list.length) return none;
+  const M = await markets(), c = mem.get('cvd ' + coin), off = (c && c.data && c.data.off) || [];
+  const list = pick(M.perp, PERP, coin).filter(m => !off.includes(m.name)), none = { at: Date.now(), ex: [], rows: [] };
+  if (!(coin + '|H' in M.perp) || !list.length) return none;
   const all = await history('open-interest-history', list, '30min', 16 * 86400, '', 38), longest = Math.max(0, ...all.map(m => m.h.length));
   const got = all.filter(m => m.h.length > longest * 0.8 && Date.now() / 1000 - m.h[m.h.length - 1].t < 2 * 3600);
   if (!got.length) return none;
