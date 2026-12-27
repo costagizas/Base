@@ -105,8 +105,9 @@ async function cvd(coin) {
     r[m.side] += (2 * b.bv - b.v) * usd;
     r[m.side + 1] += b.v * usd;
   }
-  /* This ticker is something else on these exchanges: count the open interest again without them */
-  const off = ref.name === 'Hyperliquid' ? got.filter(m => m.side === 1 && !good.includes(m)).map(m => m.name) : [], o = mem.get('oi ' + coin);
+  /* At more than double or less than half the price, the ticker is something else there, so count the open interest again
+     without it. Smaller gaps are real: exchanges can drift far apart when a coin moves fast. */
+  const off = ref.name === 'Hyperliquid' ? got.filter(m => m.side === 1 && Math.abs(Math.log(px(m) / px(ref))) > Math.log(2)).map(m => m.name) : [], o = mem.get('oi ' + coin);
   if (o && o.data && o.data.ex.some(n => off.includes(n))) mem.delete('oi ' + coin);
   const names = s => good.filter(m => m.side === s).map(m => m.name);
   return { at: Date.now(), perp: names(1), spot: names(3), off, rows: [...rows.values()].sort((a, b) => a[0] - b[0]).map(r => r.map(v => Math.round(v))) };
