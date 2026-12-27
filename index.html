@@ -5120,12 +5120,13 @@ const lsN=c=>c.lsx?clamp(1.05*c.lsr/c.lsx.day,.6,1.8):c.lsr;
 async function czCoin(s){const a=A[s],w=CZ.c[s]||(CZ.c[s]={nx:0});if(Date.now()<w.nx)return;w.nx=Date.now()+4e4;
  try{const j=await czGet('?coin='+encodeURIComponent(a.hl)),c=CRY[s];
   if(j.cvd&&j.cvd.perp.length&&j.cvd.rows.length>1)a.cz={cvd:j.cvd,F:j.cvd.rows.map(([t,p,pv,q,sv])=>({t:t*1e3,c:0,p,pv,s:q,sv}))};
+  const o=CZ.oi[s];if(o&&a.oi&&j.cvd&&(j.cvd.off||[]).some(n=>a.oi.ex.includes(n))&&!o.fix){o.fix=1;o.nx=0}
   if(j.ratio){const x=v=>v/(100-v);c.lsr=x(j.ratio.long);c.lsx={at:Date.now(),day:x(j.ratio.day)};LQC={}}
   if(j.cvd&&j.ratio)w.nx=Date.now()+12e4;dirty=1;lvUI()}catch(e){if(e.message==='unknown coin')w.nx=Date.now()+36e5;else if(e.wait)w.nx=Date.now()+e.wait*1e3}}
 /* Open interest for the price chart. It is asked for before everything else, so going through many coins quickly still works.
    w.no: none of the exchanges publishes it for this coin. */
 async function czOi(s,pre){const a=A[s],w=CZ.oi[s]||(CZ.oi[s]={nx:0});if(Date.now()<w.nx)return;w.nx=Date.now()+15e3;
- try{const{oi}=await czGet('?part=oi&coin='+encodeURIComponent(a.hl)+(pre?'&pre=1':''));w.no=oi.rows.length<5;if(!w.no)a.oi=oi;w.ok=1;w.nx=Date.now()+(w.no?36e5:Date.now()-oi.at>9e5?1e4:6e5)}
+ try{const{oi}=await czGet('?part=oi&coin='+encodeURIComponent(a.hl)+(w.fix?'&fix=1':pre?'&pre=1':''));w.no=oi.rows.length<5;if(!w.no)a.oi=oi;w.ok=1;w.nx=Date.now()+(w.no?36e5:Date.now()-oi.at>9e5?1e4:6e5)}
  catch(e){if(e.message==='unknown coin'){w.no=1;w.nx=Date.now()+36e5}else w.nx=Date.now()+(e.wait?e.wait*1e3+Math.random()*2e3:15e3)}w.pre=pre&&!w.ok;dirty=1}
 const oiWait=s=>LV.on&&!(CZ.oi[s]&&CZ.oi[s].no);
 async function czLq(s){const w=CZ.lq[s]||(CZ.lq[s]={nx:0});if(Date.now()<w.nx)return;w.nx=Date.now()+4e4;
