@@ -966,10 +966,10 @@ img.avi{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none}
 @media(max-width:820px){#app{grid-template-columns:minmax(0,1fr)}#side{flex-direction:row;overflow-x:auto;position:sticky;top:50px;z-index:15;border-right:0;border-bottom:1px solid var(--ln);padding:6px}#side a{flex:none}#side .foot{display:none}
 .logo span,.sim{display:none}.case{grid-template-columns:1fr}}
 /* ---------- Workstation layout: same frame as the Crypto page (9px between rows, boxes in a row share an edge) ---------- */
-.ws{display:grid;gap:9px 0;grid-template-columns:236px minmax(0,1fr) 312px;grid-template-rows:auto clamp(500px,calc(100vh - 560px),680px) auto 356px auto 372px;grid-template-areas:"in in in" "wl ch or" "h1 h1 h1" "st st st" "h2 h2 h2" "nf nf nf"}
-.ws .pn{border-radius:0;min-width:0}.wsst{grid-area:in}.wl{grid-area:wl}.chp,.ixp{grid-area:ch;border-left:0;border-right:0}.orp{grid-area:or}.wsh1{grid-area:h1}.wsh2{grid-area:h2}
+.ws{display:grid;gap:9px 0;grid-template-columns:236px minmax(0,1fr) 312px;grid-template-rows:auto clamp(500px,calc(100vh - 560px),680px) auto 356px 372px;grid-template-areas:"in in in" "wl ch or" "h1 h1 h1" "st st st" "fd fd fd"}
+.ws .pn{border-radius:0;min-width:0}.wsst{grid-area:in}.wl{grid-area:wl}.chp,.ixp{grid-area:ch;border-left:0;border-right:0}.orp{grid-area:or}.wsh1{grid-area:h1}
 .strip{grid-area:st;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:0}.strip>.pn+.pn{border-left:0}body.beg .strip{grid-template-columns:repeat(3,minmax(0,1fr))}
-.nwp{grid-area:nf;width:50%}.mf{grid-area:nf;width:50%;margin-left:50%}.ws .mf{border-left:0}
+.mf{grid-area:fd}
 .ws .ph{min-height:42px;padding:6px 12px;gap:6px;white-space:nowrap}.ws .ph .m{font-weight:400;font-size:12px}.ws .ph .btn,.ws .tb .btn{min-height:26px;padding:3px 10px;font-size:12px}.ws .seg button{padding:3px 9px;font-size:12px;min-height:24px}.ws .fdq{flex:none;margin-left:0}.ws .ph .lnk{font-size:12.5px;margin-left:6px}
 .ws select{font-size:12px;padding:3px 6px;min-height:26px;background:var(--p2);color:var(--ink);border:1px solid var(--ln2);border-radius:6px}
 .wsh{font-size:14px;font-weight:600;color:var(--mut);margin:4px 2px -3px;line-height:1.3}.wsh b{color:var(--ink)}.wsh small{font-size:12px;font-weight:400;margin-left:6px}
@@ -997,17 +997,16 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
 #domBody{display:flex;flex-direction:column;overflow:hidden}#domBody>p{padding:4px 12px}.strip .obh{padding:3px 12px 5px}.strip .ob{flex:1;min-height:0;grid-template-rows:20px;grid-auto-rows:minmax(0,1fr);padding:0 6px;line-height:19px}
 .strip .tsh{padding:5px 12px;gap:10px;border-bottom:1px solid var(--ln)}#tsBar{flex:1;display:flex;align-items:center;gap:7px;font-size:12px}#tsBar .bb{flex:1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--p3)}#tsBar .bb i{display:block;height:100%}
 #tsBody>p{padding:4px 12px;margin:0}#tsBody .ts,#tsBody .ts.big{height:10%;box-sizing:border-box;margin:0;border-radius:0;padding:0 12px;align-items:center;font-size:12.5px}
-/* news and feed */
-#newsBody,#mfList{padding:0}#newsBody,#mfList,#wlBody{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
-#newsBody .nw{display:flex;gap:10px;align-items:baseline;padding:8px 12px;line-height:1.4}#newsBody .nw>.a{flex:none;width:52px;color:var(--dim);font-size:12px}#newsBody .nw>.h{flex:1;min-width:0}#newsBody .nw>.h b{margin-right:6px}#newsBody .nw>.p{flex:none;color:var(--dim);font-size:12px;max-width:34%;text-align:right}
+/* trader feed: posts two across */
+#mfList{padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}#mfList .post:nth-child(odd){border-right:1px solid var(--ln)}#mfList,#wlBody{-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
 #mfComp{display:flex;gap:8px;padding:8px 12px;border-bottom:1px solid var(--ln)}#mfComp textarea{flex:1;height:32px;min-height:32px;padding:6px 10px;resize:none}#mfList .post{padding:9px 12px}
 .ws .pb,.ws .lsl{scrollbar-width:thin;scrollbar-color:var(--ln2) transparent}
 @media(max-width:1599px){.ws .gt{display:none}}
 @media(max-width:1500px){.ws{grid-template-columns:220px minmax(0,1fr) 300px}.wsov{width:220px}}
 @media(max-width:1420px){.ws .qh .nm{display:none}.strip .ph{font-size:12.5px;gap:4px!important}.strip #tsView button{padding:3px 4px;font-size:11px}#indBody .ind .m{display:none}#indBody .ind .r{font-size:12px;gap:6px}#indBody .ind .r>span:first-child{width:72px!important}#indBody .ind .r>.pill{font-size:11px;padding:1px 4px}.strip .ph .m{display:none}.it .lx{display:none}.ws .tb,.ws .ph{padding-left:9px;padding-right:9px}.ws .tb{gap:5px}.ws .tb .seg button{padding:3px 7px}#subSel{width:76px}.strip .ph .seg button{padding:3px 6px}.strip .fdt{min-height:73px}.strip .ph .lvt{padding:3px 4px}#lvBody .lv{padding:0 9px;gap:5px;grid-template-columns:40px minmax(0,1fr) auto 58px;font-size:12px}#app #lvBody .lv .m{font-size:11px}#tsMin{width:84px}}
-@media(max-width:1270px){.ws{grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 540px auto auto auto auto auto;grid-template-areas:"in in" "wl ch" "or or" "h1 h1" "st st" "h2 h2" "nf nf"}.ws .chp,.ws .ixp{border-right:1px solid var(--ln)}
- .strip,body.beg .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 0}.strip>.pn{height:356px}.strip>.pn:nth-child(3){border-left:1px solid var(--ln)}.wsst{flex-direction:column}.wsov{width:auto}#intBody{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.it{border-top:1px solid var(--ln)}.it:nth-child(3n+1){border-left:0}.nwp,.mf{height:372px}.mf .seg button{padding:3px 7px}}
-@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"in" "ch" "or" "wl" "h1" "st" "h2" "nw" "fd"}.ws .chp,.ws .ixp{height:540px;border-left:1px solid var(--ln)}.wl{height:420px}.nwp{grid-area:nw;width:auto}.mf{grid-area:fd;width:auto;margin:0}.ws .mf,.strip>.pn+.pn{border-left:1px solid var(--ln)}.strip,body.beg .strip{grid-template-columns:minmax(0,1fr)}.ws .tb,.ws .qh,.mf .ph{flex-wrap:wrap}.wsl{flex-wrap:wrap}#newsBody .nw>.p{display:none}.it{padding:9px 8px}.it b,.wsov>b{font-size:16px}.it small,.it em{font-size:11px}}
+@media(max-width:1270px){.ws{grid-template-columns:220px minmax(0,1fr);grid-template-rows:auto 540px auto auto auto auto;grid-template-areas:"in in" "wl ch" "or or" "h1 h1" "st st" "fd fd"}.ws .chp,.ws .ixp{border-right:1px solid var(--ln)}
+ .strip,body.beg .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 0}.strip>.pn{height:356px}.strip>.pn:nth-child(3){border-left:1px solid var(--ln)}.wsst{flex-direction:column}.wsov{width:auto}#intBody{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.it{border-top:1px solid var(--ln)}.it:nth-child(3n+1){border-left:0}.mf{height:372px}.mf .seg button{padding:3px 7px}}
+@media(max-width:820px){.ws{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"in" "ch" "or" "wl" "h1" "st" "fd"}.ws .chp,.ws .ixp{height:540px;border-left:1px solid var(--ln)}.wl{height:420px}#mfList{grid-template-columns:minmax(0,1fr)}#mfList .post:nth-child(odd){border-right:0}.strip>.pn+.pn{border-left:1px solid var(--ln)}.strip,body.beg .strip{grid-template-columns:minmax(0,1fr)}.ws .tb,.ws .qh,.mf .ph{flex-wrap:wrap}.wsl{flex-wrap:wrap}.it{padding:9px 8px}.it b,.wsov>b{font-size:16px}.it small,.it em{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#tapeIn{animation:none}.toast,.nw.new{animation:none}}
 </style></head><body class="">
 <header id="top">
@@ -1050,7 +1049,7 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
   </aside>
  </div>
 </section>
-<!-- WORKSTATION: market numbers, then the picked symbol (chart, Oracle), then its details, then news and traders -->
+<!-- WORKSTATION: market numbers, then the picked symbol (chart, Oracle), then its details, then the trader feed -->
 <section class="page" id="pg-workstation">
 <div class="ws">
  <div class="pn wsst"><div class="wsov"><div id="intTitle"><span id="intNm">Market internals</span><button type="button" class="fdq" data-q="wsint" aria-label="What is this?">?</button></div><b id="intOv"></b><small id="intOs"></small></div><div id="intBody"></div></div>
@@ -1090,8 +1089,6 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
   <div class="tsh"><select id="tsMin" title="Minimum trade size"><option value="0">All sizes</option><option value="1.5">Above average</option><option value="3.2">Big prints only</option></select><div id="tsBar"></div></div>
   <div class="pb" id="tsBody"></div><div id="tsCv" hidden><canvas id="cTs"></canvas></div><div class="fdt" id="tsMean"></div></div>
  </div>
- <h2 class="wsh wsh2"><b>News and traders</b></h2>
- <div class="pn nwp"><div class="ph">News<span class="sp"></span><a class="lnk" href="#news">All news ›</a></div><div class="pb" id="newsBody"></div></div>
  <div class="pn mf">
   <div class="ph">Trader feed<span class="sp"></span><div class="seg" id="mfTabs"><button data-t="chat" class="on">Market chat</button><button data-t="wl">Wins/losses</button><button data-t="ideas">Ideas</button></div><a class="lnk" href="#feed">Full feed ›</a></div>
   <form id="mfComp"><textarea id="mfT" maxlength="280" rows="1" placeholder="Share what you see in the market…"></textarea><button class="btn pri">Post</button></form>
@@ -1568,11 +1565,6 @@ function evalSignals(){
   else o.pend=null})});
  if(seedL){LOG.sort((x,y)=>y.ts-x.ts);if(LOG.length>120)LOG.length=120}
 }
-
-/* ---------- News box on the Workstation: real headlines, our own articles and fresh data releases. Loading and pop-up are in "real news" below ---------- */
-const NEWS=[];
-/* A report result that just came out (official numbers) */
-function news(n){n.ts=Date.now();NEWS.unshift(n);if(NEWS.length>20)NEWS.pop();nbRender()}
 
 /* ---------- econ calendar ---------- */
 let CAL=[];
@@ -3347,7 +3339,7 @@ async function nwLoad(t,q){const s=t?NW.by[t]||(NW.by[t]={}):NW.mk||(NW.mk={});i
  try{const r=await fetch('/api/news'+(q?'?'+q:''),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');
   const had=s.L&&new Set(s.L.map(x=>x.u));s.L=j.items.map(x=>({ts:x.t*1e3,h:x.h,u:x.u,p:x.p,s:x.s,sent:x.v||0,cat:x.r?'in':x.a?'an':'co',m:x.m,c:x.c,w:x.w,fresh:had&&!had.has(x.u)?Date.now():0}));s.got=j.at}
  catch(e){console.info('news:',e.message)}finally{s.busy=0;s.done=1}
- if(t&&t===RS&&PG==='research')rnRender();if(!t)nbRender();if(PG==='news')npHero();lvUI()}
+ if(t&&t===RS&&PG==='research')rnRender();if(PG==='news')npHero();lvUI()}
 const rnAge=ts=>{const m=(Date.now()-ts)/6e4;return m<1?'Just now':m<60?Math.floor(m)+'m ago':m<1440?Math.floor(m/60)+'h ago':m<2880?'Yesterday':Math.floor(m/1440)+'d ago'};
 const RNC={co:'Company news',an:'Analyst news',in:'Industry',zm:'Market update'},NWC=['#2f6fd6','#0f8a6a','#b4462e','#7a4fd0','#a07012','#2a8aa8','#5d6b7d'];
 const nwCol=p=>NWC[Math.abs(hsh(p))%NWC.length],nwIni=n=>n.replace(/^The /,'').split(/[\s-]+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
@@ -3365,12 +3357,7 @@ function rnRender(){const t=RS,s=NW.by[t]||{},L=rnList(t),V=nwMix(L.filter(x=>RN
 $('#rsNwF').onclick=e=>{const b=e.target.closest('button');if(!b)return;RNF=b.dataset.v;rnRender()};
 const nwId=x=>x.zm?'zm:'+x.zm+(x.t||''):x.u;
 $('#rsNews').onclick=e=>{const r=e.target.closest('.rnw'),L=rnList(RS),x=r&&L.find(y=>nwId(y)===r.dataset.n);if(x)nwOpen(x,L,RS)};
-setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation'){nwLoad();nbRender()}if(PG==='news')npTick()},30000);
-/* Workstation News box: the market, crypto, and whatever is on the watchlist */
-function nbList(){const w=new Set([P.sel,...P.wl]),L=(NW.mk&&NW.mk.L||[]).filter(x=>x.m||x.c||x.s.some(s=>w.has(s)));return[...['mk','cr'].map(k=>nwZm(k)).filter(Boolean),...NEWS.map(n=>({ev:1,ts:n.ts,h:n.txt,s:[]})),...nwMix(L,10)].slice(0,60)}
-let NBH='';function nbRender(){const b=$('#newsBody');if(!b)return;const L=nbList(),s=NW.mk||{};
- const h=L.map(x=>`<div class="nw" data-n="${esc(x.ev?'ev':nwId(x))}"><span class="a">${rnAge(x.ts).replace(/ ago$/,'')}</span><span class="h">${x.s&&x.s[0]?`<b class="${x.sent>0?'u':x.sent<0?'d':''}">${x.s[0]}</b>`:''}${esc(x.h)}</span><span class="p">${x.ev?'Data release':x.zm?'✦ ZentraMarkets':esc(x.p)}</span></div>`).join('')+(s.L?'':`<p class="m" style="padding:8px 2px">${s.done?'Headlines could not be loaded right now. Trying again shortly.':'Loading real headlines…'}</p>`);
- if(h!==NBH){NBH=h;const y=b.scrollTop;b.innerHTML=h;b.scrollTop=y}}
+setInterval(()=>{if(document.hidden)return;if(PG==='research'&&RU[RS]){nwLoad(RS,nwKey());rnRender()}if(PG==='workstation')nwLoad();if(PG==='news')npTick()},30000);
 const ECC={};
 /* ---------- News page ----------
    Our own articles on top, then every real headline newest first, in tabs, by ticker or by word. Lists come from /api/news?v=.
@@ -3556,7 +3543,7 @@ function nwOpen(x,L,t){NWL=L=L.filter(y=>!y.ev);NWT=t||null;const z=x.zm?nwZm(x.
 const nwClose=()=>{$('#nwm').hidden=true;NWO=null;if(PG==='research')rnRender()};
 $('#nwm').onclick=e=>{if(e.target.id==='nwm'||e.target.id==='nwX')return nwClose();const rb=e.target.closest('[data-nwi]');if(rb){const y=NWL.find(q=>nwId(q)===rb.dataset.nwi);if(y)nwOpen(y,NWL,NWT);return}if(e.target.id==='nwAsk'){const t=e.target.dataset.t;nwClose();BDS=t;P.bds=t;saveP();location.hash='#buddy';setTimeout(()=>{buildQP();ask(`Should I buy ${t} for a swing?`)},60)}};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&NWO!=null&&!$('#nwm').hidden)nwClose()});
-$('#newsBody').onclick=e=>{const n=e.target.closest('.nw');if(!n||e.target.closest('a'))return;if(n.dataset.n==='ev'){location.hash='#macro';return}const L=nbList(),x=L.find(y=>!y.ev&&nwId(y)===n.dataset.n);if(x)nwOpen(x,L)};
+
 function ecBuild(t){if(ECC[t])return ECC[t];const f=rsFun(t),u=RU[t],R=mb32(hsh(t)*17+9),pk=a=>a[Math.floor(R()*a.length)],Q=f.q,L=Q[7],Y=Q[3],nm=(A[t]&&A[t].n)||u.n||t,ceo=(PROF[t]&&PROF[t][1])||'the CEO';
  const g=(L.rv/Y.rv-1)*100,eg=(L.eps/Y.eps-1)*100,sp=(L.eps/L.est-1)*100,beats=Q.filter(q=>q.beat).length,tp=t==='TSLA'?'AI, autonomy and energy':t==='AAPL'?'AI, services and buybacks':MAG7.includes(t)?'AI, capacity and spending':RSEC[u.sec].tp;
  const tone=g>15?['Confident','u']:g>5?['Steady','']:['Cautious','d'],guid=beats>=6&&L.beat?['Raised','u']:L.beat?['Kept','']:['Lowered','d'];
@@ -5209,7 +5196,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now(
    Each company loads when it is opened, then its peers, then the rest of its sector for the medians.
    If the SEC can't be reached, everything stays on sample data and the tags say so. */
 Object.assign(LVT,{sec:['● Live · SEC filings','Taken from the reports the company files with the SEC. A new report shows up within minutes of being filed.'],secv:['Part live','Growth, margins, EPS and cash or debt come from SEC filings. P/E, PEG and the Price verdict use sample prices.'],secq:['Part live','Revenue growth and operating margin come from SEC filings. Prices, market cap, P/E and the Oracle call are sample data.'],secc:['Part live','Revenue and sales growth come from SEC filings. The other facts are approximate and typed in by hand.'],secpg:['Part live','Financials and filings on this page are real, from the SEC. Stock prices, analyst ratings, the earnings call and news are still sample data.'],secow:['Part live','Shares outstanding and buybacks come from SEC filings. The rest of this tab is sample data.'],secold:['Delayed','The SEC data feed for this company is behind, so the newest numbers are older than usual. The quarter labels show their dates. The filings list is up to date.'],secw:['Loading','Getting the real numbers from the SEC. This takes a second or two.']});
-LVP.push(['#npLH',()=>NP.L?'nws':'nww'],['#npBH',()=>NP.busy?'nws':'nww'],['#npCH',()=>MCD.on?'bls':'mcl'],['.nwp>.ph',()=>NW.mk&&NW.mk.L?'nws':'nww'],['.rsnp>.ph',()=>NW.by[RS]&&NW.by[RS].L?'nws':'nww'],['#pg-research .pn>.ph:has([data-q="rsfin"])',()=>sxTag('sec','sample')],['#pg-research .pn>.ph:has([data-q="rsval"])',()=>sxTag('secv','sample')],['#pg-research .pn>.ph:has([data-q="rspeer"])',()=>rsPeerList().some(sxV)?'secq':'sample'],['#pg-research .pn>.ph:has([data-q="rsprof"])',()=>sxV(RS)?'secc':'sample']);
+LVP.push(['#npLH',()=>NP.L?'nws':'nww'],['#npBH',()=>NP.busy?'nws':'nww'],['#npCH',()=>MCD.on?'bls':'mcl'],['.rsnp>.ph',()=>NW.by[RS]&&NW.by[RS].L?'nws':'nww'],['#pg-research .pn>.ph:has([data-q="rsfin"])',()=>sxTag('sec','sample')],['#pg-research .pn>.ph:has([data-q="rsval"])',()=>sxTag('secv','sample')],['#pg-research .pn>.ph:has([data-q="rspeer"])',()=>rsPeerList().some(sxV)?'secq':'sample'],['#pg-research .pn>.ph:has([data-q="rsprof"])',()=>sxV(RS)?'secc':'sample']);
 const sxGet=async q=>{const r=await fetch('/api/company?'+q,{signal:AbortSignal.timeout(30000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');return j};
 const sxLab=e=>{const d=new Date(Date.parse(e)-6*864e5);return d.toLocaleDateString('en-US',{month:'short',timeZone:'UTC'})+" '"+String(d.getUTCFullYear()).slice(2)};
 const sxD=e=>new Date(e+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
@@ -5398,7 +5385,7 @@ function mcJoin(a,b){const old=MCD.cal||LS.get('ecal',null)||{dates:[]},od=old.d
  dates.sort((x,y)=>x.at-y.at);return{ok:true,part:(!a&&!od.some(mcOwn))||(!b&&!od.some(d=>!mcOwn(d)))||!!(b&&b.off&&b.off.some(x=>/^(bea|fed|auctions)$/.test(x)))?1:0,dates,rows:Object.keys(rows).length?rows:null,fc:{...(old.fc||{}),...(b&&b.fc||{})},at:Math.max(a&&a.at||0,b&&b.at||0)||old.at}}
 function mcApply(j){
  const was=MCD.on&&mcVals()?CAL:null;MCD.cal=j;CAL=mcBuild();MCD.on=1;if(j.rows){const{claims,contin,...keep}=j.rows;LS.set('ecal',{...j,rows:keep})} /* FRED does not allow stored copies */
- if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)&&Date.now()-e.at<36e5){const t=e.t?e.name:`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;news({txt:t,sent:0});toast(`<b>Data out</b> ${esc(t)}`)}});
+ if(was)CAL.forEach(e=>{if(e.act!=null&&was.some(o=>o.k===e.k&&o.at===e.at&&o.act==null)&&Date.now()-e.at<36e5){const t=e.t?e.name:`${e.name}: ${mcF(e,e.act)}${e.prev==null?'':', previous '+mcF(e,e.prev)}`;toast(`<b>Data out</b> ${esc(t)}`)}});
  $('#pg-macro .explain').innerHTML='Click any event for what it measures and how it moves markets. <span class="u">Green</span> = good for the US dollar compared with last time, <span class="d">red</span> = bad. Dates and results come from the US government agencies that publish them. Forecasts are estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). A dash means that a real forecast is not connected yet.';
  /* Look again two and a half minutes after the next report, and every 10 minutes while a result is missing */
  clearTimeout(MCD.timer);const n=Date.now(),nx=CAL.find(e=>e.at>n&&!e.hol),w=nx?nx.at-n+15e4:0;if(w&&w<864e5)MCD.timer=setTimeout(()=>{MCD.at=0;mcLoad()},w)}
@@ -5419,7 +5406,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)mcLoad()})
 lvBoot().then(liveGo=>{
 seed();mcSaved();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();setBig(P.bigc);renderMF();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();nbRender();
+evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();
 });
 addEventListener('resize',()=>dirty=1);
 }
