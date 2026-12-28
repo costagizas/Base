@@ -21,6 +21,7 @@ import zipfile
 
 PAGE = 'https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets'
 TOP = 5
+VERSION = '#2'  # raise this after a change here, so the same SEC file is read again
 # How each company starts in the filings, without punctuation. The most valuable matching security is the common stock.
 NAMES = {
     'MSFT': 'MICROSOFT', 'AAPL': 'APPLE INC', 'NVDA': 'NVIDIA', 'AVGO': 'BROADCOM', 'ORCL': 'ORACLE', 'CRM': 'SALESFORCE', 'AMD': 'ADVANCED MICRO DEV',
@@ -38,7 +39,8 @@ NAMES = {
 }  # Berkshire is left out: its A and B shares count differently, so a percentage would mislead
 # Shares of all classes count together, because the site compares them with the total number of shares
 BOTH = {'GOOGL'}
-SHORT = [(r'VANGUARD GROUP', 'Vanguard Group'), (r'VANGUARD CAPITAL', 'Vanguard Capital Management'), (r'VANGUARD PORTFOLIO', 'Vanguard Portfolio Management'), (r'^BLACKROCK', 'BlackRock'), (r'^STATE STREET', 'State Street'), (r'^FMR LLC', 'Fidelity (FMR)'),
+# Families that report through several companies are added together under one name
+SHORT = [(r'^(THE )?VANGUARD', 'Vanguard'), (r'^CAPITAL (RESEARCH|WORLD|INTERNATIONAL)', 'Capital Group'), (r'^BLACKROCK', 'BlackRock'), (r'^STATE STREET', 'State Street'), (r'^FMR LLC', 'Fidelity (FMR)'),
          (r'^GEODE', 'Geode Capital'), (r'^JPMORGAN', 'JPMorgan'), (r'^MORGAN STANLEY', 'Morgan Stanley'), (r'^PRICE T ROWE|^T\.? ROWE', 'T. Rowe Price'),
          (r'^BERKSHIRE', 'Berkshire Hathaway'), (r'^NORGES', 'Norges Bank (Norway)'), (r'^NORTHERN TRUST', 'Northern Trust'), (r'^BANK OF AMERICA', 'Bank of America'), (r'^UBS', 'UBS')]
 
@@ -96,30 +98,42 @@ def collect(z):
     owner = {acc: cik for cik, L in keep.items() for acc in L}
     names = {cik: cover.get(L[0], {}).get('FILINGMANAGER_NAME', '') for cik, L in keep.items()}
     pats = [(t, re.compile('(?:' + '|'.join(p if p.endswith('$') else p for p in v.split('|')) + ')')) for t, v in NAMES.items()]
-    known, value, shares = {}, collections.Counter(), collections.defaultdict(collections.Counter)
-    for r in rows(z, 'INFOTABLE.TSV'):
-        cik = owner.get(r['ACCESSION_NUMBER'])
-        if not cik or r['PUTCALL'] or r['SSHPRNAMTTYPE'] != 'SH':
-            continue
-        raw, cusip = r['NAMEOFISSUER'], r['CUSIP'].upper().strip().zfill(9)
+
+    def stock():
+        for r in rows(z, 'INFOTABLE.TSV'):
+            cik = owner.get(r['ACCESSION_NUMBER'])
+            if cik and not r['PUTCALL'] and r['SSHPRNAMTTYPE'] == 'SH':
+                yield r, cik, r['CUSIP'].upper().strip().zfill(9)
+
+    # First find each company's security number by name, then add up every report of that number, however the name is spelled
+    known, value, filers = {}, collections.Counter(), collections.defaultdict(set)
+    for r, cik, cusip in stock():
+        raw = r['NAMEOFISSUER']
         if raw not in known:
             n = re.sub(r'^THE ', '', re.sub(r'[^A-Z0-9]+', ' ', html.unescape(raw).upper()).strip())
             known[raw] = [t for t, p in pats if p.match(n)]
         for t in known[raw]:
-            n = int(float(r['SSHPRNAMT'] or 0))
-            shares[t, cusip][cik] += n
             value[t, cusip] += int(float(r['VALUE'] or 0))
-    by = {}
+            filers[t, cusip].add(cik)
+    by, pick, shares = {}, {}, collections.defaultdict(collections.Counter)
     for t in NAMES:
-        L = [c for (x, c), _ in value.most_common() if x == t]
+        # the common stock is held by the most funds; one fund's typing mistake can't win that
+        L = [c for (x, c), f in sorted(filers.items(), key=lambda y: (-len(y[1]), -value[y[0]])) if x == t]
+        pick[t] = L[:2] if t in BOTH else L[:1]
+    want = {c for L in pick.values() for c in L}
+    for r, cik, cusip in stock():
+        if cusip in want:
+            shares[cusip][fund(names[cik])] += int(float(r['SSHPRNAMT'] or 0))
+    for t in NAMES:
+        L = pick[t]
         if not L:
             print('no holders found for', t)
             continue
         total = collections.Counter()
-        for c in L[:2] if t in BOTH else L[:1]:
-            total.update(shares[t, c])
-        by[t] = {'top': [[fund(names[c]), n] for c, n in total.most_common(TOP)]}
-        print(t, L[0], by[t]['top'][:3])
+        for c in L:
+            total.update(shares[c])
+        by[t] = {'top': [[f, n] for f, n in total.most_common(TOP)]}
+        print(t, L, by[t]['top'][:3])
     return {'d': day(period).isoformat(), 'by': by}
 
 
@@ -130,7 +144,7 @@ def main(old, new):
         return
     link = newest(get(PAGE, contact))
     try:
-        if json.load(open(old))['src'] == link:
+        if json.load(open(old))['src'] == link + VERSION:
             print('already have the newest file')
             return
     except (OSError, ValueError, KeyError):
@@ -140,7 +154,7 @@ def main(old, new):
         out = collect(zipfile.ZipFile(f))
     if len(out['by']) < 80:
         raise SystemExit('too few companies matched')
-    out['src'] = link
+    out['src'] = link + VERSION
     json.dump(out, open(new, 'w'))
 
 
