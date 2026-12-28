@@ -13,6 +13,7 @@ import io
 import json
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -83,25 +84,63 @@ BANKS = {'GS', 'MS', 'JPM', 'BAC', 'C', 'WFC'}
 STOCKS = [k for k in NAMES if k not in COINS and k not in FUTURES]
 RX = {k: re.compile(r"(?<![\w$&-])(?:%s)(?![\w-])" % v) for k, v in NAMES.items()}
 # A longer name that belongs to somebody else
-NOT = re.compile(r'Apple Hospitality|Micron Solutions|Google Doodle|Uber Boat|Oracle Park|Oracle Red Bull|Citi Field|Citi Open|Citi Bike|Merck KGaA|Wells Fargo Center|Disney princess', re.I)
+NOT = re.compile(r'Apple Hospitality|Micron Solutions|Google Doodle|Uber Boat|Oracle Park|Oracle Red Bull|Citi Field|Citi Open|Citi Bike|Merck KGaA|Wells Fargo Center|Disney princess|'
+                 r'FIBRA Prologis|Coca-Cola (?:Europacific|HBC|FEMSA|Consolidated|Bottling)|(?:Johnson & Johnson|J&J) heir\b|'
+                 r'\b(?:in|across|of|through) the Amazon(?= (?:tests?|is|are|and|as|faces|amid|has)\b|[.,;:?!]|$)|'
+                 r'\b(?:former|ex-) ?[\w&]+(?: \w+)? (?:engineer|employee|tester|worker|manager|scientist|staffer)s?\b|Mangione.*', re.I)
+# "Not Nvidia. This is the stock to buy", "Forget Tesla", "worth more than Meta": the company is only the comparison
+ASIDE = re.compile(r"(?:(?:^|[.!?:,] )(?:Not|Forget|Beyond)(?: [\w&' ]+ (?:and|or|&))?|\b(?:[Mm]ore|[Bb]igger|[Bb]etter|[Ff]aster|[Cc]heaper)(?: \w+){0,2} [Tt]han) $")
+# A bank's name in a headline is mostly the bank talking about something else, so it only counts when the story is about the bank
+BANK_TALK = re.compile(r"\b(?:says?|said|sees|thinks|warns?|expects?|projects?|forecasts?|estimates?|finds|calls|names|picks|singled|sticks|stays|cuts?|raises|resets|rethinks|flags|predicts|recommend\w*|survey|strategists?|economists?|analysts?|list|listed|top|favou?rite|attractive|surprises|research|nod|looking toward|disagree|view|per|outlook|risks?)\b|:|\bETF\b", re.I)
 EXCHANGE = re.compile(r'\((?:NASDAQ|NYSE|Nasdaq|NYSEARCA)[^):]*:\s*([A-Z.]{1,5})\)|\(([A-Z]{2,5})\)|\$([A-Z]{1,5})\b')
 
 ANALYST = re.compile(r'price targets?|upgrade[sd]?|downgrade[sd]?|\banalysts?\b|\brating\b|overweight|underweight|outperform|initiates?|reiterat|\b(?:buy|sell|hold) rating', re.I)
 BUSINESS = re.compile(r'\b(?:stocks?|shares?|earnings|revenue|profits?|sales|ceo|cfo|billion|million|trillion|deals?|acqui\w+|merger|buyout|antitrust|lawsuit|sues?|sued|settle\w*|layoffs?|cuts?|jobs|invest\w*|ipo|chips?|ai|data cent\w+|tariffs?|market|forecast|guidance|outlook|regulat\w+|fda|approv\w+|recalls?|strike|union|supply|suppliers?|contracts?|orders?|factory|plants?|prices?|subscribers?|economy|bank|fine[sd]?|probe|investigat\w+|workers|expan\w+|wall street|dividend|buyback)\b', re.I)
 MACRO = re.compile(r"\b(?:Fed|Federal Reserve|FOMC|Powell|Warsh|Hassett|rate (?:cuts?|hikes?)|[Ii]nterest rates?|[Ii]nflation|CPI|PCE|GDP|[Jj]obs report|[Pp]ayrolls|[Jj]obless claims|[Uu]nemployment|Treasury yields?|[Tt]reasur(?:y|ies)|S&P 500|Nasdaq|Dow(?: Jones)?|[Ss]tock [Mm]arket|[Ss]tock [Ff]utures|US [Ss]tocks|U\.S\. [Ss]tocks|[Bb]ond [Mm]arket|[Dd]ollar (?:falls|rises|slips|gains|index)|VIX|[Rr]ecession|[Tt]ariffs?|[Cc]onsumer [Cc]onfidence|[Rr]etail [Ss]ales)\b")
 # Shopping posts, law-firm notices, puzzles and other headlines that are not news about the company
-JUNK = re.compile(r"class action|shareholder alert|investor alert|law (?:firm|offices)|\bLLP\b|lost money|losses? (?:in excess|exceed)|securities fraud|deadline (?:alert|reminder)|rosen|pomerantz|levi & korsinsky|\bcoupons?\b|promo codes?|best deals|deals? (?:of the day|under|on )|gift guide|gift cards?|% off|on sale|lowest price|how to watch|where to watch|(?:movies?|shows?|series) (?:to|on)|wordle|crossword|horoscope|recipe|review:|hands-on|obituar|best (?:laptops|phones|tvs|headphones|mattress)|photos?:|prime day|black friday deal|(?:cyber monday|boxing day).*deals?|best .*deals|live charts|stocks? to buy (?:with|if|that|and hold)|if you'd invested|if you invested|millionaire|\bmailbag\b|podcast|transcript|^dow jones .*headlines", re.I)
+JUNK = re.compile(r"class action|shareholder alert|investor alert|law (?:firm|offices)|\bLLP\b|securities law|lead (?:role|plaintiff)|(?:opportunity|chance|deadline) to lead|investor notices?|class period|fiduciary dut\w+|real[ -]?time .*chart|live spot rate|historical chart|latest .* news today|credit card review|, contributor$|^deals?:|weekend deals|trade-in deal|best amazon deal|save up to|thanks to this deal|channel deals|lost money|losses? (?:in excess|exceed)|securities fraud|deadline (?:alert|reminder)|rosen|pomerantz|levi & korsinsky|\bcoupons?\b|promo codes?|best deals|deals? (?:of the day|under|on )|gift guide|gift cards?|% off|on sale|lowest price|how to watch|where to watch|(?:movies?|shows?|series) (?:to|on)|wordle|crossword|horoscope|recipe|review:|hands-on|obituar|best (?:laptops|phones|tvs|headphones|mattress)|photos?:|prime day|black friday deal|(?:cyber monday|boxing day).*deals?|best .*deals|live charts|stocks? to buy (?:with|if|that|and hold)|if you'd invested|if you invested|millionaire|\bmailbag\b|podcast|transcript|^dow jones .*headlines", re.I)
 
 
 # Good or bad news, read from plain direction words in the headline. A question or a headline with both kinds stays neutral.
 GOOD = re.compile(r"\b(?:beats?|tops?|topped|soars?|soared|surg(?:e|es|ed|ing)|jump(?:s|ed)?|rall(?:y|ies|ied)|climb(?:s|ed)?|gains?|gained|ris(?:e|es|ing)|rose|record (?:high|revenue|profit|sales|quarter)|raises? (?:guidance|outlook|forecast|dividend)|upgrade[sd]?|wins?|approv(?:es|ed|al)|outperform(?:s|ed)?|higher|rebounds?|breakthrough|boosts?)\b", re.I)
-BAD = re.compile(r"\b(?:miss(?:es|ed)?|falls?|fell|drop(?:s|ped)?|plung(?:e|es|ed)|sinks?|sank|slump(?:s|ed)?|slid(?:e|es)?|tumbl(?:e|es|ed)|slips?|slipped|crash(?:es|ed)?|sell-?off|cuts? (?:guidance|outlook|forecast|dividend|jobs)|downgrade[sd]?|lawsuit|sue[sd]?|probe|investigat\w+|recalls?|layoffs?|lower|worst|warn(?:s|ed|ing)|fine[sd]|ban(?:s|ned)?|delay(?:s|ed)?|fails?|failed|halt(?:s|ed)?|below expectations|hack(?:ed)?|bankruptcy|decline[sd]?)\b", re.I)
+BAD = re.compile(r"\b(?:miss(?:es|ed)?|falls?|fell|drop(?:s|ped)?|plung(?:e|es|ed)|sinks?|sank|slump(?:s|ed)?|slid(?:e|es)?|tumbl(?:e|es|ed)|slips?|slipped|crash(?:es|ed)?|sell-?off|cuts? (?:guidance|outlook|forecast|dividend|jobs)|downgrade[sd]?|lawsuit|sue[sd]?|probe|investigat\w+|recalls?|layoffs?|lower|worst|dip(?:s|ped)?|slides?|fine[sd]|ban(?:s|ned)?|delay(?:s|ed)?|fails?|failed|halt(?:s|ed)?|below expectations|hack(?:ed)?|bankruptcy|decline[sd]?)\b", re.I)
 
 
-def lean(title, syms):
-    if '?' in title or len(syms) > 1:
+CLAUSE = re.compile(r"[;:,.—–]\s|\b(?:as|despite|after|amid|while|but|and|because|since|when|if|than|for|from|on|of|in|with|to|by|at|before)\b", re.I)
+SUBJECT_END = re.compile(r"\b(?:stocks?|shares?|prices?|futures|coin|token|investors?|inc|corp(?:oration)?|company|platforms|sachs|martin)\b\.?|\([A-Z.]+\)|'s|’s", re.I)
+LEGAL = re.compile(r"\b(?:sues?|sued|bans?|banned|fined|probes?|lawsuit against|investigates?)\b", re.I)
+
+
+MARKET = re.compile(r"S&P 500|Nasdaq|Dow(?: Jones)?(?! Jones)|(?:US |U\.S\. )?[Ss]tock (?:[Mm]arket|[Ff]utures)|(?:US|U\.S\.) [Ss]tocks|Wall Street")
+
+
+def lean(title, syms, macro=False):
+    """1 good, -1 bad, 0 not clear. The direction word must belong to the company itself: "Surgery Partners gains as
+    UnitedHealth raises its offer" says nothing about UnitedHealth. A headline with no company is read for the US stock market."""
+    if '?' in title or len(syms) > 1 or not (syms or macro):
         return 0
-    return bool(GOOD.search(title)) - bool(BAD.search(title))
+    s = syms[0] if syms else ''
+    if s == 'CL' and re.search(r'inventor|stockpile|stocks', title, re.I):  # more oil in storage is not good news for oil
+        return 0
+    if s in COINS and re.search(r'upgrade|security|transactions|open interest|volume', title, re.I):  # software and activity, not the price
+        return 0
+    for m in (RX[s] if s else MARKET).finditer(title):
+        before, rest = title[:m.start()], title[m.end():]
+        cut = CLAUSE.search(SUBJECT_END.sub(lambda x: ' ' * len(x[0]), rest))
+        part = rest[:cut.start()] if cut else rest
+        if re.search(r'\b(?:[Ff]alling|[Ll]ower) $', before):
+            return -1
+        if re.search(r'\bdown \d', part):
+            return -1
+        good, bad = bool(GOOD.search(part)), bool(BAD.search(part))
+        if s and not good and not bad and LEGAL.search(before[-45:]):
+            return -1
+        if good == bad or not s and re.match(r"(?:'s|’s) ", part):
+            continue
+        if re.search(r'\b(?:couldn|could|may|might|will|would|can|if|snaps?|price drops)\b|prediction|history says', part, re.I) or re.search(r'\bdespite\b', rest, re.I) or re.search(r'\b(?:[Ii]f|[Ww]hen|[Pp]rediction:?)(?: the| a)? $', before):
+            return 0
+        return 1 if good else -1
+    return 0
 
 
 def fetch(url, tries=3):
@@ -134,6 +173,8 @@ def publisher(domain):
 def clean_title(t, name):
     t = re.sub(r'\s+', ' ', html.unescape(html.unescape(t))).strip()
     # "Headline | The Motley Fool" and "Headline - CNBC"
+    if t.lower().startswith(name.lower() + ' | '):  # "PYMNTS | Headline"
+        t = t[len(name) + 3:]
     m = re.match(r'^(.{25,}?)\s+[|–—-]\s+([^|]{2,40})$', t)
     if m and (name.lower().replace('the ', '') in m[2].lower() or m[2].lower().replace(' ', '') in name.lower().replace(' ', '') or '|' in t[len(m[1]):len(m[1]) + 3]):
         t = m[1].strip()
@@ -143,24 +184,30 @@ def clean_title(t, name):
 def tag(title, finance, domain):
     """Which symbols a headline is about, and whether it is market-wide news."""
     t = NOT.sub(' ', title)
-    syms = [k for k, r in RX.items() if r.search(t)]
+    syms = [k for k, r in RX.items() if any(not ASIDE.search(t[:m.start()]) for m in r.finditer(t))]
     for m in EXCHANGE.finditer(title):
         s = m[1] or m[2] or m[3]
-        if s in NAMES and s not in syms and s not in FUTURES and (m[1] or len(s) > 2):
+        if s in NAMES and s not in syms and s not in FUTURES and not RX[s].search(title) and (m[1] or len(s) > 2):
             syms.append(s)
     # "Goldman raises Nvidia target" is about Nvidia, not Goldman
     others = [s for s in syms if s not in BANKS]
-    if others or (ANALYST.search(title) and not re.search(r'\b(?:earnings|profit|CEO|shares)\b', title)):
+    if others:
         syms = others
-    elif re.search(r"\b(?:says?|sees|warns?|expects?|projects?|survey|strategists?|economists?|nod)\b|:", title):  # the bank is only the one talking
-        syms = []
+    elif syms:
+        m = min((RX[s].search(t) for s in syms if RX[s].search(t)), key=lambda x: x.start(), default=None)
+        rest = t[m.end():] if m else ''
+        about = m and (re.match(r"(?:'s|’s)? (?:[Ss]tock|[Ss]hares|[Ee]arnings|[Dd]ividend|[Pp]rofit)", rest)
+                       or re.search(r'\b(?:[Dd]umped|[Ss]ues?|[Bb]uys?|[Ss]ells?|[Ff]ine[sd]?|[Aa]gainst|surcharges for|\$[\d,]+ in) $', t[:m.start()])
+                       or not re.sub(r'\W|exclusive|why|how|the', '', t[:m.start()], flags=re.I) and not BANK_TALK.search(rest) and not ANALYST.search(rest))
+        if not about or re.search(r'\([A-Z]{2,5}\)', rest):  # "What Morgan Stanley sees in CDW (CDW)"
+            syms = []
     if not finance and syms and not BUSINESS.search(re.sub(r'(?:Bank of America|Morgan Stanley)', '', title)):
         syms = []
     if any(s in COINS for s in syms) and domain in PRESS:
         syms = [s for s in syms if s not in COINS]
     syms.sort(key=lambda s: RX[s].search(t).start() if RX[s].search(t) else 999)
     macro = bool(MACRO.search(title)) and (finance or bool(BUSINESS.search(title))) and domain not in PRESS
-    crypto = domain in CRYPTO_PRESS or bool(re.search(r'\bcrypto|stablecoin|blockchain', title, re.I)) and domain not in PRESS
+    crypto = domain in CRYPTO_PRESS or bool(re.search(r'\bcrypto|stablecoin|blockchain', title, re.I)) and domain not in PRESS and (finance or bool(BUSINESS.search(title)))
     return syms[:6], macro, crypto
 
 
@@ -193,13 +240,13 @@ def read(stamp):
                 pass
             if at < seen - 2 * 86400:  # an old page that was only found again
                 continue
-            if at > seen:
-                at = seen
+        at = min(at, seen, time.time())  # never a time that has not come yet
         syms, macro, crypto = tag(title, finance, domain)
         if not (syms or macro or crypto):
             continue
+        v = lean(title, syms, macro)
         out.append({'t': int(at), 'd': domain, 'p': name, 'h': title, 'u': f[4], 's': syms,
-                    **({'v': lean(title, syms)} if lean(title, syms) else {}),
+                    **({'v': v} if v else {}),
                     **({'m': 1} if macro else {}), **({'c': 1} if crypto else {}), **({'a': 1} if ANALYST.search(title) else {}),
                     **({'w': 1} if domain in PRESS else {})})
     return stamp, out
