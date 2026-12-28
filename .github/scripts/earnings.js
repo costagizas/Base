@@ -24,16 +24,18 @@ function match(q, at, filed) {
 }
 /* some companies file twice on the day: take the first */
 const first = (L, a) => (a ? L.find(b => gap(b, a) >= 0 && gap(b, a) < .7) : null);
+/* Q4 2026 -> Q1 2027 */
+const after = n => { const m = /^Q(\d) (\d+)$/.exec(n || ''); return m ? (m[1] === '4' ? `Q1 ${+m[2] + 1}` : `Q${+m[1] + 1} ${m[2]}`) : null; };
 function company(c, at) {
   at = at.map(a => new Date(a).toISOString()).sort();
-  const Q = c.q.map(x => ({ e: x.e, rv: x.rv, eps: x.eps, at: match(x, at, x.e === c.q[c.q.length - 1].e && c.src ? c.src.filed : null) }));
+  const Q = c.q.map(x => ({ e: x.e, fq: x.fq, rv: x.rv, eps: x.eps, at: match(x, at, x.e === c.q[c.q.length - 1].e && c.src ? c.src.filed : null) }));
   const last = Q[Q.length - 1], fresh = first(at, at.filter(a => gap(last.e, a) > 91 + 8 && (!last.at || gap(last.at, a) > 45)).pop());
   /* results are out, but the full report with the numbers is not filed yet */
-  if (fresh) Q.push({ e: null, rv: null, eps: null, at: fresh });
+  if (fresh) Q.push({ e: null, fq: after(last.fq), rv: null, eps: null, at: fresh });
   const year = (x, i) => x.e ? Q.find(y => y.e && Math.abs(gap(y.e, x.e) - 364) < 20) : i === Q.length - 1 && gap(last.e, x.at) < 190 ? Q[i - 4] : null;
   const L = Q.slice(-8).map(x => {
     const y = year(x, Q.indexOf(x));
-    return { e: x.e, at: x.at, s: x.at ? session(x.at) : null, eps: x.eps, rv: x.rv, eps0: y ? y.eps : null, rv0: y ? y.rv : null };
+    return { e: x.e, fq: x.fq, at: x.at, s: x.at ? session(x.at) : null, eps: x.eps, rv: x.rv, eps0: y ? y.eps : null, rv0: y ? y.rv : null };
   });
   /* the quarter after the last one, a year ago */
   const now = Q[Q.length - 1].at, p = Q[Q.length - 4], guess = now && at.find(a => Math.abs(gap(a, now) - 273) < 25);
@@ -55,9 +57,9 @@ async function main() {
   const { CIK } = require('../../api/company.js'), T = Object.keys(CIK), [, , oldF, newF] = process.argv;
   let old = {}, was = 0; try { const o = JSON.parse(fs.readFileSync(oldF)); old = o.by; was = Date.parse(o.full) || 0; } catch (e) { /* first run */ }
   /* the numbers are read again once a day; in between only for companies with something new, to go easy on the site */
-  const full = Date.now() - was > 22 * 36e5;
+  const full = Date.now() - was > 22 * 36e5 || !Object.values(old).some(c => c.q.some(x => x.fq));
   /* right after a change to the code, the new version of the site may need a few minutes to be up */
-  for (let i = 0; !Array.isArray((await get('t=NVDA&part=reports')).at); i++) { if (i === 15) throw new Error('the site has no part=reports'); await sleep(20000); }
+  for (let i = 0; !(await get('t=NVDA')).q[0].fq; i++) { if (i === 15) throw new Error('the site does not name the quarters yet'); await sleep(20000); }
   const by = {}, failed = [];
   const work = async () => {
     while (T.length) {
