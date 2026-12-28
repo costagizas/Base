@@ -1,0 +1,41 @@
+name: Company data
+# Collects real earnings dates and results (every 3 hours) and the biggest fund holders (every 3 months) from SEC data, and stores
+# them as files on the "data" release, which api/earnings.js and api/company.js read. It does not touch the code.
+on:
+  schedule:
+    - cron: '27 */3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/scripts/earnings.js', '.github/scripts/holders.py', '.github/workflows/data.yml']
+permissions:
+  contents: write
+concurrency:
+  group: data
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Earnings dates and results
+        run: |
+          mkdir -p old new
+          if [ "${{ github.event_name }}" != "push" ]; then gh release download data -p earnings.json -D old || true; fi
+          gh release download data -p holders.json -D old || true
+          gh release view data >/dev/null 2>&1 || gh release create data --prerelease --title "Company data" --notes "Earnings dates, results and biggest holders for the site, refreshed by the Company data workflow. Source: SEC filings, https://www.sec.gov/"
+          node .github/scripts/earnings.js old/earnings.json new/earnings.json
+          gh release upload data new/earnings.json --clobber
+      - name: Biggest holders
+        if: always()
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+        run: |
+          python3 .github/scripts/holders.py old/holders.json new/holders.json
+          if [ -f new/holders.json ]; then gh release upload data new/holders.json --clobber; fi
