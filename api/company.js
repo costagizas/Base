@@ -115,6 +115,19 @@ const TAGS = {
 const first = (maps, end) => { for (const m of maps) if (m.has(end)) return m.get(end).v; return null; };
 const SPLITS = [1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 50];
 
+/* What the company itself calls each quarter, such as "Q1 2027" for Micron's quarter that ended in December 2026.
+   Now and then a filing carries the wrong year, so the name most of the last 12 quarters agree on wins. */
+function quarterNames(g, ends) {
+  const by = new Map(), last = ends[ends.length - 1], back = e => Math.round(days(e, last) / 91.3), votes = {};
+  for (const tag of TAGS.ni) for (const f of (g[tag] && g[tag].units.USD) || []) {
+    if (!f.start || !f.fy || !/^10-[QK]/.test(f.form) || !/^(Q[1-3]|FY)$/.test(f.fp)) continue;
+    const o = by.get(f.end); if (!o || f.filed < o.filed) by.set(f.end, f);
+  }
+  for (const e of ends) { const f = by.get(e); if (f) { const n = f.fy * 4 + (f.fp === 'FY' ? 4 : +f.fp[1]) - 1 + back(e); votes[n] = (votes[n] || 0) + 1; } }
+  const top = Object.keys(votes).sort((a, b) => votes[b] - votes[a] || b - a)[0];
+  return e => { if (!top) return null; const n = top - back(e); return `Q${n % 4 + 1} ${Math.floor(n / 4)}`; };
+}
+
 function build(t, j) {
   const g = j.facts['us-gaap'], dei = j.facts.dei || {}, M = {};
   for (const k in TAGS) M[k] = TAGS[k].map(x => flow(g, x, 'USD'));
@@ -131,7 +144,7 @@ function build(t, j) {
   };
   const v = (m, e) => (m.has(e) ? m.get(e).v : null), add = (...a) => (a.every(x => x == null) ? null : a.reduce((s, x) => s + (x || 0), 0));
   const pos = x => (x == null || x < 0 ? null : x);
-  const ends = [...new Set(M.ni.flatMap(m => [...m.keys()]))].sort().slice(-12);
+  const ends = [...new Set(M.ni.flatMap(m => [...m.keys()]))].sort().slice(-12), name = quarterNames(g, ends);
   const q = ends.map(e => {
     let rv = BANK.has(t) ? v(net, e) : null;
     if (rv == null) { const L = M.rv.map(m => v(m, e)).filter(x => x != null); rv = L.length ? Math.max(...L) : first(M.rvOther, e); }
@@ -148,7 +161,7 @@ function build(t, j) {
     const debt = ltn != null ? ltn + (cur || 0) : lt != null ? lt + (add(v(I.stb, e), v(I.cp, e)) || 0) : null; /* only the short-term part is known: no total */
     const eq = v(I.eq, e) ?? v(I.eqn, e), tot = v(I.tle, e) ?? v(I.ta, e), all = v(I.eqn, e) ?? eq;
     return {
-      e, rv, cor: rv != null && gp != null ? rv - gp : null, gp, oi: first(M.oi, e), pre: first(M.pre, e), ni, eps: ep == null ? null : Math.round(ep * 1000) / 1000, sh: s,
+      e, fq: name(e), rv, cor: rv != null && gp != null ? rv - gp : null, gp, oi: first(M.oi, e), pre: first(M.pre, e), ni, eps: ep == null ? null : Math.round(ep * 1000) / 1000, sh: s,
       ocf: first(M.ocf, e), cap: pos(first(M.cap, e)), bb: pos(first(M.bb, e)), dv: pos(first(M.dv, e)),
       cash: cash == null ? null : cash + (first(I.sti, e) || 0), ta: v(I.ta, e), tl: v(I.tl, e) ?? (tot != null && all != null ? tot - all : null), eq, debt: BANK.has(t) ? null : debt
     };
