@@ -1,6 +1,8 @@
 /* Company financials and filings from the SEC's free EDGAR data (data.sec.gov), for the Research page.
      ?t=NVDA                 12 quarters of income, cash flow and balance sheet numbers
      ?t=NVDA&part=filings    the latest filings, with links to the real documents
+     ?t=NVDA&part=own        insider trades of the last 90 days (SEC Form 4), short interest (FINRA) and biggest holders (SEC 13F)
+     ?t=NVDA&part=reports    when each quarter's results came out (8-K, item 2.02), for the "Company data" workflow
    The SEC allows 10 requests a second and asks every tool to name itself with a contact address.
    That address is private, so it lives in Vercel's settings as SEC_CONTACT and never in this public code.
    Every visitor shares the cached answers, so the SEC sees very few requests. */
@@ -32,16 +34,17 @@ const NOGP = new Set(['UNH', 'MCD', 'XOM', 'CVX', 'COP', 'EOG', 'SLB', 'WELL', '
 const BANK = new Set(['JPM', 'BAC', 'WFC', 'GS', 'MS', 'C', 'AXP', 'BRK.B']);
 
 let slot = 0;
-async function sec(path) {
+async function sec(path, api = API) {
   const now = Date.now(), at = slot = Math.max(now, slot + 130);
   if (at > now) await new Promise(r => setTimeout(r, at - now));
-  const r = await fetch(API + path, {
-    headers: { 'User-Agent': `ZentraMarkets ${CONTACT}`, Accept: 'application/json' },
+  const r = await fetch(api + path, {
+    headers: { 'User-Agent': `ZentraMarkets ${CONTACT}`, Accept: api === API ? 'application/json' : 'application/xml' },
     signal: AbortSignal.timeout(20000)
   });
   if (!r.ok) throw new Error(`SEC ${r.status} for ${path}`);
-  return r.json();
+  return api === API ? r.json() : r.text();
 }
+const subs = c => sec(`/submissions/CIK${String(c).padStart(10, '0')}.json`);
 
 /* ---------- quarters out of the raw XBRL facts ---------- */
 const days = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY);
@@ -205,6 +208,101 @@ function listFilings(cik, j) {
   return { list: out };
 }
 
+/* When each quarter's results came out. Companies file an 8-K with item 2.02 the moment they publish them. */
+function listReports(j) {
+  const r = j.filings.recent, out = [];
+  for (let i = 0; i < r.form.length; i++) if (r.form[i] === '8-K' && /2\.02/.test(r.items[i])) out.push(r.acceptanceDateTime[i]);
+  return out;
+}
+
+/* ---------- insider trades (Form 4) ---------- */
+const tag = (x, k) => { const m = x.match(new RegExp(`<${k}>\\s*(?:<value>)?\\s*([^<]*)`)); return m ? m[1].trim() : ''; };
+const all = (x, k) => x.match(new RegExp(`<${k}>[\\s\\S]*?</${k}>`, 'g')) || [];
+const yes = v => /^(1|true)$/i.test(v);
+const plain = v => v.replace(/&(amp|lt|gt|quot|apos|#39);/g, (m, k) => ({ amp: '&', lt: '<', gt: '>', quot: '"' }[k] || "'"));
+/* The SEC writes people as LAST FIRST MIDDLE */
+function person(raw) {
+  const cap = w => (/^(LLC|LP|L\.P\.|LLP|II|III|IV)$/i.test(w) ? w.toUpperCase() : /[a-z]/.test(w) ? w : w.toLowerCase().replace(/(^|[-'’.])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/^Mc([a-z])/, (m, b) => 'Mc' + b.toUpperCase()));
+  const w = plain(raw).replace(/,/g, ' ').split(/\s+/).filter(Boolean);
+  if (w.length < 2 || w.length > 6 || /\b(LLC|L\.?P\.?|LLP|INC|CORP|TRUST|FUND|PARTNERS|HOLDINGS|CO|COMPANY|FOUNDATION|LTD|GROUP)\b/i.test(raw)) return w.map(cap).join(' ');
+  let n = 1;
+  while (n < w.length - 1 && /^(van|von|de|del|della|di|da|la|le|st\.?|der|den|el|al)$/i.test(w[n - 1])) n++;
+  const suf = w.filter((x, i) => i >= n && /^(jr|sr|ii|iii|iv)\.?$/i.test(x)), first = w.slice(n).filter(x => !suf.includes(x));
+  return [...first, ...w.slice(0, n), ...suf].map(cap).join(' ');
+}
+function role(x) {
+  const t = plain(tag(x, 'officerTitle')), T = t.replace(/[.,]/g, '');
+  if (/chief executive|\bCEO\b/i.test(T)) return 'CEO';
+  if (/chief financial|\bCFO\b/i.test(T)) return 'CFO';
+  if (/chief operating|\bCOO\b/i.test(T)) return 'COO';
+  if (yes(tag(x, 'isOfficer'))) return t && !/see remarks/i.test(t) ? t.slice(0, 48) : 'executive';
+  if (yes(tag(x, 'isDirector'))) return 'director';
+  if (yes(tag(x, 'isTenPercentOwner'))) return 'owner of more than 10%';
+  return 'insider';
+}
+/* Only P (bought) and S (sold) are trades in the market. Stock awards, option exercises, tax withholding and gifts are not. */
+function form4(x, ciks) {
+  if (ciks && !ciks.includes(+tag(x, 'issuerCik'))) return null; /* the company reporting its own stake in another company */
+  const o = all(x, 'reportingOwner'), out = { who: person(tag(o[0] || '', 'rptOwnerName')), role: role(o[0] || ''), plan: yes(tag(x, 'aff10b5One')) || undefined };
+  const add = (code, list) => {
+    const n = list.reduce((s, y) => s + y.n, 0), priced = list.filter(y => y.p > 0), m = priced.reduce((s, y) => s + y.n, 0);
+    if (n) out[code] = { n, p: m ? Math.round(priced.reduce((s, y) => s + y.n * y.p, 0) / m * 100) / 100 : null, d: list.map(y => y.d).sort().pop() };
+  };
+  const T = all(x, 'nonDerivativeTransaction').map(y => ({ c: tag(y, 'transactionCode'), n: +tag(y, 'transactionShares') || 0, p: +tag(y, 'transactionPricePerShare') || 0, d: tag(y, 'transactionDate').slice(0, 10) }));
+  add('buy', T.filter(y => y.c === 'P')); add('sell', T.filter(y => y.c === 'S'));
+  return out;
+}
+const OWN_DAYS = 90, OWN_MAX = 40, f4 = new Map();
+async function insiders(t) {
+  const cik = CIK[t], ids = [cik, ...(ALSO[t] || [])], r = (await subs(cik)).filings.recent, since = new Date(Date.now() - OWN_DAYS * DAY).toISOString().slice(0, 10), L = [];
+  let more = false;
+  for (let i = 0; i < r.form.length && r.filingDate[i] >= since; i++) {
+    if (r.form[i] !== '4') continue;
+    if (L.length === OWN_MAX) { more = true; break; }
+    L.push({ acc: r.accessionNumber[i], date: r.filingDate[i], doc: r.primaryDocument[i].replace(/^xsl[^/]*\//, '') });
+  }
+  let bad = 0;
+  const out = await Promise.all(L.map(async x => {
+    if (!f4.has(x.acc)) {
+      try { f4.set(x.acc, form4(await sec(`/Archives/edgar/data/${cik}/${x.acc.replace(/-/g, '')}/${x.doc}`, 'https://www.sec.gov'), ids)); }
+      catch (e) { bad++; console.error('form 4', t, e.message); return null; }
+    }
+    const d = f4.get(x.acc);
+    return d && { acc: x.acc, date: x.date, ...d };
+  }));
+  if (f4.size > 4000) f4.clear();
+  if (L.length && bad > L.length / 2) throw new Error('form 4s did not load');
+  /* two owners of the same shares each file the same trade: keep one */
+  const seen = new Set(), list = out.filter(Boolean).map(x => {
+    const k = [x.buy, x.sell].map(y => (y ? [y.n, y.p, y.d].join() : '')).join('|');
+    if (k !== '|' && seen.has(k)) x.dup = 1;
+    seen.add(k); return x;
+  });
+  return { since: more ? L[L.length - 1].date : since, more: more || undefined, bad: bad || undefined, list };
+}
+
+/* ---------- short interest (FINRA, twice a month) ----------
+   FINRA must be named as the source, and the data is for noncommercial use: check its terms before charging users. */
+async function shorts(t) {
+  const day = n => new Date(Date.now() - n * DAY).toISOString().slice(0, 10);
+  const r = await fetch('https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, signal: AbortSignal.timeout(15000),
+    body: JSON.stringify({ limit: 20, compareFilters: [{ compareType: 'EQUAL', fieldName: 'symbolCode', fieldValue: t.replace('.', '') }], dateRangeFilters: [{ fieldName: 'settlementDate', startDate: day(75), endDate: day(0) }] })
+  });
+  if (!r.ok) throw new Error('FINRA ' + r.status);
+  const L = await r.json(), x = Array.isArray(L) && L.sort((a, b) => (a.settlementDate < b.settlementDate ? 1 : -1))[0];
+  if (!x || !(x.currentShortPositionQuantity >= 0)) throw new Error('FINRA has no short interest for ' + t);
+  return { n: x.currentShortPositionQuantity, was: x.previousShortPositionQuantity, dtc: x.daysToCoverQuantity, d: x.settlementDate };
+}
+
+/* ---------- biggest holders (SEC 13F, every three months) ----------
+   Collected by the "Company data" workflow, because the SEC's file is over 100 MB. */
+async function holders() {
+  const r = await fetch('https://github.com/costagizas/base/releases/download/data/holders.json', { signal: AbortSignal.timeout(9000) });
+  if (!r.ok) throw new Error('holders file HTTP ' + r.status);
+  return r.json();
+}
+
 /* Ask the SEC at most once per period. If it fails, keep the last answer and wait before trying again. */
 const mem = new Map();
 function shared(name, ttl, load, force) {
@@ -220,7 +318,7 @@ function shared(name, ttl, load, force) {
 }
 
 module.exports = async (req, res) => {
-  const p = new URL(req.url, 'http://x').searchParams, t = String(p.get('t') || '').toUpperCase(), fil = p.get('part') === 'filings', v = p.get('v');
+  const p = new URL(req.url, 'http://x').searchParams, t = String(p.get('t') || '').toUpperCase(), part = p.get('part'), fil = part === 'filings', v = p.get('v');
   const send = (body, seconds) => {
     res.setHeader('Cache-Control', `public, max-age=0, s-maxage=${seconds}, stale-while-revalidate=${seconds}`);
     res.setHeader('Content-Type', 'application/json');
@@ -230,8 +328,14 @@ module.exports = async (req, res) => {
   if (!Object.hasOwn(CIK, t)) return send({ ok: false, why: 'unknown company' }, 86400);
   if (!CONTACT) return send({ ok: false, why: 'no contact' }, 30);
   try {
+    if (part === 'reports') return send({ ok: true, at: await shared('r' + t, 10 * MIN, async () => (await Promise.all([CIK[t], ...(t === 'XOM' ? ALSO.XOM : [])].map(subs))).flatMap(listReports)) }, 600);
+    if (part === 'own') {
+      const ok = q => q.catch(e => { console.error('own', t, e.message); return null; });
+      const [ins, short, H] = await Promise.all([ok(shared('i' + t, 10 * MIN, () => insiders(t))), ok(shared('s' + t, 180 * MIN, () => shorts(t))), ok(shared('holders', 180 * MIN, holders))]);
+      return send({ ok: true, ins, short, hold: H && H.by[t] ? { d: H.d, ...H.by[t] } : null }, ins && short ? 600 : 60);
+    }
     if (fil) return send({ ok: true, cik: CIK[t], ...await shared('f' + t, 50e3, async () => {
-      const get = c => sec(`/submissions/CIK${String(c).padStart(10, '0')}.json`).then(j => listFilings(c, j)), a = await get(CIK[t]);
+      const get = c => subs(c).then(j => listFilings(c, j)), a = await get(CIK[t]);
       if (t === 'XOM') a.list = a.list.concat((await get(ALSO.XOM[0])).list).sort((x, y) => (x.date < y.date ? 1 : -1)); /* older reports sit under the old id */
       return a;
     }) }, 60);
@@ -242,4 +346,4 @@ module.exports = async (req, res) => {
     return send({ ok: false, why: 'source' }, 60);
   }
 };
-module.exports.CIK = CIK; module.exports.build = build; module.exports.merge = merge; module.exports.listFilings = listFilings;
+module.exports.CIK = CIK; module.exports.build = build; module.exports.merge = merge; module.exports.listFilings = listFilings; module.exports.form4 = form4; module.exports.person = person;
