@@ -231,10 +231,13 @@ function person(raw) {
   return [...first, ...w.slice(0, n), ...suf].map(cap).join(' ');
 }
 function role(x) {
-  const t = plain(tag(x, 'officerTitle')), T = t.replace(/[.,]/g, '');
-  if (/chief executive|\bCEO\b/i.test(T)) return 'CEO';
-  if (/chief financial|\bCFO\b/i.test(T)) return 'CFO';
-  if (/chief operating|\bCOO\b/i.test(T)) return 'COO';
+  let t = plain(tag(x, 'officerTitle'));
+  if (!/[a-z]/.test(t)) t = t.toLowerCase().replace(/(^|[^a-z])([a-z])/g, (m, a, b) => a + b.toUpperCase()).replace(/\b(Evp|Svp|Vp|Ceo|Cfo|Coo|Cto|Gc|Hr|Us)\b/g, m => m.toUpperCase()).replace(/ (And|Of|The) /g, m => m.toLowerCase());
+  /* only the head of the whole company is "CEO": big companies also have a CEO of one region or division */
+  const T = t.toLowerCase().replace(/[^a-z]+/g, ' ').replace(/\b(chair(man|person|woman)?|of|the|board|vice|president|director|evp|svp|executive vice|senior|sr|and|founder|co founder)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (/^(chief executive officer|ceo|chief executive)$/.test(T)) return 'CEO';
+  if (/^(chief financial officer|cfo)$/.test(T)) return 'CFO';
+  if (/^(chief operating officer|coo)$/.test(T)) return 'COO';
   if (yes(tag(x, 'isOfficer'))) return t && !/see remarks/i.test(t) ? t.slice(0, 48) : 'executive';
   if (yes(tag(x, 'isDirector'))) return 'director';
   if (yes(tag(x, 'isTenPercentOwner'))) return 'owner of more than 10%';
