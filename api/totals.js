@@ -7,7 +7,8 @@
      days    365 daily points every 24 h            ~120
      stables 2 coins x 29 points every 3 h          ~250
      mood    fear and greed + altcoin season, 1 h   ~1,460
-     supply  coins in circulation, top 1,000, 12 h    ~300  total ~12,400 */
+     supply  coins in circulation, top 1,000, 12 h    ~300
+     fear    370 daily fear and greed readings, 6 h   ~480  total ~12,900 */
 const API = 'https://pro-api.coinmarketcap.com';
 const MIN = 60e3, HOUR = 60 * MIN;
 const mem = {};
@@ -63,6 +64,15 @@ async function mood() {
   return out;
 }
 
+/* A little over a year of daily crypto fear and greed readings: [start of the day, 0 to 100], oldest first */
+async function fear() {
+  const data = await cmc('/v3/fear-and-greed/historical?limit=370');
+  const rows = (Array.isArray(data) ? data : []).map(d => [Number(d.timestamp) * 1000, Math.round(Number(d.value))])
+    .filter(r => r[0] > 0 && r[1] >= 0 && r[1] <= 100).sort((a, b) => a[0] - b[0]);
+  if (rows.length < 7) throw new Error('CoinMarketCap sent no fear and greed history');
+  return { at: Date.now(), rows };
+}
+
 /* Coins in circulation for the 1,000 biggest coins: [ticker, price, coins]. The price is there to tell apart coins that share a ticker. */
 async function supply() {
   const data = await cmc('/v1/cryptocurrency/listings/latest?limit=1000');
@@ -95,6 +105,7 @@ module.exports = async (req, res) => {
   if (!process.env.CMC_API_KEY) return send({ ok: false, why: 'no key' }, 30);
   try {
     if (part === 'mood') return send({ ok: true, ...(await shared('mood', HOUR - 5e3, mood)) }, 1800);
+    if (part === 'fear') return send({ ok: true, ...(await shared('fear', 6 * HOUR, fear)) }, 3600);
     if (part === 'supply') return send({ ok: true, ...(await shared('supply', 12 * HOUR, supply)) }, 6 * 3600);
     if (!history) return send({ ok: true, recent: await shared('recent', 5 * MIN - 5e3, () => totals('5m', 100)) }, 120);
     const [day, hours, days, st] = await Promise.allSettled([
