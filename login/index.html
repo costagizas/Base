@@ -88,6 +88,7 @@ input[aria-invalid=true]{border-color:var(--dn)}
  <div id="vMail" class="stack" hidden><button type="button" class="big pri" id="mDone">I confirmed my email</button><button type="button" class="big sec" id="mAgain">Send the email again</button><p class="ft"><button type="button" class="lk" id="mBack">Use a different email</button></p></div>
  <div id="vNote" hidden><button type="button" class="big sec" id="nBack">Back to log in</button></div>
 </div></main></div>
+<script src="/assets/sync.js"></script>
 <script type="module">
 const $=s=>document.querySelector(s),HOME='/'+(/^#[\w/=.-]+$/.test(location.hash)?location.hash:'');
 let mode='up',cfg=null,fb=null,auth=null,busy=false;
@@ -111,12 +112,14 @@ function fail(e){const c=e&&e.code||'';if(/popup-closed|cancelled-popup/.test(c)
 async function run(f){if(busy||!auth)return;wait(true);say('');try{await f()}catch(e){fail(e)}finally{wait(false)}}
 /* Hand Firebase's token to our own server, which decides who gets in. True once the person is logged in. */
 async function enter(user,fresh){
- const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:await user.getIdToken(true)})}),j=await r.json().catch(()=>({}));
- if(j.ok){try{localStorage.setItem('zm_known','1')}catch(e){}location.replace(HOME);await new Promise(()=>{})}
+ const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:await user.getIdToken(true),refreshToken:user.refreshToken})}),j=await r.json().catch(()=>({}));
+ if(j.ok){try{localStorage.setItem('zm_known','1')}catch(e){}await fill();location.replace(HOME);await new Promise(()=>{})}
  if(j.why==='unverified'){mail(user);return false}
  if(j.why==='closed'){if(fresh)await user.delete().catch(()=>fb.signOut(auth));else await fb.signOut(auth);
   say('');head('We’re not open yet','ZentraMarkets is still being built, so '+user.email+' can’t get in for now.'+(fresh?' We didn’t keep your details.':''));view('vNote');return false}
  say('We couldn’t log you in just now. Please try again in a minute.',1);return false}
+/* Bring their saved things into this browser first, so the site opens as they left it. Never holds the door for long. */
+const fill=()=>Promise.race([window.ZSync?ZSync.sync('login'):0,new Promise(r=>setTimeout(r,5000))]).catch(()=>{});
 const link=u=>fb.sendEmailVerification(u,{url:location.origin+'/login/'});
 function mail(u){view('vMail');head('Check your email',`We sent a link to ${u.email}. Open it to confirm the address, then come back here. If you can’t see it, look in your spam folder.`)}
 $('#form').onsubmit=e=>{e.preventDefault();const em=$('#email').value.trim(),pw=$('#pw').value,nm=$('#name').value.trim();bad(null);

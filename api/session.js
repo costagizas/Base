@@ -5,10 +5,10 @@
      SESSION_SECRET                          any long random text, 32+ characters; changing it logs everybody out
      ALLOWED_EMAILS                          who may enter, separated by commas; * opens sign-ups to everyone
    GET  says whether accounts are switched on and who is logged in.
-   POST {idToken} logs in, POST {out: true} logs out. */
+   POST {idToken, refreshToken} logs in, POST {out: true} logs out. */
 const crypto = require('crypto');
 const KEYS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
-const NAME = 'zm_session', DAYS = 60, DAY = 86400;
+const NAME = 'zm_session', SAVE = 'zm_sync', DAYS = 60, DAY = 86400;
 let jwks = { at: 0, keys: [] };
 
 /* Settings are typed by hand, so forgive quotes, commas and spaces around a value, and capitals, dashes or spaces in a name */
@@ -41,8 +41,20 @@ function open(value, secret) {
     return d.exp > Date.now() / 1000 ? d : null;
   } catch (e) { return null; }
 }
-const cookie = (value, age) => `${NAME}=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
-const readCookie = req => { const m = new RegExp(`(?:^|;\\s*)${NAME}=([^;]*)`).exec(req.headers.cookie || ''); return m && m[1]; };
+/* Firebase's refresh token lets api/sync.js reach this person's saved things as them. It is locked with our secret, in a cookie no script can read. */
+function lock(text, secret) {
+  const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', mac('sync key', secret), iv);
+  return Buffer.concat([iv, c.update(text, 'utf8'), c.final(), c.getAuthTag()]).toString('base64url');
+}
+function unlock(value, secret) {
+  try {
+    const b = Buffer.from(String(value || ''), 'base64url'), d = crypto.createDecipheriv('aes-256-gcm', mac('sync key', secret), b.subarray(0, 12));
+    d.setAuthTag(b.subarray(-16));
+    return JSON.parse(d.update(b.subarray(12, -16), undefined, 'utf8') + d.final('utf8'));
+  } catch (e) { return null; }
+}
+const cookie = (value, age, name = NAME) => `${name}=${value}; Path=/; Max-Age=${age}; HttpOnly; Secure; SameSite=Lax`;
+const readCookie = (req, name = NAME) => { const m = new RegExp(`(?:^|;\\s*)${name}=([^;]*)`).exec(req.headers.cookie || ''); return m && m[1]; };
 
 /* Google's public keys change every few days, so an unknown key id fetches them again, at most once a minute */
 async function googleKey(kid) {
@@ -69,10 +81,15 @@ async function checkToken(token, project) {
   return good && d.aud === project && d.iss === 'https://securetoken.google.com/' + project && d.exp > now && d.iat < now + 300 && d.sub ? d : null;
 }
 
-async function readBody(req) {
+/* only our own pages may log somebody in or out, or change what is saved */
+function ours(req) {
+  try { return new URL(req.headers.origin).host === req.headers.host; } catch (e) { return false; }
+}
+
+async function readBody(req, max = 2e4) {
   let b;
   try { b = req.body; } catch (e) { return {}; }
-  if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > 2e4) return {}; } }
+  if (b === undefined) { b = ''; for await (const c of req) { b += c; if (b.length > max) return {}; } }
   if (typeof b === 'object' && b) return b;
   try { return JSON.parse(b) || {}; } catch (e) { return {}; }
 }
@@ -91,12 +108,9 @@ module.exports = async (req, res) => {
     return send(200, { on: true, user: s && mayEnter(c, s.email) ? { email: s.email, name: s.name } : null, firebase: { projectId: c.project, apiKey: c.key, authDomain: c.project + '.firebaseapp.com' } });
   }
   if (req.method !== 'POST') return send(405, { ok: false, why: 'method' });
-  /* only our own pages may log somebody in or out */
-  let from = '';
-  try { from = new URL(req.headers.origin).host; } catch (e) {}
-  if (!from || from !== req.headers.host) return send(403, { ok: false, why: 'origin' });
+  if (!ours(req)) return send(403, { ok: false, why: 'origin' });
   const body = await readBody(req);
-  if (body.out) { res.setHeader('Set-Cookie', cookie('', 0)); return send(200, { ok: true }); }
+  if (body.out) { res.setHeader('Set-Cookie', [cookie('', 0), cookie('', 0, SAVE)]); return send(200, { ok: true }); }
   if (!c.on) return send(200, { ok: false, why: 'off' });
   let d;
   try { d = await checkToken(body.idToken, c.project); } catch (e) { console.error('session', e.message); return send(502, { ok: false, why: 'busy' }); }
@@ -105,6 +119,18 @@ module.exports = async (req, res) => {
   /* without this, anyone could type somebody else's address and be let in */
   if (!d.email_verified) return send(403, { ok: false, why: 'unverified' });
   const now = Math.floor(Date.now() / 1000);
-  res.setHeader('Set-Cookie', cookie(seal({ uid: d.sub, email: d.email, name: String(d.name || '').slice(0, 60), iat: now, exp: now + DAYS * DAY }, c.secret), DAYS * DAY));
+  const save = typeof body.refreshToken === 'string' && body.refreshToken ? lock(JSON.stringify({ uid: d.sub, rt: body.refreshToken }), c.secret) : '';
+  if (save.length > 3900) console.error('session: refresh token too long for a cookie', save.length);
+  const fits = save && save.length <= 3900;
+  res.setHeader('Set-Cookie', [cookie(fits ? save : '', fits ? DAYS * DAY : 0, SAVE), cookie(seal({ uid: d.sub, email: d.email, name: String(d.name || '').slice(0, 60), iat: now, exp: now + DAYS * DAY }, c.secret), DAYS * DAY)]);
   return send(200, { ok: true });
 };
+/* for api/sync.js */
+module.exports.who = req => {
+  const c = env(), s = c.on ? open(readCookie(req), c.secret) : null;
+  if (!s || !mayEnter(c, s.email)) return null;
+  const k = unlock(readCookie(req, SAVE), c.secret);
+  return { uid: s.uid, rt: k && k.uid === s.uid ? k.rt : null, project: c.project, key: c.key };
+};
+module.exports.ours = ours;
+module.exports.readBody = readBody;
