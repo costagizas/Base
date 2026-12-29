@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in or create your account · ZentraMarkets</title>
+<meta name="robots" content="noindex">
+<script>try{var t=(JSON.parse(localStorage.getItem("base_prefs")||"{}").th)||"blue";if(t!=="blue")document.documentElement.classList.add(t==="white"?"th-w":"th-k")}catch(e){}</script>
+<link rel="icon" type="image/png" href="/assets/favicon.png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090c11;--p1:#0e131a;--p2:#131a23;--ln:#1f2935;--ln2:#33414f;--ink:#dce3eb;--mut:#93a1b2;--up:#1fc77e;--dn:#f0465a;--dnt:#ff7d8b;--ac:#4c8dff;--btn:#2f6fe4;--link:#7fb0ff}
+html.th-k{--bg:#000;--p1:#0a0a0b;--p2:#111113;--ln:#1f1f23;--ln2:#3a3a41;--ink:#e8e8ea;--mut:#a0a0a8}
+html.th-w{color-scheme:light;--bg:#fff;--p1:#eef1f5;--p2:#fff;--ln:#dde3ea;--ln2:#b9c4d1;--ink:#111a26;--mut:#4d5a6b;--up:#0b9b60;--dn:#d8283f;--dnt:#c01f35;--ac:#2563eb;--btn:#2563eb;--link:#1d4ed8}
+html.th-w .brand img,html.th-w .mlogo img{filter:brightness(.28) contrast(1.3)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,sans-serif}
+.wrap{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(440px,1fr)}
+.brand{position:relative;overflow:hidden;background:var(--p1);border-right:1px solid var(--ln);display:flex;flex-direction:column;justify-content:center;padding:56px clamp(40px,6vw,96px)}
+.brand svg{position:absolute;inset:auto 0 0 0;width:100%;height:46%;opacity:.3;-webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.brand img{width:148px;height:auto;display:block;margin-bottom:36px}
+.brand h1{position:relative;margin:0 0 14px;font-size:clamp(34px,3.6vw,54px);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:11em;text-wrap:balance}
+.brand p{position:relative;margin:0 0 16vh;color:var(--mut);font-size:17px;max-width:30em;text-wrap:pretty}
+.side{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 28px}
+.box{width:100%;max-width:392px}
+.mlogo{display:none;align-items:center;gap:10px;font-weight:700;font-size:17px;margin-bottom:32px}
+h2{margin:0 0 6px;font-size:28px;line-height:1.2;letter-spacing:-.02em}
+.sub{margin:0 0 24px;color:var(--mut)}
+button{font:inherit;cursor:pointer}
+.big{width:100%;min-height:48px;border-radius:10px;border:1px solid transparent;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 16px}
+.g{background:#fff;color:#1f1f1f;border-color:#c4c9d0}.g:hover{background:#f1f3f6}.g svg{width:19px;height:19px}
+.pri{background:var(--btn);color:#fff}.pri:hover{filter:brightness(1.1)}
+.sec{background:transparent;color:var(--ink);border-color:var(--ln2)}.sec:hover{background:var(--p2)}
+.big:disabled{opacity:.55;cursor:default;filter:none}
+.or{display:flex;align-items:center;gap:14px;margin:20px 0;color:var(--mut);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--ln)}
+label{display:block;font-size:13.5px;font-weight:500;margin:0 0 6px}
+.f{margin-bottom:16px}
+.in{position:relative}
+input{width:100%;height:48px;border-radius:10px;border:1px solid var(--ln2);background:var(--p2);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+input[aria-invalid=true]{border-color:var(--dn)}
+.pw input{padding-right:70px}
+.eye{position:absolute;right:5px;top:5px;height:38px;padding:0 12px;border:0;border-radius:7px;background:transparent;color:var(--mut);font-size:13.5px;font-weight:500}.eye:hover{color:var(--ink)}
+.hint{margin:6px 0 0;font-size:13px;color:var(--mut)}
+.row{display:flex;justify-content:space-between;align-items:baseline}
+.lk{border:0;background:none;padding:0;color:var(--link);font-weight:500}.lk:hover{text-decoration:underline}
+.row .lk{font-size:13.5px}
+.ft{margin:24px 0 0;color:var(--mut)}
+.msg{margin:0 0 16px;padding:11px 14px;border-radius:10px;font-size:14px;border:1px solid var(--ln2);background:var(--p2)}
+.msg.err{border-color:var(--dn);color:var(--dnt)}
+.stack>*+*{margin-top:12px}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+@media(max-width:920px){.wrap{grid-template-columns:minmax(0,1fr)}.brand{display:none}.mlogo{display:flex}.side{justify-content:flex-start;padding:32px 20px 40px}}
+</style></head><body>
+<div class="wrap">
+<aside class="brand"><svg id="art" viewBox="0 0 900 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+ <img src="/assets/logo-full.png" alt="ZentraMarkets, trade smarter"><h1>Your base of operations for the markets.</h1><p>Charts, news, macro, earnings, crypto and research on one site, with Oracle beside you to explain the reasons.</p></aside>
+<main class="side"><div class="box">
+ <div class="mlogo"><img src="/assets/logo-mark.png" alt="" width="17" height="30">ZentraMarkets</div>
+ <h2 id="ttl" tabindex="-1" style="outline:0">Create your account</h2><p class="sub" id="sub"></p>
+ <p class="msg" id="msg" role="status" hidden></p>
+ <div id="vForm">
+  <div id="gWrap"><button type="button" class="big g" id="goog"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Continue with Google</button><div class="or">or</div></div>
+  <form id="form" novalidate>
+   <div class="f" id="fName"><label for="name">Name</label><input id="name" autocomplete="name" maxlength="50"></div>
+   <div class="f"><label for="email">Email</label><input id="email" type="email" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></div>
+   <div class="f pw" id="fPw"><div class="row"><label for="pw">Password</label><button type="button" class="lk" id="forgot">Forgot password?</button></div><div class="in"><input id="pw" type="password" aria-describedby="pwHint"><button type="button" class="eye" id="eye" aria-label="Show password">Show</button></div><p class="hint" id="pwHint">At least 8 characters.</p></div>
+   <button class="big pri" id="go">Create account</button>
+  </form>
+  <p class="ft"><span id="swT"></span> <button type="button" class="lk" id="sw"></button></p>
+ </div>
+ <div id="vMail" class="stack" hidden><button type="button" class="big pri" id="mDone">I confirmed my email</button><button type="button" class="big sec" id="mAgain">Send the email again</button><p class="ft"><button type="button" class="lk" id="mBack">Use a different email</button></p></div>
+ <div id="vNote" hidden><button type="button" class="big sec" id="nBack">Back to log in</button></div>
+</div></main></div>
+<script type="module">
+const $=s=>document.querySelector(s),HOME='/'+(/^#[\w/=.-]+$/.test(location.hash)?location.hash:'');
+let mode='up',cfg=null,fb=null,auth=null,busy=false;
+const COPY={up:['Create your account','It takes less than a minute.','Create account','Already have an account?','Log in'],
+ in:['Welcome back','Log in to ZentraMarkets.','Log in','New here?','Create an account'],
+ forgot:['Reset your password','Enter your email and we’ll send you a link to choose a new one.','Send reset link','Remembered it?','Log in']};
+const OFF='Accounts aren’t switched on yet.';
+function say(t,err){const m=$('#msg');m.hidden=!t;m.textContent=t||'';m.classList.toggle('err',!!err)}
+function head(t,s){$('#ttl').textContent=t;$('#sub').textContent=s}
+function view(v){for(const k of ['vForm','vMail','vNote'])$('#'+k).hidden=k!==v}
+function setMode(m){mode=m;const c=COPY[m];view('vForm');head(c[0],c[1]);$('#go').textContent=c[2];$('#swT').textContent=c[3];$('#sw').textContent=c[4];
+ $('#fName').hidden=m!=='up';$('#fPw').hidden=m==='forgot';$('#gWrap').hidden=m==='forgot';$('#forgot').hidden=m!=='in';$('#pwHint').hidden=m!=='up';
+ $('#pw').autocomplete=m==='up'?'new-password':'current-password';bad(null);say('')}
+function bad(id){for(const i of ['name','email','pw'])$('#'+i).removeAttribute('aria-invalid');if(id){$('#'+id).setAttribute('aria-invalid','true');$('#'+id).focus()}}
+function wait(on){busy=on;for(const b of document.querySelectorAll('.big'))b.disabled=on||(!auth&&b.id!=='nBack')}
+const ERR={'auth/invalid-credential':'That email and password don’t match. Check them, or reset your password.','auth/wrong-password':'That email and password don’t match. Check them, or reset your password.','auth/user-not-found':'That email and password don’t match. Check them, or reset your password.',
+ 'auth/invalid-email':'Check the email address. It doesn’t look complete.','auth/email-already-in-use':'There’s already an account with this email. Log in, or reset your password.','auth/weak-password':'Choose a longer password, at least 8 characters.','auth/password-does-not-meet-requirements':'Choose a stronger password, with letters and numbers.',
+ 'auth/too-many-requests':'Too many tries. Wait a few minutes, then try again.','auth/network-request-failed':'We couldn’t connect. Check your internet and try again.','auth/popup-blocked':'Your browser blocked the Google window. Allow pop-ups for this site, then try again.','auth/user-disabled':'This account has been turned off.','auth/user-token-expired':'Please log in again.',
+ 'auth/operation-not-allowed':'This way of signing in isn’t switched on yet.','auth/unauthorized-domain':'Google sign-in isn’t set up for this web address yet.'};
+function fail(e){const c=e&&e.code||'';if(/popup-closed|cancelled-popup/.test(c))return;console.error(c||e);say(ERR[c]||'Something went wrong. Please try again.',1)}
+async function run(f){if(busy||!auth)return;wait(true);say('');try{await f()}catch(e){fail(e)}finally{wait(false)}}
+/* Hand Firebase's token to our own server, which decides who gets in. True once the person is logged in. */
+async function enter(user,fresh){
+ const r=await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:await user.getIdToken(true)})}),j=await r.json().catch(()=>({}));
+ if(j.ok){try{localStorage.setItem('zm_known','1')}catch(e){}location.replace(HOME);await new Promise(()=>{})}
+ if(j.why==='unverified'){mail(user);return false}
+ if(j.why==='closed'){if(fresh)await user.delete().catch(()=>fb.signOut(auth));else await fb.signOut(auth);
+  say('');head('We’re not open yet','ZentraMarkets is still being built, so new accounts are closed for now.'+(fresh?' We didn’t keep your details.':''));view('vNote');return false}
+ say('We couldn’t log you in just now. Please try again in a minute.',1);return false}
+const link=u=>fb.sendEmailVerification(u,{url:location.origin+'/login/'});
+function mail(u){view('vMail');head('Check your email',`We sent a link to ${u.email}. Open it to confirm the address, then come back here. If you can’t see it, look in your spam folder.`)}
+$('#form').onsubmit=e=>{e.preventDefault();const em=$('#email').value.trim(),pw=$('#pw').value,nm=$('#name').value.trim();bad(null);
+ if(!auth)return;
+ if(mode==='up'&&!nm)return bad('name'),say('Enter your name.',1);
+ if(!/^\S+@\S+\.\S+$/.test(em))return bad('email'),say(ERR['auth/invalid-email'],1);
+ if(mode!=='forgot'&&!pw)return bad('pw'),say('Enter your password.',1);
+ if(mode==='up'&&pw.length<8)return bad('pw'),say(ERR['auth/weak-password'],1);
+ run(async()=>{
+  if(mode==='forgot'){try{await fb.sendPasswordResetEmail(auth,em,{url:location.origin+'/login/'})}catch(x){if(x.code!=='auth/user-not-found')throw x}
+   setMode('in');say(`If ${em} has an account, a reset link is on its way.`);return}
+  if(mode==='up'){const c=await fb.createUserWithEmailAndPassword(auth,em,pw);await fb.updateProfile(c.user,{displayName:nm});
+   await enter(c.user,true);if(!$('#vMail').hidden)await link(c.user);return}
+  const c=await fb.signInWithEmailAndPassword(auth,em,pw);await enter(c.user,false);
+  if(!$('#vMail').hidden)head('Confirm your email',`${c.user.email} isn’t confirmed yet. Open the link we emailed you, or send a new one.`)})};
+$('#goog').onclick=()=>run(async()=>{const p=new fb.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});const c=await fb.signInWithPopup(auth,p);await enter(c.user,fb.getAdditionalUserInfo(c)?.isNewUser)});
+const confirmed=quiet=>run(async()=>{const u=auth.currentUser;if(!u)return setMode('in');await u.reload();if(u.emailVerified)return enter(u,false);if(!quiet)say('Not confirmed yet. Open the link in the email first.',1)});
+$('#mDone').onclick=()=>confirmed(false);
+$('#mAgain').onclick=()=>run(async()=>{if(!auth.currentUser)return setMode('in');await link(auth.currentUser);say('Sent. It can take a minute to arrive.')});
+$('#mBack').onclick=()=>run(async()=>{await fb.signOut(auth);setMode('up')});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#vMail').hidden)confirmed(true)});
+$('#nBack').onclick=()=>setMode('in');
+$('#sw').onclick=()=>{setMode(mode==='in'?'up':'in');if(!auth)say(OFF)};
+$('#forgot').onclick=()=>{setMode('forgot');if(!auth)say(OFF)};
+$('#eye').onclick=()=>{const i=$('#pw'),s=i.type==='password';i.type=s?'text':'password';$('#eye').textContent=s?'Hide':'Show';$('#eye').setAttribute('aria-label',s?'Hide password':'Show password')};
+/* background candles: decoration only, no symbol and no prices */
+(()=>{let p=330,s=7,o='';const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let x=10;x<900;x+=20){const a=p;p=Math.max(60,Math.min(400,p-(r()-.42)*52));const c=p<a?'var(--up)':'var(--dn)',t=Math.min(a,p),h=Math.max(3,Math.abs(a-p));o+=`<path d="M${x+5} ${t-r()*22}V${t+h+r()*22}" stroke="${c}"/><rect x="${x}" y="${t}" width="10" height="${h}" rx="1" fill="${c}"/>`}$('#art').innerHTML=o})();
+let known=false;try{known=!!localStorage.getItem('zm_known')}catch(e){}
+const q=new URLSearchParams(location.search),out=q.has('out');
+setMode(known||out||q.has('in')?'in':'up');wait(false);
+try{
+ if(out){await fetch('/api/session',{method:'POST',headers:{'Content-Type':'application/json'},body:'{"out":true}'});history.replaceState(null,'','/login/')}
+ const r=await fetch('/api/session',{cache:'no-store'});cfg=await r.json();
+ if(cfg.user&&!out)location.replace(HOME);
+ else if(!cfg.on)say(OFF);
+ else{fb=await import('/assets/firebase-auth.js');const a=fb.initializeAuth(fb.initializeApp(cfg.firebase),{persistence:[fb.indexedDBLocalPersistence,fb.browserLocalPersistence],popupRedirectResolver:fb.browserPopupRedirectResolver});
+  await a.authStateReady();if(out)await fb.signOut(a);auth=a;wait(false)}
+}catch(e){console.error(e);say('We couldn’t reach the log-in service. Refresh the page to try again.',1)}
+</script></body></html>
