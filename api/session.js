@@ -11,9 +11,16 @@ const KEYS = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@sys
 const NAME = 'zm_session', DAYS = 60, DAY = 86400;
 let jwks = { at: 0, keys: [] };
 
+/* Settings are typed by hand, so forgive quotes, commas and spaces around a value, and capitals, dashes or spaces in a name */
+const tidy = k => k.toUpperCase().replace(/[^A-Z]+/g, '_').replace(/^_+|_+$/g, '');
+const setting = name => {
+  const e = process.env, k = e[name] ? name : Object.keys(e).find(x => tidy(x) === name && e[x]);
+  return k ? e[k].trim().replace(/^["'`\s]+|["'`,;\s]+$/g, '') : '';
+};
 const env = () => {
-  const e = process.env, v = k => (e[k] || '').trim();
-  const c = { project: v('FIREBASE_PROJECT_ID'), key: v('FIREBASE_API_KEY'), secret: v('SESSION_SECRET'), allowed: v('ALLOWED_EMAILS').toLowerCase().split(/[\s,;]+/).filter(Boolean) };
+  const c = { project: setting('FIREBASE_PROJECT_ID'), key: setting('FIREBASE_API_KEY'), secret: setting('SESSION_SECRET'), allowed: setting('ALLOWED_EMAILS').toLowerCase().split(/[\s,;]+/).filter(Boolean) };
+  /* what still has to be fixed in Vercel: names only, never values */
+  c.need = [!c.project && 'FIREBASE_PROJECT_ID missing', !c.key && 'FIREBASE_API_KEY missing', !c.secret ? 'SESSION_SECRET missing' : c.secret.length < 32 && 'SESSION_SECRET too short', !c.allowed.length && 'ALLOWED_EMAILS missing'].filter(Boolean);
   c.on = !!(c.project && c.key && c.secret.length >= 32);
   return c;
 };
@@ -79,7 +86,7 @@ module.exports = async (req, res) => {
     res.end(JSON.stringify(body));
   };
   if (req.method === 'GET') {
-    if (!c.on) return send(200, { on: false, user: null });
+    if (!c.on) return send(200, { on: false, user: null, need: c.need });
     const s = open(readCookie(req), c.secret);
     return send(200, { on: true, user: s && mayEnter(c, s.email) ? { email: s.email, name: s.name } : null, firebase: { projectId: c.project, apiKey: c.key, authDomain: c.project + '.firebaseapp.com' } });
   }
