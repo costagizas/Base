@@ -1420,6 +1420,7 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
  <section class="stc" id="st-acct">
   <div class="stch"><h2>Account</h2><p>Your profile on the Feed and your watchlist.</p></div>
   <div class="stme"><span class="xav" id="sMeAv"></span><div><b id="sMeN"></b><small id="sMeH"></small></div><button type="button" class="btn" id="sMeE">Edit profile</button></div>
+  <div class="strow" id="sAcc" hidden><div>Logged in<small id="sAccE"></small></div><button class="btn" id="sAccO" type="button">Log out</button></div>
   <div class="strow"><div>Watchlist<small>Put back the starting list: Mag 7, crypto, futures and commodities</small></div><button class="btn" id="sWlReset" type="button">Reset watchlist</button></div>
   <div class="strow dz"><div>Start over<small>Clears your posts, alerts, drawings, profile and settings on this browser</small></div><span class="stx"><button class="btn" id="sReset" type="button">Reset everything</button><button class="btn dng" id="sResetY" type="button" hidden>Yes, reset</button></span></div>
  </section>
@@ -5202,6 +5203,9 @@ swH('sTape','tape');swH('sFlash','flash');swH('sSig','sig');swH('sSnd','snd');
 $('#sSndT').onclick=()=>alSnd(1);
 $('#sHome').onchange=e=>{P.home=e.target.value;saveP();stSaved()};
 $('#sMeE').onclick=()=>prOpen();
+/* Who is logged in (api/session.js). The row stays hidden until accounts are switched on and somebody logs in. */
+fetch('/api/session',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.user){$('#sAccE').textContent=j.user.email;$('#sAcc').hidden=false}}).catch(()=>{});
+$('#sAccO').onclick=()=>{location.href='/login/?out=1'};
 $('#stNav').onclick=e=>{const a=e.target.closest('[data-s]');if(!a)return;e.preventDefault();$('#st-'+a.dataset.s).scrollIntoView({behavior:'smooth',block:'start'})};
 function stNavMark(){if(PG!=='prefs')return;const secs=$$('.stc');let cur=secs[0].id;secs.forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;$$('#stNav a').forEach(a=>a.classList.toggle('on','st-'+a.dataset.s===cur))}
 addEventListener('scroll',stNavMark,{passive:true});
