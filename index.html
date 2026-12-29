@@ -1421,8 +1421,9 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
   <div class="stch"><h2>Account</h2><p>Your profile on the Feed and your watchlist.</p></div>
   <div class="stme"><span class="xav" id="sMeAv"></span><div><b id="sMeN"></b><small id="sMeH"></small></div><button type="button" class="btn" id="sMeE">Edit profile</button></div>
   <div class="strow" id="sAcc" hidden><div>Logged in<small id="sAccE"></small></div><button class="btn" id="sAccO" type="button">Log out</button></div>
+  <div class="strow" id="sSync" hidden><div>Saved to your account<small id="sSyncT"></small></div><button class="btn" id="sSyncB" type="button" hidden>Log in again</button></div>
   <div class="strow"><div>Watchlist<small>Put back the starting list: Mag 7, crypto, futures and commodities</small></div><button class="btn" id="sWlReset" type="button">Reset watchlist</button></div>
-  <div class="strow dz"><div>Start over<small>Clears your posts, alerts, drawings, profile and settings on this browser</small></div><span class="stx"><button class="btn" id="sReset" type="button">Reset everything</button><button class="btn dng" id="sResetY" type="button" hidden>Yes, reset</button></span></div>
+  <div class="strow dz"><div>Start over<small>Clears your posts, alerts, drawings, profile and settings, on every device you use</small></div><span class="stx"><button class="btn" id="sReset" type="button">Reset everything</button><button class="btn dng" id="sResetY" type="button" hidden>Yes, reset</button></span></div>
  </section>
  <section class="stc" id="st-data">
   <div class="stch"><h2>Live and sample data</h2><p>Crypto prices, charts, order book, trades, funding and open interest are live from Hyperliquid. Funding also covers Binance, Bybit and Lighter, and the liquidations stream shows real liquidations from Lighter, plus totals from Binance, Bybit and OKX for the biggest coins. Funding history and futures premium go back 7 days. Spot vs perp CVD, long/short ratios and open interest history come from the big exchanges through Coinalyze. Coins it does not cover count Hyperliquid trades from the moment you open the page. News headlines, the economic calendar, Treasury yields, company financials, insider trades, short interest and past earnings results are real too. Everything else, such as stock prices and analyst ratings, is made up for now and tagged Sample.</p></div>
@@ -1435,13 +1436,18 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
 </main>
 </div>
 <div id="toasts"></div>
+<script src="/assets/sync.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('base_'+k,JSON.stringify(v))}catch(e){}}};
+/* What the person sets up is also saved to their account (assets/sync.js), so it follows them to their other devices */
+const ZS=window.ZSync||null,SAVED=new Set(['prefs','profile','alerts','pxdraw','rxdraw','feed']);
+const LS={get(k,d){try{const v=localStorage.getItem('base_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){if(ZS&&ZS.stop)return;try{localStorage.setItem('base_'+k,JSON.stringify(v));if(ZS&&SAVED.has(k))ZS.touch()}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const P=Object.assign({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',ixg:'day',ixk:'5m',crFav:['BTC','ETH','SOL','XRP','DOGE'],hz:1,sel:'NQ',wl:null,th:'blue',home:'workstation',tz:'ny',h12:0,snd:1},LS.get('prefs',{}));
-let PR=Object.assign({name:'',bio:'',pic:'',assets:[],styles:[],following:['deltaneutral','tapereader_mo','orb_queen','vwap_vince','ticktock_trader'],followers:['wickhunter','mag7maxi','scalpgod_not','pivotpete','fundingfarmer','slowandsteady','chartwizard','swingsmith','nightowl_fx']},LS.get('profile',{}));
+const PDEF=()=>({ups:10,candle:60,cb:0,roomy:0,mode:'pro',tape:1,flash:1,sig:1,handle:'you',ov:{vwap:1,ema:1,ma:0,bands:0,lv:1,prof:0,vol:1},sub:'rsi',tf:0,tfg:'day',tfk:'5m',obg:'day',obk:'5m',ixg:'day',ixk:'5m',crFav:['BTC','ETH','SOL','XRP','DOGE'],hz:1,sel:'NQ',wl:null,th:'blue',home:'workstation',tz:'ny',h12:0,snd:1});
+const P=Object.assign(PDEF(),LS.get('prefs',{}));
+const PRDEF=()=>({name:'',bio:'',pic:'',assets:[],styles:[],following:['deltaneutral','tapereader_mo','orb_queen','vwap_vince','ticktock_trader'],followers:['wickhunter','mag7maxi','scalpgod_not','pivotpete','fundingfarmer','slowandsteady','chartwizard','swingsmith','nightowl_fx']});
+let PR=Object.assign(PRDEF(),LS.get('profile',{}));
 const saveP=()=>LS.set('prefs',P);let WSD=0; /* 1 while the Workstation shows its Detailed view */
 if(P.wsv===2){P.bigc=0;if(String(P.lvOff)==='PDC,ORH,ORL,WO,MO,P,R1,S1,AU,AD')delete P.lvOff;P.wsv=3;saveP()}
 if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
@@ -4185,28 +4191,35 @@ const GLO={vwap:'VWAP (volume-weighted average price) is the average price every
 const GK={'order flow':'delta','value area':'profile','market profile':'profile','relative volume':'volume','rvol':'volume','open interest':'interest','opening range':'opening','prior day':'pivot','bb':'bollinger','moving average':'ema','dvol':'vix','quant score':'quant'};
 let chatBusy=false;
 /* New chat: clears the conversation and the stock in focus so you can start fresh */
-/* Previous chats: every Oracle conversation is saved in this browser (no accounts yet), so a user can close the tab and pick it up later */
+/* Previous chats: every Oracle conversation is saved in this browser and in the person's account, so they can pick it up later on any device.
+   A chat without h is one whose text is only in the account: it is fetched when opened. */
 const OCH={cur:null,K:'base_orchats',max:25};
 function ochAll(){try{return JSON.parse(localStorage.getItem(OCH.K)||'[]')}catch(e){return[]}}
-function ochPut(L){L.sort((a,b)=>b.t-a.t);L=L.slice(0,OCH.max);while(L.length){try{localStorage.setItem(OCH.K,JSON.stringify(L));return}catch(e){L.pop()}}try{localStorage.removeItem(OCH.K)}catch(e){}}
-function ochSave(){const c=$('#chat');if(!c)return;const me=[...c.querySelectorAll('.msg.me')];if(!me.length)return;const L=ochAll();if(!OCH.cur)OCH.cur='c'+Date.now();
+function ochPut(L){if(ZS&&ZS.stop)return;L.sort((a,b)=>b.t-a.t);L=L.slice(0,OCH.max);
+ while(L.length){try{localStorage.setItem(OCH.K,JSON.stringify(L));if(ZS)ZS.touch();return}catch(e){/* full: let go of the oldest text that the account has, and only then of a whole chat */const o=ZS&&L.slice(1).reverse().find(x=>x.h&&ZS.safe(x));if(o)delete o.h;else L.pop()}}
+ try{localStorage.removeItem(OCH.K)}catch(e){}if(ZS)ZS.touch()}
+function ochSave(){const c=$('#chat');if(!c)return;const me=[...c.querySelectorAll('.msg.me')];if(!me.length)return;const L=ochAll(),nw=()=>'c'+Date.now();if(!OCH.cur)OCH.cur=nw();
  let h=c.innerHTML;if(h.length>400000)h=h.slice(-400000).replace(/^[^]*?(?=<div class="msg )/,'');
+ {const x=L.find(x=>x.id===OCH.cur);if(h===OCH.h)return;if(OCH.h0&&(!x||!x.h))OCH.cur=nw()} /* nothing new, or it moved on (or was deleted) on another device: then this one becomes its own chat */
+ OCH.h=h;OCH.h0=1;
  const o={id:OCH.cur,t:Date.now(),title:me[0].textContent.trim().slice(0,140),n:me.length,s:BDS||null,h},i=L.findIndex(x=>x.id===o.id);if(i>=0)L[i]=o;else L.push(o);ochPut(L)}
 function ochWhen(t){const d=new Date(t),n=new Date(),y=new Date(n);y.setDate(n.getDate()-1);const tm=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});return d.toDateString()===n.toDateString()?'Today '+tm:d.toDateString()===y.toDateString()?'Yesterday '+tm:d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})+' '+tm}
 function ochRender(){const L=ochAll(),p=$('#bdHP');
- p.innerHTML=`<div class="hh"><span>Previous chats</span><small>${L.length} saved</small></div>${L.length?`<div class="hl">${L.map(x=>`<div class="hr${x.id===OCH.cur?' on':''}" data-och="${esc(x.id)}"><div class="tx"><b>${x.s?`<span class="tk">${esc(x.s)}</span>`:''}${esc(x.title)}</b><small>${ochWhen(x.t)} · ${x.n} question${x.n===1?'':'s'}${x.id===OCH.cur?' · open now':''}</small></div><button type="button" class="del" data-ochdel="${esc(x.id)}" title="Delete this chat">✕</button></div>`).join('')}</div>`:'<div class="he">No saved chats yet. Ask Oracle something, and the conversation will show up here so you can come back to it later.</div>'}<div class="hf">Chats are saved on this computer and browser only, until accounts are added. Prices in an old chat are from when you asked.</div>`}
+ p.innerHTML=`<div class="hh"><span>Previous chats</span><small>${L.length} saved</small></div>${L.length?`<div class="hl">${L.map(x=>`<div class="hr${x.id===OCH.cur?' on':''}" data-och="${esc(x.id)}"><div class="tx"><b>${x.s?`<span class="tk">${esc(x.s)}</span>`:''}${esc(x.title)}</b><small>${ochWhen(x.t)} · ${x.n} question${x.n===1?'':'s'}${x.id===OCH.cur?' · open now':''}</small></div><button type="button" class="del" data-ochdel="${esc(x.id)}" title="Delete this chat">✕</button></div>`).join('')}</div>`:'<div class="he">No saved chats yet. Ask Oracle something, and the conversation will show up here so you can come back to it later.</div>'}<div class="hf">${ZS&&ZS.state==='ok'?'Chats are saved to your account, so you can open them on any device you log in on.':'Chats are saved in this browser.'} Prices in an old chat are from when you asked.</div>`}
 function ochOpen(on){const p=$('#bdHP'),b=$('#bdHist');if(!p)return;if(on==null)on=p.hidden;if(on)ochRender();p.hidden=!on;b.setAttribute('aria-expanded',on?'true':'false')}
-function ochLoad(id){if(chatBusy)return;const x=ochAll().find(c=>c.id===id);if(!x)return;ochSave();const c=$('#chat');c.innerHTML=x.h;OCH.cur=x.id;
+async function ochLoad(id){if(chatBusy)return;const x=ochAll().find(c=>c.id===id);if(!x)return;
+ if(!x.h){let h=null;try{h=ZS&&await ZS.blob('c_'+id)}catch(e){}if(!h){toast('<b>That chat couldn\'t be opened</b><br>Check your internet, then try again.');return}if(chatBusy)return;x.h=h;const L=ochAll(),y=L.find(c=>c.id===id);if(y&&y.t===x.t){y.h=h;ochPut(L)}}
+ ochSave();const c=$('#chat');c.innerHTML=x.h;OCH.cur=x.id;OCH.h0=1;
  let s=x.s;if(s&&!A[s]){if(RU[s]&&typeof rsMk==='function')rsMk(s);else if(typeof LV!=='undefined'&&LV.on&&(LV.all[s])&&typeof lvAdd==='function')s=lvAdd(s)}
  BDS=s&&A[s]?s:null;P.bds=BDS;saveP();buildQP();
- const sep=document.createElement('div');sep.className='ochsep';sep.textContent=`Picked up from ${ochWhen(x.t)}. Numbers above are from then.`;c.append(sep);c.scrollTop=1e9;ochOpen(false);const i=$('#askIn');if(i)i.focus()}
-document.addEventListener('click',e=>{const d=e.target.closest('[data-ochdel]');if(d){e.stopPropagation();const id=d.dataset.ochdel;ochPut(ochAll().filter(c=>c.id!==id));if(OCH.cur===id)OCH.cur=null;ochRender();return}
+ const sep=document.createElement('div');sep.className='ochsep';sep.textContent=`Picked up from ${ochWhen(x.t)}. Numbers above are from then.`;c.append(sep);OCH.h=c.innerHTML;c.scrollTop=1e9;ochOpen(false);const i=$('#askIn');if(i)i.focus()}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-ochdel]');if(d){e.stopPropagation();const id=d.dataset.ochdel;ochPut(ochAll().filter(c=>c.id!==id));if(OCH.cur===id){OCH.cur=null;OCH.h0=0}ochRender();return}
  const r=e.target.closest('[data-och]');if(r){ochLoad(r.dataset.och);return}
  if(e.target.closest('#bdHist')){ochOpen();return}
  const p=$('#bdHP');if(p&&!p.hidden&&!e.target.closest('#bdHP'))ochOpen(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('#bdHP');if(p&&!p.hidden)ochOpen(false)}});
 window.addEventListener('pagehide',()=>ochSave());
-function bdReset(){if(chatBusy)return;ochSave();OCH.cur=null;$('#chat').innerHTML='';BDS=null;const i=$('#askIn');if(i){i.value='';i.focus()}const d=$('#bdDd');if(d)d.hidden=true;buildQP()}
+function bdReset(){if(chatBusy)return;ochSave();OCH.cur=null;OCH.h0=0;OCH.h='';$('#chat').innerHTML='';BDS=null;const i=$('#askIn');if(i){i.value='';i.focus()}const d=$('#bdDd');if(d)d.hidden=true;buildQP()}
 document.addEventListener('click',e=>{if(e.target.closest('#bdNew'))bdReset()});
 function addMsg(h,me){const d=document.createElement('div');d.className='msg '+(me?'me':'ai');d.innerHTML=h;$('#chat').append(d);$('#chat').scrollTop=1e9;return d}
 /* Oracle understands every symbol on the site: the watchlist plus any stock in the search universe (RU), by ticker or company name */
@@ -4831,13 +4844,15 @@ const SEEDF={wl:[
  chat:[{u:'deltaneutral',sym:'NQ',text:'NQ holding VWAP so far, watching for a push into the opening range high',likes:6,ts:now0-4*60000},{u:'mag7maxi',sym:'NVDA',text:'NVDA relative volume picking up, 1.6x on the 15m',likes:9,ts:now0-6*60000},{u:'mod_team',sym:'',text:'Reminder: no signal-selling or guaranteed-profit claims. Posts that break this are removed automatically.',likes:22,ts:now0-30*60000,mod:1}],
  ideas:[]};
 let FEED=LS.get('feed',null);
-const saveFeed=()=>{const m={v:3};['wl','chat','ideas'].forEach(k=>m[k]=FEED[k].slice(0,120));LS.set('feed',m)};
+/* the newest 120 of each kind, and always everything the person wrote, liked, reposted or saved */
+const xKept=p=>ZS?ZS.kept(p):p.mine||p.bm||p.liked||p.rted,feedTop=k=>FEED[k].filter((p,i)=>i<120||xKept(p));
+const saveFeed=()=>{const m={v:3};['wl','chat','ideas'].forEach(k=>m[k]=feedTop(k));LS.set('feed',m)};
 const BAD=/(guarantee|100x|1000x|10x guaranteed|dm me|can'?t lose|free signals|pump it|to the moon guaranteed|join my (vip|group|telegram))/i;
 const CT=[s=>`${s} holding VWAP so far, watching for a push into the highs`,s=>`Anyone see that print on ${s}? Size at ${fN(A[s].last,A[s].d)}`,s=>`${s} looks heavy under the opening range low`,()=>`$TICK printing ${INT.tick>0?'+':''}${INT.tick}, ${INT.tick>400?'dip buyers active':INT.tick<-400?'sellers pressing':'two-sided tape so far'}`,s=>`Took partials on ${s}, stop to break-even`,s=>`${s} squeeze about to fire? Bands are tight`,s=>`Quiet tape on ${s}, sitting on my hands`,()=>`VIX ${A.VIX.last>A.VIX.PC?'creeping up':'fading'} at ${A.VIX.last.toFixed(2)}, ${A.VIX.last>A.VIX.PC?'careful with longs':'supportive for longs'}`,s=>`Who's watching ${s} into the prior day high?`,s=>`${s} reclaimed EMA 21, first long of the day for me`,s=>`Stopped on ${s}. Sized right so no stress, next`,s=>`${s} relative volume ${(calc(A[s].K).last.rvol).toFixed(1)}x right now`];
 const CU=['deltaneutral','mag7maxi','tapereader_mo','wickhunter','orb_queen','scalpgod_not','vwap_vince','fundingfarmer','ticktock_trader','pivotpete','slowandsteady'];
 /* the Bullish / Bearish tag has to match what the post says */
 const ctSent=x=>/heavy|sellers pressing|careful with longs/.test(x)?'bear':/holding VWAP|dip buyers|supportive for longs|reclaimed/.test(x)?'bull':null;
-function chatTick(){const s=pick(P.wl),u=pick(CU),bad=rn()<.08;const p={id:'c'+Date.now(),u,sym:s,text:bad?`${s} 100x guaranteed, DM me for my VIP signals`:pick(CT)(s),...xEng(4),sent:null,ts:Date.now()};if(!bad)p.sent=ctSent(p.text);if(bad)p.removed='guaranteed-profit claims and signal selling are not allowed';if(!p.text.includes(s))p.sym='';else if(!bad&&rn()<.22)p.shot=xShotMk(s);FEED.chat.unshift(p);if(FEED.chat.length>150)FEED.chat.pop();
+function chatTick(){const s=pick(P.wl),u=pick(CU),bad=rn()<.08;const p={id:'c'+Date.now(),u,sym:s,text:bad?`${s} 100x guaranteed, DM me for my VIP signals`:pick(CT)(s),...xEng(4),sent:null,ts:Date.now()};if(!bad)p.sent=ctSent(p.text);if(bad)p.removed='guaranteed-profit claims and signal selling are not allowed';if(!p.text.includes(s))p.sym='';else if(!bad&&rn()<.22)p.shot=xShotMk(s);FEED.chat.unshift(p);if(FEED.chat.length>150){const i=FEED.chat.findLastIndex(p=>!xKept(p));if(i>120)FEED.chat.splice(i,1)}
  xIncoming(p,'chat');if(WSD)WD.chatAdd(p)}
 /* mini feed on workstation: the newest of each kind. New posts wait behind a button, so nothing moves while someone reads. */
 let MFT='chat',MFAT=0;
@@ -4909,7 +4924,7 @@ function initFeed(){if(FEED&&FEED.v===3&&!lvOldFeed())return;const old=FEED||{},
  let t=now-8*3600000;while(F.wl.length<16){t-=(25+rn()*70)*60000;F.wl.push(xMkWl(t))}
  t=now-6*60000;for(let i=0;i<14;i++){const p=xMkIdea(t);if(p)F.ideas.push(p);t-=(18+rn()*35)*60000}
  SEEDF.chat.forEach((p,i)=>F.chat.push({...p,id:'c'+i,...xEng(p.likes),likes:p.likes}));t=now-2*60000;for(let i=0;i<26;i++){F.chat.push(xMkChat(t));t-=(1+rn()*5)*60000}
- ['wl','chat','ideas'].forEach(k=>{(old[k]||[]).filter(p=>p.mine).forEach(p=>F[k].push(p));F[k].sort((a,b)=>b.ts-a.ts)});FEED=F;saveFeed()}
+ ['wl','chat','ideas'].forEach(k=>{const own=(old[k]||[]).filter(xKept),ids=new Set(own.map(p=>p.id));F[k]=F[k].filter(p=>!ids.has(p.id)).concat(own);F[k].sort((a,b)=>b.ts-a.ts)});FEED=F;saveFeed()}
 const XTY={wl:'Win / loss',chat:'Market chat',ideas:'Trade idea'};
 let XBUSY=0,XT='fy',FS=null,XN=0,XPEND=[],XOPEN={},XORO={},XC={ty:'chat',sent:null,res:'win',dir:'L'},XOLD=0;
 function xAll(){const L=[];['wl','chat','ideas'].forEach(k=>FEED[k].forEach(p=>L.push({p,k})));return L}
@@ -4976,8 +4991,10 @@ function xComp(){const T=XC.ty,opts=P.wl.map(s=>`<option ${s===P.sel?'selected':
 
 /* ---- pictures in posts ---- */
 let XIMG=LS.get('feedimg',{});
-function xImgSave(){const ids=new Set(['wl','chat','ideas'].flatMap(k=>FEED[k].slice(0,120).map(p=>p.id)));Object.keys(XIMG).forEach(id=>{if(!ids.has(id))delete XIMG[id]});
+function xImgSave(){if(ZS&&ZS.stop)return 1;const ids=new Set(['wl','chat','ideas'].flatMap(k=>feedTop(k).map(p=>p.id)));Object.keys(XIMG).forEach(id=>{if(!ids.has(id))delete XIMG[id]});
  for(;;){try{localStorage.setItem('base_feedimg',JSON.stringify(XIMG));return 1}catch(e){const ks=Object.keys(XIMG);if(ks.length<=1){return 0}delete XIMG[ks[0]]}}}
+/* pictures of your own posts made on another device */
+async function xImgGet(){let n=0;for(const p of['wl','chat','ideas'].flatMap(k=>FEED[k])){if(!p.mine||!p.img||XIMG[p.id])continue;try{const v=await ZS.blob('p_'+p.id);if(v&&/^data:image\//.test(v)){XIMG[p.id]=v;n++}}catch(e){return}}if(n){xImgSave();if(PG==='feed'&&!XPV)renderFeed()}}
 function xShotMk(s){const lv=[['VWAP','#f5c84c'],['Prior day high','#f5c84c'],['Support','#f5c84c'],['Resistance','#f5c84c'],['Opening range high','#f5c84c']];const l=pick(lv);return{tf:pick(['1m','1m','5m']),lv:l[0],n:44+Math.floor(rn()*20)}}
 function xShotSvg(p,big){const a=A[p.sym];if(!a||!a.K||!a.K.length)return'';const sh=p.shot,ag=sh.tf==='5m'?5:1;let K=a.K.filter(k=>k.t<=p.ts);if(K.length<sh.n*ag*.6)return'';
  const C=[];K=K.slice(-sh.n*ag);for(let i=0;i<K.length;i+=ag){const g=K.slice(i,i+ag);C.push({o:g[0].o,c:g[g.length-1].c,h:Math.max(...g.map(z=>z.h)),l:Math.min(...g.map(z=>z.l)),t:g[0].t})}
@@ -5205,7 +5222,10 @@ $('#sHome').onchange=e=>{P.home=e.target.value;saveP();stSaved()};
 $('#sMeE').onclick=()=>prOpen();
 /* Who is logged in (api/session.js). The row stays hidden until accounts are switched on and somebody logs in. */
 fetch('/api/session',{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.user){$('#sAccE').textContent=j.user.email;$('#sAcc').hidden=false}}).catch(()=>{});
-$('#sAccO').onclick=()=>{location.href='/login/?out=1'};
+$('#sAccO').onclick=async()=>{const b=$('#sAccO');b.disabled=true;b.textContent='Saving…';if(ZS)await ZS.logout().catch(()=>{});location.href='/login/?out=1'};
+/* Is their stuff saved to the account? */
+const SYT={ok:'Your watchlist, settings, alerts, drawings, profile, posts and Oracle chats are here on every device you log in on.',again:'Log in again once, and your watchlist, settings and chats will show up on every device you use.',setup:'Not switched on yet. For now your stuff is saved in this browser.',busy:'We couldn\'t save just now. Your changes are kept in this browser, and we\'ll try again.'};
+if(ZS){ZS.onstate=s=>{const t=SYT[s]||(s==='off'?SYT.busy:'');$('#sSync').hidden=!t;$('#sSyncT').textContent=t;$('#sSyncB').hidden=s!=='again'};$('#sSyncB').onclick=()=>{location.href='/login/?out=1'}}
 $('#stNav').onclick=e=>{const a=e.target.closest('[data-s]');if(!a)return;e.preventDefault();$('#st-'+a.dataset.s).scrollIntoView({behavior:'smooth',block:'start'})};
 function stNavMark(){if(PG!=='prefs')return;const secs=$$('.stc');let cur=secs[0].id;secs.forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;$$('#stNav a').forEach(a=>a.classList.toggle('on','st-'+a.dataset.s===cur))}
 addEventListener('scroll',stNavMark,{passive:true});
@@ -5249,7 +5269,7 @@ $('#prBanF').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!/^image\//.
 $('#prPicRm').onclick=()=>{PRD.pic='';renderProf();$('#prSaved').textContent='Unsaved changes'};
 $('#sWlReset').onclick=()=>{P.wl=DEFWL.slice();saveP();buildWl();toast('Watchlist reset.');stSaved()};
 $('#sReset').onclick=()=>{$('#sResetY').hidden=false};
-$('#sResetY').onclick=()=>{try{['prefs','alerts','feed','profile','pxdraw'].forEach(k=>localStorage.removeItem('base_'+k))}catch(e){}location.hash='#workstation';location.reload()};
+$('#sResetY').onclick=()=>{if(ZS)ZS.stop=true;try{['prefs','alerts','feed','profile','pxdraw','rxdraw','feedimg'].forEach(k=>localStorage.removeItem('base_'+k))}catch(e){}location.hash='#workstation';location.reload()};
 
 /* ---------- main loop ---------- */
 let dirty=1,loopT=null,slow=0,slow2=0,nextChat=0,nextXP=Date.now()+30000;
@@ -6057,7 +6077,8 @@ if(P.wv==='det')wsMount('det');
 lvBoot().then(liveGo=>{
 seed();mcSaved();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();renderMF();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();WD.nbRender();tsUI();
+evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();
+if(ZS){ZS.start({first:{prefs:{...PDEF(),wl:DEFWL},profile:PRDEF()},toast});xImgGet()}cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();WD.nbRender();tsUI();
 });
 addEventListener('resize',()=>dirty=1);
 }

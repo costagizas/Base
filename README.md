@@ -17,3 +17,20 @@ The site is one file, index.html. The Workstation has two views, Focus (default)
 `api/earnings.js` serves the Earnings page: when each company filed its results (8-K, item 2.02), EPS and revenue for the last 8 quarters, each with the company's own quarter name (such as "Q1 2027"), and an estimate of the next date (last year's report plus 52 weeks). `/api/company?part=own` serves the "Shares and ownership" tab: insider trades from Form 4 filings, short interest from FINRA and the biggest fund holders from Form 13F. The "Company data" workflow (`.github/workflows/data.yml`) runs `earnings.js` every 3 hours through the live site and `holders.py` against the SEC's quarterly 13F file, and stores both results on this repository's `data` release. The holders need the repository secret `SEC_CONTACT` (a contact email, as in Vercel); without it that list stays empty. FINRA must be credited and its data is for noncommercial use: check its terms before charging users. Expected moves and price reactions around earnings are still sample data.
 
 `login/index.html` is the create-account and log-in screen, at `/login/`. Accounts are held by Firebase Authentication (Google, free Spark plan), with email and password or Continue with Google. `api/session.js` checks Firebase's token and sets our own 60-day cookie; its Vercel settings are `FIREBASE_PROJECT_ID`, `FIREBASE_API_KEY`, `SESSION_SECRET` and `ALLOWED_EMAILS` (`*` opens sign-ups to everyone), listed at the top of the file. Until they are set, and the site has been deployed again after setting them, the screen says accounts aren't switched on. `/api/session` then lists the names of the settings that are missing or too short under `need`. Email addresses must be confirmed before anyone is let in. `assets/firebase-auth.js` is the Firebase 13.5.1 auth library (Apache-2.0), bundled with esbuild. Its left side draws Bitcoin's live 15-minute candles from Hyperliquid, with VWAP, EMA and RSI readings worked out by fixed rules; without the feed it shows shapes with no name or price. `middleware.js` sends visitors who aren't logged in to `/login/` first. The `/api` addresses stay open, and if accounts are switched off the site opens without a log-in. To take the log-in away, delete `middleware.js`.
+
+Saved to the account: `assets/sync.js` (in the page) and `api/sync.js` (on Vercel) keep the watchlist, settings, profile, price alerts, own posts, likes and bookmarks, chart drawings and Oracle chats in Cloud Firestore, so they follow a person to every device. The browser's storage stays the working copy; the two are merged entry by entry, so changes made on two devices are both kept. A new or changed setting saved with `LS.set` in `prefs` is carried along by itself; anything new under another name must be added to `DOCS` in `assets/sync.js` and `KEYS` in `api/sync.js`. The server reaches Firestore as the logged-in person (their Firebase refresh token sits encrypted in the `zm_sync` cookie), never with an admin key, so these rules, published in Firebase under Firestore > Rules, are what keeps people's data apart:
+
+```
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/{box}/{item} {
+      allow read, write: if request.auth != null
+        && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
+    }
+  }
+}
+```
+
+The free plan covers 1 GiB, 50,000 reads and 20,000 writes a day; opening the site takes about 7 reads. Settings > Account says whether saving works. Until Firestore is switched on, everything stays in the browser as before.
