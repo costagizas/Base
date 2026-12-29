@@ -8,7 +8,8 @@
      stables 2 coins x 29 points every 3 h          ~250
      mood    fear and greed + altcoin season, 1 h   ~1,460
      supply  coins in circulation, top 1,000, 12 h    ~300
-     fear    370 daily fear and greed readings, 6 h   ~480  total ~12,900 */
+     fear    370 daily fear and greed readings, 12 h  ~240
+     others  8 coins + the totals x 365 days, 24 h  ~1,100  total ~13,800 */
 const API = 'https://pro-api.coinmarketcap.com';
 const MIN = 60e3, HOUR = 60 * MIN;
 const mem = {};
@@ -82,14 +83,34 @@ async function supply() {
   return { at: Date.now(), rows };
 }
 
+/* OTHERS = everything outside the 10 biggest coins, kept as a share of TOTAL3 (the market without BTC and ETH).
+   Both sides are asked for at the same moment, so their daily readings line up. The page multiplies the share by the
+   live TOTAL3, and works out today's share itself from the coins sent along: [ticker, coins, price]. */
+async function others() {
+  const top = await cmc('/v1/cryptocurrency/listings/latest?limit=10'), slot = t => Math.round(t / (10 * MIN));
+  const eight = (Array.isArray(top) ? top : []).filter(c => c.id !== 1 && c.id !== 1027);
+  if (eight.length !== 8) throw new Error('CoinMarketCap sent no top 10');
+  const all = await totals('1d', 365);
+  const data = await cmc(`/v3/cryptocurrency/quotes/historical?id=${eight.map(c => c.id).join(',')}&interval=1d&count=365`);
+  const maps = (Array.isArray(data) ? data : Object.values(data)).flat()
+    .map(c => new Map((c.quotes || []).map(q => [slot(Date.parse(q.timestamp)), Number(usd(q).market_cap)])));
+  if (maps.length !== 8) throw new Error('CoinMarketCap sent no top 10 history');
+  const rows = all.map(([t, total, btc, eth]) => {
+    const caps = maps.map(m => m.get(slot(t)) || m.get(slot(t) - 1) || m.get(slot(t) + 1) || 0);
+    return [t, caps.every(v => v > 0) ? round(1 - caps.reduce((a, b) => a + b, 0) / 1e9 / (total * (1 - (btc + eth) / 100)), 5) : 0];
+  }).filter(q => q[1] > 0 && q[1] < 1);
+  if (rows.length < 30) throw new Error(`only ${rows.length} days line up for OTHERS`);
+  return { at: Date.now(), rows, coins: eight.map(c => [c.symbol, Number(c.circulating_supply), Number(usd(c).price)]) };
+}
+
 /* Ask CoinMarketCap at most once per period. If it fails, keep the last answer and wait before trying again. */
-function shared(name, ttl, load) {
+function shared(name, ttl, load, retry = 5 * MIN) {
   const m = mem[name] || (mem[name] = { at: 0, data: null, next: 0, busy: null });
   if (m.busy) return m.busy;
   if (Date.now() < m.next) return m.data ? Promise.resolve(m.data) : Promise.reject(m.err);
   m.busy = load().then(
     d => { m.data = d; m.next = Date.now() + ttl; return d; },
-    e => { console.error(name, e.message); m.err = e; m.next = Date.now() + Math.min(ttl, 5 * MIN); if (m.data) return m.data; throw e; }
+    e => { console.error(name, e.message); m.err = e; m.next = Date.now() + Math.min(ttl, retry); if (m.data) return m.data; throw e; }
   ).finally(() => { m.busy = null; });
   return m.busy;
 }
@@ -105,7 +126,8 @@ module.exports = async (req, res) => {
   if (!process.env.CMC_API_KEY) return send({ ok: false, why: 'no key' }, 30);
   try {
     if (part === 'mood') return send({ ok: true, ...(await shared('mood', HOUR - 5e3, mood)) }, 1800);
-    if (part === 'fear') return send({ ok: true, ...(await shared('fear', 6 * HOUR, fear)) }, 3600);
+    if (part === 'fear') return send({ ok: true, ...(await shared('fear', 12 * HOUR, fear)) }, 6 * 3600);
+    if (part === 'others') return send({ ok: true, ...(await shared('others', 24 * HOUR - MIN, others, 6 * HOUR)) }, 24 * 3600);
     if (part === 'supply') return send({ ok: true, ...(await shared('supply', 12 * HOUR, supply)) }, 6 * 3600);
     if (!history) return send({ ok: true, recent: await shared('recent', 5 * MIN - 5e3, () => totals('5m', 100)) }, 120);
     const [day, hours, days, st] = await Promise.allSettled([
@@ -117,6 +139,6 @@ module.exports = async (req, res) => {
     if ([day, hours, days].some(r => r.status === 'rejected')) return send({ ok: false, why: 'source' }, 120);
     return send({ ok: true, day: day.value, hours: hours.value, days: days.value, stables: st.status === 'fulfilled' ? st.value : null }, st.status === 'fulfilled' ? 3600 : 300);
   } catch (e) {
-    return send({ ok: false, why: 'source' }, 120);
+    return send({ ok: false, why: 'source' }, part === 'others' ? 6 * 3600 : 120); /* a failed OTHERS call is the expensive one */
   }
 };
