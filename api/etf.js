@@ -4,7 +4,7 @@
    BEFORE CHARGING USERS: move to its Commercial plan. A trading day shows up the next morning. */
 const SOURCE = 'https://api.cryptoetf.today/v1/flows/btc/funds';
 const MIN = 60e3;
-const keyName = Object.keys(process.env).find(k => /^crypto.?etf(.?today)?(.?api)?.?key$/i.test(k.trim()));
+const keyName = Object.keys(process.env).find(k => /etf/i.test(k) && process.env[k].trim());
 const KEY = keyName ? process.env[keyName].trim() : '';
 let data = null, next = 0, busy = null;
 
