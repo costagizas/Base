@@ -2,12 +2,14 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZentraMarkets trading terminal</title>
+<script>/* Ask for the first live prices while the rest of the page is still downloading. lvInfo picks the answer up. */
+try{window.HL0=fetch("https://api.hyperliquid.xyz/info",{method:"POST",headers:{"Content-Type":"application/json"},body:'{"type":"metaAndAssetCtxs"}',signal:AbortSignal.timeout(12000)}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
 <script>try{var t=(JSON.parse(localStorage.getItem("base_prefs")||"{}").th)||"blue";if(t!=="blue")document.documentElement.classList.add(t==="white"?"th-w":"th-k")}catch(e){}</script>
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="claude:search" content="A working prototype of a one-screen trading terminal for day and swing traders, with live crypto data from Hyperliquid and sample data for everything else. It has a watchlist of Mag 7 stocks, crypto and futures, live candle charts with VWAP, EMAs, key levels and volume profile, indicators, market internals, crypto derivatives, macro, company research, Oracle, an AI partner that explains its full reasoning, and a trader feed. Dark, dense, Bloomberg-like workstation.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 /* VOICE: a working trading desk, terse and exact, explaining itself when asked
    IDEA: a prop-firm desk terminal folded into one screen, with a partner beside you
@@ -1571,11 +1573,12 @@ function seed(){
  for(let i=0;i<N*TP;i++)stepAll(start+i*dt,dt/1000,1,false);
  SESS=now-190*CP;
  AL.forEach(a=>{if(!a.live){const pc=a.PC;levelsInit(a);if(lvIs(a)&&pc)a.PC=pc}});
- const NH=24*420,NS=PHONE?2:4,NQ=Math.sqrt(NS),GS={};for(const g in GD){const z=new Float64Array(NH*NS),lv=new Float64Array(NH),tr=new Float64Array(NH);let L=0,T=0;for(let i=0;i<NH;i++){L=clamp(L*.97+randn()*.12,-.8,1.2);T=T*.995+randn()*.0012;lv[i]=L;tr[i]=T;for(let j=0;j<NS;j++)z[i*NS+j]=randn()}GS[g]={z,lv,tr}}
- AL.forEach(a=>{if(a.live)return;const H=[],sd0=a.v*.42*60,k0=a.K[0],vb=a.K.reduce((s,k)=>s+k.v,0)/a.K.length*(3600000/CP),rt=x=>Math.max(a.t,Math.round(x/a.t)*a.t),G=GS[a.g],rh=a.rho,ri=Math.sqrt(1-rh*rh);let t=Math.floor(k0.t/3600000)*3600000-3600000,c=k0.o,ti=0;
+ const NH=24*420,NS=PHONE?2:4,NQ=Math.sqrt(NS),GS={},gs=g=>{if(GS[g])return GS[g];const z=new Float64Array(NH*NS),lv=new Float64Array(NH),tr=new Float64Array(NH);let L=0,T=0;for(let i=0;i<NH;i++){L=clamp(L*.97+randn()*.12,-.8,1.2);T=T*.995+randn()*.0012;lv[i]=L;tr[i]=T;for(let j=0;j<NS;j++)z[i*NS+j]=randn()}return GS[g]={z,lv,tr}};
+ /* About a year of hourly candles per symbol is slow to make up, so each symbol's is made the first time something asks for it */
+ AL.forEach(a=>{if(a.live)return;const set=H=>Object.defineProperty(a,'H',{value:H,writable:true,enumerable:true,configurable:true});Object.defineProperty(a,'H',{enumerable:true,configurable:true,set,get(){const H=[],sd0=a.v*.42*60,k0=a.K[0],vb=a.K.reduce((s,k)=>s+k.v,0)/a.K.length*(3600000/CP),rt=x=>Math.max(a.t,Math.round(x/a.t)*a.t),G=gs(a.g),rh=a.rho,ri=Math.sqrt(1-rh*rh);let t=Math.floor(k0.t/3600000)*3600000-3600000,c=k0.o,ti=0;
   for(let i=0;i<NH;i++){ti=ti*.995+randn()*.0006;const lv=G.lv[i],sd=sd0*Math.exp(lv),tr=G.tr[i]*Math.sign(rh||1)+ti;let q=c,hh=c,ll=c;for(let j=0;j<NS;j++){q=q/Math.exp((rh*G.z[i*NS+j]+ri*randn())*sd/NQ+tr*sd/NS);if(q>hh)hh=q;if(q<ll)ll=q}
    const o=q,h=hh*(1+Math.abs(randn())*sd*.25),l=ll*(1-Math.abs(randn())*sd*.25);H.push({t,o:rt(o),h:rt(h),l:rt(l),c:rt(c),v:vb*(.5+rn())*(1+Math.max(0,lv)),dp:0,ds:0});{const z=H[H.length-1];z.dp=z.v*clamp((z.c-z.o)/((z.h-z.l)||1),-1,1)*.4}c=o;t-=3600000}
-  a.H=H.reverse();tameH(a)});
+  set(H.reverse());tameH(a);return a.H}})});
  Object.keys(CRY).forEach(s=>{const c=CRY[s],a=A[s];if(!c.lv){c.fund=.01+rn()*.01;c.oi0=c.oi}c.lsr=1.05;c.basis=9;c.liq=[];for(let i=0;i<16;i++){c.liq.push(mkCl(a,'L',start+rn()*N*CP*.9));c.liq.push(mkCl(a,'S',start+rn()*N*CP*.9))}});
  INT.th=[];if(!LT.on){LIQ=[];const ks=Object.keys(CRY).filter(k=>!CRY[k].idx),t0=Date.now();for(let i=0;i<40;i++){const k=ks[Math.floor(Math.pow(rn(),1.8)*ks.length)],a=A[k],sd=rn()<.55?'L':'S';LIQ.push({ts:t0-i*(4000+rn()*9000),s:k,side:sd,usd:(rn()*rn()*3e6+1e5)*CRY[k].ls*(rn()<.06?6:1),p:a.last*(1+(sd==='L'?-1:1)*rn()*.004)})}}
 }
@@ -5344,6 +5347,7 @@ const lvRoom=(w,s)=>{const n=Date.now();LV.used=LV.used.filter(u=>n-u[0]<60500);
 async function lvInfo(body,w,s){
  for(;;){if(body.type==='metaAndAssetCtxs'||body.type==='spotMetaAndAssetCtxs'||lvRoom(w,s))break;await new Promise(r=>setTimeout(r,500))}
  LV.used.push([Date.now(),w]);LS.set('lvu',LV.used); /* remembered, so refreshing the page a lot stays under the limit too */
+ if(body.type==='metaAndAssetCtxs'&&window.HL0){const q=window.HL0;window.HL0=null;const j=await q;if(j)return j}
  const c=new AbortController(),to=setTimeout(()=>c.abort(),12000);
  try{const r=await fetch(LVAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal});
   if(r.status===429)LV.hold=Date.now()+20000;if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(to)}}
@@ -5355,7 +5359,7 @@ async function lvFirst(){
   const old=a.last;a.hl=n;a.hk=k;a.szd=meta.universe[i].szDecimals;LV.by[n]=a;
   const p=+x.markPx/k;a.t=lvTick(+x.markPx,a.szd)/k;a.d=Math.max(0,Math.round(-Math.log10(a.t)));a.rnd=0;a.b=25000/p;
   a.p0=a.px=a.last=p;lvCtx(a,x);
-  if(a.K.length){const r=p/old,f=b=>{b.o*=r;b.h*=r;b.l*=r;b.c*=r};a.K.forEach(f);(a.H||[]).forEach(f);a.PC=+x.prevDayPx/k;for(const q in a.L)a.L[q]*=r;CRY[s].liq=[];for(let j=0;j<16;j++)CRY[s].liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}}
+  if(a.K.length){const r=p/old,f=b=>{b.o*=r;b.h*=r;b.l*=r;b.c*=r};a.K.forEach(f);if(!Object.getOwnPropertyDescriptor(a,'H')?.get)(a.H||[]).forEach(f);a.PC=+x.prevDayPx/k;for(const q in a.L)a.L[q]*=r;CRY[s].liq=[];for(let j=0;j<16;j++)CRY[s].liq.push(mkCl(a,'L',Date.now()),mkCl(a,'S',Date.now()))}}
  const gone=miss.filter(s=>LVX.some(x=>x.s===s));if(gone.length){P.wl=P.wl.filter(s=>!gone.includes(s));P.crFav=P.crFav.filter(s=>!gone.includes(s));P.xc=LVX.filter(x=>!gone.includes(x.s));saveP()}
  lvList(meta,ctx);LV.missing=miss;LV.on=1;LV.rx=Date.now()}
 /* Funding on Binance and Bybit, passed on by Hyperliquid. Exchanges charge every 1, 4 or 8 hours; the site shows % per 8 hours. */
@@ -6090,10 +6094,11 @@ $('#wvSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.wv=b.d
 if(P.wv==='det')wsMount('det');
 
 /* ---------- boot ---------- */
-lvBoot().then(liveGo=>{
-seed();mcSaved();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();renderMF();
+const BOOT=lvBoot();seed();
+BOOT.then(liveGo=>{
+mcSaved();initFeed();applyP();buildTape();buildToolbar();buildWl();buildQuote();buildIx();renderMF();
 if((!location.hash||location.hash==='#')&&P.home&&P.home!=='workstation'&&PAGES.includes(P.home))history.replaceState(null,'','#'+P.home);
-evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();
+if(PHONE){for(const h of[0,1,2,3])if(P.wl.includes(P.sel))evalOne(P.sel,h);evalFill()}else evalSignals();go();startLoop();requestAnimationFrame(frame);liveGo();
 if(ZS){ZS.start({first:{prefs:{...PDEF(),wl:DEFWL},profile:PRDEF()},toast});xImgGet()}cmLoad();setInterval(cmLoad,150000);mcLoad();setInterval(mcLoad,6e5);nwLoad();WD.nbRender();tsUI();
 });
 addEventListener('resize',()=>dirty=1);
