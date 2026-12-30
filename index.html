@@ -1158,8 +1158,11 @@ i.noph{display:none}
 #phWl button{flex:none;min-width:92px;height:48px;display:flex;flex-direction:column;justify-content:center;gap:3px;padding:0 10px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #phWl button.on{border-color:var(--ac);background:var(--p3)}#phWl span{display:flex;justify-content:space-between;gap:10px;font-size:12px;line-height:1.2}#phWl b{font-size:13px}#phWl i{font-style:normal;font-weight:500}#phWl em{font-style:normal;font-size:13px;line-height:1.2;color:var(--mut);font-variant-numeric:tabular-nums}
 body:has(.wsd) #phWl{margin:0;padding:8px}
-/* one column: your symbol first (price, Oracle, detail boxes), then the market (indexes, internals), then the lists */
-.wsf{gap:10px!important}.wsf>.syb{order:1}.wsf>.orp{order:2}.wsf>.phtabs{order:3}.wsf .strip>.pn{order:4}.wsf>.ixp{order:5}.wsf>.wsst{order:6}.ws.wsf>.wl{order:7}.wsf>.mf{order:8}
+/* Focus view: the strip slides in once the watchlist box has scrolled off the top */
+body:has(.wsf) #phWl{position:fixed;left:0;right:0;margin:0;transform:translateY(-110%);visibility:hidden;transition:transform .18s ease,visibility .18s}body:has(.wsf) #phWl.show{transform:none;visibility:visible}
+/* one column, in this order: internals, indexes, watchlist, then your symbol (price, Oracle, detail boxes) and the feed */
+.wsf{gap:10px!important}.wsf>.wsst{order:1}.wsf>.ixp{order:2}.ws.wsf>.wl{order:3}.wsf>.syb{order:4}.wsf>.orp{order:5}.wsf>.phtabs{order:6}.wsf .strip>.pn{order:7}.wsf>.mf{order:8}
+.wsd .ixq b{display:block}.wsf .it .ith{display:flex}.wsf .wsst .ith b{font-size:16px;line-height:1.3}.wsf .itb{margin-top:8px}
 .wsf .ph{font-size:15px;min-height:46px!important}.wsf .ph .btn,.wsf .ph .seg button{min-height:34px!important;padding:5px 12px!important;font-size:13px!important}.wsf .ph .lnk{font-size:13.5px!important;padding:8px 0}
 .wsf .fdt{font-size:14px!important;line-height:1.45;padding:11px 12px 12px!important;min-height:0!important}
 .wsf select{min-height:36px}
@@ -1176,7 +1179,7 @@ body:has(.wsd) #phWl{margin:0;padding:8px}
 .wsf #indBody .ind{flex:none!important;min-height:40px}.wsf #indBody .ind .r{font-size:14px}
 .wsf #domBody{height:360px;flex:none;overflow:hidden!important}.wsf .ob,.wsf .ob>span{font-size:14px}.wsf #tsBody{height:360px;flex:none;overflow:hidden!important}.wsf #tsBody .ts{font-size:14px;grid-template-columns:76px minmax(0,1fr) auto 38px}.wsf #tsCv{height:360px;flex:none}
 /* the market */
-.wsf>.ixp{height:360px}.wsf .ixq .n{font-size:12.5px}.wsf .ixq b{font-size:17px}
+.wsf>.ixp{height:290px}.wsf .ixq .n{font-size:12.5px}.wsf .ixq b{font-size:17px}
 .wsf .it{padding:9px 10px}.wsf .ith small{font-size:13px}.wsf .ith b{font-size:18px}.wsf .it em{font-size:13px}.wsf #intOv{font-size:22px}
 /* watchlist box: the first few, the rest behind a button, no box that scrolls inside the page */
 .ws.wsf>.wl{max-height:none!important}.wsf #wlBody{overflow:visible}.wsf .wl .tabs button{height:36px;font-size:13.5px}.wsf .wr{flex:none;height:44px;grid-template-columns:minmax(0,1fr) auto 76px}.wsf .wr b{font-size:15px}.wsf .wr .px{font-size:15px}.wsf .wr .ch{font-size:13px;padding:4px 0}.wsf .wlh{grid-template-columns:minmax(0,1fr) auto 76px;font-size:12px}
@@ -1962,10 +1965,13 @@ function buildWl(){if(WSD)return WD.buildWl();const b=$('#wlBody'),grp={stk:'Sto
  for(const k in WLR)delete WLR[k];$$('#wlBody .wr').forEach(r=>{WLR[r.dataset.s]={r,px:r.querySelector('.px'),ch:r.querySelector('.ch'),lp:null,f:0}});markWl();phAll()}
 /* ---------- phones: the watchlist as a strip that stays at the top of the Workstation, and tabs over the detail boxes ---------- */
 const PHW={k:'',s:'',c:{}},phMq=matchMedia('(max-width:820px)');
-function phWl(){if(!phMq.matches)return;const L=P.wl.includes(P.sel)?P.wl:[P.sel,...P.wl],k=L.join(),b=$('#phWl');
+function phWl(){if(!phMq.matches)return;phStrip();const L=P.wl.includes(P.sel)?P.wl:[P.sel,...P.wl],k=L.join(),b=$('#phWl');
  if(k!==PHW.k){PHW.k=k;PHW.s='';PHW.c={};b.innerHTML=L.map(s=>`<button type="button" data-s="${s}"><span><b>${s}</b><i></i></span><em></em></button>`).join('');b.querySelectorAll('button').forEach(e=>PHW.c[e.dataset.s]={e,p:e.querySelector('em'),c:e.querySelector('i')})}
  for(const s in PHW.c){const w=PHW.c[s],a=A[s];if(w.l===a.last)continue;w.l=a.last;const ch=(a.last/a.PC-1)*100;w.p.textContent=fN(a.last,a.d);w.c.textContent=pct(ch);w.c.className=cls(ch)}
  if(PHW.s!==P.sel){PHW.s=P.sel;for(const s in PHW.c)PHW.c[s].e.classList.toggle('on',s===P.sel);const e=PHW.c[P.sel].e;b.scrollLeft=e.offsetLeft-(b.clientWidth-e.offsetWidth)/2}}
+/* shown only once the watchlist box has scrolled off the top */
+function phStrip(){if(PG!=='workstation'||!phMq.matches)return;const w=$('.wsf>.wl');$('#phWl').classList.toggle('show',!!w&&w.getBoundingClientRect().bottom<64)}
+addEventListener('scroll',phStrip,{passive:true});
 $('#phWl').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};
 function phTab(n){$('.wsf').dataset.pt=n;$$('#phTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===n))}
 $('#phTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.pht=+b.dataset.t;saveP();phTab(P.pht);slow2=0;dirty=1};phTab([0,1,2,3].includes(P.pht)?P.pht:0);
