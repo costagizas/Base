@@ -1451,7 +1451,7 @@ let PR=Object.assign(PRDEF(),LS.get('profile',{}));
 const saveP=()=>LS.set('prefs',P);let WSD=0; /* 1 while the Workstation shows its Detailed view */
 if(P.wsv===2){P.bigc=0;if(String(P.lvOff)==='PDC,ORH,ORL,WO,MO,P,R1,S1,AU,AD')delete P.lvOff;P.wsv=3;saveP()}
 if(P.simv!==3){P.ups=10;P.candle=60;P.simv=3;saveP()}
-const rn=Math.random,randn=()=>{let u=0,v=0;while(!u)u=rn();while(!v)v=rn();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const rn=Math.random,randn=(()=>{let z=null;return()=>{if(z!==null){const q=z;z=null;return q}let u,v,w;do{u=2*rn()-1;v=2*rn()-1;w=u*u+v*v}while(w>=1||w===0);w=Math.sqrt(-2*Math.log(w)/w);z=v*w;return u*w}})();
 const pick=a=>a[Math.floor(rn()*a.length)],clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* Tiny prices use the usual crypto shorthand: 0.0₅3245 means five zeros after the point, then 3245 */
 const fN=(x,d)=>{if(x==null||isNaN(x))return'–';if(d>=8&&x&&Math.abs(x)<1e-4){const q=Math.abs(x).toFixed(d),z=q.slice(2).match(/^0*/)[0].length;if(z<d)return(x<0?'-':'')+'0.0'+String(z).replace(/\d/g,c=>'₀₁₂₃₄₅₆₇₈₉'[c])+q.slice(2+z)}const s=Math.abs(x).toFixed(d),[i,f]=s.split('.');return(x<0?'-':'')+i.replace(/\B(?=(\d{3})+(?!\d))/g,',')+(f?'.'+f:'')};
@@ -1508,6 +1508,7 @@ $('#symlist').innerHTML=AL.map(a=>`<option value="${a.s}">${esc(a.n)}</option>`)
 
 /* ---------- simulation ---------- */
 const GD={eq:0,cm:0,cr:0,rt:0,fx:0};let F={};
+const PHONE=matchMedia('(pointer:coarse),(max-width:820px)').matches; /* see "keeping phones smooth" */
 let CP=P.candle*1000,SESS=0;
 const INT={tick:0,th:[],add:0,vold:0,trin:1};
 let LIQ=[];
@@ -1564,16 +1565,16 @@ function crStep(a,r,v,ts,lv){
 }
 function mkCl(a,side,born,far){const d=(far?.006+rn()*.02:.0012+rn()*.02)*(side==='L'?-1:1);return{side,p:a.last*(1+d),usd:(rn()*rn()*45+2)*1e6*CRY[a.s].ls,born}}
 function seed(){
- CP=P.candle*1000;const now=Date.now(),N=Math.min(1500,Math.round(9e7/CP)),TP=16,dt=CP/TP,real=P.ups*P.candle,kk=real/TP,vm=real/TP,start=now-N*CP;
+ CP=P.candle*1000;const now=Date.now(),N=Math.min(1500,Math.round(9e7/CP)),TP=PHONE?4:16 /* price steps per sample candle; fewer on a phone, so the page opens faster */,dt=CP/TP,real=P.ups*P.candle,kk=real/TP,vm=real/TP,start=now-N*CP;
  for(const g in GD)GD[g]=0;
  AL.forEach(a=>{if(a.live)return;a.px=a.last=a.p0;a.K=[];a.prints=[];a.drift=0});
  for(let i=0;i<N*TP;i++)stepAll(start+i*dt,dt/1000,1,false);
  SESS=now-190*CP;
  AL.forEach(a=>{if(!a.live){const pc=a.PC;levelsInit(a);if(lvIs(a)&&pc)a.PC=pc}});
- const NH=24*420,GS={};for(const g in GD){const z=new Float64Array(NH*4),lv=new Float64Array(NH),tr=new Float64Array(NH);let L=0,T=0;for(let i=0;i<NH;i++){L=clamp(L*.97+randn()*.12,-.8,1.2);T=T*.995+randn()*.0012;lv[i]=L;tr[i]=T;for(let j=0;j<4;j++)z[i*4+j]=randn()}GS[g]={z,lv,tr}}
+ const NH=24*420,NS=PHONE?2:4,NQ=Math.sqrt(NS),GS={};for(const g in GD){const z=new Float64Array(NH*NS),lv=new Float64Array(NH),tr=new Float64Array(NH);let L=0,T=0;for(let i=0;i<NH;i++){L=clamp(L*.97+randn()*.12,-.8,1.2);T=T*.995+randn()*.0012;lv[i]=L;tr[i]=T;for(let j=0;j<NS;j++)z[i*NS+j]=randn()}GS[g]={z,lv,tr}}
  AL.forEach(a=>{if(a.live)return;const H=[],sd0=a.v*.42*60,k0=a.K[0],vb=a.K.reduce((s,k)=>s+k.v,0)/a.K.length*(3600000/CP),rt=x=>Math.max(a.t,Math.round(x/a.t)*a.t),G=GS[a.g],rh=a.rho,ri=Math.sqrt(1-rh*rh);let t=Math.floor(k0.t/3600000)*3600000-3600000,c=k0.o,ti=0;
-  for(let i=0;i<NH;i++){ti=ti*.995+randn()*.0006;const lv=G.lv[i],sd=sd0*Math.exp(lv),tr=G.tr[i]*Math.sign(rh||1)+ti,ps=[c];let q=c;for(let j=0;j<4;j++){q=q/Math.exp((rh*G.z[i*4+j]+ri*randn())*sd/2+tr*sd/4);ps.push(q)}
-   const o=q,h=Math.max(...ps)*(1+Math.abs(randn())*sd*.25),l=Math.min(...ps)*(1-Math.abs(randn())*sd*.25);H.push({t,o:rt(o),h:rt(h),l:rt(l),c:rt(c),v:vb*(.5+rn())*(1+Math.max(0,lv)),dp:0,ds:0});{const z=H[H.length-1];z.dp=z.v*clamp((z.c-z.o)/((z.h-z.l)||1),-1,1)*.4}c=o;t-=3600000}
+  for(let i=0;i<NH;i++){ti=ti*.995+randn()*.0006;const lv=G.lv[i],sd=sd0*Math.exp(lv),tr=G.tr[i]*Math.sign(rh||1)+ti;let q=c,hh=c,ll=c;for(let j=0;j<NS;j++){q=q/Math.exp((rh*G.z[i*NS+j]+ri*randn())*sd/NQ+tr*sd/NS);if(q>hh)hh=q;if(q<ll)ll=q}
+   const o=q,h=hh*(1+Math.abs(randn())*sd*.25),l=ll*(1-Math.abs(randn())*sd*.25);H.push({t,o:rt(o),h:rt(h),l:rt(l),c:rt(c),v:vb*(.5+rn())*(1+Math.max(0,lv)),dp:0,ds:0});{const z=H[H.length-1];z.dp=z.v*clamp((z.c-z.o)/((z.h-z.l)||1),-1,1)*.4}c=o;t-=3600000}
   a.H=H.reverse();tameH(a)});
  Object.keys(CRY).forEach(s=>{const c=CRY[s],a=A[s];if(!c.lv){c.fund=.01+rn()*.01;c.oi0=c.oi}c.lsr=1.05;c.basis=9;c.liq=[];for(let i=0;i<16;i++){c.liq.push(mkCl(a,'L',start+rn()*N*CP*.9));c.liq.push(mkCl(a,'S',start+rn()*N*CP*.9))}});
  INT.th=[];if(!LT.on){LIQ=[];const ks=Object.keys(CRY).filter(k=>!CRY[k].idx),t0=Date.now();for(let i=0;i<40;i++){const k=ks[Math.floor(Math.pow(rn(),1.8)*ks.length)],a=A[k],sd=rn()<.55?'L':'S';LIQ.push({ts:t0-i*(4000+rn()*9000),s:k,side:sd,usd:(rn()*rn()*3e6+1e5)*CRY[k].ls*(rn()<.06?6:1),p:a.last*(1+(sd==='L'?-1:1)*rn()*.004)})}}
@@ -1691,9 +1692,15 @@ const NEWS=[];
 /* A report result that just came out (official numbers) */
 function news(n){n.ts=Date.now();NEWS.unshift(n);if(NEWS.length>20)NEWS.pop();WD.nbRender()}
 
-function evalSignals(){
- const now=Date.now();let seedL=0;
- P.wl.forEach(s=>{const a=A[s];if(lvIs(a)&&LV.st!=='live')return;[0,1,2,3].forEach(h=>{const r=analyze(a,h),k=s+h,o=SIG[k];
+/* evalSignals works out every signal at once and is only used while the page opens. After that evalStep goes through the same list
+   a few at a time between frames, once a second, so the page never freezes while it counts. */
+let EVQ=[],EVN=0;
+function evalSignals(){P.wl.forEach(s=>[0,1,2,3].forEach(h=>evalOne(s,h)))}
+function evalFill(){EVN++;const slow=!PHONE||EVN%3===0; /* 4-hour and daily bars barely move, so a phone checks those every 3 seconds */
+ for(const s of P.wl)for(let h=0;h<4;h++){const k=s+h;if((h<2||slow||!SIG[k])&&!EVQ.includes(k))EVQ.push(k)}}
+function evalStep(){const t=performance.now();while(EVQ.length&&performance.now()-t<3){const k=EVQ.shift(),s=k.slice(0,-1);if(A[s]&&P.wl.includes(s))evalOne(s,+k.slice(-1))}}
+function evalOne(s,h){
+ const now=Date.now(),a=A[s];let seedL=0;if(lvIs(a)&&LV.st!=='live')return;{{const r=analyze(a,h),k=s+h,o=SIG[k];
   if(!o){const since=a.live?lvFlip(a,h,r.bias):now-(h===0?rn()*6e5:h===1?(5+rn()*115)*6e4:h===2?(2+rn()*38)*36e5:(3+rn()*37)*864e5);SIG[k]={r,bias:r.bias,since,pend:null,cnt:0};
    if(h>=1&&r.bias!=='W'){const top=r.f.filter(z=>z.pts&&Math.sign(z.pts)===Math.sign(r.score)).sort((q,w)=>Math.abs(w.pts)-Math.abs(q.pts))[0];LOG.push({ts:since,s,h,from:'W',to:r.bias,p:pxAt(a,since),why:top?top.txt:'',k:top?top.k:'',score:r.score});seedL=1}return}
   o.r=r;if(r.bias!==o.bias){if(o.pend===r.bias)o.cnt++;else{o.pend=r.bias;o.cnt=1}
@@ -1701,7 +1708,7 @@ function evalSignals(){
     const e={ts:now,s,h,from:o.bias,to:r.bias,p:a.last,why:top?top.txt:'',k:top?top.k:'',score:r.score};LOG.unshift(e);if(LOG.length>120)LOG.pop();
     o.bias=r.bias;o.since=now;o.pend=null;
     if(P.sig&&s===P.sel&&h===P.hz)toast(`<b>${s}</b> ${HZ[h].n}: ${BN[e.from]} → <b class="${r.bias==='L'?'u':r.bias==='S'?'d':''}">${BN[r.bias]}</b><br><span class="m">${esc(e.why)}</span>`)}}
-  else o.pend=null})});
+  else o.pend=null}}
  if(seedL){LOG.sort((x,y)=>y.ts-x.ts);if(LOG.length>120)LOG.length=120}
 }
 
@@ -1711,8 +1718,16 @@ let CAL=[];
 const MCD={on:0,done:0,cal:null,at:0,busy:0,ty:0,timer:0};
 if(!/^[wn]$/.test(P.calv))P.calv='d';
 let CVL=[];
+/* ---------- keeping phones smooth ----------
+   A phone redraws prices 3 times a second instead of 10, skips boxes that are off screen, and draws nothing extra while a finger
+   is scrolling. Anything the person does (a tap, a new page, a box coming into view) sets dirty=1 and is drawn right away. */
+const SEEN=new WeakMap();let SCRT=0,DRT=0;
+const SEEIO=PHONE&&window.IntersectionObserver?new IntersectionObserver(L=>L.forEach(e=>{const on=e.isIntersecting;if(on&&SEEN.get(e.target)===false)dirty=1;SEEN.set(e.target,on)}),{rootMargin:'250px 0px'}):null;
+if(PHONE)addEventListener('scroll',()=>SCRT=Date.now(),{capture:true,passive:true});
+/* Is this box on screen, or about to be? Always yes on a computer, and until the browser has told us. */
+function seen(q){if(!SEEIO)return true;let e=$(q);if(!e)return true;e=e.closest('.pn')||e;if(!SEEN.has(e)){SEEN.set(e,true);SEEIO.observe(e)}return SEEN.get(e)}
 /* ---------- canvas helpers ---------- */
-function prep(cv){const r=cv.getBoundingClientRect();if(r.width<10||r.height<10)return null;const d=window.devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,W:r.width,H:r.height}}
+function prep(cv){const r=cv.getBoundingClientRect();if(r.width<10||r.height<10)return null;const d=PHONE?Math.min(2,devicePixelRatio||1):window.devicePixelRatio||1,W=Math.round(r.width*d),H=Math.round(r.height*d);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,W:r.width,H:r.height}}
 function line(x,arr,s0,cw,y,col,w,dash){x.beginPath();let st=false;for(let i=s0;i<arr.length;i++){const v=arr[i];if(v==null){st=false;continue}const X=(i-s0+.5)*cw,Y=y(v);st?x.lineTo(X,Y):x.moveTo(X,Y);st=true}x.strokeStyle=col;x.lineWidth=w;x.setLineDash(dash||[]);x.stroke();x.setLineDash([])}
 const spark=(arr,col,w=44,h=26)=>{if(arr.length<2)return'';let mn=Math.min(...arr),mx=Math.max(...arr);if(mx===mn)mx=mn+1;return`<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="1.4" points="${arr.map((v,i)=>(i/(arr.length-1)*w).toFixed(1)+','+(h-2-(v-mn)/(mx-mn)*(h-4)).toFixed(1)).join(' ')}"/></svg>`};
 const closes=(a,n)=>a.K.slice(-n).map(k=>k.c);
@@ -2783,7 +2798,7 @@ document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!QK)setTimeout(()=>{if(!e.defaultPrevented)pxFull(false)})});
 addEventListener('pagehide',()=>{if(PX.tm)pxKeep()});pxBar();
 function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
- crTop(a,c,d);pxDraw();$$('#crTabs .crc').forEach(e=>{const h=crCh(e.dataset.s),q=e.querySelector('.ch'),t=pct(h);if(q.textContent!==t){q.textContent=t;q.className='ch '+cls(h)}});
+ crTop(a,c,d);if(seen('#pxC'))pxDraw();$$('#crTabs .crc').forEach(e=>{const h=crCh(e.dataset.s),q=e.querySelector('.ch'),t=pct(h);if(q.textContent!==t){q.textContent=t;q.className='ch '+cls(h)}});
  $('#pg-crypto').classList.toggle('cridx',!!c.idx);
  if(!c.idx){const lv=c.lv,HL='Hyperliquid',pf=lv&&LV.pf&&Date.now()-LV.pa<6e5?LV.pf[a.hl]||{}:{},F=!lv?Object.entries(EXO).map(([n,o])=>[n,c.fund+o+Math.sin(Date.now()/5000+o*900)*.0015,8]):[['Binance',pf.BinPerp],['Bybit',pf.BybitPerp],[HL,{f:c.fund,h:1}],['Lighter',ltFund(CS)]].filter(q=>q[1]).map(([n,q])=>[n,q.f,q.h]);const av=F.reduce((t,f)=>t+f[1],0)/F.length,NR=.01,MX=.05;
  const one=F.length<2,hot=one?F[0]:F.reduce((m,f)=>Math.abs(f[1]-av)>Math.abs(m[1]-av)?f:m,F[0]),dev=hot[1]-av;
@@ -2796,8 +2811,8 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  $('#fundBody').innerHTML=`<div class="fdv"><b class="ch" style="background:${v[1]};color:${v[2]}">${v[0]}</b><span>${who} (~${Math.abs(av*1095).toFixed(0)}%/yr)</span></div>
 
  ${F.map(([n,f,h])=>{const a=pos(0),b=pos(f),col=f<0?'#2fe39a':f>.03?'#ff6b7a':f>.014?'#ffc14d':'#7f8ba3';return`<div class="fdr ${n===hot[0]&&!one&&Math.abs(dev)>=.002?'hot':''}" title="${lv?'Live. ':'Sample. '}${n}: ${f.toFixed(4)}% per 8h, about ${(f*1095).toFixed(1)}% a year. ${n} collects it every ${h===1?'hour':h+' hours'}."><span class="nm">${n}</span><span class="fdb"><span class="z"></span><span class="nr" style="left:${pos(NR)}%" title="normal 0.01%"></span><i style="left:${Math.min(a,b)}%;width:${Math.abs(b-a)}%;background:${col}"></i></span><span class="n" style="color:${col}">${f>=0?'+':''}${f.toFixed(4)}%</span><span class="pay ${f>=0?'d':'u'}">${f>=0?'longs → shorts':'shorts → longs'}</span></div>`}).join('')}`;const fh=`<b>What it means:</b> ${mean} ${take}`,ft=$('#fdT');if(ft.dataset.h!==fh){ft.dataset.h=fh;ft.innerHTML=fh}}
- lsRender();
- {const now=Date.now(),t24=now-864e5,ser=(a,f)=>{const K=a.K.filter(k=>k.t>=t24),st=Math.max(1,Math.floor(K.length/36));const o=[];for(let i=0;i<K.length;i+=st)o.push(f?f(K[i],i):K[i].c);if(K.length)o.push(f?f(K[K.length-1],K.length-1):K[K.length-1].c);return o};
+ if(seen('#liqBody'))lsRender();
+ if(seen('#crStruct')||seen('#crEtf')){const now=Date.now(),t24=now-864e5,ser=(a,f)=>{const K=a.K.filter(k=>k.t>=t24),st=Math.max(1,Math.floor(K.length/36));const o=[];for(let i=0;i<K.length;i+=st)o.push(f?f(K[i],i):K[i].c);if(K.length)o.push(f?f(K[K.length-1],K.length-1):K[K.length-1].c);return o};
  const ch=k=>dayStats(A[k]).ch,dPt=A.BTCD.last-A.BTCD.PC,eb=A.ETH.last/A.BTC.last,ebPC=A.ETH.PC/A.BTC.PC,ebc=(eb/ebPC-1)*100;
  const bK=A.BTC.K,eK=A.ETH.K,off=bK.length-eK.length,ebS=ser(A.ETH,(k,i)=>{const b=bK[A.ETH.K.indexOf(k)+off];return b?k.c/b.c:k.c/A.BTC.last});
  const tc=ch('TOTAL'),t2=ch('TOTAL2'),t3=ch('TOTAL3'),bc=ch('BTC');let stv=214.6e9*(1+GD.cr*.01)+Math.sin(now/60000)*3e8,swk=.4+GD.cr*3;
@@ -2818,7 +2833,7 @@ function renderCr(){const a=A[CS],c=CRY[CS],d=dayStats(a);
  if(stS)mean+=Math.abs(swk)<=.05?' Stablecoin supply is steady.':swk>0?' Stablecoin supply is growing, so there is cash on the sidelines ready to buy.':' Stablecoin supply is shrinking, so less fresh cash is coming in.';
  $('#crStruct').innerHTML=rows.map(([n,sb,sp,v,c,tg,d])=>`<div class="msr"><span class="nm">${n}${sb?`<small>${sb}</small>`:''}</span><span class="sk">${spark(sp,col(d),54,16)}</span><span class="n">${v}</span><span class="n">${c}</span>${tg}</div>`).join('')+`<div class="fdt mst"><b>What it means:</b> ${mean}${CM.on?`<div class="m" style="margin-top:3px">${CMBY}</div>`:''}</div>`;
  etDraw()}
- drawHeat();drawCvd();fhDraw('fund');fhDraw('prem')}
+ if(seen('#cHeat'))drawHeat();if(seen('#cCvd'))drawCvd();for(const k of['fund','prem'])if(seen(`.fhp[data-k="${k}"]`))fhDraw(k)}
 const LQTF={'12h':[12*3600e3,300e3,.022],'24h':[24*3600e3,600e3,.03],'3d':[72*3600e3,1800e3,.05],'7d':[168*3600e3,3600e3,.075]};
 const LQL=[[5,.13,'lo'],[10,.23,'lo'],[25,.27,'md'],[50,.23,'hi'],[100,.14,'hi']];
 const LQCOL={L:'#ff6b7a',S:'#2fe39a'},LQRAMP={S:[[0,[14,19,26]],[.3,[12,74,58]],[.62,[34,197,138]],[.85,[150,245,200]],[1,[255,251,224]]],L:[[0,[14,19,26]],[.3,[96,28,44]],[.62,[224,71,94]],[.85,[255,170,165]],[1,[255,251,224]]]};
@@ -5273,17 +5288,18 @@ $('#sResetY').onclick=()=>{if(ZS)ZS.stop=true;try{['prefs','alerts','feed','prof
 
 /* ---------- main loop ---------- */
 let dirty=1,loopT=null,slow=0,slow2=0,nextChat=0,nextXP=Date.now()+30000;
-let lastT=Date.now();function tick(){const now=Date.now(),dt=clamp((now-lastT)/1000,.01,1);lastT=now;stepAll(now,dt,1,true);checkAlerts();dirty=1}
+let lastT=Date.now();function tick(){const now=Date.now(),dt=clamp((now-lastT)/1000,.01,1);lastT=now;stepAll(now,dt,1,true);checkAlerts();dirty=dirty||.5}
 function startLoop(){clearInterval(loopT);loopT=setInterval(tick,1000/P.ups)}
-function frame(){requestAnimationFrame(frame);if(!dirty)return;dirty=0;const now=Date.now(),a=A[P.sel];
- if(now-slow>1000){slow=now;evalSignals();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
+function frame(){requestAnimationFrame(frame);const now=Date.now(),mv=PHONE&&now-SCRT<160;if(!mv)evalStep();
+ if(!dirty||(PHONE&&dirty<1&&(mv||now-DRT<320)))return;dirty=0;DRT=now;const a=A[P.sel];
+ if(now-slow>1000&&!mv){slow=now;evalFill();renderClock();renderTape();SECN=SECN.map(v=>v*.98+randn()*.03);for(const k in HMO)HMO[k]+=randn()*.015;if(!$('#hm').hidden)hmPaint();
   if(now>nextChat){chatTick();nextChat=now+6000+rn()*10000}if(now>nextXP){xNewPost();nextXP=now+30000+rn()*40000}
   if(PG==='buddy'){renderSB();renderLog();bdFocR()}if(PG==='macro'){renderMac();renderCal()}if(MXO)mxLive();if(INO)inLive();mfLive();xLive();if(PG==='research')renderRs();
   Object.keys(CRY).forEach(s=>CRY[s].liq.forEach(q=>q.usd*=1.003))}
- if(PG==='research')rsDraw();
+ if(PG==='research'&&seen('#rxC'))rsDraw();
  if(PG==='workstation'){const m=TFMIN(P.tfk)*60000/CP;const r=WSD&&drawCandles($('#cMain'),a,m,P.ov);if(r)lastCalc=r.I;else lastCalc=calc(barsFor(a,CP*m));if(WSD)drawSub($('#cSub'),a,m,P.sub==='off'?'rsi':P.sub);
-  if(!WSD||!P.bigc){drawIdx();renderIxQ()}renderWl();renderQuote();renderTS();
-  if(now-slow2>500){slow2=now;renderBuddyCard();renderLevels();renderFav();renderInd();renderInt();renderDOM()}}
+  const S=(q,f)=>{if(seen(q))f()};if(!WSD||!P.bigc)S('#cIdx',()=>{drawIdx();renderIxQ()});S('#wlBody',renderWl);S('#qPx',renderQuote);S('#tsBody',renderTS);
+  if(now-slow2>(PHONE?300:500)){slow2=now;S('#bdCard',renderBuddyCard);S('#lvBody',renderLevels);renderFav();S('#indBody',renderInd);S('#intBody',renderInt);S('#domBody',renderDOM)}}
  if(PG==='crypto')renderCr()}
 
 /* ---------- key level favorites ---------- */
