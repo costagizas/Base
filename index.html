@@ -1088,7 +1088,7 @@ body:not(.beg) #indBody .ind{flex:1 0 10%;box-sizing:border-box;display:flex;ali
 </style>
 <style>
 /* Pieces only phones show: bottom menu, watchlist strip, tabs over the detail boxes. The phone styles below turn them on. */
-#pnav,#pmore,#phWl,.phtabs,.phall{display:none}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#pnav,#pmore,#phWl,.phtabs,.phall,#xEx{display:none}body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 </style>
 <style id="phone" media="(max-width:820px)">
 /* PHONES: everything here applies to narrow screens only. Kept last so it wins over the page and Workstation styles. */
@@ -1144,7 +1144,7 @@ i.noph{display:none}
 #fdT{overflow-x:auto;scrollbar-width:none}#fdT>*{flex:none;white-space:nowrap}
 /* ---------- phone design ---------- */
 /* menu at the bottom, the other pages in a sheet under More */
-#side{display:none}#app{min-height:0}body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+#side{display:none}#app{min-height:0}body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}body:not([data-pg=feed]) main{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
 #pnav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:47;background:var(--p1);border-top:1px solid var(--ln2);padding:0 4px env(safe-area-inset-bottom)}
 #pnav a,#pnav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:58px;background:none;border:0;padding:0;font:inherit;font-size:11px;font-weight:500;color:var(--mut);cursor:pointer;-webkit-tap-highlight-color:transparent}
 #pnav svg,#pmore svg{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -1195,6 +1195,67 @@ body[data-pg=workstation] #tape{display:none}
 #top .logo{font-size:0;gap:0;flex:none}body[data-pg=research] #top .logo,body[data-pg=news] #top .logo{font-size:15px;gap:7px}
 /* Safari's address bar floats over the page: the menu's own color carries on underneath it, so nothing shows through */
 #pnav::after{content:'';position:absolute;left:0;right:0;top:100%;height:140px;background:var(--p1)}
+/* ---------- phone design, the other pages ---------- */
+/* shared: separate rounded boxes, readable titles, bigger buttons */
+:where(.page:not(#pg-workstation)) .grid{gap:10px;background:none}:where(#pg-macro,#pg-research,#pg-buddy,#pg-crypto) .grid.grid{border:0!important;background:none}
+:where(.page:not(#pg-workstation)) .pn.pn:not(.full){border:1px solid var(--ln)!important;border-radius:10px!important}
+.page:not(#pg-workstation) .ph{font-size:15px;color:var(--ink);padding:9px 12px;min-height:46px}.page:not(#pg-workstation) .ph .btn,.page:not(#pg-workstation) .ph .seg button{min-height:32px;padding:4px 10px;font-size:13px}
+.page:not(#pg-workstation) .fdt{font-size:14px!important;line-height:1.45;padding:11px 12px 12px!important}
+.page>h1{margin:8px 2px 12px}#pg-crypto>h1>small,#pg-macro>h1>small,#pg-earnings>h1>small{font-size:0;margin:0}
+body:not([data-pg=workstation]) .phall:not([hidden]){font-size:14px}
+/* Crypto: the coins stay at the top while you scroll, tap one and every box follows */
+body[data-pg=crypto] #sf{display:none}body[data-pg=crypto] #top .logo{font-size:15px;gap:7px}
+#pg-crypto .crbar{display:contents}#pg-crypto #crGo{display:none}#pg-crypto .crsrch{margin-bottom:0}
+#pg-crypto .crfav{position:sticky;top:0;z-index:14;width:auto!important;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -8px 2px;padding:8px;background:var(--bg)}#pg-crypto .crfav::-webkit-scrollbar{display:none}
+#pg-crypto .crc{flex:none;height:40px;box-sizing:border-box;padding:0 12px;border-radius:10px;font-size:14px}#pg-crypto .crc:not(.on) .crst{display:none}
+#pg-crypto .cr2c,#pg-crypto .crL,#pg-crypto .crR{gap:10px}#pg-crypto .cr2c,#pg-crypto>.fhp{margin-top:10px}
+.crst6 b{font-size:21px}.crst6 small,.crst6 em{font-size:13px}#pg-crypto .crst6>div{padding:11px 12px 12px}
+#pg-crypto .lsr{font-size:13px}#pg-crypto #etfB{flex:none;height:170px}#pg-crypto .pxp .ph .btn,#pg-crypto .pxp .ph .seg button{padding:4px 8px;font-size:12.5px}#pg-crypto .pxp .ph{gap:6px}
+/* Research: the price first and biggest */
+#rsStat{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px;padding:12px}#rsStat>div{grid-column:span 2}#rsStat>div:nth-child(-n+2){grid-column:span 3}#rsStat>div:nth-child(1) b,#rsStat>div:nth-child(2) b{font-size:27px;line-height:1.2}#rsStat>div:last-child{grid-column:1/-1;padding-top:10px;border-top:1px solid var(--ln)}#rsStat small{font-size:13px}
+.rsvwg{flex:1 1 100%;display:flex;align-items:center;gap:8px}.rsvw{flex:1;display:flex}.rsvw button{flex:1;min-height:40px;font-size:14px}.rsrow #rsFundO{flex:1 1 auto;min-height:40px;font-size:14px}
+#rbProf:not(.all)>.pb{max-height:340px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+#pg-research .cpf,#rbAi .pb,#rsCall{font-size:14px;line-height:1.5}
+#rbNews .rsnw{height:auto!important;max-height:none!important}#rbNews .rsnwi{position:static;overflow:visible}#rbNews:not(.all) .rnw:nth-of-type(n+6){display:none}
+/* Oracle: the chat fills the screen with the question box right above the menu, the Signal board is below */
+body[data-pg=buddy] #tape{display:none}
+#pg-buddy .bd>.pn:first-child{height:calc(100vh - 176px);height:calc(100dvh - 176px - env(safe-area-inset-bottom));min-height:420px}
+.bdttl.bdttl{flex-wrap:nowrap!important;padding:9px 12px}.bdttl .bdtt{flex:1 1 auto;min-width:0}.bdttl .bdtt b{font-size:17px}.bdttl .bdtt small{display:none}.bdttl .bdfoc{display:none}.bdttl .bdnew.bdnew{flex:none;order:0;margin:0;font-size:0;min-height:36px;padding:0 12px}.bdnew::after{font-size:13.5px}#bdHist::after{content:'Chats'}#bdNew::after{content:'New'}
+.bdhp{left:8px;right:8px;width:auto}
+#qp{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#qp::-webkit-scrollbar{display:none}#qp .chip{flex:none;height:36px;font-size:13.5px;padding:0 13px}
+#chat .msg{max-width:100%;font-size:15px}#askF{padding:9px 10px 10px}
+#chat .msg.ai:has(.orc),#chat .msg.ai:has(.ortalk){width:100%;box-sizing:border-box;padding:13px 13px}#chat .ortalk p{font-size:15px}#chat .ortalk p.ornote,#chat .ortalk p.fine{font-size:12px}#chat .ortalk .ortalk{padding:0}
+.orhd{align-items:flex-start}.orhd .orv{flex:none}.orst{grid-template-columns:repeat(2,minmax(0,1fr))}.orst>div:first-child{grid-column:1/-1}
+.orhz{gap:6px}.orhz div{grid-template-columns:minmax(0,1fr);padding:8px 9px;align-content:start}.orhz b{white-space:nowrap}
+.orpl{grid-template-columns:repeat(6,minmax(0,1fr))}.orpl div{grid-column:span 2}.orpl div:nth-child(n+4){grid-column:span 3}
+.orhow summary small{display:none}.orr{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:8px 0}.orr .bar{display:none}.orr .tx{grid-row:2;grid-column:1/-1}
+.ornx .chip{max-width:100%;white-space:normal;height:auto;min-height:34px;text-align:left;padding:6px 12px}
+#askIn{height:44px;box-sizing:border-box;min-width:0}#askF .btn{min-width:62px;font-size:15px}
+.sbhz{width:100%;display:flex}.sbhz button{flex:1}#sbBody{overflow:visible}#pg-buddy .sbp:not(.all) #sbBody>.sbr:nth-child(n+9){display:none}
+/* Macro */
+#secHeat{grid-auto-rows:auto;gap:6px}#secHeat>div{display:grid;grid-template-columns:minmax(0,1fr) 46px;align-items:center;column-gap:6px;padding:8px 10px;min-height:52px}#secHeat .ssp{grid-column:2;grid-row:1/4;margin:0}
+.calr{height:auto!important;min-height:0!important;max-height:none!important;overflow:visible}.calr .calt td{font-size:13px}.calr[data-v=d]:not(.all) tbody tr:nth-child(n+11){display:none}
+#calV{order:5;flex:1 0 100%!important;display:flex;gap:6px}#calV .chip{flex:1;height:36px;font-size:13.5px;justify-content:center;text-align:center}.calt.calt th:nth-child(3){font-size:0;width:26px}.calr .calt .cdp{padding:1px 4px!important}.calr[data-v=d]:not(.all) tbody tr.cday:nth-child(10){display:none}
+#macTiles{grid-template-columns:repeat(2,minmax(0,1fr))}#macTiles .tile{padding:11px 12px}#macTiles .r{flex-wrap:wrap;gap:1px 6px}#macTiles .r:first-child .m{flex:1 0 100%;font-size:12px}#pg-macro .ph:has(+#macTiles) .m{display:none}#macTiles .tile:last-child:nth-child(odd){grid-column:1/-1}
+#macRead{font-size:14.5px}
+/* Earnings: the week as a list, day by day */
+.erbar .seg{display:flex;width:100%}.erwh{flex-wrap:wrap;gap:3px 12px}.erwh>*{white-space:nowrap}.erbar .seg button{flex:1;min-height:38px;font-size:13px;padding-left:4px;padding-right:4px;white-space:nowrap}
+.erwp{border:1px solid var(--ln);border-radius:10px;background:var(--p1);margin-bottom:10px;overflow:hidden}.erpd{padding:11px 12px}.erpd+.erpd{border-top:1px solid var(--ln)}.erpd.today{box-shadow:inset 3px 0 0 var(--ac)}.erpd.past{opacity:.85}
+.erph{display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mut)}.erph b{font-size:15px;color:var(--ink)}.erph span:last-child{margin-left:auto}
+.erps{margin:10px 0 7px;font-size:12px;font-weight:600;color:var(--mut)}.erpt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 4px}.erpt .ert2{width:auto!important}.erpt .ert2 .lg{width:46px!important;height:46px!important;margin:0 auto}
+#erRF{display:flex;width:100%;flex:1 0 100%!important}#erRF button{flex:1 1 auto;padding:4px 4px!important;font-size:12.5px!important;white-space:nowrap}#erRec .ertk{font-size:14px}.pn:not(.all)>#erRec>.erk2:nth-child(n+4){display:none}
+/* News: no box that scrolls inside the page */
+#npList{overflow:hidden}#npUp i{display:none}.nptabs{scrollbar-width:none}
+/* Feed: more room for posts. House rules fold away; trending, search and your profile sit behind Explore */
+body[data-pg=feed] #tape{display:none}
+.xf{margin:-8px -8px 0}.xhr{flex-wrap:wrap;justify-content:flex-start;margin:0;padding:6px 12px;border:0;border-bottom:1px solid var(--ln);border-radius:0;background:var(--p1);gap:4px 10px;font-size:13px}.xhr>b{cursor:pointer;padding:7px 0}.xhr>b::after{content:' ▾'}.xhr.open>b::after{content:' ▴'}.xhr:not(.open)>span{display:none}.xhr>span{order:3;flex:1 0 100%;white-space:normal!important}
+#xEx{display:block;margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--ln2);border-radius:99px;background:var(--p2);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.xfc{border:0}.xf.ex .xfc{display:none}.xf.ex .xfr{display:grid;position:static;padding:12px}
+.xcbar>button:last-child{margin-left:auto}.xcimg{font-size:0;gap:0;width:42px;padding:0;justify-content:center;flex:none}.xcimg::after{content:'🖼';font-size:16px}.xcbar{gap:8px 6px}
+/* Settings: switches beside their name, themes side by side */
+.sthd{margin:4px 0 8px;position:relative}.stsv{position:absolute;right:0;top:6px}.st .seg button{text-align:center;justify-content:center}.stc{padding:16px 14px 6px}.strow>div:first-child{font-size:15px}.strow small{font-size:13px}.strow:has(>.sw2){flex-wrap:nowrap}.strow:has(>.sw2)>div:first-child{flex:1 1 0}.strow>.seg{display:flex;width:100%}.strow>.seg button{flex:1;min-height:38px}.strow select{width:100%;height:42px}
+.stth{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.stth button{padding:6px 6px 10px}.stth small{display:none}.stth b{font-size:13px;text-align:center;margin-top:8px}.stth s{top:9px;right:9px;width:18px;height:18px}
+.stnav{position:sticky;top:0;z-index:14;margin:0 -8px 10px;padding:8px;background:var(--bg);scrollbar-width:none}.stnav a{height:40px;box-sizing:border-box}.stc{scroll-margin-top:66px}
 /* the smallest phones */
 @media(max-width:379px){#app .wsf #lvBody .lv{grid-template-columns:42px minmax(0,1fr) auto 62px;gap:5px;font-size:13px;padding:0 10px}#app .wsf #lvBody .lv .m{font-size:12px;letter-spacing:-.2px}.phtabs button{font-size:12.5px}#erWk button{padding-left:7px;padding-right:7px}.calr .calt td,.calr .calt th{padding-left:2px;padding-right:2px;font-size:11px}.calr .calt td:first-child,.calr .calt th:first-child{padding-left:7px}
 #pg-crypto .msr{gap:4px;padding:0 8px;font-size:11.5px;grid-template-columns:minmax(0,1fr) auto auto max-content}.msr .nm{font-size:11px;letter-spacing:-.2px}#pg-crypto .lsr{gap:5px;font-size:11.5px;padding-left:8px;padding-right:8px}
@@ -1249,7 +1310,7 @@ body[data-pg=workstation] #tape{display:none}
  <div class="npsel" id="npSel" hidden></div>
  <div class="nphero" id="npHero" hidden></div>
  <div class="npgrid">
-  <div class="pn"><div class="ph" id="npLH"><span id="npLT">Latest news</span><button type="button" class="fdq" data-q="newspg" aria-label="What is this?">?</button><span class="sp"></span><span class="m npup" id="npUp"></span></div><div id="npList"></div></div>
+  <div class="pn"><div class="ph" id="npLH"><span id="npLT">Latest news</span><button type="button" class="fdq" data-q="newspg" aria-label="What is this?">?</button><span class="sp"></span><span class="m npup" id="npUp"></span></div><div id="npList"></div><button type="button" class="phall" id="npAll">Show more stories</button></div>
   <aside class="nprail">
    <div class="pn"><div class="ph" id="npBH">Most in the news<span class="sp"></span><span class="m npup" id="npBT"></span></div><div id="npBusy"></div></div>
    <div class="pn"><div class="ph" id="npCH">Coming up<span class="sp"></span><a class="npup" href="#macro" title="Open the full economic calendar">All ›</a></div><div id="npCal"></div></div>
@@ -1364,7 +1425,7 @@ body[data-pg=workstation] #tape{display:none}
  </div>
  <div class="grid mac">
   <div class="grid">
-   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Everything today, then what comes next">Today</button><button type="button" class="chip" data-v="w" title="Everything this week, Monday to Sunday">This week</button><button type="button" class="chip" data-v="n" title="Everything next week, Monday to Sunday">Week ahead</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast<i class="lvt cfl" title="Real estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). They are not Wall Street's average forecast. Other reports show a dash.">Fed</i></th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
+   <div class="pn"><div class="ph">Economic calendar<span class="cvt" id="calV"><button type="button" class="chip" data-v="d" title="Everything today, then what comes next">Today</button><button type="button" class="chip" data-v="w" title="Everything this week, Monday to Sunday">This week</button><button type="button" class="chip" data-v="n" title="Everything next week, Monday to Sunday">Week ahead</button></span><span class="sp"></span><span class="m" style="font-weight:400" id="nextEv"></span></div><div class="pb" style="padding:0"><table class="calt"><thead><tr><th>Time</th><th>Cur.</th><th>Impact</th><th>Event</th><th class="n">Actual</th><th class="n">Forecast<i class="lvt cfl" title="Real estimates by the New York Fed (GDP) and the Cleveland Fed (CPI and PCE). They are not Wall Street's average forecast. Other reports show a dash.">Fed</i></th><th class="n">Previous</th><th></th></tr></thead><tbody id="calBody"></tbody></table></div><button type="button" class="phall" id="calAll">Show more events</button><div class="bx explain">Click any event for what it measures and how it moves markets. <span class="u">Green</span> = better than expected for the US dollar, <span class="d">red</span> = worse. High-impact events can move every market in seconds.</div></div>
    <div class="pn"><div class="ph mrh"><span>AI macro read</span><span class="sp" style="flex:1"></span><span class="m" id="mrAgo" style="font-weight:400;font-size:12px"></span><button class="btn" type="button" id="mrRef" title="Refresh now">↻</button></div><div class="pb" id="macRead"></div></div>
   </div>
   <div class="grid">
@@ -1383,7 +1444,7 @@ body[data-pg=workstation] #tape{display:none}
  <div class="erbar"><div class="seg" id="erWk"><button data-w="-1">‹ Last week</button><button data-w="0">This week</button><button data-w="1">Next week</button><button data-w="2">In 2 weeks ›</button></div><div class="erwh" id="erWh"></div><span class="sp" style="flex:1"></span><div class="seg" id="erF"><button data-f="all">All</button><button data-f="wl">My watchlist</button><button data-f="big">Mega caps</button></div></div>
  <div class="erweek" id="erWeek"></div>
  <div class="ergrid">
-  <div class="pn"><div class="ph" id="erRecH"><span style="white-space:nowrap">Recently reported</span><span class="ersub">vs year-ago quarter, not estimates</span><span class="sp" style="flex:1"></span><div class="seg" id="erRF"><button data-r="all">All</button><button data-r="beat">Beats</button><button data-r="miss">Misses</button><button data-r="move">Biggest change</button></div></div><div class="pb errc" id="erRec"></div></div>
+  <div class="pn"><div class="ph" id="erRecH"><span style="white-space:nowrap">Recently reported</span><span class="ersub">vs year-ago quarter, not estimates</span><span class="sp" style="flex:1"></span><div class="seg" id="erRF"><button data-r="all">All</button><button data-r="beat">Beats</button><button data-r="miss">Misses</button><button data-r="move">Biggest change</button></div></div><div class="pb errc" id="erRec"></div><button type="button" class="phall" data-more="Show more reports">Show more reports</button></div>
   <div class="pn ebp"><div class="ph" id="erBigH">Biggest expected moves, up next<button type="button" class="fdq" data-q="erbig" aria-label="What is this?">?</button></div><div class="eblg"><span><i class="b"></i>Expected move (priced by options)</span><span><i class="t"></i>Its usual move after earnings</span></div><div class="pb" id="erBig" style="padding:0"></div></div>
  </div>
 </section>
@@ -1436,13 +1497,13 @@ body[data-pg=workstation] #tape{display:none}
    <div id="rbAn" class="pn"><div class="ph">Analyst ratings<button type="button" class="fdq" data-q="rsan" aria-label="What is this?">?</button><span class="sp"></span><span class="m" id="rsAnH" style="font-weight:400;font-size:12px"></span></div><div class="pb anpb" id="rsAn"></div></div>
   </div>
   <div class="grid" id="rsR">
-   <div id="rbProf" class="pn"><div class="ph">Company profile<button type="button" class="fdq" data-q="rsprof" aria-label="What is this?">?</button></div><div class="pb cpf" id="rsDesc"></div></div>
+   <div id="rbProf" class="pn"><div class="ph">Company profile<button type="button" class="fdq" data-q="rsprof" aria-label="What is this?">?</button></div><div class="pb cpf" id="rsDesc"></div><button type="button" class="phall" data-more="Show the full profile">Show the full profile</button></div>
    <div id="rbAi" class="pn"><div class="ph">AI research summary<button type="button" class="fdq" data-q="rsai" aria-label="What is this?">?</button></div><div class="pb" style="line-height:1.5"><div id="rsAi"></div><button type="button" class="orrs" id="rsOr"><span>✦</span><span><b>Ask Oracle about <i id="rsOrS">this stock</i></b><small>Opens it in the Oracle chat for deeper research and your own questions</small></span><em>Open ›</em></button></div></div>
    <div id="rbVal" class="pn"><div class="ph">Valuation and health<button type="button" class="fdq" data-q="rsval" aria-label="What is this?">?</button><span class="sp"></span><span class="vlhd" id="rsValH"></span></div><div class="pb vlpb" id="rsVal"></div></div>
    <div id="rbCall" class="pn"><div class="ph">Last earnings call<button type="button" class="fdq" data-q="rscall" aria-label="What is this?">?</button><span class="m" id="rsCallD" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><button type="button" class="btn ecbtn" id="rsCallO">📄 Read the call</button></div><div class="pb" id="rsCall"></div></div>
   </div>
  </div>
- <div id="rbNews" class="pn rsnp"><div class="ph">Latest news<button type="button" class="fdq" data-q="rsnews" aria-label="What is this?">?</button><span class="m" id="rsNwH" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><div class="seg" id="rsNwF"><button data-v="all">All</button><button data-v="co">Company</button><button data-v="an">Analysts</button><button data-v="zm">✦ ZentraMarkets</button></div></div><div class="pb rsnw"><div class="rsnwi" id="rsNews"></div></div></div>
+ <div id="rbNews" class="pn rsnp"><div class="ph">Latest news<button type="button" class="fdq" data-q="rsnews" aria-label="What is this?">?</button><span class="m" id="rsNwH" style="font-weight:400;margin-left:8px"></span><span class="sp"></span><div class="seg" id="rsNwF"><button data-v="all">All</button><button data-v="co">Company</button><button data-v="an">Analysts</button><button data-v="zm">✦ ZentraMarkets</button></div></div><div class="pb rsnw"><div class="rsnwi" id="rsNews"></div></div><button type="button" class="phall" data-more="Show more news">Show more news</button></div>
 </section>
 <!-- BUDDY -->
 <section class="page" id="pg-buddy">
@@ -1459,6 +1520,7 @@ body[data-pg=workstation] #tape{display:none}
     <div class="sbsum"><div class="sbbr" id="sbBr"></div></div>
     <div class="sbr sbhd"><span>Symbol</span><span id="sbCw">Price</span><span>Trend</span><span>Signal</span><span>Score</span><span>Conviction</span></div>
     <div class="pb sbl" id="sbBody"></div>
+    <button type="button" class="phall" data-more="Show all signals">Show all signals</button>
     <div class="fdt" id="sbMean"></div>
    </div>
   </div>
@@ -1467,7 +1529,7 @@ body[data-pg=workstation] #tape{display:none}
 <!-- FEED -->
 <section class="page" id="pg-feed">
  <div class="xf">
-  <div class="xhr" role="note"><b>📌 House rules</b><span>No guaranteed-profit claims</span><i></i><span>No paid signals or "DM me"</span><i></i><span>Ideas need an entry, stop and target</span><i></i><span>Losses welcome, they teach the most</span></div>
+  <div class="xhr" role="note"><b>📌 House rules</b><button type="button" id="xEx">Explore</button><span>No guaranteed-profit claims</span><i></i><span>No paid signals or "DM me"</span><i></i><span>Ideas need an entry, stop and target</span><i></i><span>Losses welcome, they teach the most</span></div>
   <div class="xfc">
    <div class="xfhd" id="xfTabs"><button type="button" data-t="fy">For you</button><button type="button" data-t="fo">Following</button><button type="button" data-t="wl">Wins &amp; lessons</button><button type="button" data-t="chat">Market chat</button><button type="button" data-t="ideas">Trade ideas</button><button type="button" data-t="bm" title="Posts you bookmarked">🔖 Saved<span class="xbmc" id="xBmC"></span></button></div>
    <div class="xfchip" id="xChip" hidden></div><div class="xnw"><button type="button" id="xNew" hidden></button></div>
@@ -1920,6 +1982,8 @@ const PAGES=['workstation','news','macro','earnings','crypto','research','buddy'
 function go(){if(location.hash==='#profile'){history.replaceState(null,'','#feed');setTimeout(()=>prOpen(),0)}const hp=location.hash.slice(1).split('/'),h=hp[0],was=PG;PG=PAGES.includes(h)?h:'workstation';document.body.dataset.pg=PG;modeUI();$$('.page').forEach(s=>s.classList.toggle('on',s.id==='pg-'+PG));$$('#side a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));phNav();if(PHONE&&was!==PG){scrollTo(0,0);slow=0}
  if(PG==='feed'){if(was!=='feed'||!$('#xList').children.length)renderFeed();xRoute(hp)}else xPvOff();if(PG==='buddy'){setTimeout(bdSnap,60);renderSB();renderLog();buildQP()}if(PG==='research')buildRs();if(PG==='crypto')buildCr();if(PG==='prefs')renderPrefs();if(PG==='earnings')renderEr();if(PG==='macro')renderCal();if(PG==='news')npGo();else document.body.classList.remove('npfix');dirty=1}
 addEventListener('hashchange',go);
+/* phones: long boxes show their first rows, this button opens the rest */
+document.addEventListener('click',e=>{const b=e.target.closest('.phall[data-more]');if(b)b.textContent=b.parentNode.classList.toggle('all')?'Show less':b.dataset.more});
 /* ---------- phones: bottom menu ---------- */
 function phMore(on){$('#pmore').hidden=!on;$('#pmBtn').setAttribute('aria-expanded',on);phNav()}
 function phNav(){$$('#pnav a,#pmore a').forEach(a=>a.classList.toggle('on',a.dataset.p===PG));$('#pmBtn').classList.toggle('on',!$('#pmore').hidden||!$('#pnav a.on'))}
@@ -1942,7 +2006,7 @@ function select(s,pg){if(!A[s])return;P.sel=s;lvWant(s);saveP();buildQuote();mar
 
 /* ---------- search ---------- */
 const findSym=q=>{q=q.trim().toUpperCase();if(!q)return null;if(A[q])return q;if(LV.all[q]||(LV.all[q+'.X']&&!A[q]))return lvFind(q);const m=AL.find(a=>a.n.toUpperCase().startsWith(q))||AL.find(a=>a.n.toUpperCase().includes(q));return m?m.s:lvFind(q)};
-if(PHONE)$('#q').placeholder='Search a symbol';
+if(PHONE){$('#q').placeholder='Search a symbol';$('#askIn').placeholder='Ask about a stock or coin'}
 $('#sf').onsubmit=e=>{e.preventDefault();if(PG==='research'){const r=rsFind($('#q').value);if(r){$('#q').value='';$('#q').blur();rsPick(r);return}}const s=findSym($('#q').value);if(!s){toast('No symbol matches that search.');return}$('#q').value='';$('#q').blur();if(PG==='crypto'&&CRY[s]){CS=s;LQC={};buildCr()}else select(s,'#workstation')};
 addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();(PG==='research'?$('#rsQ'):PG==='news'?$('#npQ'):PG==='buddy'?$('#askIn'):$('#q')).focus()}if(e.key==='Escape'){$('#alPop').hidden=true}});
 
@@ -1972,6 +2036,7 @@ function phWl(){if(!phMq.matches)return;phStrip();const L=P.wl.includes(P.sel)?P
 /* shown only once the watchlist box has scrolled off the top */
 function phStrip(){if(PG!=='workstation'||!phMq.matches)return;const w=$('.wsf>.wl');$('#phWl').classList.toggle('show',!!w&&w.getBoundingClientRect().bottom<64)}
 addEventListener('scroll',phStrip,{passive:true});
+phMq.addEventListener('change',()=>{if(PG==='earnings')renderEr();if(PG==='news')npFit();if(PG==='feed')xExp(false);dirty=1});
 $('#phWl').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.s)};
 function phTab(n){$('.wsf').dataset.pt=n;$$('#phTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.t===n))}
 $('#phTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;P.pht=+b.dataset.t;saveP();phTab(P.pht);slow2=0;dirty=1};phTab([0,1,2,3].includes(P.pht)?P.pht:0);
@@ -2361,7 +2426,10 @@ function renderEr(){erLoad();const L=erFilt(erBuild()).filter(e=>e.r),td=new Dat
   for(let dd=0;dd<5;dd++){const D=W.filter(x=>x.day===dd&&x.amc===amc).sort((a,b)=>b.e.c-a.e.c);h+=`<div class="cell ${ri?'lastrow':''} ${days[dd].toDateString()===td?'today':''}">${D.length?D.map(tile).join(''):'<span class="emp">—</span>'}</div>`}});
  const rep=W.filter(x=>x.past),bt=rep.filter(x=>erDir(x.e.last)>0).length,ms=rep.filter(x=>erDir(x.e.last)<0).length,soon=L.filter(e=>e.nx&&!e.late).sort((a,b)=>a.nx-b.nx||b.c-a.c)[0];
  $('#erWh').innerHTML=ED.by?`<b>${days[0].toLocaleDateString('en-US',{month:'short',day:'numeric'})} – ${days[4].toLocaleDateString('en-US',{month:'short',day:'numeric'})}</b><span>${W.length} report${W.length===1?'':'s'}</span>${W.length?(m=>`<span>${m} mega cap${m===1?'':'s'}</span>`)(W.filter(x=>x.e.c>=900).length):soon?`<span>Next up: ${soon.t}, around ${erDt(soon.nx)}</span>`:''}${rep.length?`<span><span class="u">${bt} beat</span> · <span class="d">${ms} missed</span> <b class="erly">vs year-ago quarter, not estimates</b></span>`:''}`:`<span>${ED.st===2?'The real report dates could not be loaded. Trying again soon.':'Loading the real report dates…'}</span>`;
- $('#erWeek').className='erw2';
+ /* phones: a list, day by day, instead of a table with five narrow columns */
+ if(phMq.matches)h=days.map((d,dd)=>{const D=W.filter(x=>x.day===dd),isT=d.toDateString()===td;
+  return`<div class="erpd ${isT?'today':d.getTime()<now?'past':''}"><div class="erph"><b>${d.toLocaleDateString('en-US',{weekday:'long'})}</b><span>${d.toLocaleDateString('en-US',{month:'short',day:'numeric'})}${isT?' · Today':''}</span><span>${D.length?D.length+' report'+(D.length===1?'':'s'):'No reports'}</span></div>${[['☀ Before open',false],['☾ After close',true]].map(([l,amc])=>{const T=D.filter(x=>x.amc===amc).sort((a,b)=>b.e.c-a.e.c);return T.length?`<div class="erps">${l}</div><div class="erpt">${T.map(tile).join('')}</div>`:''}).join('')}</div>`}).join('');
+ $('#erWeek').className=phMq.matches?'erwp':'erw2';
  $('#erWeek').innerHTML=h;
  const none=`<p class="m">${ED.by?'Nothing here yet.':ED.st===2?'The real results could not be loaded. Trying again soon.':'Loading the real results…'}</p>`;
  /* the biggest companies of the past 7 days; a quiet week is topped up with the latest earlier ones, tagged "Earlier" */
@@ -2526,14 +2594,15 @@ const EVI={
 'Natural gas storage':{w:'The weekly change in natural gas held in US underground storage, in billions of cubic feet.',why:'It moves natural gas prices, especially in winter when heating demand is high.',g:'A bigger withdrawal than expected: demand is strong, so gas prices rise.',b:'A smaller withdrawal or an injection: supply is ample, so gas prices fall.',fx:['Gas producers move','None','None','None','None'],fq:'Weekly, Thursday 10:30 AM ET',src:'US Energy Information Administration',typ:'NG ±2%'}};
 const evCmp=e=>e.real?(e.act==null||e.prev==null||!e.dir||e.act===e.prev?'':(e.act-e.prev)*e.dir>0?'u':'d'):e.act==null||e.act==='done'||e.f==null?'':((e.act-e.f)*(e.dir||1)>0?'u':e.act===e.f?'':'d');
 function renderCal(){const now=Date.now(),nx=CAL.find(e=>MCD.on?e.at>now&&!e.hol:e.act==null);let h='',lastD='';
- const pb=$('#calBody').closest('.pb');pb.classList.add('calw','calr');
+ const pb=$('#calBody').closest('.pb');pb.classList.add('calw','calr');pb.dataset.v=P.calv;
  CVL=mcList(now);$$('#calV button').forEach(b=>b.classList.toggle('on',b.dataset.v===P.calv));
  if(CVL.length&&P.calv==='d'&&!MCD.cal.part&&!CVL.some(e=>new Date(e.at).toDateString()===new Date().toDateString()))h=`<tr class="cday ctoday"><td colspan="8">Today · ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})} · no US reports</td></tr>`;
  CVL.forEach((e,i)=>{const dk=new Date(e.at).toDateString();if(dk!==lastD){lastD=dk;const td=new Date().toDateString()===dk;h+=`<tr class="cday${td?' ctoday':''}"><td colspan="8">${td?'Today · ':''}${new Date(e.at).toLocaleDateString('en-US',{weekday:'long',month:'short',day:'numeric'})}</td></tr>`}
   const done=e.act!=null,late=!done&&e.at<=now,f=v=>mcF(e,v),cm=evCmp(e),nxt=MCD.on?nx&&e.at===nx.at:e===nx;
   h+=`<tr class="${done?'cdone':''} ${nxt?'cnext':''}" data-i="${i}"><td><b style="color:var(--ink)">${e.hol?'All day':hm(e.at)}</b>${!done&&!late?`<span class="cdp">${nxt?'next · ':''}${e.at-now>=864e5&&!e.real?'in ':''}${fmtCd(e.at-now)}</span>`:''}</td><td><span class="cur">USD</span></td><td><span class="ib ${e.imp}" title="${e.imp==='H'?'High':e.imp==='M'?'Medium':'Low'} impact"><i></i><i></i><i></i></span></td><td style="color:var(--ink)">${esc(e.name)}</td><td class="n act ${cm}"><b>${done?(e.act==='done'?e.dn||'Spoke':f(e.act)+(cm==='u'?' ▲':cm==='d'?' ▼':'')):late?'–':''}</b></td><td class="n"${e.real&&e.f!=null?` title="${mcFcN(e)} estimate, not Wall Street’s average forecast"`:''}>${e.f==null?e.real&&!e.t?'<span class="m">–</span>':'':f(e.f)}</td><td class="n m">${e.prev==null?'':f(e.prev)}</td><td style="text-align:right"><button class="det" type="button" title="What is this?">i</button></td></tr>`});
- $('#calBody').innerHTML=h||`<tr><td colspan="8" class="m" style="padding:24px 12px;cursor:default">${mcWait('report dates')}</td></tr>`;$('#nextEv').innerHTML=nx?`Next<span class="nxn">: ${esc(MCD.on?MCR[nx.rep].n:nx.name)}</span> in ${fmtCd(nx.at-now)}`:'';
+ $('#calAll').hidden=P.calv!=='d'||(h.match(/<tr/g)||[]).length<11;$('#calBody').innerHTML=h||`<tr><td colspan="8" class="m" style="padding:24px 12px;cursor:default">${mcWait('report dates')}</td></tr>`;$('#nextEv').innerHTML=nx?`Next<span class="nxn">: ${esc(MCD.on?MCR[nx.rep].n:nx.name)}</span> in ${fmtCd(nx.at-now)}`:'';
  if(!$('#evm').hidden&&EVO!=null)evOpen(EVO,1)}
+$('#calAll').onclick=e=>{e.target.textContent=$('#calBody').closest('.pb').classList.toggle('all')?'Show fewer events':'Show more events'};
 $('#calV').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||P.calv===b.dataset.v)return;P.calv=b.dataset.v;saveP();renderCal();const pb=$('#calBody').closest('.pb');pb.scrollTop=0;if(P.calv==='w'){const t=$('#calBody tr.ctoday');if(t)pb.scrollTop=t.offsetTop-pb.querySelector('thead').offsetHeight}};
 let EVO=null;
 function evOpen(i,upd){const e=typeof i==='object'?i:CVL[i];if(!e)return;EVO=e;const I=EVI[e.nth?e.name.replace(/ \(.*/,''):e.name]||(e.real&&mcInfo(e))||{w:'',why:'',g:'',b:'',fx:['','','','',''],fq:'',src:'',typ:''},now=Date.now(),done=e.act!=null,f=v=>mcF(e,v),cm=evCmp(e);
@@ -2705,7 +2774,7 @@ let CS='BTC';
 if(!Array.isArray(P.crFav))P.crFav=['BTC','ETH','SOL','XRP','DOGE'];P.crFav=P.crFav.filter(k=>CRY[k]);if(P.crFav.length)CS=P.crFav[0];
 const crCh=s=>{const d=dayStats(A[s]);return d.ch};
 function buildCr(){const chip=(k,tmp)=>{const ch=crCh(k),fav=P.crFav.includes(k);return`<span class="crc ${k===CS?'on':''} ${tmp?'tmp':''}" data-s="${k}" ${tmp?'':'draggable="true" title="Drag to reorder"'}>${tmp?'':'<i class="crgr">⋮⋮</i>'}<button class="crst ${fav?'on':''}" data-star="${k}" title="${fav?'Remove from your bar':'Star it to keep it here'}">${fav?'★':'☆'}</button><b>${k==='BTCD'?'BTC.D':k}</b><span class="ch ${cls(ch)}">${pct(ch)}</span>${tmp?'<span class="tg">not saved</span>':''}</span>`};
- $('#crTabs').innerHTML=P.crFav.map(k=>chip(k,0)).join('')+(P.crFav.includes(CS)?'':chip(CS,1))+(P.crFav.length?'':'<span class="crempty">Star a coin to pin it here.</span>');dirty=1}
+ $('#crTabs').innerHTML=P.crFav.map(k=>chip(k,0)).join('')+(P.crFav.includes(CS)?'':chip(CS,1))+(P.crFav.length?'':'<span class="crempty">Star a coin to pin it here.</span>');if(phMq.matches){const b=$('#crTabs'),c=b.querySelector('.crc.on');if(c)b.scrollLeft=c.offsetLeft-(b.clientWidth-c.offsetWidth)/2}dirty=1}
 function crStar(k){if(!A[k]&&!lvAdd(k))return;const i=P.crFav.indexOf(k);if(i>=0){P.crFav.splice(i,1);toast((k==='BTCD'?'BTC.D':k)+' removed from your bar')}else{P.crFav.push(k);toast((k==='BTCD'?'BTC.D':k)+' pinned to your bar')}saveP();buildCr();if(!$('#crDd').hidden)crDd()}
 let CRH=0;
 function crList(){const q=$('#crQ').value.trim().toUpperCase().replace('.','');const nn=k=>(A[k]?A[k].n:LV.all[k].nm).toUpperCase();return Object.keys(CRY).concat(Object.values(LV.all).sort((a,b)=>b.vol-a.vol).map(e=>e.s)).filter(k=>!q||k.startsWith(q)||nn(k).includes(q)).sort((m,n)=>{const a=m.startsWith(q)?0:1,b=n.startsWith(q)?0:1;return a-b})}
@@ -3926,7 +3995,7 @@ const npNm=t=>t==='CL'?'Crude oil':t==='GC'?'Gold':t==='SI'?'Silver':RU[t]?RU[t]
 const npUrl=o=>NP.s?`v=sym&s=${encodeURIComponent(NP.s)}&o=${o}`:NP.q?`v=find&q=${encodeURIComponent(NP.q)}&o=${o}`:NP.v==='watch'?`v=watch&s=${encodeURIComponent(P.wl.join(','))}&o=${o}`:`v=${NP.v}&o=${o}`;
 const npRow=x=>({ts:x.t*1e3,h:x.h,u:x.u,p:x.p,s:x.s,sent:x.v||0,cat:x.a?'an':'co',m:x.m,c:x.c,w:x.w});
 /* more=1 adds the next 40 to the list. Without it the list is refreshed, and stories that were already opened up stay */
-async function npLoad(more){const key=npUrl(0),same=key===NP.key;if(more&&(NP.ld||!same))return;if(!same){NP.key=key;NP.L=null;NP.lead=[];NP.err=0;NP.n=0;$('#npList').scrollTop=0}
+async function npLoad(more){const key=npUrl(0),same=key===NP.key;if(more&&(NP.ld||!same))return;if(!same){NP.key=key;NP.L=null;NP.lead=[];NP.err=0;NP.n=0;NPSH=10;$('#npList').scrollTop=0}
  const o=more?NP.o:0,id=NP.ld=(NP.id=(NP.id||0)+1);NP.at=Date.now();npList();
  try{const r=await fetch('/api/news?'+npUrl(o),{signal:AbortSignal.timeout(20000)});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(!j.ok)throw new Error(j.why||'no data');if(NP.id!==id)return;
   const N=j.items.map(npRow),old=NP.L||[],seen=new Set((more?old:N).map(x=>x.u));
@@ -3964,7 +4033,7 @@ const npPic=x=>x.zm==='mk'?`<span class="nplg" style="background:linear-gradient
 const npDay=ts=>{const f=d=>new Date(d).toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),d=f(ts);return d===f(Date.now())?'Today':d===f(Date.now()-864e5)?'Yesterday':d};
 let NPLH='';function npList(){$$('#npTabs button').forEach(b=>b.classList.toggle('on',!NP.s&&!NP.q&&b.dataset.v===NP.v));
  const sel=$('#npSel');sel.hidden=!NP.s&&!NP.q;sel.innerHTML=NP.s?`${npLg(NP.s,'s')}<span><b>${esc(npNm(NP.s))}</b> <span class="m">${NP.s}</span></span><span class="sp"></span>${RU[NP.s]||npCoins().includes(NP.s)?`<button type="button" class="btn" data-go="${NP.s}">${RU[NP.s]?'Open in Research':'Open on the Crypto desk'} ›</button>`:''}<button type="button" class="btn" data-clr>✕ Show all news</button>`:NP.q?`<span>Headlines with <b>“${esc(NP.q)}”</b></span><span class="sp"></span><button type="button" class="btn" data-clr>✕ Show all news</button>`:'';
- $('#npLT').textContent=NP.s?`${NP.s} news`:NP.q?'Search results':{all:'Latest news',watch:'Your watchlist',stocks:'Stock news',crypto:'Crypto news',macro:'Economy and markets'}[NP.v];$('#npUp').textContent=NP.got?'Updated '+rnAge(NP.got).toLowerCase()+(NP.L&&NP.L.length>10?' · scroll for more ↓':''):'';
+ $('#npLT').textContent=NP.s?`${NP.s} news`:NP.q?'Search results':{all:'Latest news',watch:'Your watchlist',stocks:'Stock news',crypto:'Crypto news',macro:'Economy and markets'}[NP.v];$('#npUp').textContent=NP.got?'Updated '+rnAge(NP.got).toLowerCase()+(NP.L&&NP.L.length>10?(phMq.matches?'':' · scroll for more ↓'):''):'';
  let day='',h='';const L=NP.L;
  if(!L)h=`<p class="npmsg">${NP.err?'Headlines could not be loaded right now. Trying again shortly.':'Loading real headlines…'}</p>`;
  else if(!L.length)h=`<p class="npmsg">${NP.s?`No headlines about ${esc(npNm(NP.s))} in the last 12 days from the publishers we follow.`:NP.q?`No headlines with “${esc(NP.q)}” in the last 12 days. Try a shorter word, or a ticker like AMD.`:NP.v==='watch'?'No headlines about your watchlist in the last 12 days. Add stocks or coins to your watchlist on the Workstation.':'No headlines here in the last 12 days.'}</p>`;
@@ -3972,10 +4041,11 @@ let NPLH='';function npList(){$$('#npTabs button').forEach(b=>b.classList.toggle
   h+=`<p class="npend">${NP.o<NP.n?'Loading more…':'That is everything from the last 12 days.'}</p>`}
  if(h!==NPLH){NPLH=h;$('#npList').innerHTML=h}npFit()}
 /* On a computer the page is as tall as the window and the list takes what is left. On a phone or a very low window the list shows 10 headlines */
-function npFit(){const pg=$('#pg-news'),b=$('#npList');if(PG!=='news')return;const top=Math.round(pg.getBoundingClientRect().top+scrollY),H=innerHeight-top-8,one=innerWidth>1000&&H>=520;
+let NPSH=10;function npFit(){const pg=$('#pg-news'),b=$('#npList');if(PG!=='news')return;const top=Math.round(pg.getBoundingClientRect().top+scrollY),H=innerHeight-top-8,one=innerWidth>1000&&H>=520;
  pg.classList.toggle('npone',one);pg.classList.toggle('npshort',one&&H<760);pg.classList.toggle('nptiny',one&&H<620);document.body.classList.toggle('npfix',one);pg.style.height=one?H+'px':'';
- let m='';if(!one){const q=b.querySelectorAll('.npst')[10],y=q?Math.round(q.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(q.previousElementSibling.classList.contains('npday')?q.previousElementSibling.offsetHeight:0)):0;if(y>0)m=y+'px'}
- if(b.style.maxHeight!==m)b.style.maxHeight=m;npRail()}
+ let m='';if(!one){const q=b.querySelectorAll('.npst')[phMq.matches?NPSH:10],y=q?Math.round(q.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop-(q.previousElementSibling.classList.contains('npday')?q.previousElementSibling.offsetHeight:0)):0;if(y>0)m=y+'px'}
+ if(b.style.maxHeight!==m)b.style.maxHeight=m;$('#npAll').hidden=!m&&!(NP.L&&NP.o<NP.n);npRail()}
+$('#npAll').onclick=()=>{NPSH+=10;npFit();if(NP.L&&NP.o<NP.n&&!NP.ld&&$$('#npList .npst').length<NPSH+10)npLoad(1)};
 addEventListener('resize',npFit);
 $('#npList').addEventListener('scroll',e=>{const b=e.target;if(NP.L&&NP.o<NP.n&&!NP.ld&&!NP.err&&b.scrollHeight-b.scrollTop-b.clientHeight<700)npLoad(1)},{passive:true});
 /* How many rows fit in the side column. They stretch, so both columns end at the same level */
@@ -4420,7 +4490,7 @@ function symsIn(t){const u=t.toUpperCase(),out=[],add=s=>{if(s&&!out.includes(s)
 const BD_WORDS=new Set('I A OK US USA USD AI ETF ETFS CEO CFO EPS PE IPO FOMC CPI PPI GDP NFP ATH ATL YOLO TA OI DCA BB RVOL DVOL OR VS MA PM AM ET EST SMA EMA FED YTD TP SL RR R LONG SHORT BUY SELL HOLD VWAP RSI MACD ATR ADX TSI CVD POC ACD MOVE TICK DXY VIX QQQ SPY SPX NYSE SEC EV EVS IT IS THE TO IN ON MY ME DO OF AT AN BE NO SO UP IF HOW WHAT WHY WHO WHEN WHERE SHOULD CAN DAY SWING SCALP OTC'.split(' '));
 function bdUnknown(t){const d=t.match(/\$([A-Za-z]{1,5})\b/);if(d){const W=d[1].toUpperCase();return A[W]||RU[W]?null:W}
  return (t.match(/\b[A-Z]{2,5}\b/g)||[]).find(w=>!BD_WORDS.has(w)&&!A[w]&&!RU[w])||null}
-function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#buddy')location.hash='#buddy';addMsg(esc(q),1);
+function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(phMq.matches)scrollTo({top:0,behavior:'smooth'});if(location.hash!=='#buddy')location.hash='#buddy';addMsg(esc(q),1);
  const q0=q;q=orFix(q);const syms=symsIn(q);let lqo=null;if(!syms.length&&LV.on){const m=q.toLowerCase().match(/^(?:what is|what's|whats|tell me about|how is|how's|hows|thoughts on)\s+\$?([a-z0-9]{2,10})\s*\??$/),W=m&&m[1].toUpperCase();if(W&&!BD_WORDS.has(W)&&(LV.all[W]||A[W]&&CRY[W])){syms.push(A[W]&&CRY[W]?W:lvAdd(W));lqo='what do you think of it'}}const unk=!syms.length&&bdUnknown(q);
  if(unk){addMsg(`<h4>I don't have ${esc(unk)} yet</h4><p style="margin:0">I can read your watchlist, every coin on Hyperliquid and the 100 biggest US stocks. Start typing a name or ticker in the box below to see everything I cover, like Costco or Home Depot.</p>`);ochSave();return}
  chatBusy=true;if(syms[0]&&syms[0]!==BDS){BDS=syms[0];P.bds=BDS;saveP();buildQP()}
@@ -4428,7 +4498,7 @@ function ask(q){if(chatBusy)return;q=q.trim();if(!q)return;if(location.hash!=='#
  const mk=!syms.length&&orMkt(lq),sxp=s&&RU[s]&&!mk&&typeof sxLoad==='function'?sxLoad(s):s&&CRY[s]&&A[s].hl&&lvIs(A[s])&&/long.?short|crowded|positioning|too many (longs|shorts)/.test(lq)&&typeof czCoin==='function'?czCoin(s).catch(()=>{}):null,nwp=s&&/\bnews\b|headline/.test(lq)&&!(NW.by[s]&&NW.by[s].L)?nwLoad(s,'t='+encodeURIComponent(s)):null;
  const la0=s&&A[s],lvp=la0&&la0.hl&&LV.on&&!la0.live?(lvWant(s),new Promise(r=>{const t0=Date.now(),iv2=setInterval(()=>{if(la0.live||Date.now()-t0>6000){clearInterval(iv2);r()}},150)})):0;
  const steps=mk==='cal'?['Reading your question','Checking the live economic calendar']:mk==='rates'?['Reading your question','Checking Treasury yields']:!s?['Reading your question','Checking the market']:RU[s]?['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels','Reading the latest SEC filing','Weighing it all up']:['Reading the latest prices','Checking trend: VWAP, EMAs, 50 MA','Checking momentum: RSI, MACD, TSI','Checking volume and order flow','Mapping key levels',s&&A[s].c==='cr'?'Checking funding and positioning':'Checking market internals','Weighing it all up'];
- const th=addMsg('<span class="think">Thinking…</span>');let i=0;const iv=setInterval(()=>{th.innerHTML=`<span class="think">${steps.slice(0,i+1).map(x=>'✓ '+x).join('<br>')}</span>`;$('#chat').scrollTop=1e9;if(++i>=steps.length){clearInterval(iv);Promise.race([Promise.all([sxp,nwp,lvp]),new Promise(r=>setTimeout(r,lvp?6500:3500))]).then(()=>{let h;try{h=answer(q,lq,syms,s,hz)}catch(e){console.error(e);h=orHelp('',orFine(null))}if(!syms.length&&s&&!/\b(it|its|it's|this|that|they|them|their|the (stock|coin|company|chart|ticker|share|shares))\b/.test(lq)&&h.includes(`<b>${esc(s)}</b>`))h=`<p class="orasm">Assuming you mean <b>${esc(s)}</b> from earlier. For another stock or coin, include its name or ticker.</p>`+h;if(la0&&la0.hl&&LV.on&&!la0.live&&h.includes(`<b>${esc(s)}</b>`))h=`<p class="orasm">Real candles for ${esc(s)} are still loading, so the levels below come from sample data. Ask again in a few seconds for live numbers.</p>`+h;th.innerHTML=h;$('#chat').scrollTop=1e9;chatBusy=false;ochSave()})}},170)}
+ const th=addMsg('<span class="think">Thinking…</span>');let i=0;const iv=setInterval(()=>{th.innerHTML=`<span class="think">${steps.slice(0,i+1).map(x=>'✓ '+x).join('<br>')}</span>`;$('#chat').scrollTop=1e9;if(++i>=steps.length){clearInterval(iv);Promise.race([Promise.all([sxp,nwp,lvp]),new Promise(r=>setTimeout(r,lvp?6500:3500))]).then(()=>{let h;try{h=answer(q,lq,syms,s,hz)}catch(e){console.error(e);h=orHelp('',orFine(null))}if(!syms.length&&s&&!/\b(it|its|it's|this|that|they|them|their|the (stock|coin|company|chart|ticker|share|shares))\b/.test(lq)&&h.includes(`<b>${esc(s)}</b>`))h=`<p class="orasm">Assuming you mean <b>${esc(s)}</b> from earlier. For another stock or coin, include its name or ticker.</p>`+h;if(la0&&la0.hl&&LV.on&&!la0.live&&h.includes(`<b>${esc(s)}</b>`))h=`<p class="orasm">Real candles for ${esc(s)} are still loading, so the levels below come from sample data. Ask again in a few seconds for live numbers.</p>`+h;th.innerHTML=h;{const c=$('#chat'),me=th.previousElementSibling||th;c.scrollTop=phMq.matches?c.scrollTop+me.getBoundingClientRect().top-c.getBoundingClientRect().top-8:1e9}chatBusy=false;ochSave()})}},170)}
 /* ---------- Oracle open-question engine ----------
    Any question about a stock or coin is split into topics (moving averages, RSI, performance, valuation, funding...).
    Each topic is answered from the live simulated data, so there is no fixed list of questions. */
@@ -4955,7 +5025,7 @@ $('#bdDd').onclick=e=>{const r=e.target.closest('.rsr');if(r)bdPick(+r.dataset.i
 $('#askIn').onblur=()=>setTimeout(()=>{if(document.activeElement!==$('#askIn'))$('#bdDd').hidden=true},120);
 $('#qp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=QPS[+b.dataset.i];if(q.go){BDTPL=null;ask(q.go);return}
  const el=$('#askIn');el.value=q.pre+q.suf;const c=q.pre.length;el.focus();el.setSelectionRange(c,c);BDTPL={k:q.k,pos:c,then:q.then||''};BDH=0;BDNAV=0;bdDd()};
-$('#askF').onsubmit=e=>{e.preventDefault();$('#bdDd').hidden=true;BDTPL=null;ask($('#askIn').value);$('#askIn').value=''};
+$('#askF').onsubmit=e=>{e.preventDefault();$('#bdDd').hidden=true;BDTPL=null;ask($('#askIn').value);$('#askIn').value='';if(PHONE)$('#askIn').blur()};
 /* Signal board: day, swing and long-term views of every watchlist symbol (no scalp view here: scalpers live on the Workstation) */
 let SBH=[1,2,3].includes(P.sbh)?P.sbh:P.hz>=1?P.hz:2;
 const BDAN={};
@@ -4996,7 +5066,7 @@ $('#sbBody').onclick=e=>{const r=e.target.closest('[data-s]');if(r){const s=r.da
 const agoS=ms=>{const s=Math.floor(ms/1000),m=Math.floor(s/60);return s<60?'just now':m<60?m+'m ago':m<1440?Math.floor(m/60)+'h ago':Math.floor(m/1440)+'d ago'};
 const LGW={L:'Long',S:'Short',W:'Wait'};
 /* The board fills its box with whole rows: rows stretch a little so no row is cut in half and no gap is left */
-function bdSnap(){if(PG!=='buddy')return;const el=$('#pg-buddy .sbl');if(!el)return;el.style.removeProperty('--sbrh');
+function bdSnap(){if(PG!=='buddy'||phMq.matches)return;const el=$('#pg-buddy .sbl');if(!el)return;el.style.removeProperty('--sbrh');
  const rs=[...el.querySelectorAll('.sbr:not(.sbhd)')];if(!rs.length||SBX)return;const H=el.clientHeight,h=rs[0].offsetHeight,n=Math.max(1,Math.min(rs.length,Math.floor(H/h)));
  if(rs.length>=n&&H/n-h<h*.6)el.style.setProperty('--sbrh',(H/n)+'px')}
 addEventListener('resize',()=>{clearTimeout(bdSnap.t);bdSnap.t=setTimeout(bdSnap,80)});
@@ -5058,7 +5128,11 @@ function renderIdeasLive(){FEED.ideas.forEach(p=>{const els=$$(`[data-live="${p.
 /* ---------- feed page: X-style timeline + Stocktwits-style tickers ----
    The feed column scrolls on its own (XSC); the rest of the page scrolls normally. */
 const XSC=document.querySelector('.xfc');
-function xFit(){if(PG!=='feed')return;const t=Math.max(58,XSC.parentElement.getBoundingClientRect().top+(XSC.offsetTop-XSC.parentElement.offsetTop));XSC.style.height=Math.max(300,innerHeight-t-8-$('#pnav').offsetHeight)+'px'}
+/* phones: the side column (your profile, search, trending, who to follow) opens in place of the posts */
+function xExp(on){$('.xf').classList.toggle('ex',on);$('#xEx').textContent=on?'‹ Back to posts':'Explore';scrollTo(0,0);if(!on)xFit()}
+$('#xEx').onclick=()=>xExp(!$('.xf').classList.contains('ex'));
+$('.xhr>b').onclick=()=>{if(phMq.matches){$('.xhr').classList.toggle('open');xFit()}};
+function xFit(){if(PG!=='feed'||$('.xf').classList.contains('ex'))return;const t=Math.max(58,XSC.parentElement.getBoundingClientRect().top+(XSC.offsetTop-XSC.parentElement.offsetTop));XSC.style.height=Math.max(300,innerHeight-t-8-$('#pnav').offsetHeight)+'px'}
 addEventListener('scroll',xFit,{passive:true});addEventListener('resize',xFit);
 /*------ */
 const XDN={tapereader_mo:'Mo Reyes',nightowl_fx:'Night Owl',satsstacker:'Sats Stacker',gapandgo:'Gap & Go',cl_scalper:'Crude Carl',deltaneutral:'Delta Neutral',mag7maxi:'Mag 7 Max',wickhunter:'Wick Hunter',orb_queen:'ORB Queen',scalpgod_not:'Not a Scalp God',vwap_vince:'VWAP Vince',fundingfarmer:'Funding Farmer',ticktock_trader:'TickTock',pivotpete:'Pivot Pete',slowandsteady:'Slow & Steady',chartwizard:'Chart Wizard',swingsmith:'Swing Smith',bearcave:'The Bear Cave',futures_fred:'Futures Fred',mod_team:'ZentraMarkets Mods'};
@@ -5225,7 +5299,7 @@ function xSymHd(){const h=$('#xSym'),ch=$('#xChip');ch.hidden=!(FS&&XSC.scrollTo
  h.innerHTML=`<div class="xsym"><button type="button" class="xsx" data-xs="clr" title="Show all posts" aria-label="Show all posts">✕</button><div class="r1"><span class="t">$${FS}</span><span class="n">${esc(xnm(a))}</span><span class="p"><span data-xsp>${fN(a.last,a.d)}</span> ${xCc(FS)}</span></div><div class="bar"><i style="width:${bp}%"></i><em style="width:${100-bp}%"></em></div><div class="lg"><span class="u">${bp}% bullish</span><span>${xK(vol)} posts</span><span class="d">${100-bp}% bearish</span></div><div class="fdt"><b>What it means:</b> ${esc(mean)}</div><div class="bt"><button type="button" class="btn" data-xs="chart">Open chart</button><button type="button" class="btn" data-xs="or">✦ Ask Oracle</button><button type="button" class="btn" data-xs="clr">✕ Show all posts</button></div></div>`}
 $('#xChip').onclick=e=>{if(e.target.closest('[data-xs]')){FS=null;renderFeed()}};
 $('#xSym').onclick=e=>{const b=e.target.closest('[data-xs]');if(!b)return;const v=b.dataset.xs;if(v==='clr'){FS=null;renderFeed()}else if(v==='chart')select(FS,'#workstation');else{P.sel=FS;ask(`Should I trade ${FS}?`)}};
-function xFilter(s){if(XPV||XUV){XPBK=0;history.replaceState(null,'','#feed');xSubOff()}FS=s;XSY=0;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();XSC.scrollTo({top:0,behavior:'smooth'})}
+function xFilter(s){if($('.xf').classList.contains('ex'))xExp(false);if(XPV||XUV){XPBK=0;history.replaceState(null,'','#feed');xSubOff()}FS=s;XSY=0;$('#xQ').value='';$('#xDd').hidden=true;renderFeed();XSC.scrollTo({top:0,behavior:'smooth'})}
 $('#xfTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;XT=b.dataset.t;renderFeed();XSC.scrollTo({top:0})};
 function xListClick(e){const un=e.target.closest('[data-u]');if(un&&!un.closest('#xComp')){e.stopPropagation();xGoUser(un.dataset.u);return}const ct=e.target.closest('.ctag[data-cs]');if(ct){e.stopPropagation();xFilter(ct.dataset.cs);return}
  const ab=e.target.closest('[data-askb]');if(ab){P.sel=ab.dataset.askb;ask(`Should I trade ${ab.dataset.askb}?`);return}
@@ -5285,7 +5359,7 @@ $('#xPost').addEventListener('click',e=>{if(XUV){xUvClick(e);return}if(!XPV)retu
  else if(x==='rp'){$('#xpvT').focus()}});
 /* ---------- trader profile page (#feed/u/<handle>) ---------- */
 let XUV=null,XUT='posts';
-function xGoUser(u){if(!u)return;if(u===xme()){prOpen();return}if(!XDN[u]||u==='mod_team')return;if(XUV===u&&!XPV)return;XPBK++;if(!XPV&&!XUV)XSY=XSC.scrollTop;XUT='posts';location.hash='#feed/u/'+u}
+function xGoUser(u){if(!u)return;if(u===xme()){prOpen();return}if(!XDN[u]||u==='mod_team')return;if(XUV===u&&!XPV)return;if($('.xf').classList.contains('ex'))xExp(false);XPBK++;if(!XPV&&!XUV)XSY=XSC.scrollTop;XUT='posts';location.hash='#feed/u/'+u}
 function xSeed(u){let h=Math.abs(hsh(u+'seed'))||1;return()=>{h=(h*16807)%2147483647;return h/2147483647}}
 function xUInfo(u){const r=xSeed(u),pool=[...new Set(XU.concat(CU))].filter(x=>x!==u&&XDN[x]),sh=pool.map(x=>[r(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
  const fing=sh.slice(0,5+Math.floor(r()*7)),fers=sh.slice(3,9+Math.floor(r()*6)),nFers=fers.length+Math.round(400+r()*9000),bio=PRBIO[u]||'Trader. Posting setups, wins and lessons.';
@@ -5401,7 +5475,7 @@ $('#sAccO').onclick=async()=>{const b=$('#sAccO');b.disabled=true;b.textContent=
 const SYT={ok:'Your watchlist, settings, alerts, drawings, profile, posts and Oracle chats are here on every device you log in on.',again:'Log in again once, and your watchlist, settings and chats will show up on every device you use.',setup:'Not switched on yet. For now your stuff is saved in this browser.',busy:'We couldn\'t save just now. Your changes are kept in this browser, and we\'ll try again.'};
 if(ZS){ZS.onstate=s=>{const t=SYT[s]||(s==='off'?SYT.busy:'');$('#sSync').hidden=!t;$('#sSyncT').textContent=t;$('#sSyncB').hidden=s!=='again'};$('#sSyncB').onclick=()=>{location.href='/login/?out=1'}}
 $('#stNav').onclick=e=>{const a=e.target.closest('[data-s]');if(!a)return;e.preventDefault();$('#st-'+a.dataset.s).scrollIntoView({behavior:'smooth',block:'start'})};
-function stNavMark(){if(PG!=='prefs')return;const secs=$$('.stc');let cur=secs[0].id;secs.forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;$$('#stNav a').forEach(a=>a.classList.toggle('on','st-'+a.dataset.s===cur))}
+function stNavMark(){if(PG!=='prefs')return;const secs=$$('.stc');let cur=secs[0].id;secs.forEach(x=>{if(x.getBoundingClientRect().top<160)cur=x.id});if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;$$('#stNav a').forEach(a=>a.classList.toggle('on','st-'+a.dataset.s===cur));if(phMq.matches){const n=$('#stNav'),a=n.querySelector('.on');if(a)n.scrollLeft=a.offsetLeft-(n.clientWidth-a.offsetWidth)/2}}
 addEventListener('scroll',stNavMark,{passive:true});
 /* ---------- profile ---------- */
 const PRBN=['linear-gradient(120deg,#16305e 0%,#1d1840 45%,#0f3b3a 100%)','linear-gradient(120deg,#0b3d2e,#0f5f45 50%,#123a52)','linear-gradient(120deg,#3b0d1c,#6a1630 50%,#2a1240)','linear-gradient(120deg,#3a2a06,#6b4a0c 50%,#3b1e08)','linear-gradient(120deg,#2b1157,#4c1d95 50%,#1e3a8a)','linear-gradient(120deg,#0f172a,#1e293b 50%,#334155)','linear-gradient(120deg,#062c3d,#0e7490 50%,#134e4a)','linear-gradient(120deg,#111,#000)'];
